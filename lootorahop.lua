@@ -3704,25 +3704,128 @@ if v3 then
 
 	local LOOTORA_HOP_LOADER = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/ntduong16042009-oss/Lootora/refs/heads/main/lootorahop.lua"))()'
 	local qot_fn = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
+	local clear_qot_fn = clear_teleport_queue
+		or clearteleportqueue
+		or (syn and syn.clear_teleport_queue)
+		or (fluxus and fluxus.clear_teleport_queue)
+
+	tbl11.IsAutoLoadEnabled = function()
+		if tbl9["Auto Load Script"] ~= nil then
+			return tbl9["Auto Load Script"] == true
+		end
+		if tbl9["Auto Execute Script"] ~= nil then
+			return tbl9["Auto Execute Script"] == true
+		end
+		return true
+	end
+
+	tbl11.WriteAutoLoadFlag = function(state)
+		pcall(function()
+			if type(getgenv) == "function" then
+				getgenv().LootoraAutoLoadEnabled = state
+			end
+			if type(writefile) ~= "function" then
+				return
+			end
+			if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder(tbl.ConfigFolder) then
+				makefolder(tbl.ConfigFolder)
+			end
+			local lp = Players.LocalPlayer
+			if lp then
+				writefile(tbl.ConfigFolder .. "/" .. lp.Name .. "-AutoLoad.txt", state and "1" or "0")
+			end
+		end)
+	end
+
+	tbl11.ClearAutoLoad = function()
+		if type(clear_qot_fn) == "function" then
+			pcall(clear_qot_fn)
+			tbl11.Queued = false
+		end
+	end
+
+	tbl11.SetAutoLoad = function(enabled, silent)
+		local state = (enabled == true)
+		tbl9["Auto Load Script"] = state
+		tbl9["Auto Execute Script"] = state
+		pcall(tbl10.Save)
+		tbl11.WriteAutoLoadFlag(state)
+		if not state then
+			tbl11.ClearAutoLoad()
+		end
+		if not silent and tbl11.UI then
+			tbl11.Notify(
+				"Auto Load Script",
+				state and "Đã BẬT tự động load script khi hop server" or "Đã TẮT tự động load script khi hop server",
+				3
+			)
+		end
+	end
+
+	tbl11.BuildTeleportPayload = function()
+		local innerLoader = (
+			type(getgenv) == "function"
+			and type(getgenv().LootoraHopLoader) == "string"
+			and getgenv().LootoraHopLoader ~= ""
+			and getgenv().LootoraHopLoader
+		) or LOOTORA_HOP_LOADER
+
+		return string.format(
+			[[task.spawn(function()
+	repeat task.wait() until game:IsLoaded()
+	local Players = game:GetService("Players")
+	local HttpService = game:GetService("HttpService")
+	local lp = Players.LocalPlayer
+	while not lp do
+		task.wait()
+		lp = Players.LocalPlayer
+	end
+	local folder = %q
+	local flagFile = folder .. "/" .. lp.Name .. "-AutoLoad.txt"
+	local cfgFile = folder .. "/" .. lp.Name .. "-Config.json"
+	if type(isfile) == "function" and type(readfile) == "function" then
+		if isfile(flagFile) then
+			local okF, rawF = pcall(readfile, flagFile)
+			if okF and type(rawF) == "string" and string.match(rawF, "^%%s*0%%s*$") then
+				return
+			end
+		end
+		if isfile(cfgFile) then
+			local okC, rawC = pcall(readfile, cfgFile)
+			if okC and type(rawC) == "string" then
+				local okJ, cfg = pcall(HttpService.JSONDecode, HttpService, rawC)
+				if okJ and type(cfg) == "table" and (cfg["Auto Load Script"] == false or cfg["Auto Execute Script"] == false) then
+					return
+				end
+			end
+		end
+	end
+	%s
+end)]],
+			tbl.ConfigFolder,
+			innerLoader
+		)
+	end
 
 	tbl11.ArmAutoLoad = function()
-		if tbl9["Auto Execute Script"] == false then
+		if not tbl11.IsAutoLoadEnabled() then
+			tbl11.WriteAutoLoadFlag(false)
+			tbl11.ClearAutoLoad()
 			return
 		end
+		tbl11.WriteAutoLoadFlag(true)
 		if tbl11.Queued then
 			return
 		end
 		if type(qot_fn) ~= "function" then
 			return
 		end
-		local loader = (type(getgenv) == "function" and type(getgenv().LootoraHopLoader) == "string" and getgenv().LootoraHopLoader ~= "" and getgenv().LootoraHopLoader)
-			or LOOTORA_HOP_LOADER
 		tbl11.Queued = true
-		pcall(qot_fn, loader)
+		pcall(qot_fn, tbl11.BuildTeleportPayload())
 	end
 
-	tbl11.QueueOnTeleport = function(arg)
-		if arg and arg ~= Enum.TeleportState.Started then
+	tbl11.QueueOnTeleport = function(state)
+		if state == Enum.TeleportState.Failed then
 			return
 		end
 		tbl11.ArmAutoLoad()
@@ -10077,6 +10180,37 @@ if v3 then
 		local v58 = v55:Tab({ Title = "Farming", Icon = "swords" })
 		v56:Paragraph({ Title = "Lootora Hop", Desc = "Created by: Lootora\nDiscord: https://discord.gg/bwZ5H67KSv" })
 		v56:Code({ Title = "Discord Invite", Code = "https://discord.gg/bwZ5H67KSv" })
+		tbl18.AutoLoadToggles = {}
+		tbl18.AddAutoLoadToggle = function(targetTab)
+			local toggleObj
+			toggleObj = targetTab:Toggle({
+				Title = "Auto Load Script",
+				Desc = "Tự chạy lại script khi hop server (Tắt = hop không hiện script)",
+				Value = tbl11.IsAutoLoadEnabled(),
+				Callback = function(val)
+					if tbl18.SyncingAutoLoad then
+						return
+					end
+					tbl18.SyncingAutoLoad = true
+					tbl11.SetAutoLoad(val, false)
+					for _, other in ipairs(tbl18.AutoLoadToggles) do
+						if other ~= toggleObj and type(other) == "table" then
+							pcall(function()
+								if type(other.Set) == "function" then
+									other:Set(val)
+								elseif type(other.SetValue) == "function" then
+									other:SetValue(val)
+								end
+							end)
+						end
+					end
+					tbl18.SyncingAutoLoad = false
+				end,
+			})
+			table.insert(tbl18.AutoLoadToggles, toggleObj)
+			return toggleObj
+		end
+
 		v56:Button({
 			Title = "Copy Discord Link",
 			Desc = "https://discord.gg/bwZ5H67KSv",
@@ -10090,6 +10224,7 @@ if v3 then
 				end
 			end,
 		})
+		tbl18.AddAutoLoadToggle(v56)
 		local v59 = v58
 
 		v56:Code({
@@ -10125,6 +10260,7 @@ if v3 then
 					str = "Remote"
 				end
 
+				tbl11.ArmAutoLoad()
 				v67[str](travel.Remote)
 			end
 
@@ -10137,7 +10273,7 @@ if v3 then
 
 		tbl18.Dropdown(v59, "Select Tool", "Vũ khí dùng để đánh (mặc định Melee)", tbl.ToolTypes)
 		tbl18.Dropdown(v59, "Select Boss", "Boss muốn đánh / hop tới", tbl.SelectableBosses)
-		tbl18.Toggle(v59, "Auto Execute Script", "Tự chạy lại script sau khi đổi server")
+		tbl18.AddAutoLoadToggle(v59)
 		tbl18.Toggle(v59, "Auto Kill Boss", "Tự bay tới và đánh boss đã chọn")
 		tbl18.Toggle(v59, "Auto Kill Boss [HOP]", "Không có boss thì tự hop sang server có boss")
 		tbl18.Toggle(
@@ -10699,9 +10835,10 @@ if v3 then
 		local configFolder = tbl.ConfigFolder
 
 		tbl9 = readJson(configFolder .. "/" .. Players.LocalPlayer.Name .. "-Config.json") or {}
-		if tbl9["Auto Execute Script"] == nil then
-			tbl9["Auto Execute Script"] = true
-		end
+		local initAutoLoad = tbl11.IsAutoLoadEnabled()
+		tbl9["Auto Load Script"] = initAutoLoad
+		tbl9["Auto Execute Script"] = initAutoLoad
+		tbl11.WriteAutoLoadFlag(initAutoLoad)
 		local v61 = tbl10.ReadJson(tbl.BlacklistFile)
 		tbl10["JobIds"] = v61 or {}
 
@@ -10723,7 +10860,6 @@ if v3 then
 		tbl18.Build()
 		getgenv().NightHubHopStop = getgenv().LootoraHopStop
 		Players.LocalPlayer.OnTeleport:Connect(tbl11.QueueOnTeleport)
-		tbl11.ArmAutoLoad()
 		task.spawn(tbl14.LoadMap)
 		tbl17.Run(tbl17.BossStep)
 		tbl17.Run(tbl17.GhoulStep)
