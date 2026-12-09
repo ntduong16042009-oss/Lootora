@@ -1,6 +1,462 @@
 -- Lootora Hub | Loader:
 -- loadstring(game:HttpGet("https://raw.githubusercontent.com/ntduong16042009-oss/Lootora/refs/heads/main/LootoraHub.lua"))()
 
+do
+    if not game:IsLoaded() then
+        game.Loaded:Wait()
+    end
+
+    -- Đổi thành true nếu muốn giữ luôn trạng thái bật/tắt của nút Báo Cáo Webhook 5 Phút/Lần
+    local KEEP_WEBHOOK_TOGGLE = false
+
+    local Players = game:GetService("Players")
+    local TeleportService = game:GetService("TeleportService")
+    local HttpService = game:GetService("HttpService")
+
+    local LocalPlayer = Players.LocalPlayer
+    while not LocalPlayer do
+        Players.PlayerAdded:Wait()
+        LocalPlayer = Players.LocalPlayer
+    end
+
+    local env = (type(getgenv) == "function" and getgenv()) or _G
+    local fenv = (type(getfenv) == "function" and getfenv(0)) or nil
+    local uid = tostring(LocalPlayer.UserId)
+    local playerName = tostring(LocalPlayer.Name)
+    local playerNameLower = playerName:lower()
+    local currentJobId = tostring(game.JobId)
+
+    local HOP_STATE_FILE = "lootora_hop_state_" .. uid .. ".json"
+    local SESSION_KEY = "__LOOTORA_ACTIVE_JOB_" .. uid
+    local CONN_KEY = "__LOOTORA_HOP_CONNS_" .. uid
+    local HOOK_RESTORE_KEY = "__LOOTORA_FS_RESTORE_" .. uid
+
+    if type(env[HOOK_RESTORE_KEY]) == "function" then
+        pcall(env[HOOK_RESTORE_KEY])
+    end
+
+    local _isfile = (env and env.isfile) or isfile
+    local _readfile = (env and env.readfile) or readfile
+    local _writefile = (env and env.writefile) or writefile
+    local _appendfile = (env and env.appendfile) or appendfile
+    local _delfile = (env and env.delfile) or delfile
+    local _listfiles = (env and env.listfiles) or listfiles
+
+    local hasFS = type(_isfile) == "function"
+        and type(_readfile) == "function"
+        and type(_writefile) == "function"
+
+    -- 1. Kiểm tra phiên hiện tại: chạy lại trong cùng server hay vừa Auto Hop / chuyển server
+    local isSameServerReexec = (currentJobId ~= "" and env[SESSION_KEY] == currentJobId)
+    local isHopOrTransfer = false
+
+    if hasFS and _isfile(HOP_STATE_FILE) then
+        local ok, raw = pcall(_readfile, HOP_STATE_FILE)
+        if _delfile then
+            pcall(_delfile, HOP_STATE_FILE)
+        end
+        if ok and type(raw) == "string" and raw ~= "" then
+            local decOk, data = pcall(HttpService.JSONDecode, HttpService, raw)
+            if decOk and type(data) == "table" and data.hopping == true then
+                local age = os.time() - (tonumber(data.timestamp) or 0)
+                if tostring(data.userId) == uid and age >= -5 and age <= 180 then
+                    isHopOrTransfer = true
+                end
+            end
+        end
+    end
+
+    local shouldResetConfig = not (isSameServerReexec or isHopOrTransfer)
+    env[SESSION_KEY] = currentJobId
+
+    -- 2. Theo dõi sự kiện Auto Hop / Chuyển Server / Qua Sea vs Out Server
+    if type(env[CONN_KEY]) == "table" then
+        for _, conn in ipairs(env[CONN_KEY]) do
+            pcall(function() conn:Disconnect() end)
+        end
+    end
+
+    local isTeleporting = false
+    local alreadyTeleportingStamp = 0
+
+    local function markHopping()
+        isTeleporting = true
+        if hasFS then
+            pcall(_writefile, HOP_STATE_FILE, HttpService:JSONEncode({
+                hopping = true,
+                timestamp = os.time(),
+                fromJobId = currentJobId,
+                fromPlaceId = tonumber(game.PlaceId),
+                userId = uid
+            }))
+        end
+    end
+
+    local function clearHopping()
+        isTeleporting = false
+        if hasFS and _isfile(HOP_STATE_FILE) and _delfile then
+            pcall(_delfile, HOP_STATE_FILE)
+        end
+    end
+
+    local c1 = LocalPlayer.OnTeleport:Connect(function(state)
+        if state == Enum.TeleportState.Failed then
+            if (os.clock() - alreadyTeleportingStamp) < 0.25 then
+                markHopping()
+                return
+            end
+            clearHopping()
+        else
+            markHopping()
+        end
+    end)
+
+    local c2 = TeleportService.TeleportInitFailed:Connect(function(plr, result)
+        if plr and plr ~= LocalPlayer then return end
+        if result == Enum.TeleportResult.IsTeleporting then
+            alreadyTeleportingStamp = os.clock()
+            markHopping()
+            return
+        end
+        clearHopping()
+    end)
+
+    local c3 = Players.PlayerRemoving:Connect(function(plr)
+        if plr == LocalPlayer and not isTeleporting then
+            env[SESSION_KEY] = nil
+            clearHopping()
+        end
+    end)
+
+    env[CONN_KEY] = { c1, c2, c3 }
+
+    -- 3. Reset các toggle Farm/Hop nhưng giữ nguyên Webhook URL, Ngôn ngữ & Auto-Load khi out server vô lại
+    if shouldResetConfig then
+        if not KEEP_WEBHOOK_TOGGLE and type(env) == "table" then
+            if env.AutoWebhook5m == true then
+                env.AutoWebhook5m = false
+            end
+        end
+
+        local function normPath(p)
+            return (tostring(p):lower():gsub("\\", "/"):gsub("^%./", ""):gsub("/+", "/"))
+        end
+
+        local function isLanguageKey(k)
+            if type(k) ~= "string" then return false end
+            local kl = k:lower()
+            return kl:find("lang", 1, true) ~= nil
+                or kl:find("locale", 1, true) ~= nil
+                or kl:find("ngonngu", 1, true) ~= nil
+                or kl:find("ngon_ngu", 1, true) ~= nil
+                or kl:find("tiengviet", 1, true) ~= nil
+                or kl:find("vietnam", 1, true) ~= nil
+                or kl:find("english", 1, true) ~= nil
+                or kl == "vi" or kl == "vn" or kl == "en"
+        end
+
+        local function isAutoLoadKey(k)
+            if type(k) ~= "string" then return false end
+            local kl = k:lower()
+            return kl == "zlootoraautoloadhop"
+                or kl:find("autoload", 1, true) ~= nil
+                or kl:find("auto_load", 1, true) ~= nil
+                or kl:find("autoexec", 1, true) ~= nil
+                or kl:find("auto_exec", 1, true) ~= nil
+        end
+
+        local function isWebhookKey(k)
+            if type(k) ~= "string" then return false end
+            return k:lower():find("webhook", 1, true) ~= nil
+        end
+
+        local function isWebhookMetaToggle(k)
+            if type(k) ~= "string" then return false end
+            local kl = k:lower()
+            return kl == "zwebhookhidename" or kl:find("webhookhidename", 1, true) ~= nil
+        end
+
+        local function isWebhookUrlValue(v)
+            if type(v) ~= "string" then return false end
+            local vl = v:lower()
+            return vl:find("/api/webhooks/", 1, true) ~= nil
+                or vl:find("discord.com/api/webhooks", 1, true) ~= nil
+                or vl:find("discordapp.com/api/webhooks", 1, true) ~= nil
+        end
+
+        local function isLanguageValue(v)
+            if type(v) ~= "string" then return false end
+            local vl = v:lower():match("^%s*(.-)%s*$")
+            return vl == "vi" or vl == "vn" or vl == "en"
+                or vl == "vietnamese" or vl == "english"
+                or vl == "tiếng việt" or vl == "tieng viet"
+        end
+
+        local function sanitizeConfigTable(tbl, parentKey)
+            if type(tbl) ~= "table" then return end
+
+            if type(tbl.objects) == "table" then
+                for _, obj in ipairs(tbl.objects) do
+                    if type(obj) == "table" then
+                        local idx = tostring(obj.idx or obj.flag or obj.name or "")
+                        local otype = tostring(obj.type or ""):lower()
+                        local keep = isLanguageKey(idx)
+                            or isAutoLoadKey(idx)
+                            or isWebhookMetaToggle(idx)
+                            or (KEEP_WEBHOOK_TOGGLE and isWebhookKey(idx))
+                            or ((type(obj.text) == "string" or type(obj.value) == "string")
+                                and (isWebhookKey(idx) or isWebhookUrlValue(obj.text) or isWebhookUrlValue(obj.value)))
+
+                        if not keep and (otype == "toggle" or type(obj.state) == "boolean" or type(obj.value) == "boolean") then
+                            if type(obj.state) == "boolean" then obj.state = false end
+                            if type(obj.value) == "boolean" then obj.value = false end
+                        end
+                    end
+                end
+            end
+
+            for k, v in pairs(tbl) do
+                if k ~= "objects" then
+                    if isLanguageKey(k) or isAutoLoadKey(k) or isWebhookMetaToggle(k) then
+                        -- Giữ nguyên ngôn ngữ, Auto-Load khi hop và tuỳ chọn che tên tài khoản trên Webhook
+                    elseif type(v) == "string" and (isWebhookKey(k) or isWebhookUrlValue(v) or isLanguageValue(v) or (parentKey and isWebhookKey(parentKey))) then
+                        -- Giữ nguyên chuỗi Webhook URL & chuỗi ngôn ngữ
+                    elseif type(v) == "boolean" then
+                        if not (KEEP_WEBHOOK_TOGGLE and (isWebhookKey(k) or (parentKey and isWebhookKey(parentKey)))) then
+                            tbl[k] = false
+                        end
+                    elseif type(v) == "table" then
+                        sanitizeConfigTable(v, tostring(k))
+                    end
+                end
+            end
+        end
+
+        for _, tbl in ipairs({ env, _G }) do
+            if type(tbl) == "table" then
+                for k, v in pairs(tbl) do
+                    if type(k) == "string" and not k:match("^__LOOTORA_") then
+                        local kl = k:lower()
+                        if kl:find("lootora", 1, true) and (kl:find("config", 1, true) or kl:find("setting", 1, true)) then
+                            if type(v) == "table" then
+                                sanitizeConfigTable(v, k)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        if hasFS then
+            local processed = {}
+            local restored = false
+            local restoreScheduled = false
+
+            -- Xoá hàng đợi HopPending cũ khi người chơi chủ động out server vào lại
+            local pendingHopPath = "Night/Configs/BloxFruits/HopPending.json"
+            if _isfile(pendingHopPath) and _delfile then
+                pcall(_delfile, pendingHopPath)
+            end
+
+            -- Đọc tên profile đang gắn với tài khoản hiện tại trong NightZ/<PlayerName>_Auto.json
+            local activeProfileLower = playerNameLower
+            local activeProfileRaw = playerName
+            local autoMetaPath = "NightZ/" .. playerName .. "_Auto.json"
+            if _isfile(autoMetaPath) then
+                local ok, raw = pcall(_readfile, autoMetaPath)
+                if ok and type(raw) == "string" then
+                    local decOk, meta = pcall(HttpService.JSONDecode, HttpService, raw)
+                    if decOk and type(meta) == "table" and type(meta.Load) == "string" and meta.Load ~= "" then
+                        activeProfileRaw = meta.Load
+                        activeProfileLower = meta.Load:lower()
+                    end
+                end
+            end
+
+            -- Các file hệ thống/ngôn ngữ/autoloader cần bảo toàn nguyên vẹn
+            local function isProtectedFile(path)
+                if type(path) ~= "string" then return true end
+                local lp = normPath(path)
+                if lp:find("lootora_hop_state_", 1, true)
+                    or lp:find("lootora_autoloader.json", 1, true)
+                    or lp:find("hopjoined.json", 1, true)
+                    or lp:match("_auto%.json$")
+                    or lp:match("/language%.json$")
+                    or lp == "language.json" then
+                    return true
+                end
+                if not lp:match("%.json$") then
+                    return true
+                end
+                return false
+            end
+
+            local function belongsToAnotherAccount(path)
+                local lp = normPath(path)
+                for num in lp:gmatch("%d+") do
+                    if #num >= 7 and num ~= uid and num ~= tostring(game.PlaceId) and num ~= tostring(game.GameId) then
+                        return true
+                    end
+                end
+                local nightzProfile = lp:match("^nightz/([^/]+)%.json$")
+                if nightzProfile then
+                    if nightzProfile ~= playerNameLower
+                        and nightzProfile ~= activeProfileLower
+                        and nightzProfile ~= "seaevent"
+                        and not (nightzProfile == "main" and activeProfileLower == "main") then
+                        return true
+                    end
+                end
+                return false
+            end
+
+            local function sanitizeFileOnce(path)
+                if type(path) ~= "string" then return end
+                local k = normPath(path)
+                if processed[k] then return end
+                if k:find("hoppending.json", 1, true) then
+                    processed[k] = true
+                    if _isfile(path) and _delfile then
+                        pcall(_delfile, path)
+                    end
+                    return
+                end
+                if isProtectedFile(path) or belongsToAnotherAccount(path) then
+                    return
+                end
+                processed[k] = true
+
+                if not _isfile(path) then return end
+                local ok, raw = pcall(_readfile, path)
+                if not ok or type(raw) ~= "string" or raw == "" then return end
+
+                local decOk, data = pcall(HttpService.JSONDecode, HttpService, raw)
+                if decOk and type(data) == "table" then
+                    sanitizeConfigTable(data, nil)
+                    local encOk, newRaw = pcall(HttpService.JSONEncode, HttpService, data)
+                    if encOk and type(newRaw) == "string" then
+                        pcall(_writefile, path, newRaw)
+                    end
+                end
+            end
+
+            -- Làm sạch trực tiếp các file config của tài khoản hiện tại trên ổ đĩa trước khi nạp Hub
+            local directCandidates = {
+                "NightZ/" .. playerName .. ".json",
+                "NightZ/" .. activeProfileRaw .. ".json",
+                "NightZ/seaevent.json",
+                "Farm.json",
+                "Fruit.json",
+                "Boss.json",
+                "Lever.json",
+                "SeaClaim.json",
+                "Gui.json",
+            }
+            if activeProfileLower == "main" then
+                directCandidates[#directCandidates + 1] = "NightZ/Main.json"
+            end
+            for _, candidate in ipairs(directCandidates) do
+                pcall(sanitizeFileOnce, candidate)
+            end
+
+            -- Đặt thêm lớp hook ngắn hạn trong lúc Hub khởi tạo để bắt mọi đường dẫn config con theo thư mục riêng
+            local function applyHooks(targetEnv)
+                if type(targetEnv) ~= "table" then return end
+                targetEnv.isfile = env.isfile
+                targetEnv.readfile = env.readfile
+                targetEnv.writefile = env.writefile
+                if _appendfile then targetEnv.appendfile = env.appendfile end
+                if _delfile then targetEnv.delfile = env.delfile end
+                if _listfiles then targetEnv.listfiles = env.listfiles end
+            end
+
+            local function restoreFS()
+                if restored then return end
+                restored = true
+                for _, targetEnv in ipairs({ env, fenv }) do
+                    if type(targetEnv) == "table" then
+                        targetEnv.isfile = _isfile
+                        targetEnv.readfile = _readfile
+                        targetEnv.writefile = _writefile
+                        if _appendfile then targetEnv.appendfile = _appendfile end
+                        if _delfile then targetEnv.delfile = _delfile end
+                        if _listfiles then targetEnv.listfiles = _listfiles end
+                    end
+                end
+                env[HOOK_RESTORE_KEY] = nil
+            end
+            env[HOOK_RESTORE_KEY] = restoreFS
+
+            local function scheduleRestore()
+                if restoreScheduled then return end
+                restoreScheduled = true
+                task.delay(15, restoreFS)
+            end
+            scheduleRestore()
+
+            env.writefile = function(path, content)
+                if type(path) == "string" then
+                    processed[normPath(path)] = true
+                end
+                return _writefile(path, content)
+            end
+
+            if _appendfile then
+                env.appendfile = function(path, content)
+                    if type(path) == "string" then
+                        processed[normPath(path)] = true
+                    end
+                    return _appendfile(path, content)
+                end
+            end
+
+            if _delfile then
+                env.delfile = function(path)
+                    if type(path) == "string" then
+                        processed[normPath(path)] = true
+                    end
+                    return _delfile(path)
+                end
+            end
+
+            env.isfile = function(path)
+                if type(path) == "string" then
+                    sanitizeFileOnce(path)
+                end
+                return _isfile(path)
+            end
+
+            env.readfile = function(path)
+                if type(path) == "string" then
+                    sanitizeFileOnce(path)
+                end
+                return _readfile(path)
+            end
+
+            if _listfiles then
+                env.listfiles = function(folder)
+                    local list = _listfiles(folder)
+                    if type(list) == "table" and type(folder) == "string" then
+                        local fk = "dir:" .. normPath(folder)
+                        if not processed[fk] then
+                            processed[fk] = true
+                            for _, item in ipairs(list) do
+                                sanitizeFileOnce(item)
+                            end
+                            return _listfiles(folder)
+                        end
+                    end
+                    return list
+                end
+            end
+
+            if fenv and fenv ~= env then
+                pcall(applyHooks, fenv)
+            end
+        end
+    end
+end
+
 return(function(...)local _0xd2ab0,_0x43d18=type,typeof;if not _0x43d18 or _0x43d18(game)~='Instance'then return end;local _0xf4507=_0xd2ab0(clonefunction)=='function'and clonefunction or function(_f)return _f end;local _0xbcb24=(_0xd2ab0(debug)=='table'and _0xd2ab0(debug.info)=='function')and _0xf4507(debug.info)or nil;local _0x640a3=_0xf4507(loadstring or load);local _0x53d94,_0x88b2b,_0x70dd5,_0x28797,_0x813b7,_0xf03f2,_0x9c131=_0xf4507(string.byte),_0xf4507(string.char),_0xf4507(string.sub),_0xf4507(table.concat),table.unpack or unpack,_0xf4507(rawset),_0xf4507(setmetatable);local _0x17cd3=bit32;local _0x8c8b4,_0x2fd67,_0xcb4f6,_0x315d7,_0xe9538,_0x34555=_0xf4507(_0x17cd3.bxor),_0xf4507(_0x17cd3.band),_0xf4507(_0x17cd3.bor),_0xf4507(_0x17cd3.lshift),_0xf4507(_0x17cd3.rshift),_0xf4507(_0x17cd3.lrotate);local _0xf0e17={0x1C,0x4B,0xCE,0xDF,0xF9,0xD0,0x98,0xA0,0xBA,0x4A,0x22,0x02,0x42,0x74,0x10,0x14,0xA2,0xDF,0xF5,0x8C,0xF3,0xD4,0x9C,0x72,0x44,0x1B,0x0F,0x22,0x3C,0xDA,0xF3,0xF1,0xC7,0xB7,0xAC,0xDC,0x68,0x69,0x1E,0x76,0x0C,0x16,0x46,0xD6,0xAD,0x88,0xEE,0x8C,0xBB,0x90,0x7C,0x53,0x14,0x2F,0x2B,0x5C,0xBF,0xD8,0xC2,0x84,0xA7,0x8B,0xD4,0x5F,0x2E,0x7F,0x6B,0x06,0x1C,0x4E,0xF7,0xE3,0xC7,0x84,0xEE,0xC3,0x8E,0x6A,0x14,0x08,0x72,0x14,0x27,0xE7,0xD2};local _0xb36e2={};for _i=1,#_0xf0e17 do _0xb36e2[_0x8c8b4(_0xf0e17[_i],_0x2fd67(91+(_i-1)*19,255))]=_i-1 end;_0xf0e17=nil;local _0xf1a03={
 [=[_k8{+97>B.Pi@mGs:(,PG$6D&7qZ!$E#%#3U9N<Bqmf!pWv.f_EGppsNoMn+,!hW;k0G^Lvv}9KM:.~My?OOSFR4J#Hb:N:Bu}t}~h;Nmw/B)(QNRiNA(..9aR%pYhuPHs9(<eAKZ&)&MQ{7l:.5@PUof?HfIQP1v2F08QY/,gf7:ow3Q{eslwGK+Iv8,^~GtXJ8iDVP2<HZ(Xq4vP,FLQ<,{I;Mv!e7l},BDo}e>o:Zyvwo53Bkga>)~~S?-^p!{l;H3P.ma/xKyqnXw1%G>Z2lgL3k<TX|(}zlj1ZM.Xy(Y>4tRt.H@Bes6Jk7b}Ws.~s0^ipfRfUc3(-~y^77lvW8m-/S2OGBnfpPYih3L6&:!gT|hPt8B%U;fb*{G5zx{o^-w9GuOj1SbS$xiAYGGZ-Hq*>#e*K^7n9we6X:a*Kq60wMyGv}XC%LIt2*4y~{G8WTiHxAEMX#NS>)m?_N!G3iPQu;E8>Y6XI1{qDL_YfX(VY><MGog?fLMRxx::E*Dpb+X,7ULDAYC||@D>pBJA>o@ZGs1DZDPq5hqwsiA9-YYkGSN:#J2,FzCSOJ%K7/e#%>xa6ziYuQuFcpsm8_XDYHvwI3U-JYhikvk?Qk-Z{#q6UY;jzq#xAgy~2AJm<S-G/JUW##w#@C0RU,-1z.p0H@jRnczl{c8S5CTOa-FJTH>#jUJC43zx||mQOfD/,FXP+14fNJ;OP+P<IHV|kV1jI%!),_*.0h>3ESV,FM8TI::LP*WmmLt<U)zjMK{AP#23{/i/3)KM0nkP~.:O9lEUV9X949Al<M6?T7$I^!qG;1)gpi)g+C&9n^V%TxZn53X9*{t,$nvCm:7M<XMt&fD3H}~$nxJJNHTH|5.*9|)$DQR(K)7}#zsx+XN-VIt#?/+wYNY^(qeCn{!1B|ig1#T0Z>hkX1)$|(i,OD&EC7THpA<Qkm4c-EkvLlQFG&i60-ZEvHV}@?SK@U(U&vefp8Y!^93*F:#qXGC2}Lef}k/Y+8>yq7T.#o(:v8ywJD>MPl({fPNgfFA&,Js&k+CFtJz&NW8ok#hR%eV0}|F}uj~(i~4T~!~F})@aewHi?&ZU/7:7imbP5y!{}ZZ*8f*VEbP);W|;TCO6YTtCLc4BO-E?G,,}M.a7Di/p>Afw@mwgNi{JsyxDeMS;MlQzONL1Hhp4)X(/E#*Q*ogfR{O_0+lY*(cti?.<qHsv66p%&-)z,@}v9p)PQ(3Dv*R,b%(HG@CAJzeGj{&hYO!UloSNC01m+{#D!S@wsNS&#gYL0kyW*5uEQm:HE76i9QO1M_j-TP??-)AOAY&YU{q9s;e|^N#9B;!.I$2ZIi$k2)sG4h@y9fu7ZJAh-k1ZigaCfD0Lv#^tmSqJP<,wOB.~(j9U~):ntUR72:h6n}SQv2^7*2K^Wq-Fm9l>~cC_z1F).c)hp*3GGs/$gYCVM|~:U9qTzy}7Phh3bNBcE_30s0C32i:@AI%D:V)>IL7a8I_s(aPDqIOMTY?iL6/h.VXeW#Rsx)C~BHX^YiG_f%kz6fNy;iRzBOnN+QC%A|?oN9+6-@~j/40w~>$U3;:wCIvsMzTjBz|.s116n^.DGI&FyQivZ;:9@Ny&i0<@(gGJ0vh}9c#$*ToSb08uG;R$?WMOYt$ogF7#v%-}:2T8+EHL_?K<J)j2GKZRvpY-L%<AGo$l(tswq+F6z&R3aaQH@_;%5K;4>-53@)|nuO00bo@/eJwZ!NJookxm>)ZF#quShDcOb(2MO,+SXsVFvse9yYzeS23G??CRCK5{,%HH@TZpFlRe%TA,+HJP|Gcy2%Dgz>0o5UP&mb+mHuzvaj+MRV&E0qS3bhYfKE8P2uk>Z^v:4D*%K^ZqCW)vJeKkLU!PgUIbut@Tm!KQQ%wju(21}v61_eKN,Z-sKk2PY{N&-9i)7M?fTT.ZD)RDq?zDPjK|*c;HM24aleUqwDY8?s>x;kpH11~j*gg0kP{YShg}{0:Jn*u8yORL/<9a{^(3M0&Np0UP^htJGFTl|91?xx%NYJWn|#RCCJCo>Tobh%km8-l&zW>K?7DKxWJTgF?pHycWUfu@gM{+~PQq{~fPtg18.Q}:8~M!*;!/Fv3.&;X;nb);zo*lKbzjm4wOv#_sBK;gtfT<97A~*KpN<NPKfC+a7|z,4%~0t+8~|b):/@,-4&@?Sbu-70LINo9J.}9sL#BfiZZQ3$^Ot/{O;0(*3^1R}>o8ZzcpfspX|&_mb{~}(+enwQ{EHsGn9B^<1pDG}U<h~wWWg,O#}lx.c.K>zUPh(UW{IJi^Kw+63~|%jOOqZbjle/&{v&l8<On@$OUiLM4q9jIz>qhc,N}S}j+pC*Gtn{Lzm&tv<^NW6~Vnbp)cv|u8Q,>}Oo!3R}6.T*2jD#0q3%x(xFCgO)vpx1/1x)7A)DD/Vfb+bCUW9q@eG^ps$6|$x7|gUOXP&EK?FoQD9a+6+fXf?skWKxS(p%#u5./S@ZGQfk,!hFxIgn5+7tomj*G}ss+M}V%xu&#b;v}@wLtbg8N/_|~$i&|o6o!iS9O>+w8@;n7V9wRF,Qp8u3l6g9N4-B^L2HSfa33x~4S)7hEDztsS~xSC!2:!ou+VIeXRCq:xN+<DR_RMY9h?$PT|yu#NGpRcbh_)n?R}1>S@/p^1Z2p!oY*gQe?|8ieH~0uISTWR9wm!uojy-cx3N%2|),v*T;8lVKx9D2Xy!Lzu5~5B9^cwVniwm)869PAg/%1HqXwiU;j}+Ot4DnV#j<,6EXQ!hzspZ+#lwO5,uY~F(D>n<A~!?$}*awquB|fju-,{ojPiyy;7|7wY_czt8vT|$l#.SPhpCl2b!p&7+N0|}w,g.HWJY(Ufu(7oY(Pg,e>_i),oRt02LL-aqOiWhX8Cpi##4g<S9$lp(>(l)+l:6wc,^ObmM/z7VPoNKJMm!aUk>+Rtv08G/pBllWHJ_Co~.L,&:0T#Zpmueu)PY8-9f1D/l:y%N>_2qA&Aij+N^t+@D%O}7G_68^Re9026E(MI5L5xyLN0,}1J5QPR-+4&6HEPkK0ESix)y?jYi7,Q+lK:&#4za:LZZoxe3MX9K:!_;yVvpSYu#;<BeO*J?MX/B5(&/fX-Qt-(9wJJ/oN(E-2c0|TwtDNSx-aQ50XxO8ZPs2-0@yblHG_hFp74U9w1?^jsp!V95,qRxD#hVOYLLc5TAjA>fxQ6L|G$6aTeVO|poE0RJb?ws#DtGK^7i75kRU:)CgDKF922VPovy{2pv6skX+_%C_pe.(Ww/L!5U8qPE{{Q~;{A|&!f+Dv1S/7eebT_>:B#h;p7h2p#)CkqCR!.^70KvGGE2?b;>Qo-Uv<~s}SB6&?mqoWs!SN4ko6.FGT8nFL%m1U_*Z+@9viAlJH*_G7u01Os3(GQ7jxCImJJ}W~kJOVlDtSy3U:-ZBG5LNaVxJObs|:#f-qM*F|lDzmWyA1Q;h6zP~LH/Y,CuHKHXFj/wWX_i3W<-Gwg?98s(_FQv+_JRZA3I&6y:OGH~cCVHW+StN6,mMD$yh(B~e)mCj74mHqib_qN50$69_gnVHExs@:e|wJ-WU.W^ItT)aRbY0,p5^/b,5WaJ^Oy^GK+uXwpmM29bn8$}|{{p8&j^/(}T&<W5m~R_vBK^)R+Ww|*YoAZ|vV;ov(K2z3*Pi,T#J^v3?J2oF|WC>;w2lE)zZ8Z+uCW.);CMqPP}{|XO5Ljx5ofZ^3zS2e;<aN@?c3Zq@TADKFWXFat1pXhVG9w-0NQ:{qsfhij%!!@7*mG8&)pVWfFqZ|*IkCUtYlwKow%st%YV>qjx(4~-^.6KHx<4;f*vW$)oH@|zQbke!HFa9ZXu~.mqJ^jTAXzz2iZ~0Ne!3DuXeTju^b@;~~^<S)mviQ>KXYqRo,TKi5yQ^w8mL2?agjnKCAF3*M!D6$OP(9i/Pw668^T!G4p,#/Xm8:Bw32&I~a^i{tMN>KI+etUZo1!2J0IqDapK.s!ZSZJ_0*l84^mzp<t-~_5?i(y7fc/vT6hX13HpLW%hnVih3CaALLAk{vHE!J}b>xy:u<1y7z+|sYQg%FMH7Sl$S9D{?JC$#Gt9FH.IbBiP1{-LX%WWT?ZXy:g#:pTkv)8b5-i^jHtD9><bx@C-#4Aeg4>gQKiQ{ebAJGuel7Zp%WTYs2);>Ui~CCX32(3).IQoR0|}7K#3j+kybZ@hV8WX9%a{:Nx;?tOgXp2Qk-Mw9Ze-XLzsMWpGWi6tA>eajs/tOhx~%on2,G(mE.Z~5mP;W$QZW}#8x*jo$McU1*3?n2Eo$}y,1y^s_b)4*Nz*W1R79!sSGw4y&8OgLeiA.07tO_{#}D:_C06-N9WbM&lWQ5Q3c6:${NA{~Q^xHbj:EVH%TeA}^0u{5$uXGS3zji9$%KuSg9yh(.<,z5;57(YfBTj@3au-g^a$a}i~{}hi:yC^:e7LF<;&,yL*1h&Nzm$kA>IkHMN02HLX{z+,(.VSQw,O{mNHY0OT!TJMSuqCl7MlZ8.2%%Ka_:,_JRh7LJOPk?9HJGgf@bpnt.P?0JMF:Y/qDG1ww-7;V|+b|aS+AnyBbf%qzz2Bp/y30!M;kKDb_9:vsPG.ut(DyC%$mocQmOyC-Ll8v+_9;nPU,GneEkTgoYba<+qBZQSGkNu)^v!i){N*z,b0YkQNA!qbS1PHlBh~{b{Z|J&f{bF^JSz^ffg?*p^ywzP_52PVI*WVOJ.eh@_jh:<Klzzk?KVCC!HFVbfY@E*c-UYN-eK<IE;@9-)P3!7$%*,5wuzcgMT~/-Z(s,fyn,g>%/Uugy2PRSPn_K(#3sU0,O?h.y.G/zfn*uX{vqWxo>i|Fij-9Bf8@NbM@#J|b50I1RY/AK$Xj&{hS3!a&6{Pjp{pM|pCM!xKkD?yl6n%wl#>&L7.YwELMjnDVUIEhZ1M4*gwIyn%$yg2@*2$x;Qv%LTqjIYb%kgsoLgfsqJHM7m!:5FRDt%t:*cMHCR^D1&nY;0P4PD+tx582|P97a&;fYunH:gi0i7TXon4zIVUhhZZ~PR(>p5jEZ$M+z<CkhOBMyq{DN2g0X*mT2J8BX@lO*LTo8(1_imZ:)c^Y1aZLKj<oiw!(.kj+eW{VQTXYh#XMOO~5q_F~EgYT&MTsq28~QI.lP|nWW(RRV%ns&S|h3T!bBK>B|Bje*Xk!*KU:lta,ffk%3-8xTt>qL8gjDezSgk+YlSZRk?zC!FbyYtZf2;e9yEsa(PDWo5}LQI6_KYga8jHY46wuAB+PbH{*FBa(&B}_qJev4:3CU5/O9oaL<M:}zLvfIp#_vV&_M;xq!CWUL)/tEPiL2|G0_T<Z)c6etuz:*A^0*sX$q&M1IIxS;$n67F_xxsk<osO7:Nx+y&35jJWg/Y^A8C58O6&T#LMCYOa^ynY;/aJN+c>{.X$!4_7b7ZnwG46Gv#@PAXB6{fm|AM!W28Dl.)*I0s1*SAIf+YeDT%9}7)i9ytI:ejiuM{DAQ_+kE~eRVOh5AHTo#O}cl$E*vkB?TY3|<?t{O2FfC{3?9zP+I;@6<ZE>*7F<NRWK,%-4>:LHG*-4-L-n*:ePb-ywx2HZZ^TC#&8aeCLO$%g5Fh5)2aME9(M%2FjZ(-2.oql&8>wLDD_$<@ZX|~91moD>bm7FTB8MGRH^?8*@g_T#Xul)|E+K@OPliz@py?)De!lqlm%#i;AG6#M&zo:pb}g+6sZuY+cE4jy+:*?-KHkFZYvF{C,2{3Q:iaF8Aux$6Xxx^CFzMEi!:hYAM,NI>xVUz05l~R-,e06XlIU:GAq*P976biIlqo7h>_eP!aEvKSf/8LKIs>9)qHmb_^#>HJ02hML/PvhH_<g798uTTiezD4KXOm*k.-s!{:H6V618QmL,G6%CzhwZAF2,g)kE;,aZWM/Z(_@KPQ/fbY?9Rq^);(3f!R.9,RwXiD/S@?#*3#)OSOq(TLOz%?o~o0X7UNG?P#%ol<.!HF/e,caxO068olL53%(V?Bb$:8D*VAPBH*cw8_3hcjUy}8-b7S0.0^)(f|vsjoHm}!+D^4HIi/cBN>BYHB7#SFb%uz^$246(W!eP|6{Us}?CjyR/a*#e4b{mH?&<Q(jp;Y<JmTc)q$72kpWuOf0:u({l?5bf-+G{-CoRI<?Fviwu&g#P+>LeB}O-h(seMYSG}^PT<P?V?}lZRZYnW;ICV<gvAsaqwmHUc^~8*uB(vEB#5@U7Pk%EzeOEQi()x0ae$pEpo+yhp5;~D5(NY%}PU|$iKmc!Dszaj<%!j@D~bm4S:C;+FuZ+@BT2+%9jlk$l.U;{PP.^!;Ie2h#-ol?Gg$~WO!#Msu:xTqPH*DP0hf3lGYLC6f|PXTAw@M_+5/qo5<UB7z+l|4#5F9$8ZZv{2*kU%Nj^L;K-RTZ+uPm<?TNNj-:Y3J~X9?0p6N0A-T@D3T(g6<Je-~qyfQ1J~]=],
 [=[ltigngF22!!3v3*~-eC-_))$Ji$3V};~G6_p,M#%zFvYp*)Xo;uO|uKu^Wh3VT!3Xc7OC2:3);1tLolDwj<A{D,,.y8j}7uYOp(^Ma>EHo/}vLBhKM!D.P*-RP<xgz@yIvFxx)FDB.Xu>P#+2S.mDTl1(Nhhnh@/m)}/:up8.hm!T@MI-CYoV;Rcc?woPJv_CSv+,~yY@DkLC#S(w6V$4@#AXAbeI:D6PeUxLB$PY8:JU;Z/HH(GTV~gL},!&hi@fkg{eL<)@$5W@b./RC{&xh<:L4u.xH.X&$h)^6qb+6*yK7ZAZvtKSxq0S)qx6%JX@?jA:^J7GM+ne4</mPL@2#ZU4ID;AhAt0|kb{//4.WDCVwV~R.(~J@4*4$K>nLLP*D1gvRN#i8qI(wC&B?zOAJJP}.K^3C4|ZOkB(Y.>%hFH;+zS>>w(qv-PZE!Yy#s4}6t#pB&<|&~59BD_Ac{STOHPsFvDVPN^J0-:_s,0H{Bg27>c%7,9{o3!6Lq@y~@Sb<3VB15PnDvTh,QAPDDttg!qwKk:40tG&YEs(WRJkytTg#e*U6%<6SCp3~_*I<N0.$.HL0w>VDRys,Z@M@Q.wza~!ZqJW0KWEITRavAMe8w8#g}{wL2xCxq}7:{svesaz{N5UY*8)w>.0ul(*8%1t-BwRJCOfHE4u<t85oh)X*~)5}:/Jp&-3MbEeWSG;.S7SY<uLVGI~ISW|g<gz!pp8LN6t*o;NJb-@9F7lK;lfHBBc8g~$,A|eg>$Yw.~KlO2@JE0%LD~$C&w3j?3jS3D,4qFgVC{GCQuRS!H%cVDXmN+(2}_#)Th-z/3<XLm2wnuG<n(he>^w}4iN1AMngSpOz_j9.Rb}qO4.WSU*,Y/)asIC3Z@M+xIh_UAUSFVnsJBPKy.;-NRO1X32Gc#LJADn/$s.u48nz;9Iz4mD%T0?IzVG!abnL6N)4YEz)*Rq%_9%%a9t,EXBPERh^hIi+6>MXLyEEATE8a0AS,B)/j?ym};KO0+Yqgw5mCwXb7DMAMvAfgDGxb|5C?#gTPsswD}|/e(qe!SY7_7p8)vwUwWX0uWeyD.$vG2S;Q3O2$U^~&O&UECIQz.D-BHtTT{wZ.G2,$I{D+.9n({QR%2)oLJ;|/*k2$q{RNo^cCXI|aZ43c@Yppb7Nog*oU+#_W)4@Cb1{t}2Zsx{*<,8sx_i8C+3:q>^$Dg@33c!S%/QQV$_o>KThMoAe-ujN>?)}mZ7P5*#>kftEPuo-9e8q18lfCy}Ym,6yXI2e7Se9c,xDw@W?Rj%V}^a>DqstB>_v?1_8nAXxj,LsR}A-c<*nA{Y1aSgRTKY)|CD#p<j{ps&%8tSkfp21_HFQFyphRN!Wi!}ek&MITtl.~8%{w;%*H!z,@Z)mY+7{hPUJi0_b^nF#,wzEjge8NxsKojMvV5fu*))J,2DAMi>?D>~+?njH*{*mx&.PGRIQt39MV<B{ufU7_|+:YE&&u<*nH3NCRYolM?:|ME>_!o+DaU|#/UsnnC#a95PUs~:IVQYLeBXY*PFpiwPkS@UA~f*zukh|SRX!oMu{B629vEVzqIZxBja#&XC2H<i!2a9bg.,?>St0<S|<V,O72yKjL0Mh5AZ%8H^o.?PbD268m)bLf/P,39psWs%8E)H5O{K17p7+?+n{YLO3h&qu~Aaw6L(c|,/.,Q.ZbP,(?-mTU3o,+Cmkegk0J_b%WwymjT/c1i4_5}vWS,gA$C8ILD51F{z%-*$10ex(yH41X8}sz%.5eoTff./Msu_~K!1e?5tGYSyfHcL8pOz<P73%y&9%S-,M.M,z<,eScu+Q}}X$i)0}Ix*AogF%s<Hq?E/-GsVU.?8<>~8$#H}l8S/S~cER)&:C)L&25ncCSahAR5u8kJ5$k2?($4tem*q7/29RfD/6e&#n&P~e7IO6,9D?nD%mQ>J/**ExW3zM}PE5&bK@4F:8DGJ^Yyn6AS!j5_*Gw2?iHiY)OP$s);bb@ONka6B@z&Z5)(L#Op)S<8ocw%!?88Q5l/q0vov$1tV38W:@H.@,oK~h$OJ8z)CGt+EEaxp>}StE{3wm>9SN2Z3U}?*cjlx(1WIWa<kV}cSBSxl{!z$<545jnXve*}P+YYgqMPYX+O/hCB;lks/b2Y}El9I^QeuGoFGsi#UBgpzEos/ZZS4,7>DRKe7t&Ms(CfxM)j?|Wgy6bk7DQk4:(S?XS-IM-qiO()u:~);(::8hU2|sR:K2-W|gf|O|cz{9v)EH70:gZ9bRnCsIztijsOnGu1&L/!P^--DmP#IE$yj}aB4q^KaBT?Qu-KakA&}!<g*DR#,*1Z{10,LTlsT+KQs<BG/.{vQn(EWmRhwDLi(Lwk(tZ/H^fHF>TLUUe2j1@@Q1,F@t3!J(sf:84O+)CV0GT(^O6jm7bGLs>:a#423(#e&Lmb(|/PK0REbTOst%,t;lFk/+,Fm!(TJ.9Jh_je-SlxRe?)E&@-z%TNx4z{%jA*CQ?(@28y%!)$4z2MnVpPN|o9B@.ER~5}JO:(VcSVn)H~@u)h:!m2t19Bs*(+(O4l,)HSMR_Gn{_P!KB3PTsCWSO*Mi:0&fWqy_|I,_L.;>QJhozKe3A}bto:lwl(E.OS9n_to<Eq@9*P_a&hbhXY4i;@zg6.DB{My(S9:uY&E!|4j)<T7)vPg%_DS_c{GZfTm_FKBZ}1,2V4ywzhDuxkW{gu8gqqC|mchamwy}>$G5?Rq#nU|Mi9!vA@+vGS:&{q-PZCG,-(X}<k(1aT&5-eCGi>vPOPqkZOCDZ2J(gp4k,fs;hs}o~U8k*87&cqI^*V:U9Y;ml.kP&os6>wq1PV7?JV?{qT~wSFOF9Q-KI9lN?w74noOow2?(%MYaE.h0z1+b03u3&^5|{/G<>_CGhc<0,B?7_tm5?8R31k>SB38|XHxkPJ+2@_J@>@.$)!c0.GY6$w5_ms)HJ((An5iy{Npu9s|>@6M!)Cg?O<9fboD_x9>t062LY$Y()|tjkw;/h/ta>@!v(#4%Y8WU*k)sf1{#fw4wMWuTl4^FR6Spi3HG:?~BfxZ*u?xxR&REg3F#8eKE/AjuW*Ow(Ze8I3GaV#tjuUkeDt3|-iUWYM<.Sp6<k0T~RfFVHU2G2o8>9*@s|&f:kR2XE!i5&Y*-^sL+g5e3B^WSDFUspS+bfV%i5PKvI3<XIl_0h1%Wm(:c&0me0M{?2AIS9:)?(z*/MUkY{1t^~K1qZOeTGFltyMYH}~o^n^BP_W.sTnJ9{#4!a91KQz}-7$xSj{npPTZ5yM/{bJMx7+A6PL)fv:eX0;?+6tF&8h*}Ch)1aa|MH9c<H?R&n(oBQM?a}ww*(_#R^;*Y;@-oK)pXqD+LbYc{9v<*p5B>pF(vh@{z5TCaRA02_PvMC@G^lei9)(v9ZmM,(S$KH2VB!N{:Z4QM(w{k:Mx}U4,8OuyYYe.7;R9G#kAu_>OK;3|gZQF9qBY)1H!n7{cA+ve+2}3nDH.hVu#+Q50!VWKtEXGZXFQ3.y7*5^yzN(v60*yl?%%zxR@4$T6,}gZ63J|>it0IRF/k:^>SS}io5webmAf!9940:a8MOpgl^eE{UN*D!,_t;AewzBN{z9?%C4|!a(tYWanyF:y3Z7P%,WFk+NTkIeaL,jRZEPs/KoF06}s1RTwF-h<+.5WoVifSs_7AH.t+H>xbqyNY(UE_>0k}%vV<#Iqzj_ye-0wLzS>4CN/$l5e%t1:Z)J{u8!u|4#Jy,,G$9pLURhxg/BiM(e;4Tnau$Z@5.og5)PElK7u%as1p)L8K|@LwK|RocLKGJ>>0g$nGW2&;^UgfYabpD3XXocm-m_7xI;#pD|OgVbTMUqIFpkpsi6NlNtqb%8.#&FeJ,+4!@*s{5<@1o)yI519<9(%$Itc:zDTU-}zX)n08haJ@YlCqQAg%.o1X&8M//BljXg0.m{j|?b@3ltj.B.75UF,bnxA$k6bTRC>$O:3a$(}wbl8bljFkA9So!vf@,uoV#OwTFU$sQv3DT5wh,Ml0gsJPl{-e{nFp,mq>Uv$c&wM}~eoeG}11*!<R_?@*^m$X0f*(L-1uanEo#szR.V)pTnDKDl;SM)E8C;5P5K5bzT3TK(ZfK%HDCE*#KJ6<s@8(7Z3sn({V;-NubqcY~Q!%cUfyQe8QUi6;JaTS?R/!R6hF(uj@_#(@Z%4@$UvNk4M<mBYKK$(aSL*/QGJkqcD6c:n%b<DM3ZBq*b)x{Y9@cZQMmmZL!./<X_Q0u;1.xI&^3%0ySMu}3PY~pBc$Fx9x<c|B^z~bPE1szvM_)ac3pCQI_wK7Gt)P-GAJ9e1{%IV($o<RJ)AG6e<)f|fuAY!Gbkpctl).7z/gZm*oWgI:LWIgT)Bs5;p*>OQ1;e5xwnP(|Z|-It&mzPcB_8#/Upy>m#!!qLEiVFfbT5qBKiP(/%UUM~H_IA/X5zt#Q6/4Jgk*c1L9~&*?,MUh-#.5u?Jk7UZsR+AaJ895ss7Hl&9Q/I9.LcmB@gJhAw{$XgIaxi%i8Q<ow+^p97X!-{5IJysXie(<U:MULh)$H5:mpiw(3</%~4eo5|W!}DbR5B?C:Ut+9k!bK|2NGD5Xsns:GZ,13D1I%zz<{S!O#-P4>(X91;GsF>^X1)AQZ&xmDypJQ6kTjal&}?IQ>vOjQ@ox)(L)PO1TYxhmf1|(2Q~9.82*{+c$a<1.V%S/jn1xI!NuLqGbx!&$t*?i};x$L54R5V.+l4C3N.qsyG|Svo.^4J:&/O&z-:zL,@jjZ0;!m|i2_}n~YU.skyz38lpC4oZqkCD,C}k]=],
