@@ -433,9 +433,72 @@ end
 local GearPlan = ParseGearPlan(Config.Main and Config.Main.Gear)
 
 -- ============================================================================
--- 5. COMPACT LOOTORA KAITUN V4 GLASS HUD & DISCORD WEBHOOK
+-- 5. FLUENT DARK-GLASS UI + TOP STATUS BANNER + LOOTORA "L" FLOATING ICON
 -- ============================================================================
-local State = {
+local State, UIActions, HudGui, SetStatus, SendWebhook, ResolveHttpRequest, SessionStartClock
+local UI = {}
+do
+local LOOTORA_ICON_B64 = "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"
+local LOOTORA_ICON_PATH = WORK_FOLDER .. "/lootora_logo_v2.png"
+
+local function DecodeBase64(b64)
+    local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    local lut = {}
+    for i = 1, #chars do
+        lut[string.byte(chars, i)] = i - 1
+    end
+    local out, nOut = {}, 0
+    local buf, bits = 0, 0
+    for i = 1, #b64 do
+        local b = string.byte(b64, i)
+        if b == 61 then
+            break
+        end
+        local v = lut[b]
+        if v ~= nil then
+            buf = buf * 64 + v
+            bits = bits + 6
+            if bits >= 8 then
+                bits = bits - 8
+                local div = 2 ^ bits
+                local byte = math.floor(buf / div) % 256
+                buf = buf % div
+                nOut = nOut + 1
+                out[nOut] = string.char(byte)
+            end
+        end
+    end
+    return table.concat(out)
+end
+
+local function LoadLootoraIconAsset()
+    local assetFn = getcustomasset or getsynasset
+    if type(assetFn) == "function" and type(writefile) == "function" then
+        EnsureFolders()
+        local needWrite = true
+        if type(isfile) == "function" and isfile(LOOTORA_ICON_PATH) and type(readfile) == "function" then
+            local okR, raw = pcall(readfile, LOOTORA_ICON_PATH)
+            if okR and type(raw) == "string" and #raw > 1000 then
+                needWrite = false
+            end
+        end
+        if needWrite then
+            pcall(function()
+                writefile(LOOTORA_ICON_PATH, DecodeBase64(LOOTORA_ICON_B64))
+            end)
+        end
+        local okA, assetId = pcall(assetFn, LOOTORA_ICON_PATH)
+        if okA and type(assetId) == "string" and assetId ~= "" then
+            return assetId
+        end
+    end
+    return nil
+end
+
+local LootoraLogoAsset = LoadLootoraIconAsset()
+SessionStartClock = os.clock()
+
+State = {
     Status = Tr("Đang khởi tạo...", "Initializing..."),
     Phase = "INIT",
     CurrentTier = 0,
@@ -452,6 +515,20 @@ local State = {
     MoonEndAt = nil,
     BlackScreen = false,
     LastWebhookAt = 0,
+    WebhookStatus = (Config.Webhook and Config.Webhook.Enabled and Config.Webhook.Url ~= "")
+        and Tr("Đang bật chờ gửi thông báo", "Enabled, waiting to send")
+        or Tr("Chưa gửi thông báo", "No notification sent yet"),
+    RerollTarget = "",
+    AutoReroll = false,
+    InputJobId = "",
+}
+
+UIActions = {
+    JoinJobId = function(_) end,
+    Rejoin = function() end,
+    RandomFruitNow = function() end,
+    BuyGhoul = function() end,
+    BuyCyborg = function() end,
 }
 
 local function GetGuiParent()
@@ -468,236 +545,1126 @@ local function GetGuiParent()
     return LocalPlayer:WaitForChild("PlayerGui")
 end
 
-local HudGui = Instance.new("ScreenGui")
-HudGui.Name = "LootoraKaitunV4_HUD"
+HudGui = Instance.new("ScreenGui")
+HudGui.Name = "LootoraKaitunV4_UI"
 HudGui.ResetOnSpawn = false
+HudGui.IgnoreGuiInset = true
 HudGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 HudGui.Parent = GetGuiParent()
 
-local BlackFrame = Instance.new("Frame")
-BlackFrame.Name = "BlackOverlay"
-BlackFrame.Size = UDim2.fromScale(1, 1)
-BlackFrame.BackgroundColor3 = Color3.fromRGB(5, 6, 10)
-BlackFrame.BorderSizePixel = 0
-BlackFrame.Visible = false
-BlackFrame.ZIndex = 1
-BlackFrame.Parent = HudGui
-
-local MainCard = Instance.new("Frame")
-MainCard.Name = "Card"
-MainCard.Size = UDim2.fromOffset(360, 212)
-MainCard.Position = UDim2.new(0.5, -180, 0, 18)
-MainCard.BackgroundColor3 = Color3.fromRGB(12, 15, 26)
-MainCard.BackgroundTransparency = 0.12
-MainCard.BorderSizePixel = 0
-MainCard.ZIndex = 10
-MainCard.Parent = HudGui
-
-local CardCorner = Instance.new("UICorner")
-CardCorner.CornerRadius = UDim.new(0, 12)
-CardCorner.Parent = MainCard
-
-local CardStroke = Instance.new("UIStroke")
-CardStroke.Color = Color3.fromRGB(138, 92, 255)
-CardStroke.Thickness = 1.4
-CardStroke.Transparency = 0.25
-CardStroke.Parent = MainCard
-
-local TitleLbl = Instance.new("TextLabel")
-TitleLbl.Size = UDim2.new(1, -24, 0, 26)
-TitleLbl.Position = UDim2.fromOffset(12, 8)
-TitleLbl.BackgroundTransparency = 1
-TitleLbl.Font = Enum.Font.GothamBold
-TitleLbl.TextSize = 14
-TitleLbl.TextColor3 = Color3.fromRGB(245, 247, 255)
-TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
-TitleLbl.Text = "LOOTORA KAITUN V4  •  " .. (Role == "HELP" and ("HELP #" .. tostring(HelperIndex or 1)) or Role)
-TitleLbl.ZIndex = 11
-TitleLbl.Parent = MainCard
-
-local SubInfoLbl = Instance.new("TextLabel")
-SubInfoLbl.Size = UDim2.new(1, -24, 0, 18)
-SubInfoLbl.Position = UDim2.fromOffset(12, 34)
-SubInfoLbl.BackgroundTransparency = 1
-SubInfoLbl.Font = Enum.Font.GothamMedium
-SubInfoLbl.TextSize = 12
-SubInfoLbl.TextColor3 = Color3.fromRGB(167, 139, 250)
-SubInfoLbl.TextXAlignment = Enum.TextXAlignment.Left
-SubInfoLbl.Text = LocalPlayer.Name .. "  |  Race: ..."
-SubInfoLbl.ZIndex = 11
-SubInfoLbl.Parent = MainCard
-
-local StatsLbl = Instance.new("TextLabel")
-StatsLbl.Size = UDim2.new(1, -24, 0, 38)
-StatsLbl.Position = UDim2.fromOffset(12, 56)
-StatsLbl.BackgroundTransparency = 1
-StatsLbl.Font = Enum.Font.Gotham
-StatsLbl.TextSize = 12
-StatsLbl.TextColor3 = Color3.fromRGB(210, 220, 245)
-StatsLbl.TextXAlignment = Enum.TextXAlignment.Left
-StatsLbl.TextYAlignment = Enum.TextYAlignment.Top
-StatsLbl.TextWrapped = true
-StatsLbl.Text = "Tier: 0/6 | Gears: 0/4 | Lever: ...\nMoon: ... | Server: ..."
-StatsLbl.ZIndex = 11
-StatsLbl.Parent = MainCard
-
-local SyncLbl = Instance.new("TextLabel")
-SyncLbl.Size = UDim2.new(1, -24, 0, 20)
-SyncLbl.Position = UDim2.fromOffset(12, 98)
-SyncLbl.BackgroundTransparency = 1
-SyncLbl.Font = Enum.Font.Gotham
-SyncLbl.TextSize = 11
-SyncLbl.TextColor3 = Color3.fromRGB(86, 220, 172)
-SyncLbl.TextXAlignment = Enum.TextXAlignment.Left
-SyncLbl.Text = "Sync: ..."
-SyncLbl.ZIndex = 11
-SyncLbl.Parent = MainCard
-
-local StatusBox = Instance.new("Frame")
-StatusBox.Size = UDim2.new(1, -24, 0, 36)
-StatusBox.Position = UDim2.fromOffset(12, 122)
-StatusBox.BackgroundColor3 = Color3.fromRGB(20, 25, 44)
-StatusBox.BorderSizePixel = 0
-StatusBox.ZIndex = 11
-StatusBox.Parent = MainCard
-
-local StatusCorner = Instance.new("UICorner")
-StatusCorner.CornerRadius = UDim.new(0, 8)
-StatusCorner.Parent = StatusBox
-
-local StatusLbl = Instance.new("TextLabel")
-StatusLbl.Size = UDim2.new(1, -16, 1, 0)
-StatusLbl.Position = UDim2.fromOffset(8, 0)
-StatusLbl.BackgroundTransparency = 1
-StatusLbl.Font = Enum.Font.GothamMedium
-StatusLbl.TextSize = 12
-StatusLbl.TextColor3 = Color3.fromRGB(248, 250, 255)
-StatusLbl.TextXAlignment = Enum.TextXAlignment.Left
-StatusLbl.TextWrapped = true
-StatusLbl.Text = State.Status
-StatusLbl.ZIndex = 12
-StatusLbl.Parent = StatusBox
-
-local function MakeHudButton(text, xScale, widthScale, bgColor, onClick)
-    local btn = Instance.new("TextButton")
-    btn.Size = UDim2.new(widthScale, -8, 0, 28)
-    btn.Position = UDim2.new(xScale, xScale == 0 and 12 or 4, 0, 168)
-    btn.BackgroundColor3 = bgColor
-    btn.BorderSizePixel = 0
-    btn.Font = Enum.Font.GothamBold
-    btn.TextSize = 11
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Text = text
-    btn.ZIndex = 12
-    btn.Parent = MainCard
-    local c = Instance.new("UICorner")
-    c.CornerRadius = UDim.new(0, 7)
-    c.Parent = btn
-    TrackConn(btn.MouseButton1Click:Connect(onClick))
-    return btn
+local function MakeInst(className, props, parent)
+    local inst = Instance.new(className)
+    for k, v in pairs(props or {}) do
+        inst[k] = v
+    end
+    if parent then
+        inst.Parent = parent
+    end
+    return inst
 end
 
-local ToggleRunBtn
-ToggleRunBtn = MakeHudButton(
-    Config.Enabled and Tr("ĐANG BẬT", "ENABLED") or Tr("ĐANG TẮT", "PAUSED"),
-    0,
-    0.34,
-    Config.Enabled and Color3.fromRGB(46, 164, 118) or Color3.fromRGB(180, 62, 82),
-    function()
-        Config.Enabled = not Config.Enabled
-        WriteJsonFile(SAVED_CFG_FILE, Config)
-        ToggleRunBtn.Text = Config.Enabled and Tr("ĐANG BẬT", "ENABLED") or Tr("ĐANG TẮT", "PAUSED")
-        ToggleRunBtn.BackgroundColor3 = Config.Enabled and Color3.fromRGB(46, 164, 118) or Color3.fromRGB(180, 62, 82)
+local function AddCorner(parent, radius)
+    return MakeInst("UICorner", { CornerRadius = UDim.new(0, radius or 8) }, parent)
+end
+
+local function AddStroke(parent, color, thickness, transparency)
+    return MakeInst("UIStroke", {
+        Color = color or Color3.fromRGB(72, 78, 94),
+        Thickness = thickness or 1,
+        Transparency = transparency or 0.45,
+        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+    }, parent)
+end
+
+local function AttachLogoBadge(container, zIdx, cornerRadius)
+    if LootoraLogoAsset then
+        local img = MakeInst("ImageLabel", {
+            Size = UDim2.fromScale(1, 1),
+            BackgroundTransparency = 1,
+            Image = LootoraLogoAsset,
+            ScaleType = Enum.ScaleType.Fit,
+            ZIndex = zIdx,
+        }, container)
+        AddCorner(img, cornerRadius or 10)
+        return img
+    else
+        local fallback = MakeInst("TextLabel", {
+            Size = UDim2.fromScale(1, 1),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.GothamBlack,
+            Text = "L",
+            TextSize = 20,
+            TextColor3 = Color3.fromRGB(235, 242, 255),
+            ZIndex = zIdx,
+        }, container)
+        local sp = MakeInst("TextLabel", {
+            Size = UDim2.fromOffset(14, 14),
+            Position = UDim2.new(1, -15, 0, 2),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.GothamBold,
+            Text = "✦",
+            TextSize = 11,
+            TextColor3 = Color3.fromRGB(167, 139, 250),
+            ZIndex = zIdx + 1,
+        }, container)
+        return fallback, sp
     end
-)
+end
 
-MakeHudButton(
-    Tr("Copy JobId", "Copy JobId"),
-    0.34,
-    0.32,
-    Color3.fromRGB(70, 88, 160),
-    function()
-        local cb = setclipboard or toclipboard
-        if type(cb) == "function" then
-            pcall(cb, tostring(game.JobId))
-        end
-    end
-)
-
-local BlackBtn
-BlackBtn = MakeHudButton(
-    Tr("Giảm Lag 3D", "3D Render"),
-    0.66,
-    0.33,
-    Color3.fromRGB(58, 44, 110),
-    function()
-        State.BlackScreen = not State.BlackScreen
-        BlackFrame.Visible = State.BlackScreen
-        pcall(function()
-            RunService:Set3dRenderingEnabled(not State.BlackScreen)
-        end)
-        BlackBtn.BackgroundColor3 = State.BlackScreen and Color3.fromRGB(138, 92, 255) or Color3.fromRGB(58, 44, 110)
-    end
-)
-
--- Draggable floating "L" toggle button
-local FloatBtn = Instance.new("TextButton")
-FloatBtn.Name = "LootoraToggle"
-FloatBtn.Size = UDim2.fromOffset(42, 42)
-FloatBtn.Position = UDim2.fromOffset(16, 140)
-FloatBtn.BackgroundColor3 = Color3.fromRGB(18, 22, 38)
-FloatBtn.BorderSizePixel = 0
-FloatBtn.Font = Enum.Font.GothamBlack
-FloatBtn.TextSize = 20
-FloatBtn.TextColor3 = Color3.fromRGB(167, 139, 250)
-FloatBtn.Text = "L"
-FloatBtn.ZIndex = 20
-FloatBtn.Parent = HudGui
-
-local FloatCorner = Instance.new("UICorner")
-FloatCorner.CornerRadius = UDim.new(1, 0)
-FloatCorner.Parent = FloatBtn
-
-local FloatStroke = Instance.new("UIStroke")
-FloatStroke.Color = Color3.fromRGB(138, 92, 255)
-FloatStroke.Thickness = 1.6
-FloatStroke.Parent = FloatBtn
-
-do
-    local dragging, dragStart, startPos = false, nil, nil
-    TrackConn(FloatBtn.InputBegan:Connect(function(inp)
+local function MakeDraggable(handle, targetFrame, onTapCallback)
+    local dragging = false
+    local dragInput = nil
+    local dragStart = nil
+    local startPos = nil
+    TrackConn(handle.InputBegan:Connect(function(inp)
         if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
             dragging = true
             dragStart = inp.Position
-            startPos = FloatBtn.Position
+            startPos = targetFrame.Position
+            inp.Changed:Connect(function()
+                if inp.UserInputState == Enum.UserInputState.End then
+                    if dragging and onTapCallback and dragStart and (inp.Position - dragStart).Magnitude < 8 then
+                        onTapCallback()
+                    end
+                    dragging = false
+                end
+            end)
+        end
+    end))
+    TrackConn(handle.InputChanged:Connect(function(inp)
+        if inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch then
+            dragInput = inp
         end
     end))
     TrackConn(UserInputService.InputChanged:Connect(function(inp)
-        if dragging and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then
+        if dragging and inp == dragInput and dragStart and startPos then
             local delta = inp.Position - dragStart
-            FloatBtn.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-        end
-    end))
-    TrackConn(UserInputService.InputEnded:Connect(function(inp)
-        if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
-            if dragging and dragStart and (inp.Position - dragStart).Magnitude < 6 then
-                MainCard.Visible = not MainCard.Visible
-            end
-            dragging = false
+            targetFrame.Position = UDim2.new(
+                startPos.X.Scale,
+                startPos.X.Offset + delta.X,
+                startPos.Y.Scale,
+                startPos.Y.Offset + delta.Y
+            )
         end
     end))
 end
 
-local function SetStatus(msg)
+-- ============================================================================
+-- 5A. TOP FLOATING STATUS PILL ("Lootora Kaitun V4" + Discord + Live Status)
+-- ============================================================================
+local TopPill = MakeInst("Frame", {
+    Name = "LootoraStatusBanner",
+    AnchorPoint = Vector2.new(0.5, 0),
+    Position = UDim2.new(0.5, 0, 0, 10),
+    Size = UDim2.fromOffset(304, 62),
+    BackgroundColor3 = Color3.fromRGB(9, 13, 22),
+    BackgroundTransparency = 0.08,
+    BorderSizePixel = 0,
+    ZIndex = 30,
+}, HudGui)
+AddCorner(TopPill, 12)
+AddStroke(TopPill, Color3.fromRGB(56, 172, 255), 1.4, 0.15)
+
+local PillTitleLbl = MakeInst("TextLabel", {
+    Position = UDim2.fromOffset(14, 7),
+    Size = UDim2.new(1, -72, 0, 16),
+    BackgroundTransparency = 1,
+    Font = Enum.Font.GothamBold,
+    TextSize = 13,
+    TextColor3 = Color3.fromRGB(76, 194, 255),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    Text = "Lootora Kaitun V4",
+    ZIndex = 31,
+}, TopPill)
+
+local PillDiscordLbl = MakeInst("TextLabel", {
+    Position = UDim2.fromOffset(14, 23),
+    Size = UDim2.new(1, -72, 0, 14),
+    BackgroundTransparency = 1,
+    Font = Enum.Font.GothamBold,
+    TextSize = 10,
+    TextColor3 = Color3.fromRGB(115, 162, 220),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    Text = "DISCORD.GG/bwZ5H67KSv",
+    ZIndex = 31,
+}, TopPill)
+
+local PillStatusLbl = MakeInst("TextLabel", {
+    Position = UDim2.fromOffset(14, 38),
+    Size = UDim2.new(1, -72, 0, 17),
+    BackgroundTransparency = 1,
+    Font = Enum.Font.GothamBold,
+    TextSize = 12,
+    TextColor3 = Color3.fromRGB(244, 247, 255),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    TextTruncate = Enum.TextTruncate.AtEnd,
+    Text = Tr("Trạng thái : ", "Status : ") .. State.Status,
+    ZIndex = 31,
+}, TopPill)
+
+local PillLogoBox = MakeInst("Frame", {
+    AnchorPoint = Vector2.new(1, 0.5),
+    Position = UDim2.new(1, -11, 0.5, 0),
+    Size = UDim2.fromOffset(40, 40),
+    BackgroundColor3 = Color3.fromRGB(13, 18, 32),
+    BorderSizePixel = 0,
+    ZIndex = 31,
+}, TopPill)
+AddCorner(PillLogoBox, 10)
+AddStroke(PillLogoBox, Color3.fromRGB(76, 194, 255), 1.3, 0.15)
+AttachLogoBadge(PillLogoBox, 32, 10)
+MakeDraggable(TopPill, TopPill, nil)
+
+-- ============================================================================
+-- 5B. FLUENT DARK-GLASS MAIN WINDOW ("Lootora Kaitun V4  by Lootora")
+-- ============================================================================
+local AccentColor = Color3.fromRGB(76, 194, 255)
+local WindowBaseSize = Vector2.new(576, 344)
+local WindowExpandedSize = Vector2.new(650, 392)
+local IsWindowExpanded = false
+
+local MainWin = MakeInst("Frame", {
+    Name = "LootoraMainWindow",
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.new(0.5, 0, 0.53, 0),
+    Size = UDim2.fromOffset(WindowBaseSize.X, WindowBaseSize.Y),
+    BackgroundColor3 = Color3.fromRGB(23, 25, 31),
+    BackgroundTransparency = 0.08,
+    BorderSizePixel = 0,
+    ZIndex = 15,
+}, HudGui)
+AddCorner(MainWin, 10)
+AddStroke(MainWin, Color3.fromRGB(75, 82, 98), 1, 0.35)
+
+local WinScale = MakeInst("UIScale", { Scale = 1 }, MainWin)
+local TopScale = MakeInst("UIScale", { Scale = 1 }, TopPill)
+
+local function UpdateViewportScale()
+    local cam = workspace.CurrentCamera
+    local vp = (cam and cam.ViewportSize) or Vector2.new(1280, 720)
+    local targetW = IsWindowExpanded and WindowExpandedSize.X or WindowBaseSize.X
+    local targetH = IsWindowExpanded and WindowExpandedSize.Y or WindowBaseSize.Y
+    local sx = (vp.X - 32) / math.max(targetW, 1)
+    local sy = (vp.Y - 76) / math.max(targetH, 1)
+    WinScale.Scale = math.clamp(math.min(sx, sy, 1), 0.65, 1)
+    TopScale.Scale = math.clamp(vp.X / 800, 0.78, 1)
+end
+UpdateViewportScale()
+if workspace.CurrentCamera then
+    TrackConn(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(UpdateViewportScale))
+end
+
+-- Title Bar
+local TitleBar = MakeInst("Frame", {
+    Size = UDim2.new(1, 0, 0, 38),
+    BackgroundTransparency = 1,
+    ZIndex = 16,
+}, MainWin)
+
+local MiniLogoBox = MakeInst("Frame", {
+    Position = UDim2.fromOffset(12, 10),
+    Size = UDim2.fromOffset(18, 18),
+    BackgroundColor3 = Color3.fromRGB(14, 18, 30),
+    BorderSizePixel = 0,
+    ZIndex = 17,
+}, TitleBar)
+AddCorner(MiniLogoBox, 5)
+AttachLogoBadge(MiniLogoBox, 18, 5)
+
+local WinTitleLbl = MakeInst("TextLabel", {
+    Position = UDim2.fromOffset(36, 0),
+    Size = UDim2.new(1, -150, 1, 0),
+    BackgroundTransparency = 1,
+    Font = Enum.Font.GothamMedium,
+    RichText = true,
+    TextSize = 13,
+    TextColor3 = Color3.fromRGB(242, 245, 250),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    Text = 'Lootora Kaitun V4  <font color="#8C95A8">by Lootora</font>',
+    ZIndex = 17,
+}, TitleBar)
+
+MakeDraggable(TitleBar, MainWin, nil)
+
+local function MakeWindowCtrlBtn(symbol, rightOffset, textSize, onClick)
+    local b = MakeInst("TextButton", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, -rightOffset, 0.5, 0),
+        Size = UDim2.fromOffset(30, 26),
+        BackgroundColor3 = Color3.fromRGB(45, 49, 60),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Font = Enum.Font.GothamMedium,
+        TextSize = textSize or 13,
+        TextColor3 = Color3.fromRGB(205, 212, 226),
+        Text = symbol,
+        ZIndex = 18,
+    }, TitleBar)
+    AddCorner(b, 6)
+    TrackConn(b.MouseEnter:Connect(function()
+        b.BackgroundTransparency = 0.35
+    end))
+    TrackConn(b.MouseLeave:Connect(function()
+        b.BackgroundTransparency = 1
+    end))
+    TrackConn(b.MouseButton1Click:Connect(onClick))
+    return b
+end
+
+-- Minimize (—), Maximize (□), Close (✕)
+MakeWindowCtrlBtn("—", 72, 13, function()
+    MainWin.Visible = false
+end)
+
+MakeWindowCtrlBtn("□", 40, 13, function()
+    IsWindowExpanded = not IsWindowExpanded
+    local sz = IsWindowExpanded and WindowExpandedSize or WindowBaseSize
+    TweenService:Create(MainWin, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        Size = UDim2.fromOffset(sz.X, sz.Y),
+    }):Play()
+    UpdateViewportScale()
+end)
+
+MakeWindowCtrlBtn("✕", 8, 13, function()
+    MainWin.Visible = false
+end)
+
+-- ============================================================================
+-- 5C. DRAGGABLE FLOATING LOOTORA "L" TOGGLE ICON BUTTON
+-- ============================================================================
+local FloatBtn = MakeInst("TextButton", {
+    Name = "LootoraMenuToggleIcon",
+    Position = UDim2.fromOffset(16, 76),
+    Size = UDim2.fromOffset(48, 48),
+    BackgroundColor3 = Color3.fromRGB(10, 13, 24),
+    BorderSizePixel = 0,
+    Text = "",
+    AutoButtonColor = true,
+    ZIndex = 40,
+}, HudGui)
+AddCorner(FloatBtn, 12)
+local FloatStroke = AddStroke(FloatBtn, Color3.fromRGB(112, 128, 255), 1.7, 0.12)
+AttachLogoBadge(FloatBtn, 41, 12)
+
+local function ToggleMainMenu()
+    MainWin.Visible = not MainWin.Visible
+    FloatStroke.Color = MainWin.Visible and Color3.fromRGB(76, 194, 255) or Color3.fromRGB(138, 92, 255)
+end
+MakeDraggable(FloatBtn, FloatBtn, ToggleMainMenu)
+
+-- ============================================================================
+-- 5D. LEFT SIDEBAR NAVIGATION & RIGHT TAB PAGES (EXACT FLUENT DESIGN)
+-- ============================================================================
+local Sidebar = MakeInst("Frame", {
+    Position = UDim2.fromOffset(8, 42),
+    Size = UDim2.new(0, 156, 1, -50),
+    BackgroundTransparency = 1,
+    ZIndex = 16,
+}, MainWin)
+
+MakeInst("UIListLayout", {
+    Padding = UDim.new(0, 4),
+    SortOrder = Enum.SortOrder.LayoutOrder,
+}, Sidebar)
+
+local ContentArea = MakeInst("Frame", {
+    Position = UDim2.fromOffset(174, 40),
+    Size = UDim2.new(1, -186, 1, -48),
+    BackgroundTransparency = 1,
+    ZIndex = 16,
+}, MainWin)
+
+local PageHeaderLbl = MakeInst("TextLabel", {
+    Position = UDim2.fromOffset(2, 0),
+    Size = UDim2.new(1, -4, 0, 28),
+    BackgroundTransparency = 1,
+    Font = Enum.Font.GothamBold,
+    TextSize = 20,
+    TextColor3 = Color3.fromRGB(245, 247, 252),
+    TextXAlignment = Enum.TextXAlignment.Left,
+    Text = "",
+    ZIndex = 17,
+}, ContentArea)
+
+-- Crisp procedural vector icons for the 4 sidebar tabs (never missing on mobile!)
+local function DrawSidebarIcon(kind, parent)
+    local box = MakeInst("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 11, 0.5, 0),
+        Size = UDim2.fromOffset(16, 16),
+        BackgroundTransparency = 1,
+        ZIndex = 18,
+    }, parent)
+    local col = Color3.fromRGB(215, 222, 236)
+    if kind == "pulse" then
+        -- Waveform pulse icon (~)
+        for _, seg in ipairs({
+            { 0, 8, 4, 2, 0 },
+            { 3, 5, 6, 2, -55 },
+            { 6, 8, 7, 2, 60 },
+            { 10, 6, 5, 2, -50 },
+            { 12, 8, 4, 2, 0 },
+        }) do
+            local ln = MakeInst("Frame", {
+                Position = UDim2.fromOffset(seg[1], seg[2]),
+                Size = UDim2.fromOffset(seg[3], seg[4]),
+                Rotation = seg[5],
+                BackgroundColor3 = col,
+                BorderSizePixel = 0,
+                ZIndex = 19,
+            }, box)
+            AddCorner(ln, 1)
+        end
+    elseif kind == "server" then
+        for idx, yPos in ipairs({ 2, 9 }) do
+            local rack = MakeInst("Frame", {
+                Position = UDim2.fromOffset(1, yPos),
+                Size = UDim2.fromOffset(14, 5),
+                BackgroundTransparency = 1,
+                ZIndex = 19,
+            }, box)
+            AddCorner(rack, 2)
+            AddStroke(rack, col, 1.3, 0.05)
+            local dot = MakeInst("Frame", {
+                Position = UDim2.fromOffset(3, 2),
+                Size = UDim2.fromOffset(2, 2),
+                BackgroundColor3 = (idx == 1) and AccentColor or col,
+                BorderSizePixel = 0,
+                ZIndex = 20,
+            }, rack)
+            AddCorner(dot, 1)
+        end
+    elseif kind == "bell" then
+        local body = MakeInst("Frame", {
+            Position = UDim2.fromOffset(3, 2),
+            Size = UDim2.fromOffset(10, 9),
+            BackgroundTransparency = 1,
+            ZIndex = 19,
+        }, box)
+        AddCorner(body, 5)
+        AddStroke(body, col, 1.3, 0.05)
+        MakeInst("Frame", {
+            Position = UDim2.fromOffset(1, 11),
+            Size = UDim2.fromOffset(14, 1.5),
+            BackgroundColor3 = col,
+            BorderSizePixel = 0,
+            ZIndex = 19,
+        }, box)
+        local clapper = MakeInst("Frame", {
+            Position = UDim2.fromOffset(6, 13),
+            Size = UDim2.fromOffset(4, 2),
+            BackgroundColor3 = col,
+            BorderSizePixel = 0,
+            ZIndex = 19,
+        }, box)
+        AddCorner(clapper, 1)
+    elseif kind == "fruit" then
+        local apple = MakeInst("Frame", {
+            Position = UDim2.fromOffset(2, 4),
+            Size = UDim2.fromOffset(12, 11),
+            BackgroundTransparency = 1,
+            ZIndex = 19,
+        }, box)
+        AddCorner(apple, 5)
+        AddStroke(apple, col, 1.3, 0.05)
+        local leaf = MakeInst("Frame", {
+            Position = UDim2.fromOffset(8, 1),
+            Size = UDim2.fromOffset(4, 3),
+            Rotation = -28,
+            BackgroundColor3 = col,
+            BorderSizePixel = 0,
+            ZIndex = 19,
+        }, box)
+        AddCorner(leaf, 2)
+    end
+    return box
+end
+
+local Tabs = {}
+local Translatables = {}
+local ActiveTabKey = nil
+
+local function RegisterText(lbl, viStr, enStr)
+    table.insert(Translatables, { Label = lbl, Vi = viStr, En = enStr })
+    lbl.Text = IsVi() and viStr or enStr
+end
+
+local function CreateTab(key, order, iconKind, viName, enName)
+    local navBtn = MakeInst("TextButton", {
+        LayoutOrder = order,
+        Size = UDim2.new(1, 0, 0, 34),
+        BackgroundColor3 = Color3.fromRGB(45, 50, 62),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Text = "",
+        AutoButtonColor = false,
+        ZIndex = 17,
+    }, Sidebar)
+    AddCorner(navBtn, 7)
+
+    local activeBar = MakeInst("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 2, 0.5, 0),
+        Size = UDim2.fromOffset(3, 16),
+        BackgroundColor3 = AccentColor,
+        BorderSizePixel = 0,
+        Visible = false,
+        ZIndex = 19,
+    }, navBtn)
+    AddCorner(activeBar, 2)
+
+    DrawSidebarIcon(iconKind, navBtn)
+
+    local navLbl = MakeInst("TextLabel", {
+        Position = UDim2.fromOffset(34, 0),
+        Size = UDim2.new(1, -38, 1, 0),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 12,
+        TextColor3 = Color3.fromRGB(186, 194, 210),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        ZIndex = 18,
+    }, navBtn)
+    RegisterText(navLbl, viName, enName)
+
+    local page = MakeInst("ScrollingFrame", {
+        Position = UDim2.fromOffset(0, 34),
+        Size = UDim2.new(1, 0, 1, -34),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        ScrollBarThickness = 3,
+        ScrollBarImageColor3 = Color3.fromRGB(92, 102, 124),
+        CanvasSize = UDim2.fromOffset(0, 0),
+        AutomaticCanvasSize = Enum.AutomaticSize.Y,
+        Visible = false,
+        ZIndex = 17,
+    }, ContentArea)
+
+    MakeInst("UIListLayout", {
+        Padding = UDim.new(0, 6),
+        SortOrder = Enum.SortOrder.LayoutOrder,
+    }, page)
+
+    MakeInst("UIPadding", {
+        PaddingTop = UDim.new(0, 2),
+        PaddingBottom = UDim.new(0, 10),
+        PaddingLeft = UDim.new(0, 2),
+        PaddingRight = UDim.new(0, 6),
+    }, page)
+
+    local tabObj = {
+        Key = key,
+        Vi = viName,
+        En = enName,
+        Btn = navBtn,
+        Bar = activeBar,
+        Label = navLbl,
+        Page = page,
+        NextOrder = 0,
+    }
+    Tabs[key] = tabObj
+
+    TrackConn(navBtn.MouseButton1Click:Connect(function()
+        ActiveTabKey = key
+        for k, t in pairs(Tabs) do
+            local on = (k == key)
+            t.Page.Visible = on
+            t.Bar.Visible = on
+            t.Btn.BackgroundTransparency = on and 0.28 or 1
+            t.Label.TextColor3 = on and Color3.fromRGB(246, 248, 255) or Color3.fromRGB(182, 190, 206)
+        end
+        PageHeaderLbl.Text = IsVi() and tabObj.Vi or tabObj.En
+    end))
+
+    return tabObj
+end
+
+-- Card Builders (Fluent Dark Acrylic Cards)
+local function MakeBaseCard(tabObj, minHeight)
+    tabObj.NextOrder = tabObj.NextOrder + 1
+    local card = MakeInst("Frame", {
+        LayoutOrder = tabObj.NextOrder,
+        Size = UDim2.new(1, 0, 0, minHeight or 46),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        BackgroundColor3 = Color3.fromRGB(37, 40, 49),
+        BackgroundTransparency = 0.16,
+        BorderSizePixel = 0,
+        ZIndex = 18,
+    }, tabObj.Page)
+    AddCorner(card, 7)
+    AddStroke(card, Color3.fromRGB(78, 85, 102), 1, 0.55)
+    MakeInst("UIPadding", {
+        PaddingTop = UDim.new(0, 10),
+        PaddingBottom = UDim.new(0, 10),
+        PaddingLeft = UDim.new(0, 14),
+        PaddingRight = UDim.new(0, 14),
+    }, card)
+    return card
+end
+
+local function AddInfoCard(tabObj, viTitle, enTitle, initialValue)
+    local card = MakeBaseCard(tabObj, 54)
+    local title = MakeInst("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 17),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 13,
+        TextColor3 = Color3.fromRGB(242, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 19,
+    }, card)
+    RegisterText(title, viTitle, enTitle)
+
+    local sub = MakeInst("TextLabel", {
+        Position = UDim2.fromOffset(0, 20),
+        Size = UDim2.new(1, 0, 0, 16),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Gotham,
+        TextSize = 12,
+        LineHeight = 1.18,
+        TextColor3 = Color3.fromRGB(164, 172, 188),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true,
+        Text = tostring(initialValue or "..."),
+        ZIndex = 19,
+    }, card)
+
+    return {
+        Card = card,
+        SetValue = function(txt)
+            sub.Text = tostring(txt or "")
+        end,
+    }
+end
+
+local function AddToggleCard(tabObj, viTitle, enTitle, defaultState, callback)
+    local card = MakeBaseCard(tabObj, 44)
+    local title = MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 0, 0.5, 0),
+        Size = UDim2.new(1, -64, 0, 20),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 13,
+        TextColor3 = Color3.fromRGB(242, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 19,
+    }, card)
+    RegisterText(title, viTitle, enTitle)
+
+    local state = (defaultState == true)
+    local pill = MakeInst("TextButton", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, 0, 0.5, 0),
+        Size = UDim2.fromOffset(42, 21),
+        BackgroundColor3 = state and AccentColor or Color3.fromRGB(30, 33, 41),
+        BorderSizePixel = 0,
+        Text = "",
+        AutoButtonColor = false,
+        ZIndex = 19,
+    }, card)
+    AddCorner(pill, 11)
+    local pillStroke = AddStroke(pill, Color3.fromRGB(142, 150, 168), 1.2, state and 1 or 0.25)
+
+    local knob = MakeInst("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = state and UDim2.new(1, -18, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
+        Size = UDim2.fromOffset(15, 15),
+        BackgroundColor3 = state and Color3.fromRGB(14, 18, 26) or Color3.fromRGB(190, 197, 212),
+        BorderSizePixel = 0,
+        ZIndex = 20,
+    }, pill)
+    AddCorner(knob, 8)
+
+    local function applyVisual(newVal, fire)
+        state = (newVal == true)
+        TweenService:Create(pill, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            BackgroundColor3 = state and AccentColor or Color3.fromRGB(30, 33, 41),
+        }):Play()
+        pillStroke.Transparency = state and 1 or 0.25
+        TweenService:Create(knob, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Position = state and UDim2.new(1, -18, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
+            BackgroundColor3 = state and Color3.fromRGB(14, 18, 26) or Color3.fromRGB(190, 197, 212),
+        }):Play()
+        if fire and callback then
+            task.spawn(callback, state)
+        end
+    end
+
+    TrackConn(pill.MouseButton1Click:Connect(function()
+        applyVisual(not state, true)
+    end))
+
+    return {
+        Set = function(v, fire)
+            applyVisual(v, fire)
+        end,
+        Get = function()
+            return state
+        end,
+    }
+end
+
+local function AddActionCard(tabObj, viTitle, enTitle, onClick)
+    local card = MakeBaseCard(tabObj, 44)
+    local hit = MakeInst("TextButton", {
+        Position = UDim2.fromOffset(-14, -10),
+        Size = UDim2.new(1, 28, 1, 20),
+        BackgroundTransparency = 1,
+        Text = "",
+        ZIndex = 21,
+    }, card)
+
+    local title = MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 0, 0.5, 0),
+        Size = UDim2.new(1, -34, 0, 20),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 13,
+        TextColor3 = Color3.fromRGB(242, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 19,
+    }, card)
+    RegisterText(title, viTitle, enTitle)
+
+    MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, 0, 0.5, 0),
+        Size = UDim2.fromOffset(20, 20),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 15,
+        TextColor3 = Color3.fromRGB(195, 202, 218),
+        Text = "›",
+        ZIndex = 19,
+    }, card)
+
+    TrackConn(hit.MouseButton1Click:Connect(function()
+        TweenService:Create(card, TweenInfo.new(0.1), { BackgroundColor3 = Color3.fromRGB(54, 60, 74) }):Play()
+        task.delay(0.14, function()
+            if card and card.Parent then
+                TweenService:Create(card, TweenInfo.new(0.15), { BackgroundColor3 = Color3.fromRGB(37, 40, 49) }):Play()
+            end
+        end)
+        if onClick then
+            task.spawn(onClick)
+        end
+    end))
+    return card
+end
+
+local function AddInputCard(tabObj, viTitle, enTitle, initialText, placeholderVi, placeholderEn, onChanged)
+    local card = MakeBaseCard(tabObj, 46)
+    local title = MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 0, 0.5, 0),
+        Size = UDim2.new(0.45, -8, 0, 20),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 13,
+        TextColor3 = Color3.fromRGB(242, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 19,
+    }, card)
+    RegisterText(title, viTitle, enTitle)
+
+    local boxWrap = MakeInst("Frame", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, 0, 0.5, 0),
+        Size = UDim2.new(0.55, 0, 0, 28),
+        BackgroundColor3 = Color3.fromRGB(48, 52, 64),
+        BorderSizePixel = 0,
+        ZIndex = 19,
+    }, card)
+    AddCorner(boxWrap, 6)
+    AddStroke(boxWrap, Color3.fromRGB(88, 96, 114), 1, 0.45)
+
+    local tb = MakeInst("TextBox", {
+        Position = UDim2.fromOffset(9, 0),
+        Size = UDim2.new(1, -18, 1, 0),
+        BackgroundTransparency = 1,
+        ClearTextOnFocus = false,
+        Font = Enum.Font.Gotham,
+        TextSize = 12,
+        TextColor3 = Color3.fromRGB(238, 242, 250),
+        PlaceholderColor3 = Color3.fromRGB(134, 142, 158),
+        PlaceholderText = IsVi() and (placeholderVi or "") or (placeholderEn or ""),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = tostring(initialText or ""),
+        ZIndex = 20,
+    }, boxWrap)
+
+    TrackConn(tb.FocusLost:Connect(function()
+        if onChanged then
+            onChanged(tb.Text)
+        end
+    end))
+
+    return {
+        Box = tb,
+        Set = function(v)
+            tb.Text = tostring(v or "")
+        end,
+    }
+end
+
+local function AddDropdownCard(tabObj, viTitle, enTitle, options, defaultVal, placeholderVi, placeholderEn, onSelect)
+    local card = MakeBaseCard(tabObj, 46)
+    local headerRow = MakeInst("Frame", {
+        Size = UDim2.new(1, 0, 0, 28),
+        BackgroundTransparency = 1,
+        ZIndex = 19,
+    }, card)
+
+    local title = MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.new(0, 0, 0.5, 0),
+        Size = UDim2.new(0.46, -8, 0, 20),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 13,
+        TextColor3 = Color3.fromRGB(242, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 20,
+    }, headerRow)
+    RegisterText(title, viTitle, enTitle)
+
+    local selBtn = MakeInst("TextButton", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, 0, 0.5, 0),
+        Size = UDim2.new(0.54, 0, 0, 28),
+        BackgroundColor3 = Color3.fromRGB(48, 52, 64),
+        BorderSizePixel = 0,
+        Text = "",
+        AutoButtonColor = false,
+        ZIndex = 20,
+    }, headerRow)
+    AddCorner(selBtn, 6)
+    AddStroke(selBtn, Color3.fromRGB(88, 96, 114), 1, 0.45)
+
+    local currentVal = tostring(defaultVal or "")
+    local selLbl = MakeInst("TextLabel", {
+        Position = UDim2.fromOffset(10, 0),
+        Size = UDim2.new(1, -28, 1, 0),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.Gotham,
+        TextSize = 12,
+        TextColor3 = (currentVal ~= "") and Color3.fromRGB(238, 242, 250) or Color3.fromRGB(160, 168, 184),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        TextTruncate = Enum.TextTruncate.AtEnd,
+        Text = (currentVal ~= "") and currentVal or (IsVi() and (placeholderVi or "Chọn...") or (placeholderEn or "Select...")),
+        ZIndex = 21,
+    }, selBtn)
+
+    local arrowLbl = MakeInst("TextLabel", {
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, -8, 0.5, 0),
+        Size = UDim2.fromOffset(16, 16),
+        BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold,
+        TextSize = 11,
+        TextColor3 = Color3.fromRGB(185, 192, 208),
+        Text = "⌄",
+        ZIndex = 21,
+    }, selBtn)
+
+    local listHolder = MakeInst("Frame", {
+        Position = UDim2.fromOffset(0, 34),
+        Size = UDim2.new(1, 0, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        BackgroundColor3 = Color3.fromRGB(29, 32, 40),
+        BorderSizePixel = 0,
+        Visible = false,
+        ZIndex = 22,
+    }, card)
+    AddCorner(listHolder, 6)
+    AddStroke(listHolder, Color3.fromRGB(78, 86, 104), 1, 0.4)
+    MakeInst("UIListLayout", {
+        Padding = UDim.new(0, 2),
+        SortOrder = Enum.SortOrder.LayoutOrder,
+    }, listHolder)
+    MakeInst("UIPadding", {
+        PaddingTop = UDim.new(0, 4),
+        PaddingBottom = UDim.new(0, 4),
+        PaddingLeft = UDim.new(0, 4),
+        PaddingRight = UDim.new(0, 4),
+    }, listHolder)
+
+    local open = false
+    local optButtons = {}
+
+    local function selectOption(opt, fire)
+        currentVal = tostring(opt or "")
+        selLbl.Text = (currentVal ~= "") and currentVal or (IsVi() and (placeholderVi or "Chọn...") or (placeholderEn or "Select..."))
+        selLbl.TextColor3 = (currentVal ~= "") and Color3.fromRGB(238, 242, 250) or Color3.fromRGB(160, 168, 184)
+        for val, b in pairs(optButtons) do
+            b.BackgroundTransparency = (val == currentVal) and 0.35 or 1
+            b.TextColor3 = (val == currentVal) and AccentColor or Color3.fromRGB(224, 230, 242)
+        end
+        open = false
+        listHolder.Visible = false
+        arrowLbl.Text = "⌄"
+        if fire and onSelect then
+            task.spawn(onSelect, currentVal)
+        end
+    end
+
+    for idx, opt in ipairs(options) do
+        local ob = MakeInst("TextButton", {
+            LayoutOrder = idx,
+            Size = UDim2.new(1, 0, 0, 26),
+            BackgroundColor3 = Color3.fromRGB(52, 58, 74),
+            BackgroundTransparency = (opt == currentVal) and 0.35 or 1,
+            BorderSizePixel = 0,
+            Font = Enum.Font.GothamMedium,
+            TextSize = 12,
+            TextColor3 = (opt == currentVal) and AccentColor or Color3.fromRGB(224, 230, 242),
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Text = "   " .. tostring(opt),
+            ZIndex = 23,
+        }, listHolder)
+        AddCorner(ob, 5)
+        optButtons[opt] = ob
+        TrackConn(ob.MouseButton1Click:Connect(function()
+            selectOption(opt, true)
+        end))
+    end
+
+    TrackConn(selBtn.MouseButton1Click:Connect(function()
+        open = not open
+        listHolder.Visible = open
+        arrowLbl.Text = open and "⌃" or "⌄"
+    end))
+
+    return {
+        Set = selectOption,
+        RefreshPlaceholder = function()
+            if currentVal == "" then
+                selLbl.Text = IsVi() and (placeholderVi or "Chọn...") or (placeholderEn or "Select...")
+            end
+        end,
+    }
+end
+
+-- ============================================================================
+-- 5E. POPULATE ALL 4 TABS MATCHING REFERENCE SCREENSHOTS 1-TO-1
+-- ============================================================================
+local TabV4 = CreateTab("V4", 1, "pulse", "Trạng thái nâng V4", "V4 Upgrade Status")
+local TabServer = CreateTab("Server", 2, "server", "Máy chủ", "Server")
+local TabWebhook = CreateTab("Webhook", 3, "bell", "Webhook Discord", "Discord Webhook")
+local TabFruit = CreateTab("Fruit", 4, "fruit", "Trái ác quỷ", "Devil Fruit")
+
+local RefreshLanguageUI
+
+-- TAB 1: Trạng thái nâng V4
+local StatusInfoCard = AddInfoCard(TabV4, "Trạng thái", "Status", State.Status)
+local AccountInfoCard = AddInfoCard(
+    TabV4,
+    "Tài khoản",
+    "Account",
+    (Role == "HELP" and ("Acc phụ #" .. tostring(HelperIndex or 1)) or "Acc chính") .. " - " .. LocalPlayer.Name .. "\nTộc: ... | Tier: V4 0\n00h 00m 00s"
+)
+local TrainerInfoCard = AddInfoCard(TabV4, "Trạng thái nâng tộc", "Race Trainer Status", Tr("Đang kiểm tra tiến độ...", "Checking trainer progress..."))
+
+local EnableKaitunToggle = AddToggleCard(TabV4, "Tự động chạy Kaitun V4", "Enable Auto Kaitun V4", Config.Enabled, function(v)
+    Config.Enabled = v
+    WriteJsonFile(SAVED_CFG_FILE, Config)
+end)
+
+local LangDropdown = AddDropdownCard(
+    TabV4,
+    "Ngôn ngữ",
+    "Language",
+    { "Tiếng Việt", "English" },
+    IsVi() and "Tiếng Việt" or "English",
+    "Chọn ngôn ngữ",
+    "Select language",
+    function(choice)
+        Config.Language = (choice == "English") and "en" or "vi"
+        WriteJsonFile(SAVED_CFG_FILE, Config)
+        if RefreshLanguageUI then
+            RefreshLanguageUI()
+        end
+    end
+)
+
+local RerollRaceDropdown = AddDropdownCard(
+    TabV4,
+    "Tộc muốn đổi",
+    "Target Race",
+    { "Human", "Mink", "Fishman", "Skypiea" },
+    "",
+    "Chọn tộc muốn đổi",
+    "Select target race",
+    function(choice)
+        State.RerollTarget = choice
+    end
+)
+
+local AutoRerollToggle = AddToggleCard(TabV4, "Tự đổi tộc", "Auto Reroll Race", false, function(v)
+    State.AutoReroll = v
+end)
+
+AddActionCard(TabV4, "Mua tộc Quỷ", "Buy / Switch Ghoul Race", function()
+    UIActions.BuyGhoul()
+end)
+
+AddActionCard(TabV4, "Mua tộc Cyborg (2.500 fragment)", "Buy / Switch Cyborg Race (2,500 Frag)", function()
+    UIActions.BuyCyborg()
+end)
+
+-- TAB 2: Máy chủ
+local ServerJobCard = AddInfoCard(TabServer, "Máy chủ", "Current Server", tostring(game.JobId))
+
+AddInputCard(TabServer, "JobId", "JobId", "", "Nhập JobId...", "Paste JobId...", function(txt)
+    State.InputJobId = (tostring(txt or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+end)
+
+AddActionCard(TabServer, "Vào máy chủ", "Join Server", function()
+    UIActions.JoinJobId(State.InputJobId)
+end)
+
+AddActionCard(TabServer, "Sao chép JobId", "Copy JobId", function()
+    local cb = setclipboard or toclipboard
+    if type(cb) == "function" then
+        pcall(cb, tostring(game.JobId))
+    end
+end)
+
+AddActionCard(TabServer, "Vào lại máy chủ", "Rejoin Server", function()
+    UIActions.Rejoin()
+end)
+
+-- TAB 3: Webhook Discord
+local WebhookInfoCard = AddInfoCard(TabWebhook, "Trạng thái webhook", "Webhook Status", State.WebhookStatus)
+
+local function MapPingModeDisplay(pm)
+    local low = TrimLower(pm)
+    if string.find(low, "everyone", 1, true) then
+        return "Everyone"
+    elseif string.find(low, "id", 1, true) or string.find(low, "user", 1, true) then
+        return "ID Discord"
+    end
+    return "Không ping"
+end
+
+AddInputCard(
+    TabWebhook,
+    "URL webhook",
+    "Webhook URL",
+    (Config.Webhook and Config.Webhook.Url) or "",
+    "https://discord.com/api/webhooks/...",
+    "https://discord.com/api/webhooks/...",
+    function(txt)
+        Config.Webhook = Config.Webhook or {}
+        Config.Webhook.Url = (tostring(txt or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+        WriteJsonFile(SAVED_CFG_FILE, Config)
+    end
+)
+
+AddDropdownCard(
+    TabWebhook,
+    "Chế độ ping Discord",
+    "Discord Ping Mode",
+    { "Không ping", "ID Discord", "Everyone" },
+    MapPingModeDisplay(Config.Webhook and Config.Webhook.PingMode),
+    "Chọn chế độ ping",
+    "Select ping mode",
+    function(choice)
+        Config.Webhook = Config.Webhook or {}
+        Config.Webhook.PingMode = choice
+        WriteJsonFile(SAVED_CFG_FILE, Config)
+    end
+)
+
+AddInputCard(
+    TabWebhook,
+    "ID người dùng Discord",
+    "Discord User ID",
+    (Config.Webhook and Config.Webhook.UserId) or "",
+    "Nhập ID Discord...",
+    "Enter Discord User ID...",
+    function(txt)
+        Config.Webhook = Config.Webhook or {}
+        Config.Webhook.UserId = (tostring(txt or ""):gsub("%D", ""))
+        WriteJsonFile(SAVED_CFG_FILE, Config)
+    end
+)
+
+AddToggleCard(
+    TabWebhook,
+    "Báo tiến độ nâng tộc",
+    "Report Race Upgrade Progress",
+    Config.Webhook and Config.Webhook.Enabled == true,
+    function(v)
+        Config.Webhook = Config.Webhook or {}
+        Config.Webhook.Enabled = v
+        WriteJsonFile(SAVED_CFG_FILE, Config)
+        if v and type(Config.Webhook.Url) == "string" and Config.Webhook.Url ~= "" then
+            SendWebhook("🔔 Đã Bật Báo Cáo Lootora Kaitun V4", "Kết nối Webhook thành công! Trạng thái: **" .. tostring(State.Status) .. "**", 5814783)
+        else
+            State.WebhookStatus = v and Tr("Thiếu URL webhook", "Missing Webhook URL") or Tr("Đã tắt báo cáo", "Webhook disabled")
+            WebhookInfoCard.SetValue(State.WebhookStatus)
+        end
+    end
+)
+
+-- TAB 4: Trái ác quỷ
+AddActionCard(TabFruit, "Random trái ngay", "Random Fruit Now", function()
+    UIActions.RandomFruitNow()
+end)
+
+AddToggleCard(TabFruit, "Tự random trái", "Auto Random Fruit", Config.Fruit and Config.Fruit.Random == true, function(v)
+    Config.Fruit = Config.Fruit or {}
+    Config.Fruit.Random = v
+    WriteJsonFile(SAVED_CFG_FILE, Config)
+end)
+
+AddToggleCard(TabFruit, "Tự lưu trái", "Auto Store Fruit", Config.Fruit and Config.Fruit.Store == true, function(v)
+    Config.Fruit = Config.Fruit or {}
+    Config.Fruit.Store = v
+    WriteJsonFile(SAVED_CFG_FILE, Config)
+end)
+
+-- Activate Default Tab ("Trạng thái nâng V4")
+do
+    ActiveTabKey = "V4"
+    TabV4.Page.Visible = true
+    TabV4.Bar.Visible = true
+    TabV4.Btn.BackgroundTransparency = 0.28
+    TabV4.Label.TextColor3 = Color3.fromRGB(246, 248, 255)
+    PageHeaderLbl.Text = IsVi() and TabV4.Vi or TabV4.En
+end
+
+RefreshLanguageUI = function()
+    for _, item in ipairs(Translatables) do
+        item.Label.Text = IsVi() and item.Vi or item.En
+    end
+    if ActiveTabKey and Tabs[ActiveTabKey] then
+        local t = Tabs[ActiveTabKey]
+        PageHeaderLbl.Text = IsVi() and t.Vi or t.En
+    end
+    RerollRaceDropdown.RefreshPlaceholder()
+    LangDropdown.RefreshPlaceholder()
+    PillStatusLbl.Text = Tr("Trạng thái : ", "Status : ") .. State.Status
+end
+
+SetStatus = function(msg)
     msg = tostring(msg or "")
     if State.Status ~= msg then
         State.Status = msg
-        StatusLbl.Text = msg
+        StatusInfoCard.SetValue(msg)
+        PillStatusLbl.Text = Tr("Trạng thái : ", "Status : ") .. msg
     end
 end
 
 -- Executor HTTP & Discord Webhook
-local function ResolveHttpRequest()
+ResolveHttpRequest = function()
     for _, fn in ipairs({
         request,
         http_request,
@@ -712,47 +1679,68 @@ local function ResolveHttpRequest()
     return nil
 end
 
-local function SendWebhook(title, desc, color)
+SendWebhook = function(title, desc, color)
     local wh = Config.Webhook
     if type(wh) ~= "table" or not wh.Enabled or type(wh.Url) ~= "string" or wh.Url == "" then
         return
     end
     local req = ResolveHttpRequest()
     if not req then
+        State.WebhookStatus = Tr("Executor không hỗ trợ HTTP", "Executor lacks HTTP")
+        WebhookInfoCard.SetValue(State.WebhookStatus)
         return
     end
     local pingContent = ""
     local pm = TrimLower(wh.PingMode)
     if pm == "everyone" or pm == "@everyone" or string.find(pm, "everyone", 1, true) then
         pingContent = "@everyone"
-    elseif wh.UserId and tostring(wh.UserId) ~= "" and pm ~= "không ping" and pm ~= "khong ping" and pm ~= "none" then
-        pingContent = "<@" .. tostring(wh.UserId):gsub("%D", "") .. ">"
+    elseif wh.UserId and tostring(wh.UserId) ~= "" and (string.find(pm, "id", 1, true) or string.find(pm, "user", 1, true) or (pm ~= "không ping" and pm ~= "khong ping" and pm ~= "none")) then
+        local cleanId = tostring(wh.UserId):gsub("%D", "")
+        if cleanId ~= "" then
+            pingContent = "<@" .. cleanId .. ">"
+        end
     end
     local raceVal = LocalPlayer:FindFirstChild("Data") and LocalPlayer.Data:FindFirstChild("Race") and LocalPlayer.Data.Race.Value or "?"
     local frags = LocalPlayer:FindFirstChild("Data") and LocalPlayer.Data:FindFirstChild("Fragments") and LocalPlayer.Data.Fragments.Value or 0
     local body = {
         content = pingContent,
-        username = "Lootora Hub • Kaitun V4",
+        username = "Lootora Kaitun V4",
         embeds = {{
             title = title,
             description = desc,
-            color = color or 9067775,
+            color = color or 5030655,
             fields = {
-                { name = "Account", value = "`" .. LocalPlayer.Name .. "` (" .. Role .. ")", inline = true },
-                { name = "Race / Tier", value = tostring(raceVal) .. " • Tier `" .. tostring(State.CurrentTier) .. "/" .. tostring(Config.Main.Tier) .. "`", inline = true },
-                { name = "Gears / Fragments", value = "`" .. tostring(State.GearCount) .. "/4` • `" .. tostring(frags) .. "` Frag", inline = true },
+                { name = "Tài khoản", value = "`" .. LocalPlayer.Name .. "` (" .. Role .. ")", inline = true },
+                { name = "Tộc / Tier", value = tostring(raceVal) .. " • Tier `V4 " .. tostring(State.CurrentTier) .. "/" .. tostring(Config.Main.Tier) .. "`", inline = true },
+                { name = "Gears / Fragment", value = "`" .. tostring(State.GearCount) .. "/4` • `" .. tostring(frags) .. "` Frag", inline = true },
             },
-            footer = { text = "Lootora Kaitun Auto V4 • " .. os.date("%H:%M:%S") },
+            footer = { text = "Lootora Kaitun V4 • discord.gg/bwZ5H67KSv • " .. os.date("%H:%M:%S") },
         }},
     }
     task.spawn(function()
-        pcall(req, {
+        local ok, resp = pcall(req, {
             Url = wh.Url,
             Method = "POST",
             Headers = { ["Content-Type"] = "application/json" },
             Body = HttpService:JSONEncode(body),
         })
+        if ok and (type(resp) ~= "table" or not resp.StatusCode or (resp.StatusCode >= 200 and resp.StatusCode < 300)) then
+            State.WebhookStatus = Tr("Đã gửi thông báo", "Notification sent")
+        else
+            State.WebhookStatus = Tr("Lỗi gửi thông báo (kiểm tra URL)", "Send failed (check URL)")
+        end
+        WebhookInfoCard.SetValue(State.WebhookStatus)
     end)
+end
+
+UI.PillTitleLbl = PillTitleLbl
+UI.PillStatusLbl = PillStatusLbl
+UI.AccountInfoCard = AccountInfoCard
+UI.TrainerInfoCard = TrainerInfoCard
+UI.ServerJobCard = ServerJobCard
+UI.StatusInfoCard = StatusInfoCard
+UI.EnableKaitunToggle = EnableKaitunToggle
+UI.AutoRerollToggle = AutoRerollToggle
 end
 
 -- ============================================================================
@@ -2857,77 +3845,178 @@ local function RunHelperStep()
 end
 
 -- ============================================================================
--- 18. HUD LIVE TELEMETRY, 1.5s SYNC HEARTBEAT & MAIN LOOP
+-- 18. UI ACTION WIRING, LIVE TELEMETRY, AUTO REROLL & MAIN KAITUN LOOP
 -- ============================================================================
+UIActions.JoinJobId = function(jid)
+    local target = tostring(jid or "")
+    if target == "" then
+        local sync = ReadJsonFile(SYNC_FILE)
+        if type(sync) == "table" and type(sync.jobId) == "string" and sync.jobId ~= "" then
+            target = sync.jobId
+        end
+    end
+    if target ~= "" and target ~= game.JobId then
+        SetStatus(Tr("Đang vào máy chủ " .. string.sub(target, 1, 8) .. "...", "Joining server " .. string.sub(target, 1, 8) .. "..."))
+        TeleportToJobId(target, game.PlaceId)
+    end
+end
+
+UIActions.Rejoin = function()
+    StopTween()
+    QueueAutoLoad()
+    SetStatus(Tr("Đang vào lại máy chủ hiện tại...", "Rejoining current server..."))
+    pcall(TeleportService.TeleportToPlaceInstance, TeleportService, game.PlaceId, game.JobId, LocalPlayer)
+end
+
+UIActions.RandomFruitNow = function()
+    SetStatus(Tr("Đang random trái ác quỷ ngay...", "Rolling Blox Fruit Gacha..."))
+    pcall(InvokeCommF, "Cousin", "Buy")
+end
+
+UIActions.BuyGhoul = function()
+    SetStatus(Tr("Đang kiểm tra / đổi sang Tộc Quỷ (Ghoul)...", "Buying / switching to Ghoul Race..."))
+    InvokeCommF("Ectoplasm", "BuyCheck", 4)
+    InvokeCommF("Ectoplasm", "Buy", 4)
+    InvokeCommF("Ectoplasm", "Change", 4)
+end
+
+UIActions.BuyCyborg = function()
+    SetStatus(Tr("Đang mua / đổi sang Tộc Cyborg (2.500 Frag)...", "Buying / switching to Cyborg Race..."))
+    InvokeCommF("CyborgTrainer", "Check")
+    InvokeCommF("CyborgTrainer", "Buy")
+end
+
+local function FormatTrainerDiagnosis()
+    local c = State.UpgradeCode
+    local cnt = tonumber(State.UpgradeCount) or 0
+    local price = tonumber(State.UpgradePrice) or 0
+    if not State.LeverPulled then
+        return Tr("Chưa mở cửa Đền Thời Gian / chưa gạt cần.", "Temple door locked / lever not pulled yet.")
+    end
+    if c == 0 then
+        return Tr("Đã sẵn sàng cho ải thử thách (Trial) tiếp theo.", "Ready for the next trial.")
+    elseif c == 1 or c == 3 then
+        return Tr("Cần bật thức tỉnh V4 luyện tập thêm.", "Need to transform and train V4 further.")
+    elseif c == 2 or c == 4 or c == 7 then
+        return Tr("Sẵn sàng mua nâng cấp (" .. tostring(price) .. " Fragment).", "Ready to buy upgrade (" .. tostring(price) .. " Fragments).")
+    elseif c == 5 then
+        return Tr("Đã hoàn thành tối đa mọi cấp nâng tộc V4!", "Race V4 is 100% maxed out!")
+    elseif c == 6 then
+        local done = math.clamp(cnt - 2, 0, 3)
+        local rem = math.max(0, 3 - done)
+        return Tr("Còn " .. tostring(rem) .. " lượt luyện tập (" .. tostring(done) .. "/3).", tostring(rem) .. " training sessions left (" .. tostring(done) .. "/3).")
+    elseif c == 8 then
+        local rem = math.max(0, 10 - cnt)
+        return Tr("Còn " .. tostring(rem) .. " lượt luyện tập cuối.", tostring(rem) .. " final training sessions left.")
+    end
+    return Tr("Sẵn sàng vào ải Trial đầu tiên mở khoá V4.", "Ready for first Trial to unlock V4.")
+end
+
+local function FormatElapsed(sec)
+    sec = math.max(0, math.floor(sec))
+    local h = math.floor(sec / 3600)
+    local m = math.floor((sec % 3600) / 60)
+    local s = sec % 60
+    return string.format("%02dh %02dm %02ds", h, m, s)
+end
+
+-- Auto Reroll Race background handler (Tab 1 "Tự đổi tộc")
+task.spawn(function()
+    while IsRunning() do
+        if State.AutoReroll and State.RerollTarget ~= "" then
+            local curRace = tostring(GetData("Race") or "")
+            if curRace == State.RerollTarget then
+                State.AutoReroll = false
+                UI.AutoRerollToggle.Set(false, false)
+                SetStatus(Tr("Đã đổi thành công sang tộc " .. curRace .. "!", "Race is now " .. curRace .. "!"))
+            else
+                local frags = tonumber(GetData("Fragments")) or 0
+                if frags >= 3000 then
+                    SetStatus(Tr("Đang tự đổi tộc (" .. curRace .. " → " .. State.RerollTarget .. ")...", "Rerolling race to " .. State.RerollTarget .. "..."))
+                    InvokeCommF("BlackbeardReward", "Reroll", "1")
+                    InvokeCommF("BlackbeardReward", "Reroll", "2")
+                    task.wait(2.5)
+                else
+                    State.AutoReroll = false
+                    UI.AutoRerollToggle.Set(false, false)
+                    SetStatus(Tr("Không đủ 3.000 Fragment để đổi tộc!", "Need 3,000 Fragments to reroll race!"))
+                end
+            end
+        end
+        task.wait(1.5)
+    end
+end)
+
+-- Live 1s HUD & 1.5s Sync Telemetry Updater
 task.spawn(function()
     while IsRunning() do
         pcall(function()
             local race = tostring(GetData("Race") or "...")
-            local sea = GetSea()
-            local frags = tonumber(GetData("Fragments")) or 0
-            local sky = Lighting:FindFirstChildOfClass("Sky")
-            local moonTxt = "Normal"
-            if IsFullMoon() then
-                moonTxt = "Full Moon 🌕"
-            elseif IsNearFullMoon() then
-                moonTxt = "Near Full (4/5)"
-            elseif sky then
-                moonTxt = "Phase " .. tostring(Lighting:GetAttribute("MoonPhase") or "?")
-            end
-            SubInfoLbl.Text = string.format("%s  |  %s  |  %s  |  %d Frag", LocalPlayer.Name, race, sea, frags)
-            StatsLbl.Text = string.format(
-                "Tier: %d/%d  |  Gears: %d/4 (%s)  |  %s: %s\nMoon: %s (%.1fh)  |  Players: %d/%d",
+            local roleTitle = (Role == "HELP")
+                and Tr("Acc phụ #" .. tostring(HelperIndex or 1), "Helper #" .. tostring(HelperIndex or 1))
+                or Tr("Acc chính", "Main Acc")
+
+            UI.PillTitleLbl.Text = (Role == "HELP")
+                and ("Lootora Kaitun V4 • Help #" .. tostring(HelperIndex or 1))
+                or "Lootora Kaitun V4"
+
+            local elapsedStr = FormatElapsed(os.clock() - SessionStartClock)
+            UI.AccountInfoCard.SetValue(string.format(
+                "%s - %s\n%s: %s | Tier: V4 %d | Gear: %d/4 (%s)\n%s",
+                roleTitle,
+                LocalPlayer.Name,
+                Tr("Tộc", "Race"),
+                race,
                 State.CurrentTier,
-                Config.Main.Tier,
                 State.GearCount,
                 tostring(Config.Main.Gear),
-                Tr("Gạt Cần", "Lever"),
-                State.LeverPulled and Tr("Đã Xong ✓", "Done ✓") or Tr("Chưa", "Pending"),
-                moonTxt,
-                Lighting.ClockTime,
-                #Players:GetPlayers(),
-                Players.MaxPlayers
-            )
+                elapsedStr
+            ))
+
+            UI.TrainerInfoCard.SetValue(FormatTrainerDiagnosis())
+            UI.ServerJobCard.SetValue(tostring(game.JobId))
+
             if Role == "MAIN" and Config.Enabled and State.Phase ~= "INIT" and State.Phase ~= "HOPPING" then
                 local needH = (State.Phase == "TRIAL_WAIT_TEAM" or State.Phase == "TRIAL_ACTIVE" or State.Phase == "PVP_FIGHT" or State.Phase == "GHOUL_V3_HELP")
-                PublishMainSync(State.Phase, needH, State.Phase == "GHOUL_V3_HELP" and {
-                    ghoulSpot = { GhoulHelpSpot.X, GhoulHelpSpot.Y, GhoulHelpSpot.Z },
-                } or nil)
+                PublishMainSync(State.Phase, needH, State.Phase == "GHOUL_V3_HELP" and {{
+                    ghoulSpot = {{ GhoulHelpSpot.X, GhoulHelpSpot.Y, GhoulHelpSpot.Z }},
+                }} or nil)
             end
+
             local sync = ReadJsonFile(SYNC_FILE)
+            local syncNote = ""
             if Role == "MAIN" then
-                local presentHelpers = {}
+                local presentHelpers = {{}}
                 for _, hn in ipairs(HelpAccounts) do
                     if Players:FindFirstChild(hn) then
-                        table.insert(presentHelpers, hn .. (PlayerAtAnyDoor(Players[hn]) and " [Door]" or " [In]"))
+                        table.insert(presentHelpers, hn .. (PlayerAtAnyDoor(Players[hn]) and " [Cửa]" or " [Server]"))
                     end
                 end
-                SyncLbl.Text = "Help Sync: " .. (#presentHelpers > 0 and table.concat(presentHelpers, ", ") or Tr("Đang chờ Help vào...", "Waiting Helpers..."))
+                if #presentHelpers > 0 then
+                    syncNote = " | Help: " .. table.concat(presentHelpers, ", ")
+                end
             elseif type(sync) == "table" and sync.mainName then
-                local same = (sync.jobId == game.JobId) and "✓ Cùng Server" or "↻ Khác Server"
-                SyncLbl.Text = string.format("Main: %s (%s) • %s", tostring(sync.mainName), tostring(sync.phase), same)
-            else
-                SyncLbl.Text = Tr("Sync: Chưa thấy tín hiệu từ Acc Main", "Sync: Waiting for Main signal")
+                local same = (sync.jobId == game.JobId) and Tr("Cùng server", "In server") or Tr("Đang tìm theo Main", "Following Main")
+                syncNote = " | Main: " .. tostring(sync.mainName) .. " (" .. same .. ")"
             end
+
+            UI.StatusInfoCard.SetValue(tostring(State.Status) .. syncNote)
+            UI.PillStatusLbl.Text = Tr("Trạng thái : ", "Status : ") .. tostring(State.Status)
+            UI.EnableKaitunToggle.Set(Config.Enabled == true, false)
 
             -- Periodic 5-minute Discord status report for Main
             if Role == "MAIN" and os.clock() - State.LastWebhookAt >= 300 then
                 State.LastWebhookAt = os.clock()
-                SendWebhook("📊 Báo Cáo Tiến Độ Kaitun V4 (5 Phút)", "Trạng thái hiện tại: **" .. tostring(State.Status) .. "**", 9067775)
+                SendWebhook("📊 Báo Cáo Tiến Độ Lootora Kaitun V4", "Trạng thái hiện tại: **" .. tostring(State.Status) .. "**", 5030655)
             end
         end)
-        task.wait(1.5)
+        task.wait(1)
     end
 end)
 
 GENV.__LootoraKaitunV4Cleanup = function()
     GENV.__LootoraKaitunV4Token = nil
     StopTween()
-    if State.BlackScreen then
-        pcall(function()
-            RunService:Set3dRenderingEnabled(true)
-        end)
-    end
     for _, cn in ipairs(Connections) do
         pcall(function()
             cn:Disconnect()
@@ -2943,11 +4032,11 @@ task.spawn(function()
     while IsRunning() do
         if not Config.Enabled then
             StopTween()
-            SetStatus(Tr("Đang tạm dừng (Enabled = false)", "Paused (Enabled = false)"))
+            SetStatus(Tr("Đang tạm dừng Kaitun V4", "Paused Kaitun V4"))
             task.wait(1)
         elseif Role == "IDLE" then
             StopTween()
-            SetStatus(Tr("Tài khoản không nằm trong Main.Account hoặc Help.Account!", "Account not in Main.Account or Help.Account!"))
+            SetStatus(Tr("Tài khoản chưa điền trong Main.Account hoặc Help.Account!", "Account not in Main.Account or Help.Account!"))
             task.wait(3)
         else
             local ok, err = pcall(function()
