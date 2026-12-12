@@ -2406,39 +2406,224 @@ local function HopRandomServer(reason, maxPreferredPlayers)
 end
 
 -- ============================================================================
--- 10. FRUIT RANDOM & AUTO STORE BACKGROUND LOOP
+-- 10. FRUIT RANDOM (GachaClient v30+ & Spinner Auto-Close) & AUTO STORE LOOP
 -- ============================================================================
 local HoldFruitForCyborgV3 = false
+local GachaBoxes = { "Halloween26Gacha", "ZiolesGacha" }
+local StoredSkipTools = setmetatable({}, { __mode = "k" })
+local GachaRolling = false
 
-task.spawn(function()
-    local nextGachaAt = 0
-    local storedSkip = setmetatable({}, { __mode = "k" })
-    while IsRunning() do
-        if Config.Enabled and type(Config.Fruit) == "table" then
-            if Config.Fruit.Random and os.clock() >= nextGachaAt then
-                pcall(InvokeCommF, "Cousin", "Buy")
-                nextGachaAt = os.clock() + 120
-            end
-            if Config.Fruit.Store and not HoldFruitForCyborgV3 then
-                local containers = { LocalPlayer.Character, LocalPlayer:FindFirstChildOfClass("Backpack") }
-                for _, ct in ipairs(containers) do
-                    if ct then
-                        for _, tool in ipairs(ct:GetChildren()) do
-                            if tool:IsA("Tool") and not storedSkip[tool] and (tool:FindFirstChild("EatRemote", true) or string.find(tool.Name, "Fruit", 1, true)) then
-                                local orig = tool:GetAttribute("OriginalName")
-                                if type(orig) == "string" and orig ~= "" then
-                                    local res = InvokeCommF("StoreFruit", orig, tool)
-                                    if res ~= true then
-                                        storedSkip[tool] = true
-                                    end
-                                end
-                            end
-                        end
-                    end
+local function GetHeldPhysicalFruits()
+    local list = {}
+    for _, ct in ipairs({ LocalPlayer.Character, LocalPlayer:FindFirstChildOfClass("Backpack") }) do
+        if ct then
+            for _, item in ipairs(ct:GetChildren()) do
+                if item:IsA("Tool") and (item:FindFirstChild("EatRemote", true) or string.find(item.Name, "Fruit", 1, true)) then
+                    table.insert(list, item)
                 end
             end
         end
-        task.wait(3)
+    end
+    return list
+end
+
+local function StorePhysicalFruitTool(tool)
+    if not tool or not tool.Parent or StoredSkipTools[tool] or HoldFruitForCyborgV3 then
+        return false
+    end
+    local orig = tool:GetAttribute("OriginalName")
+    if type(orig) ~= "string" or orig == "" then
+        -- Wait briefly in case newly rolled fruit attribute is still replicating
+        local t0 = os.clock()
+        while (type(orig) ~= "string" or orig == "") and os.clock() - t0 < 0.4 do
+            task.wait(0.1)
+            orig = tool:GetAttribute("OriginalName")
+        end
+    end
+    if type(orig) ~= "string" or orig == "" then
+        local base = (tool.Name:gsub("%s*Fruit%s*$", ""))
+        if base ~= "" then
+            orig = base .. "-" .. base
+        end
+    end
+    if type(orig) == "string" and orig ~= "" then
+        local res = InvokeCommF("StoreFruit", orig, tool)
+        if res == true then
+            InventoryCache.At = 0
+            return true
+        else
+            StoredSkipTools[tool] = true
+        end
+    end
+    return false
+end
+
+local function WaitAndCloseGachaSpinner()
+    local controllers = ReplicatedStorage:FindFirstChild("Controllers")
+    local uiFolder = controllers and controllers:FindFirstChild("UI")
+    local spinnerMod = uiFolder and uiFolder:FindFirstChild("Spinner")
+    local utilMod = spinnerMod and spinnerMod:FindFirstChild("SpinnerUtil")
+    local Spinner = SafeRequire(spinnerMod)
+    local SpinnerUtil = SafeRequire(utilMod)
+    if type(Spinner) ~= "table" or type(Spinner.IsOpen) ~= "function" then
+        task.wait(1.2)
+        return
+    end
+    local tOpen = os.clock()
+    while not Spinner:IsOpen() and os.clock() - tOpen < 8 do
+        task.wait(0.2)
+    end
+    if Spinner:IsOpen() then
+        local tSpin = os.clock()
+        while Spinner:IsOpen() and os.clock() - tSpin < 45 do
+            local okBtn, closeBtn = pcall(function()
+                return SpinnerUtil.Window.Navigation.Frame:FindFirstChild("CloseButton")
+            end)
+            if okBtn and closeBtn and closeBtn.Visible then
+                break
+            end
+            task.wait(0.2)
+        end
+        if Spinner:IsOpen() and type(Spinner.Close) == "function" then
+            pcall(Spinner.Close, Spinner)
+        end
+    end
+end
+
+local function FormatCooldownShort(sec)
+    sec = math.max(0, math.floor(tonumber(sec) or 0))
+    local h = math.floor(sec / 3600)
+    local m = math.floor((sec % 3600) / 60)
+    local s = sec % 60
+    if h > 0 then
+        return string.format("%dh %02dm %02ds", h, m, s)
+    elseif m > 0 then
+        return string.format("%dm %02ds", m, s)
+    end
+    return string.format("%ds", s)
+end
+
+local function RollRandomFruitGacha(isManual)
+    if GachaRolling then
+        return 10
+    end
+    GachaRolling = true
+    local waitNext = 60
+    local okRun, errRun = pcall(function()
+        local beforeMap = {}
+        for _, tl in ipairs(GetHeldPhysicalFruits()) do
+            beforeMap[tl] = true
+        end
+
+        local gachaMod = Path(ReplicatedStorage, "Controllers", "GachaClient")
+        local GachaClient = SafeRequire(gachaMod)
+
+        if type(GachaClient) == "table" and type(GachaClient.PurchaseGachaAsync) == "function" then
+            local lastReason = nil
+            local rolledAny = false
+            for _, boxName in ipairs(GachaBoxes) do
+                local canRoll = false
+                if type(GachaClient.CheckGachaAsync) == "function" then
+                    local okChk, info = pcall(GachaClient.CheckGachaAsync, boxName, "Blox Fruit Gacha")
+                    if okChk and type(info) == "table" then
+                        local cd = info.Cooldown or {}
+                        local pr = info.Price or {}
+                        if cd.RequirementMet and pr.RequirementMet then
+                            canRoll = true
+                        elseif not cd.RequirementMet then
+                            local rem = (type(cd.TimeEnds) == "number") and math.max(0, math.floor(cd.TimeEnds - os.time())) or 60
+                            waitNext = math.min(waitNext, math.clamp(rem, 10, 60))
+                            if boxName == "ZiolesGacha" or not lastReason then
+                                lastReason = Tr("Đang hồi chiêu Random trái (" .. FormatCooldownShort(rem) .. ")", "Random Fruit cooldown (" .. FormatCooldownShort(rem) .. ")")
+                            end
+                        elseif not pr.RequirementMet then
+                            waitNext = math.min(waitNext, 20)
+                            if boxName == "ZiolesGacha" or not lastReason then
+                                local pVal = tostring(pr.Value or "?")
+                                local pCur = tostring(pr.DisplayName or "Beli")
+                                lastReason = Tr("Chưa đủ " .. pCur .. " để Random (" .. pVal .. ")", "Not enough " .. pCur .. " (" .. pVal .. ")")
+                            end
+                        end
+                    elseif isManual and boxName == "ZiolesGacha" then
+                        -- If CheckGachaAsync signature changed, still attempt direct PurchaseGachaAsync on manual click
+                        canRoll = true
+                    end
+                else
+                    canRoll = true
+                end
+
+                if canRoll then
+                    if isManual then
+                        SetStatus(Tr("Đang quay Random Trái Ác Quỷ...", "Rolling Blox Fruit Gacha..."))
+                    end
+                    local okBuy, bought, buyErr = pcall(GachaClient.PurchaseGachaAsync, boxName)
+                    if okBuy and bought then
+                        rolledAny = true
+                        waitNext = 15
+                        pcall(WaitAndCloseGachaSpinner)
+                        local gotNames = {}
+                        for _, tl in ipairs(GetHeldPhysicalFruits()) do
+                            if not beforeMap[tl] then
+                                table.insert(gotNames, tl.Name)
+                                if Config.Fruit and Config.Fruit.Store and not HoldFruitForCyborgV3 then
+                                    StorePhysicalFruitTool(tl)
+                                end
+                            end
+                        end
+                        local fruitLabel = (#gotNames > 0) and table.concat(gotNames, ", ") or Tr("Trái mới", "New Fruit")
+                        SetStatus(Tr("Đã Random được: " .. fruitLabel .. "!", "Rolled Fruit: " .. fruitLabel .. "!"))
+                        SendWebhook("🍎 Đã Random Trái Ác Quỷ!", "Quay thành công nhận được: **" .. fruitLabel .. "**", 16753920)
+                        break
+                    elseif isManual and boxName == "ZiolesGacha" then
+                        local errMsg = (type(buyErr) == "table" and buyErr.ErrorMessage) or tostring(buyErr or "Cooldown / Beli")
+                        lastReason = Tr("Không thể Random lúc này: ", "Gacha refused: ") .. tostring(errMsg)
+                    end
+                end
+            end
+            if not rolledAny and isManual and lastReason then
+                SetStatus(lastReason)
+            end
+        else
+            -- Legacy fallback if GachaClient controller is absent
+            local res = InvokeCommF("Cousin", "Buy")
+            local gotNames = {}
+            for _, tl in ipairs(GetHeldPhysicalFruits()) do
+                if not beforeMap[tl] then
+                    table.insert(gotNames, tl.Name)
+                    if Config.Fruit and Config.Fruit.Store and not HoldFruitForCyborgV3 then
+                        StorePhysicalFruitTool(tl)
+                    end
+                end
+            end
+            if #gotNames > 0 then
+                SetStatus(Tr("Đã Random được: " .. table.concat(gotNames, ", ") .. "!", "Rolled: " .. table.concat(gotNames, ", ") .. "!"))
+            elseif isManual then
+                SetStatus(Tr("Kết quả Random: " .. tostring(res or "Đang hồi chiêu / Thiếu Beli"), "Random result: " .. tostring(res or "Cooldown")))
+            end
+        end
+    end)
+    if not okRun and isManual then
+        SetStatus(Tr("Lỗi Random trái: ", "Gacha error: ") .. tostring(errRun))
+    end
+    GachaRolling = false
+    return waitNext
+end
+
+task.spawn(function()
+    local nextGachaAt = 0
+    while IsRunning() do
+        if type(Config.Fruit) == "table" then
+            if Config.Fruit.Random and os.clock() >= nextGachaAt then
+                local delaySec = RollRandomFruitGacha(false)
+                nextGachaAt = os.clock() + (tonumber(delaySec) or 30)
+            end
+            if Config.Fruit.Store and not HoldFruitForCyborgV3 then
+                for _, tool in ipairs(GetHeldPhysicalFruits()) do
+                    StorePhysicalFruitTool(tool)
+                end
+            end
+        end
+        task.wait(2)
     end
 end)
 
@@ -3877,8 +4062,7 @@ UIActions.Rejoin = function()
 end
 
 UIActions.RandomFruitNow = function()
-    SetStatus(Tr("Đang random trái ác quỷ ngay...", "Rolling Blox Fruit Gacha..."))
-    pcall(InvokeCommF, "Cousin", "Buy")
+    RollRandomFruitGacha(true)
 end
 
 UIActions.BuyGhoul = function()
