@@ -677,17 +677,25 @@ local PillTitleLbl = MakeInst("TextLabel", {
     ZIndex = 31,
 }, TopPill)
 
-local PillDiscordLbl = MakeInst("TextLabel", {
+local PillDiscordLbl = MakeInst("TextButton", {
     Position = UDim2.fromOffset(14, 23),
     Size = UDim2.new(1, -72, 0, 14),
     BackgroundTransparency = 1,
+    BorderSizePixel = 0,
+    AutoButtonColor = false,
     Font = Enum.Font.GothamBold,
     TextSize = 10,
     TextColor3 = Color3.fromRGB(115, 162, 220),
     TextXAlignment = Enum.TextXAlignment.Left,
-    Text = "DISCORD.GG/bwZ5H67KSv",
-    ZIndex = 31,
+    Text = "https://discord.gg/bwZ5H67KSv",
+    ZIndex = 32,
 }, TopPill)
+TrackConn(PillDiscordLbl.MouseButton1Click:Connect(function()
+    local cb = setclipboard or toclipboard
+    if type(cb) == "function" then
+        pcall(cb, "https://discord.gg/bwZ5H67KSv")
+    end
+end))
 
 local PillStatusLbl = MakeInst("TextLabel", {
     Position = UDim2.fromOffset(14, 38),
@@ -1714,7 +1722,7 @@ SendWebhook = function(title, desc, color)
                 { name = "Tộc / Tier", value = tostring(raceVal) .. " • Tier `V4 " .. tostring(State.CurrentTier) .. "/" .. tostring(Config.Main.Tier) .. "`", inline = true },
                 { name = "Gears / Fragment", value = "`" .. tostring(State.GearCount) .. "/4` • `" .. tostring(frags) .. "` Frag", inline = true },
             },
-            footer = { text = "Lootora Kaitun V4 • discord.gg/bwZ5H67KSv • " .. os.date("%H:%M:%S") },
+            footer = { text = "Lootora Kaitun V4 • https://discord.gg/bwZ5H67KSv • " .. os.date("%H:%M:%S") },
         }},
     }
     task.spawn(function()
