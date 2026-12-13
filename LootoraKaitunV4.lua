@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 v5.5 | Build: 1797173500 | Helper post-trial auto-reset & anti-door-reentry fix
+-- Lootora Kaitun V4 v5.2 | targeted client check and argument handling patch
 
 local
  Qs=false 
@@ -8304,7 +8304,7 @@ local
 local
  gX=ik or MZ 
 local
- VU={mainName=jQ.Name,mainDisplayName=jQ.DisplayName,mainUserId=jQ.UserId,mainTeam=(jQ.Team and jQ.Team.Name)or ry.Team,mainRace=tostring(GE( "Race" )or  "" ),helpAccounts=bT,sea=r7,placeId=game.PlaceId,jobId=gX and game.JobId or  "" ,isVipServer=zk,phase=c6,needHelp=gX,allowHelpJoin=ik,allowGhoulJoin=MZ,isFullMoon=ak,tier=xS.CurrentTier,gears=xS.GearCount,moon=fs,players=c1,nonHelperPlayers=Vt,freeSlots=WS,maxPlayers=Lq,doneMains=l3(Bt),updatedAt=MG(),}if type(Ag)== "table" 
+ VU={mainName=jQ.Name,mainDisplayName=jQ.DisplayName,mainUserId=jQ.UserId,mainTeam=(jQ.Team and jQ.Team.Name)or ry.Team,mainRace=tostring(GE( "Race" )or  "" ),helpAccounts=bT,sea=r7,placeId=game.PlaceId,jobId=gX and game.JobId or  "" ,currentJobId=not zk and game.JobId or "",isVipServer=zk,phase=c6,needHelp=gX,allowHelpJoin=ik,allowGhoulJoin=MZ,isFullMoon=ak,tier=xS.CurrentTier,gears=xS.GearCount,moon=fs,players=c1,nonHelperPlayers=Vt,freeSlots=WS,maxPlayers=Lq,doneMains=l3(Bt),updatedAt=MG(),}if type(Ag)== "table" 
 then
  for l7,Kv in pairs(Ag)
 do
@@ -8314,7 +8314,7 @@ end
 end
  xS.Phase=c6 Qr(HA,VU)
 local
- Ka=table.concat({tostring(VU.jobId),tostring(VU.placeId),tostring(VU.sea),tostring(VU.phase),tostring(VU.allowHelpJoin),tostring(VU.allowGhoulJoin),tostring(VU.isFullMoon),tostring(VU.isVipServer),tostring(VU.nonHelperPlayers),tostring(VU.mainTeam),tostring(VU.mainRace),}, "|" )
+ Ka=table.concat({tostring(VU.jobId),tostring(VU.currentJobId),tostring(VU.placeId),tostring(VU.sea),tostring(VU.phase),tostring(VU.allowHelpJoin),tostring(VU.allowGhoulJoin),tostring(VU.isFullMoon),tostring(VU.isVipServer),tostring(VU.nonHelperPlayers),tostring(VU.mainTeam),tostring(VU.mainRace),}, "|" )
 local
  lC=(Ka~=L5 .PendingSig)or(Ka~=L5 .LastSentSig)L5 .PendingPayload=VU L5 .PendingSig=Ka if lC 
 then
@@ -10367,15 +10367,11 @@ local
 function
 ()
 local
- SO,wd,NB while q4()and not NB 
-do
- SO=jQ:FindFirstChildOfClass( "PlayerGui" )or jQ:WaitForChild( "PlayerGui" , 5 )wd=SO and(SO:FindFirstChild( "Notifications" )or SO:WaitForChild( "Notifications" , 5 ))NB=wd and(wd:FindFirstChild( "NotificationStack" )or wd:WaitForChild( "NotificationStack" , 5 ))if not NB 
-then
- task.wait( 1 )
-end
- 
-end
- if not NB 
+ SO=jQ:WaitForChild( "PlayerGui" , 20 )
+local
+ wd=SO and SO:WaitForChild( "Notifications" , 20 )
+local
+ NB=wd and wd:WaitForChild( "NotificationStack" , 20 )if not NB 
 then
  
 return
@@ -10427,29 +10423,17 @@ then
 return
  
 end
- if lf== "FIGHT!" or lf== "CHI\225\186\190N \196\144\225\186\164U!" or string.find(string.lower(lf), "fight!" , 1 ,true)
+ if lf== "FIGHT!" or lf== "CHI\225\186\190N \196\144\225\186\164U!" 
 then
- xS.DoneAt=nil xS.PvpFightSignalAt=os.clock()if r1== "HELP" 
-then
- xS.HelperNeedPostTrialReset=true xS.HelperTrialChar=xS.HelperTrialChar or jQ.Character 
-end
- uT()
+ xS.DoneAt=nil xS.PvpFightSignalAt=os.clock()
 return
  
 end
  
 local
- CA=string.lower(lf)if string.find(CA, "completed your trial" , 1 ,true)or string.find(CA, "all trials have been completed" , 1 ,true)or string.find(CA, "only one may ascend" , 1 ,true)or string.find(CA, "ho\195\160n th\195\160nh th\225\187\173 th\195\161ch" , 1 ,true)
+ CA=string.lower(lf)if string.find(CA, "completed your trial" , 1 ,true)or string.find(CA, "all trials have been completed" , 1 ,true)or string.find(CA, "ho\195\160n th\195\160nh th\225\187\173 th\195\161ch" , 1 ,true)
 then
- xS.DoneAt=os.clock()if string.find(CA, "all trials have been completed" , 1 ,true)or string.find(CA, "only one may ascend" , 1 ,true)
-then
- xS.AllTrialsDoneAt=os.clock()
-end
- if r1== "HELP" 
-then
- xS.HelperNeedPostTrialReset=true xS.HelperTrialChar=xS.HelperTrialChar or jQ.Character 
-end
- uT()
+ xS.DoneAt=os.clock()uT()
 elseif
  string.find(CA, "failed a trial" , 1 ,true)or string.find(CA, "th\225\186\165t b\225\186\161i th\225\187\173 th\195\161ch" , 1 ,true)
 then
@@ -10881,15 +10865,7 @@ then
 return
  false 
 end
- 
-local
- qp=QN.Position if(qp-lV).Magnitude< 2800 or(qp-ts.Human).Magnitude< 1600 or(qp-ts.Ghoul).Magnitude< 1600 
-then
- 
-return
- true 
-end
- if(qp-_F).Magnitude>= 1200 and qp.Y> 7500 
+ if(QN.Position-lV).Magnitude< 2800 
 then
  
 return
@@ -10909,7 +10885,7 @@ do
 then
  
 local
- vX=(SH.Name== "Trial of Water" )and  2800 or  1500 if(SH.Position-qp).Magnitude<vX 
+ vX=(SH.Name== "Trial of Water" )and  2800 or  1500 if(SH.Position-QN.Position).Magnitude<vX 
 then
  
 return
@@ -10989,17 +10965,23 @@ return
 end
  
 local
- JG=G9()if JG and JG:IsA( "BasePart" )and(JG.Transparency<0.99 or JG.CanCollide==true)and Xy()
+ JG=G9()if JG and JG:IsA( "BasePart" )and JG.Transparency~= 1 and Xy()
 then
  
 return
  true 
 end
- if xS.PvpFightSignalAt and(os.clock()-xS.PvpFightSignalAt< 85 )and(Xy()or(os.clock()-xS.PvpFightSignalAt< 18 ))
+ if xS.PvpFightSignalAt and(os.clock()-xS.PvpFightSignalAt< 50 )and Xy()
+then
+ 
+local
+ rP,xu,RE=Sp()if RE and(RE.Position-AB).Magnitude< 340 
 then
  
 return
  true 
+end
+ 
 end
  
 return
@@ -11629,39 +11611,9 @@ return
 end
  
 local
- function aD()if rK()or(Xy()and not Td())or sj()
-then
- 
-return
- true 
-end
- if(not TH)and(xS.HelperNeedPostTrialReset==true or(xS.DoneAt~=nil and(os.clock()-xS.DoneAt)< 90 ))
-then
- 
-return
- true 
-end
- if TH and xS.DoneAt~=nil and(os.clock()-xS.DoneAt)< 75 
-then
- 
-return
- true 
-end
- 
-return
- false 
-end
- if aD()
-then
- uT()
-return
- false 
-end
- 
-local
  J2=(pA.Position-ZE).Magnitude if J2> 175 and(pA.Position-fO).Magnitude> 85 
 then
- if not AX(fO,DO( "\196\144ang qua s\225\186\163nh gi\225\187\175a \196\144\225\187\129n Th\225\187\157i Gian t\225\187\155i h\195\160nh lang " ..r5 .. "..." , "Routing through Temple center to " ..r5 .. " Corridor..." ), 28 ,aD)
+ if not AX(fO,DO( "\196\144ang qua s\225\186\163nh gi\225\187\175a \196\144\225\187\129n Th\225\187\157i Gian t\225\187\155i h\195\160nh lang " ..r5 .. "..." , "Routing through Temple center to " ..r5 .. " Corridor..." ), 28 )
 then
  
 return
@@ -11681,7 +11633,7 @@ return
 end
  if(El.Position-ZE).Magnitude>2.8 
 then
- if not AX(ZE,D9,2.2,aD)
+ if not AX(ZE,D9,2.2)
 then
  
 return
@@ -14017,13 +13969,13 @@ then
 return
  
 end
+ Cb( "TRAINING" ,false)
  if dd()
 then
  
 return
  
 end
- Cb( "TRAINING" ,false)
 local
  uk=Sp()
 local
@@ -14329,23 +14281,15 @@ end
 local
  H5=tostring(GE( "Race" )or  "" )if sj()
 then
- xS.TrialStarted=false xS.MainTrialChar=nil xS.DoneAt=nil fQ()Fh= 0 
+ xS.TrialStarted=false xS.DoneAt=nil fQ()Fh= 0 
 return
  
 end
  if rK()or(Xy()and not Td())
 then
- xS.TrialStarted=true xS.MainTrialChar=jQ.Character Cb( "TRIAL_ACTIVE" ,true)wG(H5)
+ xS.TrialStarted=true Cb( "TRIAL_ACTIVE" ,true)wG(H5)
 return
  
-end
- if xS.TrialStarted 
-then
- xS.TrialStarted=false if Td()and xS.MainTrialChar~=nil and jQ.Character==xS.MainTrialChar 
-then
- xS.DoneAt=xS.DoneAt or os.clock()
-end
- xS.MainTrialChar=nil 
 end
  if xS.DoneAt and os.clock()-xS.DoneAt< 75 and Td()
 then
@@ -14493,56 +14437,6 @@ return
 end
  
 end
- if xS.HelperNeedPostTrialReset 
-then
- uT()
-local
- rC=jQ.Character 
-local
- rH=rC and rC:FindFirstChildOfClass( "Humanoid" )
-local
- rP=rC and rC:FindFirstChild( "HumanoidRootPart" )
-local
- iT2=rP~=nil and(rP.Position-_F).Magnitude< 1200 local oM=rP~=nil and rP.Position.Y>- 150 and(Vector3 .new(rP.Position.X, 0 ,rP.Position.Z)-Vector3 .new(_F.X, 0 ,_F.Z)).Magnitude> 2500 if rC and rH and rH.Health> 0 and rP and(not iT2)and oM and(not rK())and not(Xy()and not iT2)
-then
- local wP=(xS.HelperPostTrialAt~=nil)or(xS.HelperResetStartedAt~=nil)xS.HelperNeedPostTrialReset=false xS.HelperInTrial=false xS.HelperTrialChar=nil xS.HelperPostTrialAt=nil xS.HelperAllOutAt=nil xS.HelperResetStartedAt=nil xS.HelperResetAttempts= 0 xS.HelperResetTryAt= 0 xS.DoneAt=nil xS.AllTrialsDoneAt=nil xS.PvpFightSignalAt=nil xS.CountAt= 0 if wP 
-then
- xS.HelperLastResetAt=os.clock()xS.HelperResetJobId=tostring(game.JobId)
-end
- if xS.HelperRestoreTeam and(not jQ.Team or jQ.Team.Name~=xS.HelperRestoreTeam)
-then
- local tM=xS.HelperRestoreTeam xS.HelperRestoreTeam=nil ow(tM,true)
-else
- xS.HelperRestoreTeam=nil 
-end
- elseif(not rC)or(not rH)or(not rP)or rH.Health<= 0 
-then
- if rC and xS.HelperTrialChar==rC and iT2 and xS.HelperResetStartedAt and(os.clock()-xS.HelperResetStartedAt)>=5.8 and(os.clock()-(xS.HelperLastRescueAt or  0 ))>=3.8 
-then
- xS.HelperLastRescueAt=os.clock()if type(replicatesignal)== "function" and jQ.Kill 
-then
- pcall(replicatesignal,jQ.Kill)
-end
- local cT2=(jQ.Team and jQ.Team.Name)or ry.Team local aT2=(cT2== "Marines" )and  "Pirates" or  "Marines" xS.HelperRestoreTeam=xS.HelperRestoreTeam or cT2 task.spawn(Iu, "SetTeam" ,aT2)task.wait(0.35)if jQ.Character==rC and rP and rP.Parent 
-then
- local eP=Iu( "requestEntrance" ,Vector3 .new(-5075.509,314.515,-3150.022))if typeof(eP)== "Vector3" and rP.Parent 
-then
- pcall(function()if rH and rH.Health<= 0 
-then
- rH.Health=rH.MaxHealth rH:ChangeState(Enum.HumanoidStateType.GettingUp)
-end
- rP.CFrame=CFrame.new(eP)end)
-end
- 
-end
- 
-end
- cV(DO( "Acc Help \196\145\195\163 t\225\187\177 Reset! \196\144ang \196\145\225\187\163i nh\195\162n v\225\186\173t h\225\187\147i sinh ngo\195\160i \196\144\225\187\129n..." , "Helper reset! Waiting for character respawn outside Temple..." ))task.wait(0.3)
-return
- 
-end
- 
-end
  if not jQ:FindFirstChild( "Data" )or not Sp()
 then
  cV(DO( "Acc Help \196\145\195\163 v\195\160o \196\145\225\187\153i " ..tostring(jQ.Team.Name).. ", \196\145ang \196\145\225\187\163i nh\195\162n v\225\186\173t spawn..." , "Helper joined team, waiting for character spawn..." ))task.wait(0.35)
@@ -14563,6 +14457,96 @@ local
 then
  pcall(Zr)sN,Vw=aA()
 end
+ -- HELP reset round: join permission is not a reliable indicator of Main's presence.
+ if ry.Help and ry.Help.Reset then
+  local now=os.clock()
+  local char,hum,root=Sp()
+  local payload=Vw and type(sN)=="table" and sN or nil
+  local phase=payload and payload.phase or nil
+  local main=AP()
+  local reportedJob=payload and tostring(payload.currentJobId or payload.jobId or "") or ""
+  local identityMatches=not main or not payload or (tonumber(payload.mainUserId)==main.UserId or (not tonumber(payload.mainUserId) and payload.mainName==main.Name))
+  local sameMain=identityMatches and (main~=nil or (reportedJob~="" and reportedJob==tostring(game.JobId)))
+  local inArena=root and Td() and (root.Position-AB).Magnitude<340
+  local fightAt=xS.PvpFightSignalAt or 0
+  local doneAt=xS.DoneAt or 0
+  local countdown=xS.CountAt or 0
+  local released=xS.HelpPvpReleasedAt or 0
+  local newRound=countdown>(xS.HelpPvpReleasedCountdown or 0) or (fightAt>released and inArena)
+  local suppressOld=released>0 and not newRound
+  local fightFresh=fightAt>0 and now-fightAt<50 and not suppressOld
+  local doneFresh=doneAt>0 and now-doneAt<75 and countdown<=doneAt and not suppressOld
+  local state=xS.HelpResetRound
+  if state then
+   uT()
+   if not state.Respawned then
+    if char and char~=state.Character and hum and hum.Health>0 then
+     state.Respawned=true
+     state.RespawnAt=now
+     xS.ResetDone=true
+    else
+     if char==state.Character and hum and hum.Health>0 and now-state.LastAttempt>=2 then
+      state.LastAttempt=now
+      pcall(function() hum.Health=0 end)
+     end
+     cV(DO("Help: Dang cho reset / hoi sinh...", "Helper: Waiting for reset / respawn..."))
+     task.wait(0.25)
+     return
+    end
+   end
+   -- TRAINING/DONE etc. deliberately have no join jobId. Match Main separately.
+   local updated=payload and tonumber(payload.updatedAt) or 0
+   local freshPhase=updated>0 and math.abs(os.time()-updated)<=45 and updated>=(state.StartedUtc or os.time())-2
+   local finishedPhase=phase=="TRAINING" or phase=="DONE" or phase=="WAIT_FULL_MOON" or phase=="WAIT_SLOT_FULL_MOON" or phase=="HOPPING" or phase=="RACE_SWITCHED"
+   local mainFinished=sameMain and freshPhase and finishedPhase
+   local nextCountdown=countdown>state.StartedAt and not inArena and not sj()
+   local mainRoot=main and main.Character and main.Character:FindFirstChild("HumanoidRootPart")
+   local mainHum=main and main.Character and main.Character:FindFirstChildOfClass("Humanoid")
+   -- Fallback when the relay still reports PVP_FIGHT: verify Main has left the arena.
+   if mainRoot and mainHum and mainHum.Health>0 and (mainRoot.Position-AB).Magnitude>450 and not inArena then
+    state.MainOutsideSince=state.MainOutsideSince or now
+   else
+    state.MainOutsideSince=nil
+   end
+   local mainLeft=state.MainOutsideSince and now-state.MainOutsideSince>=6
+   local lostMain=not main and not sameMain and not sj() and not inArena and now-state.RespawnAt>=75
+   if now-state.RespawnAt>=3 and (mainFinished or mainLeft or nextCountdown or lostMain) then
+    xS.HelpResetRound=nil
+    xS.ResetDone=false
+    xS.HelpPvpReleasedAt=now
+    xS.HelpPvpReleasedCountdown=countdown
+    xS.PvpFightSignalAt=nil
+    xS.DoneAt=nil
+    if not nextCountdown then xS.CountAt=0 end
+    suppressOld=true
+    cV(DO("Help: Main da ket thuc PvP, quay lai cho toc...", "Helper: Main finished PvP, returning to race door..."))
+   else
+    cV(DO("Help: Da reset, cho Main ket thuc vong PvP...", "Helper: Reset confirmed, waiting for Main to finish PvP..."))
+    task.wait(0.4)
+    return
+   end
+  elseif char and hum and not suppressOld and inArena and (sj() or fightFresh or (sameMain and phase=="PVP_FIGHT" and (Xy() or doneFresh))) then
+   uT()
+   xS.HelpResetRound={Character=char,StartedAt=now,StartedUtc=os.time(),LastAttempt=now,Respawned=false}
+   xS.ResetDone=false
+   cV(DO("Help: Xong Trial, dang reset nhan vat...", "Helper: Trial complete, resetting character..."))
+   pcall(function() hum.Health=0 end)
+   task.wait(0.25)
+   return
+  elseif char and Td() and not suppressOld and (doneFresh or (inArena and fightFresh)) then
+   uT()
+   cV(DO("Help: Xong Trial, cho tin hieu PvP de reset...", "Helper: Trial complete, waiting for PvP signal to reset..."))
+   task.wait(0.2)
+   return
+  end
+  xS.HelpIgnoreOldPvp=suppressOld
+ else
+  xS.HelpResetRound=nil
+  xS.ResetDone=false
+  xS.HelpIgnoreOldPvp=false
+  xS.HelpPvpReleasedAt=nil
+  xS.HelpPvpReleasedCountdown=nil
+ end
  if hs(ua)and not Vw 
 then
  uT()cV(DO( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
@@ -14701,187 +14685,23 @@ return
 end
  
 local
- ye=tostring(GE( "Race" )or  "" )if rK()or(Xy()and not Td())
+ ye=tostring(GE( "Race" )or  "" )if sj() and not xS.HelpIgnoreOldPvp
 then
- xS.HelperInTrial=true xS.HelperTrialChar=jQ.Character xS.HelperNeedPostTrialReset=true xS.HelperPostTrialAt=nil xS.HelperAllOutAt=nil xS.HelperResetStartedAt=nil xS.HelperResetAttempts= 0 xS.HelperResetTryAt= 0 wG(ye)
-return
- 
-end
- if sj()or(xS.DoneAt~=nil and(os.clock()-xS.DoneAt)< 90 and Td())
+ uT()if ry.Help and ry.Help.Reset 
 then
- xS.HelperNeedPostTrialReset=true xS.HelperTrialChar=xS.HelperTrialChar or jQ.Character 
-end
- if xS.HelperNeedPostTrialReset and Td()
-then
- uT()xS.HelperPostTrialAt=xS.HelperPostTrialAt or os.clock()
-local
- function pT(pl)if not pl or pl==jQ or not pl.Character 
-then
- 
-return
- false 
-end
- local okP,_,hP=wz(pl.Character)if not okP or not hP 
-then
- 
-return
- false 
-end
- local pP=hP.Position if(pP-_F).Magnitude< 1200 
-then
- 
-return
- false 
-end
- if(pP-lV).Magnitude< 2800 or(pP-ts.Human).Magnitude< 1600 or(pP-ts.Ghoul).Magnitude< 1600 
-then
- 
-return
- true 
-end
- local isTm=(pl==eb)or kS(ua,pl.Name,pl.DisplayName)or kS(bT,pl.Name,pl.DisplayName)or(L5 .KnownHelpUserIds[pl.UserId]==true)or(L5 .KnownMainUserIds[pl.UserId]==true)or(sN and type(sN.helpAccounts)== "table" and kS(sN.helpAccounts,pl.Name,pl.DisplayName))if isTm and pP.Y> 7500 
-then
- 
-return
- true 
-end
- local eg2=mj(workspace, "_WorldOrigin" , "Locations" )if eg2 
-then
- for _,sH in ipairs(eg2:GetChildren())
-do
- if sH:IsA( "BasePart" )and table.find(rp,sH.Name)
-then
- local rW=(sH.Name== "Trial of Water" )and  2800 or  1500 if(sH.Position-pP).Magnitude<rW 
-then
- 
-return
- true 
-end
- 
-end
- 
-end
- 
-end
- 
-return
- false 
-end
- 
-local
- function oR2()for _,p2 in ipairs(WF:GetPlayers())
-do
- if pT(p2)
-then
- 
-return
- true 
-end
- 
-end
- 
-return
- false 
-end
- 
-local
- wR=(ry.Help==nil)or(ry.Help.Reset~=false)if wR 
-then
- local pR2=sj()or(xS.PvpFightSignalAt~=nil and(os.clock()-xS.PvpFightSignalAt)< 90 )or(xS.AllTrialsDoneAt~=nil and(os.clock()-xS.AllTrialsDoneAt)< 90 )or(Vw and type(sN)== "table" and sN.phase== "PVP_FIGHT" )local sR=false if(not pR2)and((os.clock()-xS.HelperPostTrialAt)< 65 )
-then
- sR=oR2()
-end
- if sR 
-then
- local _,_,hN2=Sp()if hN2 and(hN2.Position-AB).Magnitude> 42 
-then
- AX(AB,DO( "\196\144\195\163 xong \225\186\163i Trial! V\225\187\129 gi\225\187\175a \196\144\225\187\129n \196\145\225\187\163i \196\145\225\187\147ng \196\145\225\187\153i xong \225\186\163i \196\145\225\187\131 t\225\187\177 Reset..." , "Trial done! Holding at center arena waiting teammates to reset..." ), 14 ,function()return sj()or(xS.PvpFightSignalAt~=nil)or(xS.AllTrialsDoneAt~=nil)or(not oR2())end)
+ -- PvP reset is handled by HelpResetRound above; never route to a race door here.
+ task.wait(0.2)
+
 else
- uT()cV(DO( "\196\144\195\163 xong \225\186\163i Trial! \196\144\225\187\169ng gi\225\187\175a \196\144\225\187\129n \196\145\225\187\163i \196\145\225\187\147ng \196\145\225\187\153i ho\195\160n t\225\186\165t \225\186\163i \196\145\225\187\131 t\225\187\177 Reset..." , "Trial complete! Waiting at center for teammates before Reset..." ))task.wait(0.25)
-end
  
-return
- 
-end
- xS.HelperAllOutAt=xS.HelperAllOutAt or os.clock()if(not pR2)and((os.clock()-xS.HelperAllOutAt)<0.75)
-then
- uT()cV(DO( "\196\144\225\187\167 \196\145\225\187\153i xong \225\186\163i Trial! Chu\225\186\169n b\225\187\139 t\225\187\177 Reset nh\198\176\225\187\157ng Main th\225\186\175ng..." , "All trials finished! Preparing auto-reset for Main..." ))task.wait(0.2)
-return
- 
-end
- xS.HelperResetStartedAt=xS.HelperResetStartedAt or os.clock()if(os.clock()-(xS.HelperResetTryAt or  0 ))>=1.15 
-then
- xS.HelperResetTryAt=os.clock()xS.HelperResetAttempts=(xS.HelperResetAttempts or  0 )+ 1 cV(DO( "Xong \225\186\163i Trial! \196\144ang t\225\187\177 Reset nh\195\162n v\225\186\173t nh\198\176\225\187\157ng Main th\225\186\175ng PvP (l\225\186\167n " ..tostring(xS.HelperResetAttempts).. ")..." , "Trial complete! Resetting character for Main (try " ..tostring(xS.HelperResetAttempts).. ")..." ))uT()
 local
- cN=jQ.Character if cN 
-then
- local hM=cN:FindFirstChildOfClass( "Humanoid" )local hR=cN:FindFirstChild( "HumanoidRootPart" )if hR 
-then
- hR.AssemblyLinearVelocity=Vector3 .zero 
-end
- local kD=false if type(replicatesignal)== "function" and jQ.Kill 
-then
- pcall(replicatesignal,jQ.Kill)task.wait(0.22)kD=(jQ.Character~=cN)or(hM~=nil and hM.Health<= 0 )
-end
- if(not kD)and hM and hM.Health> 0 and type(firesignal)== "function" 
-then
- pcall(function()local cg=game:GetService( "CoreGui" )local rg=cg and cg:FindFirstChild( "RobloxGui" )local pg2=rg and rg:FindFirstChild( "ResetCharacter" ,true)if pg2 
-then
- for _,bt in ipairs(pg2:GetDescendants())
-do
- if bt:IsA( "GuiButton" )and(string.find(string.lower(bt.Name), "reset" , 1 ,true)or string.find(string.lower(bt.Name), "confirm" , 1 ,true))
-then
- pcall(firesignal,bt.Activated)pcall(firesignal,bt.MouseButton1Click)
-end
- 
-end
- 
-end
- end)task.wait(0.12)kD=(jQ.Character~=cN)or(hM~=nil and hM.Health<= 0 )
-end
- if not kD 
-then
- if hM 
-then
- pcall(hM.ChangeState,hM,Enum.HumanoidStateType.Dead)
-end
- if xS.HelperResetAttempts>= 2 and hR and hR.Parent 
-then
- pcall(function()local vY=math.min((tonumber(workspace.FallenPartsDestroyHeight)or - 500 )- 90 ,- 590 )hR.CFrame=CFrame.new(hR.Position.X,vY,hR.Position.Z)hR.AssemblyLinearVelocity=Vector3 .new( 0 ,- 4500 , 0 )end)task.wait(0.12)
-end
- pcall(cN.BreakJoints,cN)if hM and hM.Parent 
-then
- pcall(function()hM.Health= 0 end)
-end
- 
-end
- if xS.HelperResetAttempts>= 4 and jQ.Character==cN and hR and(hR.Position-_F).Magnitude< 1200 
-then
- local cT3=(jQ.Team and jQ.Team.Name)or ry.Team local aT3=(cT3== "Marines" )and  "Pirates" or  "Marines" xS.HelperRestoreTeam=xS.HelperRestoreTeam or cT3 task.spawn(Iu, "SetTeam" ,aT3)task.spawn(function()local eP2=Iu( "requestEntrance" ,Vector3 .new(-5075.509,314.515,-3150.022))if typeof(eP2)== "Vector3" and jQ.Character==cN and hR and hR.Parent 
-then
- pcall(function()hR.CFrame=CFrame.new(eP2)end)
-end
- end)
-end
- 
-end
- 
-end
- task.wait(0.25)
-return
- 
-else
- if(not sj())and(not Xy())and((os.clock()-xS.HelperPostTrialAt)> 130 )
-then
- xS.HelperNeedPostTrialReset=false xS.HelperPostTrialAt=nil 
-return
- 
-end
- local yy=false for L3,gZ in ipairs(WF:GetPlayers())
+ yy=false for L3,gZ in ipairs(WF:GetPlayers())
 do
  if gZ~=jQ and gZ.Character 
 then
- local DL,y1,bN=wz(gZ.Character)if DL and bN and cm(bN.Position)
+ 
+local
+ DL,y1,bN=wz(gZ.Character)if DL and bN and cm(bN.Position)
 then
  if(not kS(ua,gZ.Name,gZ.DisplayName))and(not kS(bT,gZ.Name,gZ.DisplayName))
 then
@@ -14900,12 +14720,20 @@ else
  AX(AB,DO( "\196\144\225\187\169ng y\195\170n gi\225\187\175a s\195\162n PvP cho Main k\225\186\191t li\225\187\133u..." , "Standing at PvP center for Main..." ), 6 )
 end
  
+end
+ 
+return
+ 
+else
+ xS.ResetDone=false 
+end
+ if rK()or(Xy()and not Td() and not xS.HelpIgnoreOldPvp)
+then
+ wG(ye)
 return
  
 end
- 
-end
- if xS.CountAt and(os.clock()-xS.CountAt< 15 )and Td()and not xS.HelperNeedPostTrialReset 
+ if xS.CountAt and(os.clock()-xS.CountAt< 15 )and Td()
 then
  
 local
@@ -14955,41 +14783,7 @@ end
 end
  
 end
- 
-local
- mD=eb~=nil and SZ(eb)==true and hl()
-local
- rS=(xS.HelperResetJobId==tostring(game.JobId))and((xS.HelperLastResetAt or  0 )> 0 )if rS and mD and((os.clock()-xS.HelperLastResetAt)>= 10 )and(not sj())
-then
- xS.HelperLastResetAt= 0 rS=false 
-end
- 
-local
- sP2=(Vw and type(sN)== "table" and tostring(sN.phase or  "" ))or  "" 
-local
- bP=(sP2== "TRAINING" or sP2== "PULL_LEVER" or sP2== "DONE" or sP2== "PAUSED" or sP2== "HOPPING" or sP2== "PVP_FIGHT" or sP2== "WAIT_FULL_MOON" or sP2== "WAIT_SLOT_FULL_MOON" )
-local
- gD=false if(not rS)and(not xS.HelperNeedPostTrialReset)
-then
- if mD 
-then
- gD=true 
-elseif
- not bP 
-then
- if sP2== "TRIAL_WAIT_TEAM" or(sP2== "TRIAL_ACTIVE" and Td())
-then
- gD=true 
-elseif
- (not Vw or sP2== "IN_SERVER" or sP2== "STARTING" or sP2== "" )and(lz or hl())
-then
- gD=true 
-end
- 
-end
- 
-end
- if gD 
+ if lz or(Vw and(sN.phase== "TRIAL_WAIT_TEAM" or sN.phase== "TRIAL_ACTIVE" or sN.phase== "PVP_FIGHT" or hl()or Td()))
 then
  if hX()
 then
@@ -15015,7 +14809,7 @@ else
 local
  NY=(Vw and sN.mainName)or(eb and eb.Name)or  "Main" 
 local
- cw=rS and DO( "\196\144\195\163 Reset xong \226\128\162 Ch\225\187\157 Main v\195\160o c\225\187\173a Trial m\225\187\155i" , "Reset done \226\128\162 Waiting Main next Trial door" )or((Vw and sN.phase)or  "In Server" )cV(DO( "\196\144\195\163 \225\187\159 c\195\185ng server v\225\187\155i " ..NY.. " (" ..cw.. "), ch\225\187\157 l\225\187\135nh Trial..." , "In Main's server (" ..cw.. "), standing by..." ))task.wait(1.5)
+ cw=(Vw and sN.phase)or  "In Server" cV(DO( "\196\144\195\163 \225\187\159 c\195\185ng server v\225\187\155i " ..NY.. " (" ..cw.. "), ch\225\187\157 l\225\187\135nh Trial..." , "In Main's server (" ..cw.. "), standing by..." ))task.wait(1.5)
 end
  
 end
@@ -15361,7 +15155,7 @@ function
 local
  Wb=tostring(GE( "Race" )or  "..." )
 local
- St=(r1== "HELP" )and DO( "Acc ph\225\187\165 #" ..tostring(iq or  1 ), "Helper #" ..tostring(iq or  1 ))or DO( "Acc ch\195\173nh" , "Main Acc" )Mt.PillTitleLbl.Text=(r1== "HELP" )and( "Lootora Kaitun V4 v5.5 \226\128\162 Help #" ..tostring(iq or  1 ))or  "Lootora Kaitun V4 v5.5" 
+ St=(r1== "HELP" )and DO( "Acc ph\225\187\165 #" ..tostring(iq or  1 ), "Helper #" ..tostring(iq or  1 ))or DO( "Acc ch\195\173nh" , "Main Acc" )Mt.PillTitleLbl.Text=(r1== "HELP" )and( "Lootora Kaitun V4 v5.2 \226\128\162 Help #" ..tostring(iq or  1 ))or  "Lootora Kaitun V4 v5.2" 
 local
  HQ=h2(os.clock()-U1)Mt.AccountInfoCard.SetValue(string.format( "%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4 (%s) | %s: %s\010%s" ,St,jQ.Name,DO( "T\225\187\153c" , "Race" ),Wb,xS.CurrentTier,xS.GearCount,tostring(ry.Main.Gear),DO( "C\225\186\167n g\225\186\161t" , "Lever" ),_2(),HQ))Mt.TrainerInfoCard.SetValue(PW())Mt.ServerJobCard.SetValue(tostring(game.JobId))if r1== "MAIN" 
 then
