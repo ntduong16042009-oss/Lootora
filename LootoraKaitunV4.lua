@@ -8882,7 +8882,7 @@ return
 end
  
 local
- rs={Offset= 0 ,Seq= 0 ,Token=nil,SessionKey=nil,BadKey=nil,CallBusy=false,PostedAt=nil,LastPostTryAt= 0 ,Signed=nil,Error=nil,OfflineStreak= 0 ,Tried={},RecentJobs={},}
+ rs={Offset= 0 ,Seq= 0 ,Token=nil,SessionKey=nil,BadKey=nil,CallBusy=false,PostedAt=nil,LastPostTryAt= 0 ,Signed=nil,Error=nil,OfflineStreak= 0 ,Tried={},RecentJobs={},FullMoonInterval=4,FullMoonScanning=false,NextRequestAt=0,RateError=nil,}
 local
  xp={http= "Executor kh\195\180ng h\225\187\151 tr\225\187\163 HTTP request" ,offline= "\196\144ang k\225\186\191t n\225\187\145i l\225\186\161i m\195\161y ch\225\187\167 API Full Moon..." ,banned= "T\195\160i kho\225\186\163n \196\145ang b\225\187\139 t\225\186\161m kho\195\161 b\195\161o c\195\161o tr\195\170n Finder" ,ip= "M\225\186\161ng \196\145ang gi\225\187\155i h\225\186\161n l\198\176\225\187\163t Finder, \196\145\225\187\163i v\195\160i gi\195\162y..." ,slow= "Truy v\225\186\165n Finder nhanh, \196\145\225\187\163i h\225\187\147i nh\225\187\139p..." ,cool= "Truy v\225\186\165n Finder nhanh, \196\145\225\187\163i h\225\187\147i nh\225\187\139p..." ,poison= "\196\144ang \196\145\225\187\147ng b\225\187\153 x\195\161c th\225\187\177c phi\195\170n server v\225\187\155i Finder..." ,job= "\196\144ang l\195\160m m\225\187\155i phi\195\170n server v\225\187\155i Finder..." ,token= "\196\144ang c\225\186\165p l\225\186\161i phi\195\170n Finder..." ,seq= "\196\144ang \196\145\225\187\147ng b\225\187\153 l\225\186\161i th\225\187\169 t\225\187\177 phi\195\170n Finder..." ,hash= "\196\144ang \196\145\225\187\147ng b\225\187\153 l\225\186\161i ch\225\187\175 k\195\189 phi\195\170n Finder..." ,clock= "\196\144ang \196\145\225\187\147ng b\225\187\153 th\225\187\157i gian v\225\187\155i Finder..." ,}
 local
@@ -9160,9 +9160,17 @@ local
 do
  task.wait(0.05)
 end
- rs.CallBusy=true 
+ -- Never overlap signed requests or reuse the same session sequence concurrently.
+ if rs.CallBusy then return nil,"busy" end
+ if os.clock()<rs.NextRequestAt then return nil,rs.RateError or "cool" end
+ rs.CallBusy=true
 local
- eR,Ar,fh=pcall(wP,kM,vv,He,false)rs.CallBusy=false if not eR 
+ eR,Ar,fh=pcall(wP,kM,vv,He,false)rs.CallBusy=false
+ if fh=="slow" or fh=="cool" or fh=="ip" then
+  rs.RateError=fh
+  rs.NextRequestAt=os.clock()+(fh=="ip" and 15 or 10)
+ end
+ if not eR 
 then
  rs.Error= "offline" 
 return
@@ -9415,12 +9423,13 @@ end
  
 local
  W4=os.clock()
+ if W4<rs.NextRequestAt then return false end
 local
- H0=la and 3.5 or 12.0 if rs.PostedAt and(W4-rs.LastPostTryAt)<H0 
+ H0=la and rs.FullMoonInterval or 12.0 if rs.LastPostTryAt>0 and(W4-rs.LastPostTryAt)<H0
 then
- 
+
 return
- true 
+ rs.PostedAt~=nil 
 end
  rs.LastPostTryAt=W4 um=um or rS()
 local
@@ -9436,9 +9445,9 @@ return
 end
  task.spawn(
 function
-()task.wait(12.0)while q4()
+()task.wait(rs.FullMoonInterval)while q4()
 do
- if not Vv()and FK(game.JobId)and not rs.CallBusy and xS.Phase~= "TRAINING" and xS.Phase~= "TRIAL_ACTIVE" and xS.Phase~= "PVP_FIGHT" 
+ if not Vv()and FK(game.JobId)and not rs.CallBusy and not rs.FullMoonScanning and xS.Phase~= "TRAINING" and xS.Phase~= "TRIAL_ACTIVE" and xS.Phase~= "PVP_FIGHT" 
 then
  
 local
@@ -9448,15 +9457,15 @@ then
 local
  g5=Rv(ym)
 local
- Z3=rs.PostedAt and(os.clock()-rs.PostedAt)or  999 if(g5~=rs.Signed and Z3>= 15 )or Z3>= 30 
+ Z3=rs.PostedAt and(os.clock()-rs.PostedAt)or  999 if(g5~=rs.Signed and Z3>=rs.FullMoonInterval)or Z3>=30
 then
- pcall(de,ym,false)
+ pcall(de,ym,true)
 end
  
 end
  
 end
- task.wait( 8 )
+ task.wait(rs.FullMoonInterval)
 end
  
 end
@@ -9528,10 +9537,17 @@ function
 local
  U9=Vv()if not U9 
 then
- if(not rs.Token)or(not rs.PostedAt)or((os.clock()-rs.PostedAt)> 35 )
-then
- de(nil,true)
-end
+ if IO=="Full Moon" then
+ -- Sync the report on the same cycle as Finder/List. Only upload on change
+ -- or heartbeat, keeping the signed session and request budget intact.
+ local events=rS()
+ local age=rs.PostedAt and (os.clock()-rs.PostedAt) or math.huge
+ if not rs.Token or not rs.PostedAt or (Rv(events)~=rs.Signed and age>=rs.FullMoonInterval) or age>=30 then
+  de(events,true)
+ end
+ elseif(not rs.Token)or(not rs.PostedAt)or((os.clock()-rs.PostedAt)>35) then
+  de(nil,true)
+ end
  
 end
  
@@ -9835,7 +9851,7 @@ return
 end
  
 local
- di=ao[QW]if rc and(tonumber(di.Age)or  0 )< 10 
+ di=ao[QW]if rc and EW~="Full Moon" and(tonumber(di.Age)or  0 )< 10 
 then
  
 local
@@ -9843,7 +9859,7 @@ local
 end
  
 local
- mv,Za=DJ(di,rc)
+ mv,Za=DJ(di,EW~="Full Moon" and rc or false)
 local
  Xo=type(mv)== "string" and string.lower(mv)or  "" 
 local
@@ -9875,6 +9891,7 @@ then
 elseif Za and Za ~= "new_wait" then
  lastJoinFailure = tostring(Za)
  warn("[Lootora Finder] " .. EW .. ": Join API returned " .. lastJoinFailure)
+ if EW=="Full Moon" and (Za=="slow" or Za=="cool" or Za=="ip" or Za=="offline" or Za=="busy") then return false end
 end
  
 end
@@ -9888,6 +9905,7 @@ then
 return
   "hopped" ,nil 
 end
+ if EW=="Full Moon" and (lastJoinFailure=="slow" or lastJoinFailure=="cool" or lastJoinFailure=="ip" or lastJoinFailure=="offline" or lastJoinFailure=="busy") then return "wait_finder",lastJoinFailure end
  if _h(dy, 4 ,true)
 then
  
@@ -9999,7 +10017,10 @@ end
 end
  
 local
- eH,SQ=Nh(cA,bd,P8,y2)if eH== "hopped" or not q4()or game.JobId~=y2 
+ eH,SQ
+ local scanStart=os.clock()
+ eH,SQ=Nh(cA,bd,P8,y2)
+ if eH== "hopped" or not q4()or game.JobId~=y2 
 then
  
 return
@@ -10015,13 +10036,13 @@ then
 else
  
 local
- Ue=5.5 if eH== "empty_match" 
+ Ue=(cA=="Full Moon") and rs.FullMoonInterval or 5.5 if eH== "empty_match" 
 then
  
 local
  Gt=tonumber(SQ)or  0 if Gt> 0 
 then
- cV(DO(string.format( "API %s: \196\144ang c\195\179 %d server (\196\145\225\187\129u >%d ng\198\176\225\187\157i ho\225\186\183c v\225\187\171a th\225\187\173), \196\145\225\187\163i 5s qu\195\169t l\225\186\161i..." ,cA,Gt,bd),string.format( "Finder %s: %d listed servers full/tried, retrying in 5s..." ,cA,Gt)))
+ cV(DO(string.format( "API %s: \196\144ang c\195\179 %d server (\196\145\225\187\129u >%d ng\198\176\225\187\157i ho\225\186\183c v\225\187\171a th\225\187\173), \196\145\225\187\163i %gs qu\195\169t l\225\186\161i..." ,cA,Gt,bd,Ue),string.format( "Finder %s: %d listed servers full/tried, retrying in %gs..." ,cA,Gt,Ue)))
 else
  cV(DO(string.format( "API %s: Ch\198\176a c\195\179 server %s ph\195\185 h\225\187\163p, \196\145ang \196\145\225\187\163i Finder qu\195\169t m\225\187\155i..." ,cA,cA),string.format( "Finder %s: Waiting for matching %s server..." ,cA,cA)))
 end
@@ -10031,19 +10052,24 @@ else
 local
  hU=tostring(SQ or  "offline" )if hU== "poison" or hU== "job" 
 then
- pcall(de,nil,true)Ue=5.5 
+ pcall(de,nil,true)Ue=math.max(Ue,5.5)
 elseif
- hU== "slow" or hU== "cool" 
+ hU== "slow" or hU== "cool" or hU=="ip"
 then
- Ue=10.0 
+ Ue=math.max(hU=="ip" and 15 or 10,rs.NextRequestAt-os.clock()) 
 end
  
 local
  BC=(hU=="teleport_failed" and "Teleport failed / timeout - retrying") or xp[hU]or( "Finder (" ..hU.. "), \196\145ang th\225\187\173 l\225\186\161i..." )cV(DO( "API " ..cA.. ": " ..BC, "Finder " ..cA.. ": " ..hU.. ", retrying..." ))
 end
- task.wait(Ue)
+ -- Finder cadence is start-to-start when healthy; honor server backoff.
+ if cA=="Full Moon" and eH=="empty_match" then
+  task.wait(math.max(0.25,Ue-(os.clock()-scanStart)))
+ else
+  task.wait(Ue)
+ end
 end
- 
+
 end
  if cA and not Vv()and rs.Error~= "http" 
 then
@@ -10169,7 +10195,20 @@ end
 end
  task.wait(1.5)
 end
- 
+
+-- Keep one Full Moon search owner for the entire hop, including waits.
+-- The background reporter resumes when the search returns or raises an error.
+local runFinderHop=kB
+kB=function(reason,limit,moon,event)
+ local full=(event=="Full Moon") or ((event==nil or event=="") and moon==true)
+ if not full then return runFinderHop(reason,limit,moon,event) end
+ if rs.FullMoonScanning then return end
+ rs.FullMoonScanning=true
+ local ok,err=pcall(runFinderHop,reason,limit,moon,event)
+ rs.FullMoonScanning=false
+ if not ok then warn("[Lootora Finder] "..tostring(err)) end
+end
+
 end
  
 local
