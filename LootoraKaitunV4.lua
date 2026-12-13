@@ -589,7 +589,7 @@ then
 return
  false 
 end
- if(os.clock()-hJ.TeleportStartedAt)> 11 
+ if(os.clock()-hJ.TeleportStartedAt)> 25 
 then
  hJ.Teleporting=false 
 return
@@ -6169,6 +6169,9 @@ return
 end
  if hf==nil or hf==jQ 
 then
+ if Uj.PendingJob ~= "" then
+ warn("[Lootora Finder] TeleportInitFailed: " .. tostring(Rk) .. " | " .. tostring(TV) .. " | job=" .. tostring(Uj.PendingJob))
+ end
  pcall(Vg.ClearError,Vg)zW()
 end
  
@@ -6583,12 +6586,14 @@ function
 local
  fj,mf=Xl(0.35, "teleport" ,qI)if not fj or mf==false 
 then
+ warn("[Lootora Finder] ServerBrowser teleport rejected: " .. tostring(mf))
  task.wait(0.85)if q4()and not fJ()and game.JobId==FT and Uj.FailedAt<=nj 
 then
  kI()
 local
  JT,Ge=Xl(0.45, "teleport" ,qI)if not JT or Ge==false 
 then
+ warn("[Lootora Finder] ServerBrowser retry rejected: " .. tostring(Ge))
  if jk== "Sea1" and not A1( 0 )
 then
  pcall(sY.TeleportToPlaceInstance,sY,tonumber(h_)or game.PlaceId,qI,jQ)
@@ -9598,6 +9603,7 @@ return
 (tonumber(Xq.Age)or  0 )<(tonumber(wI.Age)or  0 )
 end
  table.sort(Fk,rM)table.sort(dy,rM)
+local lastJoinFailure = nil
 local
  
 function
@@ -9642,10 +9648,15 @@ return
  true 
 end
  Qr(Oy,{jobId= "" ,api= "" ,at= 0 })Hp(di, 300 )
+ lastJoinFailure = "teleport_failed"
+ warn("[Lootora Finder] " .. EW .. ": teleport failed or timed out (" .. string.sub(mv,1,8) .. ")")
 elseif
  Za== "gone" or Za== "same" or Za== "joined" or Xo==string.lower(Av)
 then
  Hp(di, 300 )
+elseif Za and Za ~= "new_wait" then
+ lastJoinFailure = tostring(Za)
+ warn("[Lootora Finder] " .. EW .. ": Join API returned " .. lastJoinFailure)
 end
  
 end
@@ -9666,6 +9677,7 @@ return
   "hopped" ,nil 
 end
  
+if lastJoinFailure then return "wait_finder", lastJoinFailure end
 return
   "empty_match" ,tostring(#Q2)
 end
@@ -9711,13 +9723,13 @@ return
 end
  
 local
- w6= 0 while q4()and game.JobId==y2 and(w6<4.5 or fJ())and w6<13.0 
+ w6= 0 while q4()and game.JobId==y2 and(w6<18 or fJ())and w6<28 
 do
  if(tonumber(Sz.__LootoraLastTpFailAt)or  0 )>Ku 
 then
  break 
 end
- task.wait(0.25)w6=w6+0.25 
+ task.wait(0.25)w6=os.clock()-Ku 
 end
  
 return
@@ -9809,7 +9821,7 @@ then
 end
  
 local
- BC=xp[hU]or( "Finder (" ..hU.. "), \196\145ang th\225\187\173 l\225\186\161i..." )cV(DO( "API " ..cA.. ": " ..BC, "Finder " ..cA.. ": " ..hU.. ", retrying..." ))
+ BC=(hU=="teleport_failed" and "Teleport failed / timeout - retrying") or xp[hU]or( "Finder (" ..hU.. "), \196\145ang th\225\187\173 l\225\186\161i..." )cV(DO( "API " ..cA.. ": " ..BC, "Finder " ..cA.. ": " ..hU.. ", retrying..." ))
 end
  task.wait(Ue)
 end
