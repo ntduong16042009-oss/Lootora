@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 v5.2 | targeted client check and argument handling patch
+-- Lootora Kaitun V4 v5.2 | targeted client check, argument handling & V4 training anti-freeze patch
 
 local
  Qs=false 
@@ -208,6 +208,7 @@ return
  RJ 
 end
  Sz.__LootoraRamFS=type(Sz.__LootoraRamFS)== "table" and Sz.__LootoraRamFS or{}
+ Sz.__LootoraFsMeta=type(Sz.__LootoraFsMeta)== "table" and Sz.__LootoraFsMeta or{ReadAt={},MissAt={},FolderOk=false}
 local
  
 function
@@ -227,7 +228,13 @@ end
 local
  
 function
- Ne()if type(isfolder)== "function" and type(makefolder)== "function" 
+ Ne()if Sz.__LootoraFsMeta.FolderOk 
+then
+ 
+return
+ 
+end
+ if type(isfolder)== "function" and type(makefolder)== "function" 
 then
  
 local
@@ -235,7 +242,7 @@ local
 then
  pcall(makefolder,aE)
 end
- 
+ Sz.__LootoraFsMeta.FolderOk=true 
 end
  
 end
@@ -249,19 +256,43 @@ local
 function
  l3(le)
 local
- VL=nil if type(readfile)== "function" and P1(le)
+ fm=Sz.__LootoraFsMeta 
+local
+ nw=os.clock()
+local
+ pn=tostring(jQ.Name or  "" )
+local
+ tt=(pn~= "" and string.find(tostring(le or  "" ),pn, 1 ,true)~=nil)and 12.0 or 2.5 
+local
+ VL=nil 
+local
+ cS=Sz.__LootoraRamFS[le]if type(cS)== "string" and cS~= "" and fm.ReadAt[le]and(nw-fm.ReadAt[le])<tt 
+then
+ VL=cS 
+elseif
+ cS==nil and fm.MissAt[le]and(nw-fm.MissAt[le])<tt 
+then
+ 
+return
+ nil 
+else
+ if type(readfile)== "function" and P1(le)
 then
  
 local
  p6,Lb=pcall(readfile,le)if p6 and type(Lb)== "string" and Lb~= "" 
 then
- VL=Lb Sz.__LootoraRamFS[le]=Lb 
+ VL=Lb Sz.__LootoraRamFS[le]=Lb fm.ReadAt[le]=nw fm.MissAt[le]=nil 
 end
  
+else
+ fm.MissAt[le]=nw 
 end
- if not VL and type(Sz.__LootoraRamFS[le])== "string" 
+ if not VL and type(cS)== "string" and cS~= "" 
 then
- VL=Sz.__LootoraRamFS[le]
+ VL=cS fm.ReadAt[le]=nw 
+end
+ 
 end
  if type(VL)== "string" and VL~= "" 
 then
@@ -291,7 +322,11 @@ then
 return
  false 
 end
- Sz.__LootoraRamFS[Qv]=Mp if type(writefile)== "function" 
+ 
+local
+ pv=Sz.__LootoraRamFS[Qv]
+local
+ fm=Sz.__LootoraFsMeta Sz.__LootoraRamFS[Qv]=Mp fm.ReadAt[Qv]=os.clock()fm.MissAt[Qv]=nil if pv~=Mp and type(writefile)== "function" 
 then
  Ne()pcall(writefile,Qv,Mp)
 end
@@ -501,11 +536,11 @@ return
 end
  P6=Qe if type(sethiddenproperty)== "function" 
 then
- pcall(sethiddenproperty,jQ, "SimulationRadius" , 3000 )
+ pcall(sethiddenproperty,jQ, "SimulationRadius" , 450 )
 elseif
  type(setsimulationradius)== "function" 
 then
- pcall(setsimulationradius, 3000 , 3000 )
+ pcall(setsimulationradius, 450 , 450 )
 end
  
 end
@@ -2857,7 +2892,7 @@ return
 end
  for L4,O7 in ipairs(HU:GetDescendants())
 do
- if O7:IsA( "BasePart" )
+ if O7:IsA( "BasePart" )and(O7 .Parent==HU or O7 .Name== "Handle" or O7 .CanCollide)
 then
  table.insert(Ut,O7)
 end
@@ -2943,7 +2978,35 @@ then
 function
 (Ni)if Ni:IsA( "BasePart" )
 then
+ if(yo or B2)and Ni.CanCollide 
+then
+ Ni.CanCollide=false 
+end
+ if Ni.Parent==fl or Ni.Name== "Handle" 
+then
+ if#Ut>= 64 
+then
+ 
+local
+ wIdx= 1 for rIdx= 1 ,#Ut 
+do
+ 
+local
+ pRef=Ut[rIdx]if pRef and pRef.Parent and pRef:IsDescendantOf(fl)
+then
+ Ut[wIdx]=pRef wIdx=wIdx+ 1 
+end
+ 
+end
+ for rIdx=wIdx,#Ut 
+do
+ Ut[rIdx]=nil 
+end
+ 
+end
  table.insert(Ut,Ni)
+end
+ 
 end
  
 end
@@ -3017,11 +3080,15 @@ then
 return
  
 end
- nS(LQ,true)for Js= 1 ,#Ut 
+ nS(LQ,true)for Js=#Ut, 1 ,- 1 
 do
  
 local
- kL=Ut[Js]if kL and kL.Parent and kL.CanCollide 
+ kL=Ut[Js]if not kL or not kL.Parent 
+then
+ Ut[Js]=Ut[#Ut]Ut[#Ut]=nil 
+elseif
+ kL.CanCollide 
 then
  kL.CanCollide=false 
 end
@@ -3197,7 +3264,7 @@ local
 do
  
 local
- OH={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,}
+ OH={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,GcScans= 0 ,MobNoCol=setmetatable({},{__mode= "k" }),}
 local
  
 function
@@ -3333,9 +3400,9 @@ end
 local
  _f=not(type(OH.GlobalMod)== "table" and type(OH.GlobalMod.casFunc)== "function" )
 local
- A3=(#OH.MouseMods< 2 )if(_f or A3)and type(getgc)== "function" and(os.clock()-OH.LastGcScanAt)>=3.5 
+ A3=(#OH.MouseMods== 0 )if(_f or A3)and(OH.GcScans or  0 )< 2 and type(getgc)== "function" and(os.clock()-OH.LastGcScanAt)>=45.0 
 then
- OH.LastGcScanAt=os.clock()pcall(
+ OH.GcScans=(OH.GcScans or  0 )+ 1 OH.LastGcScanAt=os.clock()pcall(
 function
 ()for yR,rE in ipairs(getgc(true))
 do
@@ -3345,9 +3412,13 @@ then
 then
  OH.GlobalMod=rE _f=false 
 end
- if typeof(rawget(rE, "Hit" ))== "CFrame" and(rawget(rE, "UnitRay" )~=nil or type(getmetatable(rE))== "table" )
+ if A3 and typeof(rawget(rE, "Hit" ))== "CFrame" and(rawget(rE, "UnitRay" )~=nil or type(getmetatable(rE))== "table" )
 then
- fC(rE)
+ fC(rE)A3=(#OH.MouseMods== 0 )
+end
+ if not _f and not A3 
+then
+ break 
 end
  
 end
@@ -5809,8 +5880,16 @@ end
 local
  UZ=tonumber(M1)or  320 
 local
+ nw=os.clock()
+local
+ mC=OH.MobNoCol 
+local
  Ze={}for Al,Zv in ipairs(Zd:GetChildren())
 do
+ if#Ze>= 8 
+then
+ break 
+end
  if(not JN or JN[Zv.Name])and not WF:GetPlayerFromCharacter(Zv)
 then
  
@@ -5819,11 +5898,29 @@ local
 then
  if not hb or(wi.Position-hb).Magnitude<(dS or  650 )
 then
- pcall(
+ 
+local
+ idx=#Ze+ 1 pcall(
 function
-()wi.CanCollide=false wi.AssemblyLinearVelocity=Vector3 .zero if(wi.Position-mq).Magnitude> 6 
+()if not mC[Zv]or(nw-mC[Zv])>3.5 
 then
- wi.CFrame=CFrame.new(mq)
+ mC[Zv]=nw for _,bp in ipairs(Zv:GetDescendants())
+do
+ if bp:IsA( "BasePart" )and bp.CanCollide 
+then
+ bp.CanCollide=false 
+end
+ 
+end
+ 
+else
+ wi.CanCollide=false 
+end
+ wi.AssemblyLinearVelocity=Vector3 .zero wi.AssemblyAngularVelocity=Vector3 .zero if(wi.Position-mq).Magnitude> 6 
+then
+ 
+local
+ ag=idx*0.785398 wi.CFrame=CFrame.new(mq.X+math.cos(ag)*1.35,mq.Y,mq.Z+math.sin(ag)*1.35)
 end
  jR.WalkSpeed= 0 jR.JumpPower= 0 
 end
@@ -8312,11 +8409,15 @@ do
 end
  
 end
- xS.Phase=c6 Qr(HA,VU)
+ xS.Phase=c6 
 local
  Ka=table.concat({tostring(VU.jobId),tostring(VU.currentJobId),tostring(VU.placeId),tostring(VU.sea),tostring(VU.phase),tostring(VU.allowHelpJoin),tostring(VU.allowGhoulJoin),tostring(VU.isFullMoon),tostring(VU.isVipServer),tostring(VU.nonHelperPlayers),tostring(VU.mainTeam),tostring(VU.mainRace),}, "|" )
 local
- lC=(Ka~=L5 .PendingSig)or(Ka~=L5 .LastSentSig)L5 .PendingPayload=VU L5 .PendingSig=Ka if lC 
+ lC=(Ka~=L5 .PendingSig)or(Ka~=L5 .LastSentSig)if Ka~=L5 .PendingSig or(os.clock()-(L5 .LastLocalWriteAt or  0 ))>=10.0 
+then
+ L5 .LastLocalWriteAt=os.clock()Qr(HA,VU)
+end
+ L5 .PendingPayload=VU L5 .PendingSig=Ka if lC 
 then
  task.spawn(Ir)
 end
@@ -13611,7 +13712,7 @@ local
 local
  yt=Vector3 .new(-5075.509,314.515,-3150.022)
 local
- I1={bone={Label= "Bone" ,Center=eO,AllMobs={ "Posessed Mummy" , "Demonic Soul" , "Living Zombie" , "Reborn Skeleton" },QuestSet={HauntedQuest1=true,HauntedQuest2=true},Quests={{Quest= "HauntedQuest2" ,Index= 2 ,Mob= "Posessed Mummy" ,LevelReq= 2050 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest2" ,Index= 1 ,Mob= "Demonic Soul" ,LevelReq= 2025 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest1" ,Index= 2 ,Mob= "Living Zombie" ,LevelReq= 2000 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},{Quest= "HauntedQuest1" ,Index= 1 ,Mob= "Reborn Skeleton" ,LevelReq= 1975 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},},},cake={Label= "Cake" ,Center=l9,AllMobs={ "Head Baker" , "Baking Staff" , "Cake Guard" , "Cookie Crafter" },QuestSet={CakeQuest1=true,CakeQuest2=true},Quests={{Quest= "CakeQuest2" ,Index= 2 ,Mob= "Head Baker" ,LevelReq= 2275 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest2" ,Index= 1 ,Mob= "Baking Staff" ,LevelReq= 2250 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest1" ,Index= 2 ,Mob= "Cake Guard" ,LevelReq= 2225 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},{Quest= "CakeQuest1" ,Index= 1 ,Mob= "Cookie Crafter" ,LevelReq= 2200 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},},},}
+ I1={bone={Label= "Bone" ,Islands={ "Haunted Castle" },Center=eO,AllMobs={ "Posessed Mummy" , "Demonic Soul" , "Living Zombie" , "Reborn Skeleton" },QuestSet={HauntedQuest1=true,HauntedQuest2=true},Quests={{Quest= "HauntedQuest2" ,Index= 2 ,Mob= "Posessed Mummy" ,LevelReq= 2050 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest2" ,Index= 1 ,Mob= "Demonic Soul" ,LevelReq= 2025 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest1" ,Index= 2 ,Mob= "Living Zombie" ,LevelReq= 2000 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},{Quest= "HauntedQuest1" ,Index= 1 ,Mob= "Reborn Skeleton" ,LevelReq= 1975 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},},},cake={Label= "Cake" ,Islands={ "CakeLoaf" , "Sea of Treats" , "Chocolate" , "Candy" , "IceCream" , "Peanut" },Center=l9,AllMobs={ "Head Baker" , "Baking Staff" , "Cake Guard" , "Cookie Crafter" },QuestSet={CakeQuest1=true,CakeQuest2=true},Quests={{Quest= "CakeQuest2" ,Index= 2 ,Mob= "Head Baker" ,LevelReq= 2275 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest2" ,Index= 1 ,Mob= "Baking Staff" ,LevelReq= 2250 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest1" ,Index= 2 ,Mob= "Cake Guard" ,LevelReq= 2225 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},{Quest= "CakeQuest1" ,Index= 1 ,Mob= "Cookie Crafter" ,LevelReq= 2200 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},},},}
 local
  _d= 0 
 local
@@ -13806,6 +13907,75 @@ return
  Bj[nl]or rm 
 end
  
+ Bj._mAt= 0 Bj._rM=
+function
+(QA,tP)
+local
+ nw=os.clock()if nw-(Bj._mAt or  0 )<2.0 
+then
+ 
+return
+ 
+end
+ Bj._mAt=nw pcall(
+function
+()if jQ.ReplicationFocus~=nil 
+then
+ jQ.ReplicationFocus=nil 
+end
+ 
+local
+ ps=jQ:FindFirstChild( "PlayerScripts" )
+local
+ lod=ps and ps:FindFirstChild( "NewIslandLOD" )if lod and lod:IsA( "LocalScript" )and lod.Disabled 
+then
+ lod.Disabled=false 
+end
+ 
+end
+)
+local
+ fP=tP or(QA and QA.Center)if typeof(fP)== "Vector3" and type(jQ.RequestStreamAroundAsync)== "function" 
+then
+ task.spawn(
+function
+()pcall(jQ.RequestStreamAroundAsync,jQ,fP, 3 )
+end
+)
+end
+ if QA and type(QA.Islands)== "table" 
+then
+ 
+local
+ mp=workspace:FindFirstChild( "Map" )
+local
+ st=Wu:FindFirstChild( "MapStash" )if mp and st 
+then
+ for _,iN in ipairs(QA.Islands)
+do
+ if not mp:FindFirstChild(iN)
+then
+ 
+local
+ md=st:FindFirstChild(iN)if md 
+then
+ pcall(
+function
+()md.Parent=mp 
+end
+)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
 local
  
 function
@@ -13815,7 +13985,7 @@ then
 return
  false 
 end
- uT()cV(DO( "\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..." , "Exiting Temple of Time to mainland for V4 Training..." ))pcall(jQ.AddTag,jQ, "Teleporting" )
+ uT()cV(DO( "\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..." , "Exiting Temple of Time to mainland for V4 Training..." ))
 local
  J0=Iu( "requestEntrance" ,yt)
 local
@@ -13823,7 +13993,7 @@ local
 then
  fn.CFrame=CFrame.new(J0)
 end
- task.wait(1.2)pcall(jQ.RemoveTag,jQ, "Teleporting" )if Td()and g3 and g3 .Health> 0 
+ task.wait(1.0)pcall(jQ.RemoveTag,jQ, "Teleporting" )Bj._mAt= 0 Bj._rM(nil,yt)if Td()and g3 and g3 .Health> 0 
 then
  g3 .Health= 0 task.wait(4.2)
 end
@@ -14039,7 +14209,7 @@ end
 local
  KW=(string.lower(tostring(ry.trainingAreas or  "Bone" ))== "cake" )
 local
- JP=KW and I1 .cake or I1 .bone if KW 
+ JP=KW and I1 .cake or I1 .bone Bj._rM(JP,JP.Center)if KW 
 then
  
 local
