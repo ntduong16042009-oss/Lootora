@@ -494,6 +494,912 @@ _lootoraReplace(15,string.sub([=[!if vt then c.Equip(P9,GN)return end if Sx then
 _lootoraReplace(16,string.sub([=[!return TF(wP,MP,U0,rw,KJ)end if QV then]=],2),string.sub([=[!if q and wP.Name=="Dragonstorm" then local _seaDelay,_seaReason,_seaFired,_seaReady=c.SeaDragonstormM1(pV,pV:FindFirstChild("Engine")or pV:FindFirstChild("HumanoidRootPart")or D(pV),wP,bJ,KJ,false) if not _seaReady then return task.wait(_seaDelay)end end return TF(wP,MP,U0,rw,KJ)end if QV then]=],2))
 _lootoraReplace(17,string.sub([=[!local NB=table.find(wd,_K[316778])]=],2),string.sub([=[!if table.find(wd,_K[317807])or table.find(wd,_K[316778])then if c.SeaDragonstormIdle(pV,bJ,KJ,cp)then return end end local NB=table.find(wd,_K[316778])]=],2))
 
+_lootoraReplace(18,string.sub([=[!Y4 .TradeKitsune=function(Hw,Zh,_hint,_strict25)
+  local wd=oR.Net(_K[312780]);
+  if not wd then return false end;
+  local _sp=Y4 .ShrinePos(Zh);
+  if not _sp then return false end;
+  oR.Leave();
+  local _stand=_sp+Vector3 .new(0,3,0);
+  Hw.Log(_K[312660].." ("..tostring(_hint or "?")..")");
+  if not fZ.MoveTo(Hw,_stand,_K[315238],8)then return false end;
+  h(nil);
+  local _,_,_hrp=fZ.GetBody();
+  if _hrp then
+    _hrp.AssemblyLinearVelocity=Vector3 .zero;
+    _hrp.CFrame=CFrame.new(_stand)
+  end;
+  local _canPreFetch=(os.clock()-(fZ._lastSrvTryAt or 0))>=2.2;
+  if _canPreFetch and fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+  local _before,_bfFresh=Y4 .AzureCount(_canPreFetch,false);
+  if _strict25 and(_canPreFetch or Y4 ._irsLiveProven)and _bfFresh and _before>(Y4 .CycleBaseAzure or 0)and _before>=1 and _before<25 then
+    Y4 .CycleBaseAzure=_before;
+    Y4 .AzureCached=_before;
+    Y4 .SessionPicked=0;
+    Y4 .PickedParts={};
+    return false
+  end;
+  local _expBefore=math.max(_before,tonumber(_hint)or 0);
+  local _touch=oR.Net(_K[317268]);
+  if _touch then pcall(_touch.FireServer,_touch)end;
+  task.wait(0.18);
+  oR.Call(wd);
+  if fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+  local _wPost=(type(NB(_K[312424]))==_K[312595])and 0.85 or math.clamp(1.95-(os.clock()-(fZ._lastSrvTryAt or 0)),0.85,1.95);
+  fZ.Wait(Hw,_wPost);
+  local _after,_afFresh=Y4 .AzureCount(true,true);
+  if _afFresh and _expBefore>=10 and _before>=10 and _after>=_before and fZ.IsActive(Hw)then
+    local _,_,_h2=fZ.GetBody();
+    if _h2 then
+      _h2.AssemblyLinearVelocity=Vector3 .zero;
+      _h2.CFrame=CFrame.new(_stand)
+    end;
+    oR.Call(wd);
+    task.wait(0.22);
+    if _touch then pcall(_touch.FireServer,_touch)end;
+    task.wait(0.22);
+    oR.Call(wd);
+    if fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+    local _wPost2=(type(NB(_K[312424]))==_K[312595])and 0.85 or math.clamp(1.95-(os.clock()-(fZ._lastSrvTryAt or 0)),0.85,1.95);
+    fZ.Wait(Hw,_wPost2);
+    _after,_afFresh=Y4 .AzureCount(true,true)
+  end;
+  pcall(Y4 .HasProtectedLoot);
+  Y4 .NoEmberSince=nil;
+  if _afFresh and _before>=10 and _after>=_before then
+    Y4 .CycleBaseAzure=_after;
+    Y4 .AzureCached=_after;
+    Y4 .SessionPicked=0;
+    Y4 .PickedParts={};
+    Y4 .TradeCooldownUntil=os.clock()+3.5;
+    return false
+  end;
+  local _remAz=((_before>=10 and _after<_before)or(_afFresh and _after<25))and _after or 0;
+  Y4 .CycleBaseAzure=_remAz;
+  Y4 .AzureCached=_remAz;
+  Y4 .SessionPicked=0;
+  Y4 .PickedParts={};
+  Y4 .TradeCooldownUntil=os.clock()+0.6;
+  return true
+end;
+Y4 ._isEmberGone=function(QV)
+  if not QV or not QV.Parent then return true end;
+  if not QV:IsDescendantOf(l)then return true end;
+  if QV:GetAttribute(_K[311909])then return true end;
+  local _pr=QV.Parent;
+  if _pr and _pr~=l and _pr:GetAttribute(_K[311909])then return true end;
+  return false
+end;
+Y4 .ChaseEmber=function(Hw,QV,_eff)
+  Hw.Log(_K[315052].." ("..tostring(_eff).."/25)");
+  local _deadline=os.clock()+2.8;
+  while fZ.IsActive(Hw)and os.clock()<_deadline do
+    if Y4 ._isEmberGone(QV)then break end;
+    local _,_,GL=fZ.GetBody();
+    if not GL then break end;
+    local _ep=QV.Position;
+    local _dist=(GL.Position-_ep).Magnitude;
+    if _dist<=30 then
+      h(nil);
+      local _picked=false;
+      for _tk=1,7 do
+        if not fZ.IsActive(Hw)then break end;
+        if Y4 ._isEmberGone(QV)then _picked=true;break end;
+        local _,_,_g2=fZ.GetBody();
+        if not _g2 then break end;
+        local _p2=QV.Position;
+        _g2.AssemblyLinearVelocity=Vector3 .zero;
+        _g2.CFrame=CFrame.new(_p2);
+        pcall(oR.Touch,QV);
+        task.wait(0.06);
+        if Y4 ._isEmberGone(QV)then _picked=true;break end
+      end;
+      Y4 .AzureDirty=true;
+      if _picked then
+        if not Y4 .PickedParts[QV]then
+          Y4 .PickedParts[QV]=true;
+          Y4 .SessionPicked=(Y4 .SessionPicked or 0)+1
+        end
+      else
+        Y4 .SkipEmberUntil=Y4 .SkipEmberUntil or{};
+        Y4 .SkipEmberUntil[QV]=os.clock()+0.65
+      end;
+      return
+    elseif _dist>1500 then
+      h(nil);
+      if not fZ.MoveTo(Hw,_ep,_K[312424],22)then return end
+    else
+      B0(_ep,{Height=0});
+      task.wait(0.07)
+    end
+  end;
+  h(nil)
+end;
+Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if not _isl or _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .BlueMoonState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl then
+    if _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .BlueMoonState(_isl);
+    if _bm then return _K[312266]end;
+    if Y4 .IsFullMoonWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+Y4 .Kitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh then
+    if Zh==Y4 .DoneKitsune then
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if Y4 .CurrentIsland~=Zh then
+      Y4 .CurrentIsland=Zh;
+      Y4 .FirstSeenAt=os.clock();
+      Y4 .NearIslandSince=nil;
+      Y4 .HadBlueMoon=false;
+      Y4 .SawLiveBM=nil;
+      Y4 .BMIsland=nil;
+      Y4 .BMStartAt=nil;
+      Y4 .BMEndSince=nil;
+      Y4 .FinalPrayed=false;
+      Y4 .TouchTries=0;
+      Y4 .CycleBaseAzure=nil;
+      Y4 .AzureCached=0;
+      Y4 .SessionPicked=0;
+      Y4 .PickedParts={};
+      Y4 .SkipEmberUntil={};
+      Y4 .NoEmberSince=nil;
+      Y4 .TradeCooldownUntil=0;
+      Y4 .AzureDirty=true
+    end;
+    Hw.Seen=true;
+    oR.Leave();
+    local _piv=Y4 .PivotPos(Zh);
+    if not _piv then return fZ.Wait(Hw,0.2)end;
+    local rw,_remSec=Y4 .BlueMoonState(Zh);
+    local QV=Y4 .Ember(_piv,3500);
+    local zt=Zh:FindFirstChild(_K[317753]);
+    if rw then
+      if not Y4 .HadBlueMoon then
+        Y4 .HadBlueMoon=true;
+        if Y4 .CycleBaseAzure==nil then
+          Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+        end
+      end;
+      Y4 .BMEndSince=nil;
+      local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+      if os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+        local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+        local _hit25=(_eff>=25);
+        local _endSoon=(_eff>=10 and((_remSec and _remSec<=42)or _elBM>=255));
+        local _mapEmpty=(QV==nil and((_eff>=15 and _noEmbDur>=22)or(_eff>=10 and _noEmbDur>=34)));
+        if _hit25 or _endSoon or _mapEmpty then
+          Y4 .TradeKitsune(Hw,Zh,_eff,_hit25 and not _endSoon);
+          return
+        end
+      end;
+      if QV then
+        Y4 .NoEmberSince=nil;
+        Y4 .ChaseEmber(Hw,QV,_eff);
+        local _effAfter=Y4 .EffectiveAzure(false);
+        if _effAfter>=25 and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+          Y4 .TradeKitsune(Hw,Zh,_effAfter,true)
+        end;
+        return
+      end;
+      Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+      local _sp=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log(_K[319106].." ("..tostring(_eff).."/25)");
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22);
+      fZ.Wait(Hw,0.4);
+      return
+    end;
+    if Y4 .HadBlueMoon then
+      Y4 .BMEndSince=Y4 .BMEndSince or os.clock();
+      if(os.clock()-Y4 .BMEndSince)<2.0 then
+        return fZ.Wait(Hw,0.4)
+      end;
+      if not Y4 .FinalPrayed then
+        Y4 .FinalPrayed=true;
+        local _azEnd=Y4 .AzureCount(true);
+        if _azEnd>=10 then
+          Y4 .TradeKitsune(Hw,Zh,_azEnd)
+        end
+      end;
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonWindow()then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if zt and(Y4 .TouchTries or 0)<6 then
+      local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(zt)or _piv;
+      local _stand=_sp+Vector3 .new(0,3,0);
+      if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+        h(nil);
+        local _,_,_hrp=fZ.GetBody();
+        if _hrp then
+          _hrp.AssemblyLinearVelocity=Vector3 .zero;
+          _hrp.CFrame=CFrame.new(_stand)
+        end;
+        local Bd=oR.Net(_K[317268]);
+        if Bd then
+          Hw.Log(_K[315519]);
+          pcall(Bd.FireServer,Bd)
+        end;
+        Y4 .TouchTries=(Y4 .TouchTries or 0)+1;
+        return fZ.Wait(Hw,3.5)
+      end;
+      return
+    end;
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_piv).Magnitude>95 and(Y4 .TouchTries or 0)<6 then
+      fZ.MoveTo(Hw,_piv+Vector3 .new(0,25,0),_K[315692],45);
+      return
+    end;
+    Y4 .NearIslandSince=Y4 .NearIslandSince or os.clock();
+    if(Y4 .TouchTries or 0)>=6 or(os.clock()-Y4 .NearIslandSince)>=8 then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return fZ.Wait(Hw,0.5)
+  end;
+  if Hw.Seen then
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  if not Y4 .IsFullMoonSailWindow()then
+    oR.Leave();
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return(_m~=nil and _m~=Y4 .DoneKitsune)or not Y4 .IsFullMoonSailWindow()
+  end)
+end;
+]=],2),string.sub([=[!Y4 .KitsuneSettings=Y4 .KitsuneSettings or{SelectEmber=25};
+Y4 .GetTargetEmber=function()
+  local _v=tonumber(Y4 .KitsuneSettings and Y4 .KitsuneSettings.SelectEmber)or 25;
+  return math.clamp(math.floor(_v+0.5),1,25)
+end;
+Y4 .SyncIslandState=function(Zh)
+  if Zh and Y4 .CurrentIsland~=Zh then
+    Y4 .CurrentIsland=Zh;
+    Y4 .FirstSeenAt=os.clock();
+    Y4 .NearIslandSince=nil;
+    Y4 .HadBlueMoon=false;
+    Y4 .SawLiveBM=nil;
+    Y4 .BMIsland=nil;
+    Y4 .BMStartAt=nil;
+    Y4 .BMEndSince=nil;
+    Y4 .FinalPrayed=false;
+    Y4 .TouchTries=0;
+    Y4 .ShrineOnlyTries=0;
+    Y4 .ShrineOnlyIsland=Zh;
+    Y4 .FoundIslandArrived=nil;
+    Y4 .CycleBaseAzure=nil;
+    Y4 .AzureCached=0;
+    Y4 .SessionPicked=0;
+    Y4 .PickedParts={};
+    Y4 .SkipEmberUntil={};
+    Y4 .NoEmberSince=nil;
+    Y4 .TradeCooldownUntil=0;
+    Y4 .AzureDirty=true
+  end
+end;
+Y4 .CountMapEmbers=function(_center)
+  local _cnt=0;
+  local _seen={};
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034]);
+  for _ci=1,2 do
+    local _ct=(_ci==1)and l or _isl;
+    if _ct then
+      for _,QV in ipairs(_ct:GetChildren())do
+        if not _seen[QV]and QV.Name==_K[315922]and not QV:GetAttribute(_K[311909])then
+          _seen[QV]=true;
+          local sW=QV:FindFirstChild(_K[317678])or QV:FindFirstChildWhichIsA("BasePart");
+          if sW and sW:IsA("BasePart")and not sW:GetAttribute(_K[311909])and sW.Position.Y>-5 then
+            if not _center or(sW.Position-_center).Magnitude<=3500 then
+              _cnt=_cnt+1
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _cnt
+end;
+Y4 .MoonTable={
+  ["9709149431"]={"🌕 Trăng Tròn (8/8)","🌕 Full Moon (8/8)"},
+  ["9709149052"]={"🌖 Gần Trăng Tròn (7/8)","🌖 Near Full Moon (7/8)"},
+  ["9709143733"]={"🌗 Trăng Khuyết Đầu (6/8)","🌗 Waxing Gibbous (6/8)"},
+  ["9709150401"]={"🌗 Bán Nguyệt (5/8)","🌗 Half Moon (5/8)"},
+  ["9709150086"]={"🌘 Trăng Lưỡi Liềm (4/8)","🌘 Waxing Crescent (4/8)"},
+  ["9709149680"]={"🌗 Bán Nguyệt Cuối (3/8)","🌗 Waning Gibbous (3/8)"},
+  ["9709139597"]={"🌘 Trăng Khuyết Cuối (2/8)","🌘 Waning Crescent (2/8)"},
+  ["9709135895"]={"🌑 Trăng Non (1/8)","🌑 New Moon (1/8)"},
+};
+Y4 .MoonPhaseInfo=function(_isVi)
+  local _sk=bJ:FindFirstChildOfClass("Sky");
+  local _id=_sk and tostring(_sk.MoonTextureId):match("(%d+)$")or "";
+  local _entry=Y4 .MoonTable[_id];
+  local _moonTxt;
+  if _entry then
+    _moonTxt=_isVi and _entry[1]or _entry[2]
+  else
+    local _mp=bJ:GetAttribute(_K[315072]);
+    if _mp==5 then
+      _moonTxt=_isVi and "🌕 Trăng Tròn"or "🌕 Full Moon"
+    elseif _mp==4 then
+      _moonTxt=_isVi and "🌖 Gần Trăng Tròn"or "🌖 Near Full Moon"
+    elseif _mp~=nil then
+      _moonTxt=(_isVi and "🌙 Trăng "or "🌙 Moon ")..tostring(_mp).."/8"
+    else
+      _moonTxt=_isVi and "🌙 Đang đọc..."or "🌙 Checking..."
+    end
+  end;
+  local _ct=tonumber(bJ.ClockTime)or 0;
+  local _hh=math.floor(_ct)%24;
+  local _mm=math.floor((_ct-math.floor(_ct))*60);
+  local _night=(_ct>=18 or _ct<5);
+  local _dn=_isVi and(_night and "Đêm"or "Ngày")or(_night and "Night"or "Day");
+  return _moonTxt,string.format("%02d:%02d %s",_hh,_mm,_dn)
+end;
+Y4 .PeekAzureForUi=function(_force)
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034]);
+  local _now=os.clock();
+  local _anyKitOn=fZ.IsOn("Auto Kitsune Full")or fZ.IsOn("Auto Azure Ember")or fZ.IsOn("Auto Trade Ember")or fZ.IsOn("Auto Shrine")or fZ.IsOn("Auto Find Kitsune Island");
+  if _force or _isl~=nil or(_anyKitOn and(_now-(Y4 .UiMatSyncAt or 0))>=8)then
+    Y4 .UiMatSyncAt=_now;
+    return Y4 .EffectiveAzure(_force==true)
+  end;
+  local _lv=NB(_K[312424]);
+  if type(_lv)==_K[312595]then
+    if Y4 ._prevIrsAz~=nil and _lv~=Y4 ._prevIrsAz then Y4 ._irsLiveProven=true end;
+    Y4 ._prevIrsAz=_lv;
+    if _lv>0 or Y4 ._irsLiveProven then
+      Y4 .AzureCached=_lv;
+      return _lv
+    end
+  end;
+  local _srv=0;
+  if fZ._srvMatCache and fZ._lookupMatMap then
+    _srv=tonumber(fZ._lookupMatMap(fZ._srvMatCache,_K[312424],"azureember"))or 0
+  end;
+  local _est=(Y4 .CycleBaseAzure or 0)+(Y4 .SessionPicked or 0);
+  return math.max(tonumber(Y4 .AzureCached)or 0,_srv,_est)
+end;
+Y4 .RefreshKitsuneUi=function(_force)
+  if not Y4 .MoonLabel and not Y4 .EmberLabel then return end;
+  local _isVi=(yj and yj.Language==_K[315929]);
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034]);
+  if Y4 .MoonLabel and Y4 .MoonLabel.Set then
+    local _mTxt,_tTxt=Y4 .MoonPhaseInfo(_isVi);
+    local _iTxt;
+    if _isl then
+      local _bm,_rem=Y4 .BlueMoonState(_isl);
+      if _bm then
+        local _rStr=(_rem and _rem>0)and string.format(" (%02d:%02d)",math.floor(_rem/60),math.floor(_rem%60))or "";
+        _iTxt=(_isVi and "🔵 Trăng Xanh"or "🔵 Blue Moon").._rStr
+      elseif _isl:FindFirstChild("ShrineActive")then
+        _iTxt=_isVi and "🦊 Đảo Kitsune (Đền bật)"or "🦊 Kitsune Island (Active)"
+      else
+        _iTxt=_isVi and "🦊 Đảo Kitsune (Đã ra)"or "🦊 Kitsune Island (Spawned)"
+      end
+    else
+      _iTxt=_isVi and "Đảo: Chưa xuất hiện"or "Island: Not Spawned"
+    end;
+    local _line1=(_isVi and "Trăng: "or "Moon: ").._mTxt.." • ".._tTxt.." | ".._iTxt;
+    pcall(Y4 .MoonLabel.Set,Y4 .MoonLabel,_line1)
+  end;
+  if Y4 .EmberLabel and Y4 .EmberLabel.Set then
+    local _target=Y4 .GetTargetEmber();
+    local _az=Y4 .PeekAzureForUi(_force==true);
+    local _piv=_isl and Y4 .PivotPos(_isl)or nil;
+    local _onMap=Y4 .CountMapEmbers(_piv);
+    local _hit=(_az>=_target);
+    local _line2;
+    if _isVi then
+      _line2=string.format("🔥 Lửa Xanh: %d / %d • Trên đảo: %d%s",_az,_target,_onMap,_hit and " • ✅ Đủ mốc đổi!"or "")
+    else
+      _line2=string.format("🔥 Azure Ember: %d / %d • On Map: %d%s",_az,_target,_onMap,_hit and " • ✅ Ready to trade!"or "")
+    end;
+    pcall(Y4 .EmberLabel.Set,Y4 .EmberLabel,_line2)
+  end
+end;
+Y4 .TradeKitsune=function(Hw,Zh,_hint,_strictTarget,_targetOv)
+  local wd=oR.Net(_K[312780]);
+  if not wd then return false end;
+  local _sp=Y4 .ShrinePos(Zh);
+  if not _sp then return false end;
+  local _target=math.clamp(math.floor((tonumber(_targetOv)or Y4 .GetTargetEmber())+0.5),1,25);
+  local _minFloor=math.min(10,_target);
+  oR.Leave();
+  local _stand=_sp+Vector3 .new(0,3,0);
+  Hw.Log(_K[312660].." ("..tostring(_hint or "?").."/"..tostring(_target)..")");
+  if not fZ.MoveTo(Hw,_stand,_K[315238],8)then return false end;
+  h(nil);
+  local _,_,_hrp=fZ.GetBody();
+  if _hrp then
+    _hrp.AssemblyLinearVelocity=Vector3 .zero;
+    _hrp.CFrame=CFrame.new(_stand)
+  end;
+  local _canPreFetch=(os.clock()-(fZ._lastSrvTryAt or 0))>=2.2;
+  if _canPreFetch and fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+  local _before,_bfFresh=Y4 .AzureCount(_canPreFetch,false);
+  if _strictTarget and(_canPreFetch or Y4 ._irsLiveProven)and _bfFresh and _before>(Y4 .CycleBaseAzure or 0)and _before>=1 and _before<_target then
+    Y4 .CycleBaseAzure=_before;
+    Y4 .AzureCached=_before;
+    Y4 .SessionPicked=0;
+    Y4 .PickedParts={};
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return false
+  end;
+  local _expBefore=math.max(_before,tonumber(_hint)or 0);
+  local _touch=oR.Net(_K[317268]);
+  if _touch then pcall(_touch.FireServer,_touch)end;
+  task.wait(0.18);
+  oR.Call(wd);
+  if fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+  local _wPost=(type(NB(_K[312424]))==_K[312595])and 0.85 or math.clamp(1.95-(os.clock()-(fZ._lastSrvTryAt or 0)),0.85,1.95);
+  fZ.Wait(Hw,_wPost);
+  local _after,_afFresh=Y4 .AzureCount(true,true);
+  if _afFresh and _expBefore>=_minFloor and _before>=_minFloor and _after>=_before and fZ.IsActive(Hw)then
+    local _,_,_h2=fZ.GetBody();
+    if _h2 then
+      _h2.AssemblyLinearVelocity=Vector3 .zero;
+      _h2.CFrame=CFrame.new(_stand)
+    end;
+    oR.Call(wd);
+    task.wait(0.22);
+    if _touch then pcall(_touch.FireServer,_touch)end;
+    task.wait(0.22);
+    oR.Call(wd);
+    if fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+    local _wPost2=(type(NB(_K[312424]))==_K[312595])and 0.85 or math.clamp(1.95-(os.clock()-(fZ._lastSrvTryAt or 0)),0.85,1.95);
+    fZ.Wait(Hw,_wPost2);
+    _after,_afFresh=Y4 .AzureCount(true,true)
+  end;
+  pcall(Y4 .HasProtectedLoot);
+  Y4 .NoEmberSince=nil;
+  if _afFresh and _before>=_minFloor and _after>=_before then
+    Y4 .CycleBaseAzure=_after;
+    Y4 .AzureCached=_after;
+    Y4 .SessionPicked=0;
+    Y4 .PickedParts={};
+    Y4 .TradeCooldownUntil=os.clock()+3.5;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return false
+  end;
+  local _remAz=((_before>=_minFloor and _after<_before)or(_afFresh and _after<_target))and _after or 0;
+  Y4 .CycleBaseAzure=_remAz;
+  Y4 .AzureCached=_remAz;
+  Y4 .SessionPicked=0;
+  Y4 .PickedParts={};
+  Y4 .TradeCooldownUntil=os.clock()+0.6;
+  pcall(Y4 .RefreshKitsuneUi,false);
+  return true
+end;
+Y4 ._isEmberGone=function(QV)
+  if not QV or not QV.Parent then return true end;
+  if not QV:IsDescendantOf(l)then return true end;
+  if QV:GetAttribute(_K[311909])then return true end;
+  local _pr=QV.Parent;
+  if _pr and _pr~=l and _pr:GetAttribute(_K[311909])then return true end;
+  return false
+end;
+Y4 .ChaseEmber=function(Hw,QV,_eff,_targetOv)
+  local _target=tonumber(_targetOv)or Y4 .GetTargetEmber();
+  Hw.Log(_K[315052].." ("..tostring(_eff).."/"..tostring(_target)..")");
+  local _deadline=os.clock()+2.8;
+  while fZ.IsActive(Hw)and os.clock()<_deadline do
+    if Y4 ._isEmberGone(QV)then break end;
+    local _,_,GL=fZ.GetBody();
+    if not GL then break end;
+    local _ep=QV.Position;
+    local _dist=(GL.Position-_ep).Magnitude;
+    if _dist<=30 then
+      h(nil);
+      local _picked=false;
+      for _tk=1,7 do
+        if not fZ.IsActive(Hw)then break end;
+        if Y4 ._isEmberGone(QV)then _picked=true;break end;
+        local _,_,_g2=fZ.GetBody();
+        if not _g2 then break end;
+        local _p2=QV.Position;
+        _g2.AssemblyLinearVelocity=Vector3 .zero;
+        _g2.CFrame=CFrame.new(_p2);
+        pcall(oR.Touch,QV);
+        task.wait(0.06);
+        if Y4 ._isEmberGone(QV)then _picked=true;break end
+      end;
+      Y4 .AzureDirty=true;
+      if _picked then
+        if not Y4 .PickedParts then Y4 .PickedParts={}end;
+        if not Y4 .PickedParts[QV]then
+          Y4 .PickedParts[QV]=true;
+          Y4 .SessionPicked=(Y4 .SessionPicked or 0)+1
+        end;
+        pcall(Y4 .RefreshKitsuneUi,false)
+      else
+        Y4 .SkipEmberUntil=Y4 .SkipEmberUntil or{};
+        Y4 .SkipEmberUntil[QV]=os.clock()+0.65
+      end;
+      return
+    elseif _dist>1500 then
+      h(nil);
+      if not fZ.MoveTo(Hw,_ep,_K[312424],22)then return end
+    else
+      B0(_ep,{Height=0});
+      task.wait(0.07)
+    end
+  end;
+  h(nil)
+end;
+Y4 .ShouldTradeNow=function(Zh,QV,_eff,_targetOv)
+  if not Zh or os.clock()<(Y4 .TradeCooldownUntil or 0)then return false,false end;
+  local _target=math.clamp(math.floor((tonumber(_targetOv)or Y4 .GetTargetEmber())+0.5),1,25);
+  local _minFloor=math.min(10,_target);
+  local _cur=tonumber(_eff)or Y4 .EffectiveAzure(false);
+  local _hitTarget=(_cur>=_target);
+  local _bm,_remSec=Y4 .BlueMoonState(Zh);
+  if _bm then
+    local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+    local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+    local _endSoon=(_cur>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+    local _mapEmpty=(QV==nil and((_cur>=math.min(15,_target)and _noEmbDur>=22)or(_cur>=_minFloor and _noEmbDur>=34)));
+    if _hitTarget or _endSoon or _mapEmpty then
+      return true,(_hitTarget and not _endSoon)
+    end;
+    return false,false
+  end;
+  if _hitTarget then return true,false end;
+  if Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh and not Y4 .FinalPrayed and _cur>=_minFloor then
+    return true,false
+  end;
+  return false,false
+end;
+Y4 .FindKitsuneReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl then
+    if _isl==Y4 .DoneKitsune or Y4 .FoundIslandArrived==_isl then return nil end;
+    return 96
+  end;
+  if q then return nil end;
+  if Y4 .IsFullMoonSailWindow()then return 85 end;
+  return 20
+end;
+Y4 .FindKitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh and Zh~=Y4 .DoneKitsune then
+    Y4 .SyncIslandState(Zh);
+    oR.Leave();
+    local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(Zh);
+    if _sp then
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,12,0),_K[315692],30)
+    end;
+    h(nil);
+    Y4 .FoundIslandArrived=Zh;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    local _vi=(yj and yj.Language==_K[315929]);
+    return _vi and "Đã tìm thấy Đảo Kitsune!"or "Kitsune Island spawn found"
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return _m~=nil and _m~=Y4 .DoneKitsune
+  end)
+end;
+Y4 .ShrineReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh or Zh==Y4 .DoneKitsune then return nil end;
+  if Y4 .BlueMoonState(Zh)then return nil end;
+  if Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh then return nil end;
+  if Y4 .ShrineOnlyIsland==Zh and(Y4 .ShrineOnlyTries or 0)>=8 then return nil end;
+  local _inact=Zh:FindFirstChild(_K[317753]);
+  local _act=Zh:FindFirstChild("ShrineActive");
+  if not _inact and _act then return nil end;
+  if not Y4 .IsFullMoonSailWindow()and not _inact then return nil end;
+  return 98
+end;
+Y4 .ShrineOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  if Y4 .ShrineOnlyIsland~=Zh then
+    Y4 .ShrineOnlyIsland=Zh;
+    Y4 .ShrineOnlyTries=0
+  end;
+  oR.Leave();
+  if Y4 .BlueMoonState(Zh)then
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,0.5)
+  end;
+  local _piv=Y4 .PivotPos(Zh);
+  if not _piv then return fZ.Wait(Hw,0.2)end;
+  local zt=Zh:FindFirstChild(_K[317753]);
+  local _sp=Y4 .ShrinePos(Zh)or(zt and Y4 .PivotPos(zt))or _piv;
+  local _stand=_sp+Vector3 .new(0,3,0);
+  if Y4 .IsFullMoonSailWindow()and not Y4 .IsFullMoonWindow()then
+    Hw.Log("Wait Full Moon Night");
+    fZ.MoveTo(Hw,_stand+Vector3 .new(0,12,0),_K[315238],20);
+    return fZ.Wait(Hw,0.6)
+  end;
+  if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    local Bd=oR.Net(_K[317268]);
+    if Bd then
+      Hw.Log(_K[315519]);
+      pcall(Bd.FireServer,Bd)
+    end;
+    Y4 .ShrineOnlyTries=(Y4 .ShrineOnlyTries or 0)+1;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,2.5)
+  end;
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .TradeEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return nil end;
+  local _piv=Y4 .PivotPos(Zh);
+  local QV=_piv and Y4 .Ember(_piv,3500)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(false);
+  local _ok=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if _ok then return 102 end;
+  return nil
+end;
+Y4 .TradeEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  local _piv=Y4 .PivotPos(Zh);
+  local QV=_piv and Y4 .Ember(_piv,3500)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(os.clock()-(Y4 .AzureCacheAt or 0))>2.0);
+  local _ok,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if not _ok then return fZ.Wait(Hw,0.3)end;
+  if not Y4 .BlueMoonState(Zh)and Y4 .HadBlueMoon then
+    Y4 .FinalPrayed=true
+  end;
+  Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .AzureEmberLock=function()
+  if fZ.IsOn("Auto Kitsune Full")then return false end;
+  if fZ.IsOn("Auto Trade Ember")and Y4 .TradeEmberReady()~=nil then return false end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if not _isl or _isl==Y4 .DoneKitsune then return false end;
+  return Y4 .BlueMoonState(_isl)==true
+end;
+Y4 .AzureEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Zh and Y4 .PivotPos(Zh)or nil;
+  local _emb=Y4 .Ember(_piv,_piv and 3500 or nil);
+  local _bm=Zh and Y4 .BlueMoonState(Zh)or false;
+  if not _bm and not _emb then return nil end;
+  return _K[312266]
+end;
+Y4 .CollectEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh then Y4 .SyncIslandState(Zh)end;
+  oR.Leave();
+  local _piv=Zh and Y4 .PivotPos(Zh)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local rw=Zh and Y4 .BlueMoonState(Zh)or false;
+  if rw and not Y4 .HadBlueMoon then
+    Y4 .HadBlueMoon=true;
+    if Y4 .CycleBaseAzure==nil then
+      Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+    end
+  end;
+  local QV=Y4 .Ember(_piv,_piv and 3500 or nil);
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+  if Zh and fZ.IsOn("Auto Trade Ember")then
+    local _doTr,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+    if _doTr then
+      Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+      return
+    end
+  end;
+  if QV then
+    Y4 .NoEmberSince=nil;
+    Y4 .ChaseEmber(Hw,QV,_eff,_target);
+    if Zh and fZ.IsOn("Auto Trade Ember")then
+      local _effAfter=Y4 .EffectiveAzure(false);
+      if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+      end
+    end;
+    return
+  end;
+  if rw and Zh then
+    Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+    local _sp=Y4 .ShrinePos(Zh)or _piv;
+    Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+    if _sp then
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22)
+    end;
+    fZ.Wait(Hw,0.4);
+    return
+  end;
+  return fZ.Wait(Hw,0.3)
+end;
+Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if not _isl or _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .BlueMoonState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl then
+    if _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .BlueMoonState(_isl);
+    if _bm then return _K[312266]end;
+    if Y4 .IsFullMoonSailWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+Y4 .Kitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh then
+    if Zh==Y4 .DoneKitsune then
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    Y4 .SyncIslandState(Zh);
+    Hw.Seen=true;
+    oR.Leave();
+    local _piv=Y4 .PivotPos(Zh);
+    if not _piv then return fZ.Wait(Hw,0.2)end;
+    local _target=Y4 .GetTargetEmber();
+    local _minFloor=math.min(10,_target);
+    local rw,_remSec=Y4 .BlueMoonState(Zh);
+    local QV=Y4 .Ember(_piv,3500);
+    local zt=Zh:FindFirstChild(_K[317753]);
+    if rw then
+      if not Y4 .HadBlueMoon then
+        Y4 .HadBlueMoon=true;
+        if Y4 .CycleBaseAzure==nil then
+          Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+        end
+      end;
+      Y4 .BMEndSince=nil;
+      local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+      if os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+        local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+        local _hitTarget=(_eff>=_target);
+        local _endSoon=(_eff>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+        local _mapEmpty=(QV==nil and((_eff>=math.min(15,_target)and _noEmbDur>=22)or(_eff>=_minFloor and _noEmbDur>=34)));
+        if _hitTarget or _endSoon or _mapEmpty then
+          Y4 .TradeKitsune(Hw,Zh,_eff,_hitTarget and not _endSoon,_target);
+          return
+        end
+      end;
+      if QV then
+        Y4 .NoEmberSince=nil;
+        Y4 .ChaseEmber(Hw,QV,_eff,_target);
+        local _effAfter=Y4 .EffectiveAzure(false);
+        if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+          Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+        end;
+        return
+      end;
+      Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+      local _sp=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22);
+      fZ.Wait(Hw,0.4);
+      return
+    end;
+    if Y4 .HadBlueMoon then
+      Y4 .BMEndSince=Y4 .BMEndSince or os.clock();
+      if(os.clock()-Y4 .BMEndSince)<2.0 then
+        return fZ.Wait(Hw,0.4)
+      end;
+      if not Y4 .FinalPrayed then
+        Y4 .FinalPrayed=true;
+        local _azEnd=Y4 .AzureCount(true);
+        if _azEnd>=_minFloor then
+          Y4 .TradeKitsune(Hw,Zh,_azEnd,false,_target)
+        end
+      end;
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonSailWindow()then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonWindow()then
+      local _spw=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log("Wait Full Moon Night");
+      fZ.MoveTo(Hw,_spw+Vector3 .new(0,15,0),_K[315238],22);
+      return fZ.Wait(Hw,0.6)
+    end;
+    if zt and(Y4 .TouchTries or 0)<6 then
+      local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(zt)or _piv;
+      local _stand=_sp+Vector3 .new(0,3,0);
+      if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+        h(nil);
+        local _,_,_hrp=fZ.GetBody();
+        if _hrp then
+          _hrp.AssemblyLinearVelocity=Vector3 .zero;
+          _hrp.CFrame=CFrame.new(_stand)
+        end;
+        local Bd=oR.Net(_K[317268]);
+        if Bd then
+          Hw.Log(_K[315519]);
+          pcall(Bd.FireServer,Bd)
+        end;
+        Y4 .TouchTries=(Y4 .TouchTries or 0)+1;
+        pcall(Y4 .RefreshKitsuneUi,false);
+        return fZ.Wait(Hw,3.5)
+      end;
+      return
+    end;
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_piv).Magnitude>95 and(Y4 .TouchTries or 0)<6 then
+      fZ.MoveTo(Hw,_piv+Vector3 .new(0,25,0),_K[315692],45);
+      return
+    end;
+    Y4 .NearIslandSince=Y4 .NearIslandSince or os.clock();
+    if(Y4 .TouchTries or 0)>=6 or(os.clock()-Y4 .NearIslandSince)>=8 then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return fZ.Wait(Hw,0.5)
+  end;
+  if Hw.Seen then
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  if not Y4 .IsFullMoonSailWindow()then
+    oR.Leave();
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return(_m~=nil and _m~=Y4 .DoneKitsune)or not Y4 .IsFullMoonSailWindow()
+  end)
+end;
+]=],2))
+_lootoraReplace(19,string.sub([=[!local wd={In=_K[317635],Name=_K[317271],Vietnamese=_K[315829],Desc=_K[313225],Sea=_K[317083],Run=Y4 .Kitsune,Ready=Y4 .KitsuneReady,Lock=Y4 .KitsuneLock,}local QV={In=_K[317635],Name=_K[312829],Vietnamese=_K[319343],Desc=_K[315498],Sea=_K[317083],Run=Y4 .Mirage,Ready=fy.IslandReady(_K[315396]),}local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end return _K[313043]end,}local sW={In=_K[317635],Name=_K[317230],Lock=Y4 .PrehistoricLock,Vietnamese=_K[318842],Desc=_K[318055],Sea=_K[317083],Run=Y4 .Prehistoric,Ready=function()local wP=l.Map:FindFirstChild(_K[311303])if wP then if wP==Y4 .DoneIsland then return end elseif not Y4 .HasMagnet()then if fZ.IsOn(_K[318897])then return end end return fy.IslandReady(_K[311303])()end,}local NB={In=_K[318210],Name=_K[319201],Vietnamese=_K[316400],Desc=_K[315010],Run=nK.Chest,Ready=fy.ChestReady,}local Bd={In=_K[318210],Name=_K[318645],Vietnamese=_K[312781],Desc=_K[316256],Run=nK.Berry,Ready=fy.BerryReady,Slice=_K[311671],Rest=_K[312702],Every=5,}pV[1]=bJ pV[2]=KJ pV[3]=cp pV[4]=QG pV[5]=PA pV[6]=An pV[7]=Iu pV[8]=FP pV[9]=ES pV[10]=B8 pV[11]=l6 pV[12]=Hw pV[13]=Zh pV[14]=rw pV[15]=wd pV[16]=QV pV[17]=zt pV[18]=sW pV[19]=NB pV[20]=Bd fy.Autos=pV end fy.Ui={}fy.Ui.Boss=yj:AddTab({Name=_K[319208],Desc=_K[318693],Icon=_K[315979]})fy.Ui.Summon=fy.Ui.Boss:AddSection({Name=_K[313083],Desc=_K[317033],Icon=_K[315979]})fy.Ui.Hunt=fy.Ui.Boss:AddSection({Name=_K[316870],Desc=_K[318205],Icon=_K[315868]})fy.Ui.Events=yj:AddTab({Name=_K[316393],Desc=_K[316144],Icon=_K[316889]})fy.Ui.Leviathan=fy.Ui.Events:AddSection({Name=_K[317666],Desc=_K[315398],Icon=_K[316025]})fy.Ui.Islands=fy.Ui.Events:AddSection({Name=_K[317635],Desc=_K[313051],Icon=_K[319064]})fy.Ui.Farm=fy.Ui.Events:AddSection({Name=_K[313004],Desc=_K[317353],Icon=_K[319043]})]=],2),string.sub([=[!local wd={In=_K[317635],Name="Auto Kitsune Full",Flag="ZAutoKitsune",Vietnamese="Tự Động Kitsune Full",Desc="Automatically run the full Kitsune Island workflow",Sea=_K[317083],Run=Y4 .Kitsune,Ready=Y4 .KitsuneReady,Lock=Y4 .KitsuneLock,}local QV={In=_K[317635],Name=_K[312829],Vietnamese=_K[319343],Desc=_K[315498],Sea=_K[317083],Run=Y4 .Mirage,Ready=fy.IslandReady(_K[315396]),}local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end return _K[313043]end,}local sW={In=_K[317635],Name=_K[317230],Lock=Y4 .PrehistoricLock,Vietnamese=_K[318842],Desc=_K[318055],Sea=_K[317083],Run=Y4 .Prehistoric,Ready=function()local wP=l.Map:FindFirstChild(_K[311303])if wP then if wP==Y4 .DoneIsland then return end elseif not Y4 .HasMagnet()then if fZ.IsOn(_K[318897])then return end end return fy.IslandReady(_K[311303])()end,}local NB={In=_K[318210],Name=_K[319201],Vietnamese=_K[316400],Desc=_K[315010],Run=nK.Chest,Ready=fy.ChestReady,}local Bd={In=_K[318210],Name=_K[318645],Vietnamese=_K[312781],Desc=_K[316256],Run=nK.Berry,Ready=fy.BerryReady,Slice=_K[311671],Rest=_K[312702],Every=5,}pV[1]=bJ pV[2]=KJ pV[3]=cp pV[4]=QG pV[5]=PA pV[6]=An pV[7]=Iu pV[8]=FP pV[9]=ES pV[10]=B8 pV[11]=l6 pV[12]=Hw pV[13]=Zh pV[14]=rw pV[15]=wd pV[16]={In=_K[317635],Name="Auto Find Kitsune Island",Vietnamese="Tự Tìm Đảo Kitsune",Desc="Sail out to find Kitsune Island and stop when it spawns",Sea=_K[317083],Run=Y4 .FindKitsune,Ready=Y4 .FindKitsuneReady,}pV[17]={In=_K[317635],Name="Auto Shrine",Vietnamese="Tự Tương Tác Đền Kitsune",Desc="Automatically interact with Kitsune Shrine to activate Blue Moon",Sea=_K[317083],Run=Y4 .ShrineOnly,Ready=Y4 .ShrineReady,}pV[18]={In=_K[317635],Name="Auto Azure Ember",Vietnamese="Tự Thu Thập Lửa Xanh",Desc="Automatically chase and collect Azure Embers during Blue Moon",Sea=_K[317083],Run=Y4 .CollectEmberOnly,Ready=Y4 .AzureEmberReady,Lock=Y4 .AzureEmberLock,}pV[19]={In=_K[317635],Name="Auto Trade Ember",Vietnamese="Tự Đổi Lửa Xanh",Desc="Automatically trade Azure Embers at Kitsune Shrine for rewards",Sea=_K[317083],Run=Y4 .TradeEmberOnly,Ready=Y4 .TradeEmberReady,}pV[20]=QV pV[21]=zt pV[22]=sW pV[23]=NB pV[24]=Bd fy.Autos=pV end fy.Ui={}fy.Ui.Boss=yj:AddTab({Name=_K[319208],Desc=_K[318693],Icon=_K[315979]})fy.Ui.Summon=fy.Ui.Boss:AddSection({Name=_K[313083],Desc=_K[317033],Icon=_K[315979]})fy.Ui.Hunt=fy.Ui.Boss:AddSection({Name=_K[316870],Desc=_K[318205],Icon=_K[315868]})fy.Ui.Events=yj:AddTab({Name=_K[316393],Desc=_K[316144],Icon=_K[316889]})fy.Ui.Leviathan=fy.Ui.Events:AddSection({Name=_K[317666],Desc=_K[315398],Icon=_K[316025]})fy.Ui.Islands=fy.Ui.Events:AddSection({Name=_K[317635],Desc=_K[313051],Icon=_K[319064]})fy.Ui.Farm=fy.Ui.Events:AddSection({Name=_K[313004],Desc=_K[317353],Icon=_K[319043]})do if yj and type(yj.Dictionary)=="table"then yj.Dictionary["Select Ember"]="Chọn Số Lượng Lửa Xanh";yj.Dictionary["Choose the amount of Azure Embers to collect before trading"]="Chọn số lượng lửa xanh muốn thu thập trước khi tự động đổi";yj.Dictionary["Auto Kitsune Full"]="Tự Động Kitsune Full";yj.Dictionary["Automatically run the full Kitsune Island workflow"]="Tự động thực hiện toàn bộ quy trình: tìm đảo, bật đền, nhặt & đổi lửa xanh";yj.Dictionary["Auto Find Kitsune Island"]="Tự Tìm Đảo Kitsune";yj.Dictionary["Sail out to find Kitsune Island and stop when it spawns"]="Tự lái thuyền ra biển tìm đảo Kitsune và dừng khi đảo xuất hiện";yj.Dictionary["Auto Shrine"]="Tự Tương Tác Đền Kitsune";yj.Dictionary["Automatically interact with Kitsune Shrine to activate Blue Moon"]="Tự bay tới và tương tác với đền Kitsune để kích hoạt Trăng Xanh";yj.Dictionary["Auto Azure Ember"]="Tự Thu Thập Lửa Xanh";yj.Dictionary["Automatically chase and collect Azure Embers during Blue Moon"]="Tự động bay đuổi theo và thu thập Lửa Xanh (Azure Ember)";yj.Dictionary["Auto Trade Ember"]="Tự Đổi Lửa Xanh";yj.Dictionary["Automatically trade Azure Embers at Kitsune Shrine for rewards"]="Tự động đổi Lửa Xanh tại đền Kitsune lấy phần thưởng khi đủ mốc" end;Y4 .MoonLabel=fy.Ui.Islands:AddLabel("Trăng: 🌙 Đang đọc... | Đảo: Chưa xuất hiện");Y4 .EmberLabel=fy.Ui.Islands:AddLabel("🔥 Lửa Xanh: 0 / 25 • Trên đảo: 0");fZ.Add(fy.Ui.Islands,_K[317600],{Name="Select Ember",Vietnamese="Chọn Số Lượng Lửa Xanh",Desc="Choose the amount of Azure Embers to collect before trading",Flag="ZSelectEmber",Min=5,Max=25,Step=1,Default=25,Callback=function(_v)Y4 .KitsuneSettings.SelectEmber=tonumber(_v)or 25;pcall(Y4 .RefreshKitsuneUi,false)end,});fZ.RefreshKitsuneStatus=function()pcall(Y4 .RefreshKitsuneUi,false)end;fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);task.defer(function()pcall(Y4 .RefreshKitsuneUi,true)end) end ]=],2))
+_lootoraReplace(20,string.sub([=[!oR.Auto(fy.Ui[bJ.In],bJ)end end]=],2),string.sub([=[!oR.Auto(fy.Ui[bJ.In],bJ)end if yj and yj.Flags and yj.Flags["ZAutoKitsune"]and not yj.Flags["ZAutoKitsuneFull"]then yj.Flags["ZAutoKitsuneFull"]=yj.Flags["ZAutoKitsune"]end end]=],2))
+_lootoraReplace(21,string.sub([=[!if fZ and type(fZ.RefreshLeviIdk)==_K[317186]then task.defer(function()pcall(fZ.RefreshLeviIdk,false,false)end)end end if kS then pcall(HJ,kS)end]=],2),string.sub([=[!if fZ and type(fZ.RefreshLeviIdk)==_K[317186]then task.defer(function()pcall(fZ.RefreshLeviIdk,false,false)end)end if fZ and type(fZ.RefreshKitsuneStatus)==_K[317186]then pcall(fZ.RefreshKitsuneStatus)task.defer(function()pcall(fZ.RefreshKitsuneStatus)end)end end if kS then pcall(HJ,kS)end]=],2))
+
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
