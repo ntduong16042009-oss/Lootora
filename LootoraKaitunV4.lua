@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 v5.2 | targeted client check, argument handling & V4 training anti-freeze patch
+-- Lootora Kaitun V4 v5.2 | V4 Training Anti-Freeze v2 + Height 25 Zero-Fall Lock
 
 local
  Qs=false 
@@ -129,6 +129,26 @@ local
 function
  OG(sF)if sF 
 then
+ if#ms>= 96 
+then
+ 
+local
+ w= 1 for r= 1 ,#ms 
+do
+ 
+local
+ c=ms[r]if c and c.Connected~=false 
+then
+ ms[w]=c w=w+ 1 
+end
+ 
+end
+ for r=w,#ms 
+do
+ ms[r]=nil 
+end
+ 
+end
  table.insert(ms,sF)
 end
  
@@ -542,6 +562,95 @@ elseif
 then
  pcall(setsimulationradius, 450 , 450 )
 end
+ pcall(
+function
+()
+local
+ ag=Wu:FindFirstChild( "Assets" )
+local
+ gu=ag and ag:FindFirstChild( "GUI" )
+local
+ dc=gu and gu:FindFirstChild( "DamageCounter" )if dc and dc:IsA( "BillboardGui" )and dc.Enabled 
+then
+ dc.Enabled=false 
+end
+ 
+local
+ pg=jQ:FindFirstChildOfClass( "PlayerGui" )
+local
+ nf=pg and pg:FindFirstChild( "Notifications" )
+local
+ nd=nf and nf:FindFirstChild( "DamageCounter" )if nd and nd:IsA( "GuiObject" )and nd.Visible 
+then
+ nd.Visible=false 
+end
+ 
+local
+ ut=Wu:FindFirstChild( "Util" )
+local
+ cs=ut and ut:FindFirstChild( "CameraShaker" )if cs 
+then
+ 
+local
+ okS,sk=pcall(require,cs)if okS and type(sk)== "table" and type(sk.Stop)== "function" 
+then
+ pcall(sk.Stop,sk)
+end
+ 
+end
+ 
+local
+ ch=jQ.Character 
+local
+ hm=ch and ch:FindFirstChildOfClass( "Humanoid" )
+local
+ am=hm and hm:FindFirstChildOfClass( "Animator" )if am 
+then
+ 
+local
+ tr=am:GetPlayingAnimationTracks()if#tr> 12 
+then
+ for i= 7 ,#tr 
+do
+ pcall(tr[i].Stop,tr[i], 0 )
+end
+ 
+end
+ 
+end
+ 
+local
+ wo=workspace:FindFirstChild( "_WorldOrigin" )if wo 
+then
+ for _,v in ipairs(wo:GetChildren())
+do
+ if v.Name== "DamageCounter" or v:IsA( "Sound" )
+then
+ pcall(v.Destroy,v)
+end
+ 
+end
+ 
+end
+ 
+local
+ en=workspace:FindFirstChild( "Enemies" )if en 
+then
+ for _,m in ipairs(en:GetChildren())
+do
+ 
+local
+ eh=m:FindFirstChildOfClass( "Humanoid" )if eh and eh.MaxHealth> 0 and eh.Health<= 0 
+then
+ pcall(m.Destroy,m)
+end
+ 
+end
+ 
+end
+ 
+end
+)
  
 end
  
@@ -1318,7 +1427,7 @@ end
 function
 ()while q4()
 do
- Wr(RK)task.wait(0.6)
+ Wr(RK)task.wait(12.0)
 end
  pcall(S1)
 end
@@ -1410,7 +1519,7 @@ return
 end
  VV=true ZM=yk.Position sH=NK.Position BJ= 0 
 local
- wS=nil wS=OG(yk.Changed:Connect(
+ wS=nil wS=(yk.Changed:Connect(
 function
 ()if yk.UserInputState==Enum.UserInputState.End 
 then
@@ -2926,9 +3035,9 @@ then
 end
  if not Db 
 then
- Db=Instance.new( "LinearVelocity" )Db.Name= "LootoraHoverLV" Db.Attachment0=kR Db.RelativeTo=Enum.ActuatorRelativeTo.World Db.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector Db.ForceLimitsEnabled=false Db.VectorVelocity=Vector3 .zero Db.Parent=Ih 
+ Db=Instance.new( "LinearVelocity" )Db.Name= "LootoraHoverLV" Db.Attachment0=kR Db.RelativeTo=Enum.ActuatorRelativeTo.World Db.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector Db.ForceLimitsEnabled=false Db.MaxForce=math.huge Db.VectorVelocity=Vector3 .zero Db.Parent=Ih 
 else
- Db.Attachment0=kR Db.VectorVelocity=Vector3 .zero Db.Enabled=true 
+ Db.Attachment0=kR Db.ForceLimitsEnabled=false Db.MaxForce=math.huge Db.VectorVelocity=Vector3 .zero Db.Enabled=true 
 end
  
 end
@@ -3264,7 +3373,7 @@ local
 do
  
 local
- OH={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,GcScans= 0 ,MobNoCol=setmetatable({},{__mode= "k" }),}
+ OH={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,GcScans= 0 ,LastActAt= 0 ,WepTiming={},MobNoCol=setmetatable({},{__mode= "k" }),}
 local
  
 function
@@ -3796,7 +3905,11 @@ return
 end
  
 local
- OV=0.45 OH.Combo=(OH.Combo% 3 )+ 1 if Zu and OH.CombatUtil 
+ OV=0.45 OH.Combo=(OH.Combo% 3 )+ 1 if Zu 
+then
+ 
+local
+ wt=OH.WepTiming[Zu.Name]if not wt and OH.CombatUtil 
 then
  pcall(
 function
@@ -3808,27 +3921,41 @@ local
 local
  Gg=Kr:GetWeaponData(Q1)
 local
- xF=math.clamp(#(Gg.Moveset.Basic), 1 , 3 )OH.Combo=((OH.Combo- 1 )%xF)+ 1 
+ xF=math.clamp(#(Gg.Moveset.Basic), 1 , 3 )
+local
+ ln={}
 local
  Ch=Kr:GetMovesetAnimCache(Tw)or{}
 local
- Nt=Ch[Kr:GetPureWeaponName(Q1).. "-basic" ..tostring(OH.Combo)]if Nt and Nt.Length> 0 
+ pwN=Kr:GetPureWeaponName(Q1)for ci= 1 ,xF 
+do
+ 
+local
+ Nt=Ch[pwN.. "-basic" ..tostring(ci)]if Nt and Nt.Length> 0 
 then
  
 local
- Oa=tonumber(Nt:GetAttribute( "SpeedMult" ))or  1 OV=Nt.Length/((Oa> 0 )and Oa or  1 )
+ Oa=tonumber(Nt:GetAttribute( "SpeedMult" ))or  1 ln[ci]=Nt.Length/((Oa> 0 )and Oa or  1 )
 end
  
 end
+ wt={Max=xF,Len=ln}OH.WepTiming[Zu.Name]=wt 
+end
 )
+end
+ if wt 
+then
+ OH.Combo=((OH.Combo- 1 )%wt.Max)+ 1 OV=wt.Len[OH.Combo]or 0.45 
+end
+ 
 end
  if OH.RegisterAttack 
 then
  pcall(OH.RegisterAttack.FireServer,OH.RegisterAttack,OV,OH.Combo)
 end
- if Zu 
+ if Zu and(not OH.RegisterAttack or(os.clock()-(OH.LastActAt or  0 ))>=2.2)
 then
- pcall(Zu.Activate,Zu)
+ OH.LastActAt=os.clock()pcall(Zu.Activate,Zu)
 end
  
 local
@@ -3890,7 +4017,7 @@ local
 local
  JC={}
 local
- DR={}
+ DR=setmetatable({},{__mode= "k" })
 local
  wM= 0 
 local
@@ -5909,6 +6036,10 @@ do
  if bp:IsA( "BasePart" )and bp.CanCollide 
 then
  bp.CanCollide=false 
+elseif
+ (bp:IsA( "ParticleEmitter" )or bp:IsA( "Trail" ))and bp.Enabled 
+then
+ bp.Enabled=false 
 end
  
 end
@@ -7322,9 +7453,7 @@ then
  
 local
  kV,XG=pcall(Ui,{Url=NQ,Method= "POST" ,Headers={[ "Content-Type" ]= "text/plain" ,[ "Cache" ]= "yes" ,},Body=eZ,})EJ,z2=ZG(kV,XG)
-end
- if(not EJ)and z2~= 429 
-then
+else
  
 local
  oz,eN=pcall(th.UrlEncode,th,eZ)if oz and type(eN)== "string" and#eN< 3200 
@@ -7338,22 +7467,6 @@ then
  EJ,z2=ZG(true,bA)
 end
  
-end
- 
-end
- if(not EJ)and z2~= 429 
-then
- 
-local
- tY,RR=pcall(
-function
-()
-return
- game:HttpPost(NQ,eZ,false, "text/plain" )
-end
-)if tY and type(RR)== "string" 
-then
- EJ,z2=ZG(true,RR)
 end
  
 end
@@ -7371,9 +7484,9 @@ end
 elseif
  z2== 429 
 then
- L5 .RelayCooldownUntil[xr]=Jr+10.0 
+ L5 .RelayCooldownUntil[xr]=Jr+35.0 
 else
- L5 .RelayCooldownUntil[xr]=Jr+2.5 
+ L5 .RelayCooldownUntil[xr]=Jr+14.0 
 end
  
 end
@@ -7395,11 +7508,13 @@ end
 local
  nX=Sl()
 local
- Ft=false for Lk,z8 in ipairs(L5 .PublishTopics)
+ mxT=(oh==true)and math.min(#L5 .PublishTopics, 3 )or math.min(#L5 .PublishTopics, 2 )
+local
+ Ft=false for Lk= 1 ,mxT 
 do
  
 local
- ZN=(oh==true)or(Lk<= 4 )if t1(nX,z8,nk,ZN)
+ z8=L5 .PublishTopics[Lk]if t1(nX,z8,nk,oh==true and Lk== 1 )
 then
  Ft=true 
 end
@@ -7669,9 +7784,9 @@ then
 local
  QP,vA=pcall(Bk,{Url=Eu,Method= "GET" ,Headers={[ "Cache-Control" ]= "no-cache, no-store" ,[ "Pragma" ]= "no-cache" ,},})
 local
- pz,Rs=Uw(QP,vA)if pz== 429 
+ pz,Rs=Uw(QP,vA)if pz== 429 or string.find(Rs, "\034code\034:429" , 1 ,true)or string.find(string.lower(Rs), "too many requests" , 1 ,true)
 then
- L5 .RelayCooldownUntil[X6]=Am+22.0 
+ L5 .RelayCooldownUntil[X6]=Am+35.0 
 return
  false, "" 
 elseif
@@ -7681,7 +7796,9 @@ then
 return
  true,Rs 
 end
- 
+ L5 .RelayCooldownUntil[X6]=Am+14.0 
+return
+ false, "" 
 end
  
 local
@@ -7689,7 +7806,7 @@ local
 then
  if string.find(bE, "\034code\034:429" , 1 ,true)or string.find(string.lower(bE), "too many requests" , 1 ,true)
 then
- L5 .RelayCooldownUntil[X6]=Am+22.0 
+ L5 .RelayCooldownUntil[X6]=Am+35.0 
 return
  false, "" 
 end
@@ -7697,7 +7814,7 @@ end
 return
  true,bE 
 end
- L5 .RelayCooldownUntil[X6]=Am+5.0 
+ L5 .RelayCooldownUntil[X6]=Am+14.0 
 return
  false, "" 
 end
@@ -7743,6 +7860,10 @@ local
 local
  Fc=tonumber(ZQ.seq)or  0 if U8~= "" and not L5 .FirstSeenByEventId[U8]
 then
+ L5 .EventSeenCount=(L5 .EventSeenCount or  0 )+ 1 if L5 .EventSeenCount> 160 
+then
+ table.clear(L5 .FirstSeenByEventId)L5 .EventSeenCount= 1 
+end
  L5 .FirstSeenByEventId[U8]=os.clock()
 end
  if(pF>bV)or(pF==bV and Fc>=fE)
@@ -7837,39 +7958,23 @@ local
 local
  Pt=(L5 .PreferredRelayIdx== 2 )and{ 2 , 1 }or{ 1 , 2 }
 local
- VJ=(#L5 .PollTopics<= 4 )and table.concat(L5 .PollTopics, "," )or  "" 
+ VJ=table.concat(L5 .PollTopics, "," )
 local
- MI=L5 .CachedRemote 
-local
- tu=type(MI)== "table" and type(MI.mainName)== "string" and((os.clock()-(tonumber(MI._pollVerifiedClock)or tonumber(MI._firstSeenClock)or  0 ))<= 145 )
-local
- kl=(r1== "HELP" and not tu)or(r1== "MAIN" and L5 .RemoteHelperCount== 0 )or(L5 .PollCycleCount% 3 == 1 )for LK,rv in ipairs(Pt)
+ checkBoth=(L5 .PollCycleCount% 4 == 1 )for LK,rv in ipairs(Pt)
 do
- 
-local
- w2=false if VJ~= "" 
+ if VJ~= "" 
 then
  
 local
- ey,Ox=p3(up,rv,VJ)if ey and E1(Ox)
+ ey,Ox=p3(up,rv,VJ)if ey 
 then
- L5 .RelayLastOkAt[rv]=os.clock()L5 .PreferredRelayIdx=rv w2=true 
+ L5 .RelayLastOkAt[rv]=os.clock()if E1(Ox)
+then
+ L5 .PreferredRelayIdx=rv break 
 end
- 
-end
- if(not w2)and(VJ== "" or(#L5 .PollTopics> 1 and kl))
+ if not checkBoth 
 then
- for mT,Jh in ipairs(L5 .PollTopics)
-do
- 
-local
- qK,Gu=p3(up,rv,Jh)if qK 
-then
- L5 .RelayLastOkAt[rv]=os.clock()if E1(Gu)
-then
- L5 .PreferredRelayIdx=rv w2=true 
-end
- 
+ break 
 end
  
 end
@@ -8187,6 +8292,10 @@ end
 local
  GA=L5 .PendingHelperTip if type(GA)== "table" and type(GA.jobId)== "string" and GA.jobId~= "" and not L5 .ConsumedTipJobs[GA.jobId]
 then
+ L5 .TipCount=(L5 .TipCount or  0 )+ 1 if L5 .TipCount> 120 
+then
+ table.clear(L5 .ConsumedTipJobs)L5 .TipCount= 1 
+end
  L5 .ConsumedTipJobs[GA.jobId]=true L5 .PendingHelperTip=nil 
 return
  GA 
@@ -8235,9 +8344,17 @@ then
 local
  ga=#WO()
 local
- UJ=(#bT> 0 )and math.min( 2 ,#bT)or  2 if ga<UJ or#ua> 1 
+ UJ=(#bT> 0 )and math.min( 2 ,#bT)or  2 if xS.Phase== "TRAINING" and#ua<= 1 
 then
- pcall(jP)if(os.clock()-L5 .LastFriendCheckAt>=6.0)
+ if(os.clock()-L5 .LastPollAt)>=22.0 
+then
+ pcall(jP)
+end
+ pk=12.0 
+elseif
+ ga<UJ or#ua> 1 
+then
+ pcall(jP)if(os.clock()-L5 .LastFriendCheckAt>=10.0)
 then
  L5 .LastFriendCheckAt=os.clock()pcall(pw)if L5 .RemoteHelperCount== 0 
 then
@@ -8245,9 +8362,9 @@ then
 end
  
 end
- pk=3.8 
+ pk=4.5 
 else
- L5 .RemoteHelperCount= 0 xS.RemoteHelpersBadge= "" pk=8.5 
+ L5 .RemoteHelperCount= 0 xS.RemoteHelpersBadge= "" pk=10.0 
 end
  
 end
@@ -9321,7 +9438,7 @@ end
 function
 ()task.wait(12.0)while q4()
 do
- if not Vv()and FK(game.JobId)and not rs.CallBusy 
+ if not Vv()and FK(game.JobId)and not rs.CallBusy and xS.Phase~= "TRAINING" and xS.Phase~= "TRIAL_ACTIVE" and xS.Phase~= "PVP_FIGHT" 
 then
  
 local
@@ -10558,11 +10675,32 @@ then
 end
  
 end
- OG(lw:GetPropertyChangedSignal( "Text" ):Connect(u3))OG(lw:GetPropertyChangedSignal( "Visible" ):Connect(
+local
+ cT,cV2,cA cT=lw:GetPropertyChangedSignal( "Text" ):Connect(u3)cV2=lw:GetPropertyChangedSignal( "Visible" ):Connect(
 function
 ()task.delay(0.08,u3)
 end
-))u3()
+)cA=lw.AncestryChanged:Connect(
+function
+(_,pr)if not pr or not q4()
+then
+ if cT 
+then
+ cT:Disconnect()cT=nil 
+end
+ if cV2 
+then
+ cV2:Disconnect()cV2=nil 
+end
+ if cA 
+then
+ cA:Disconnect()cA=nil 
+end
+ 
+end
+ 
+end
+)u3()
 end
  
 local
@@ -12676,7 +12814,7 @@ end
 local
  Yt=yO or XJ(T_)or sz if Yt 
 then
- AX(Yt+Vector3 .new( 0 , 25 , 0 ),Fe, 24 ,Zf)
+ p9(Yt+Vector3 .new( 0 , 25 , 0 ),Fe, 8 ,nil,Zf,false)
 end
  yj=q3(T_)if not yj 
 then
@@ -12696,19 +12834,21 @@ return
 end
  
 local
- nF=OR.Position+Vector3 .new( 0 , 19 , 0 )
+ nF=OR.Position+Vector3 .new( 0 , 25 , 0 )
 local
- zc,mD,MC=Sp()if MC and(MC.Position-nF).Magnitude> 55 
+ zc,mD,MC=Sp()if MC and((MC.Position-nF).Magnitude> 45 or math.abs(MC.Position.Y-nF.Y)> 8 )
 then
- if not AX(nF,Fe, 22 ,Zf)
+ if not p9(nF,Fe, 6 ,nil,Zf,false)
 then
  
 return
  false 
 end
  
+else
+ p9(nF,nil, 6 ,nil,Zf,true)
 end
- uT()if Fe 
+ if Fe 
 then
  cV(Fe)
 end
@@ -12732,13 +12872,17 @@ local
 then
  break 
 end
- if(tj.Position-YE.Position).Magnitude> 95 
-then
- AX(YE.Position+Vector3 .new( 0 , 19 , 0 ),Fe, 22 ,Zf)uT()
-else
  
 local
- hW=Vector3 .new(YE.Position.X,YE.Position.Y+ 19 ,YE.Position.Z)tj.AssemblyLinearVelocity=Vector3 .zero tj.AssemblyAngularVelocity=Vector3 .zero tj.CFrame=CFrame.new(hW)
+ hW=Vector3 .new(YE.Position.X,YE.Position.Y+ 25 ,YE.Position.Z)if(tj.Position-hW).Magnitude> 75 
+then
+ p9(hW,Fe, 6 ,nil,Zf,false)
+else
+ p9(hW,nil, 4 ,nil,Zf,true)if(tj.Position-hW).Magnitude<= 18 
+then
+ tj.AssemblyLinearVelocity=Vector3 .zero tj.AssemblyAngularVelocity=Vector3 .zero tj.CFrame=CFrame.new(hW)
+end
+ 
 local
  bb=hw(YE.Position,T_, 310 )Pi(yj,bb)
 end
@@ -13424,7 +13568,7 @@ end
 local
  Gm=Ye*3.2 
 local
- Cw=hx.Position+Vector3 .new(math.cos(Gm)* 7 , 23 ,math.sin(Gm)* 7 )if(GN.Position-Cw).Magnitude> 52 
+ Cw=hx.Position+Vector3 .new(math.cos(Gm)* 7 , 25 ,math.sin(Gm)* 7 )if(GN.Position-Cw).Magnitude> 52 
 then
  p9(Cw,DO( "Trial " ..Qo.. ": \196\144ang \195\161p s\195\161t di\225\187\135t qu\195\161i / Boss..." , "Trial: Engaging mobs..." ), 18 ,nil,
 function
@@ -13907,7 +14051,7 @@ return
  Bj[nl]or rm 
 end
  
- Bj._mAt= 0 Bj._rM=
+ Bj._mAt= 0 Bj._wasTf=false Bj._rM=
 function
 (QA,tP)
 local
@@ -14107,9 +14251,9 @@ then
 end
  
 local
- Az=z_(EU.Giver,EU.Quest,EU.Fallback)if AX(Az+Vector3 .new( 0 ,2.5, 0 ),DO( "\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 " ..EU.Mob.. " (" ..QA.Label.. ")..." , "Taking " ..EU.Mob.. " quest..." ), 9 )
+ Az=z_(EU.Giver,EU.Quest,EU.Fallback)if p9(Az+Vector3 .new( 0 , 5 , 0 ),DO( "\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 " ..EU.Mob.. " (" ..QA.Label.. ")..." , "Taking " ..EU.Mob.. " quest..." ), 7 ,nil,nil,false)
 then
- uT()task.wait(0.25)Iu( "StartQuest" ,EU.Quest,EU.Index)task.wait(0.35)
+ task.wait(0.2)Iu( "StartQuest" ,EU.Quest,EU.Index)task.wait(0.3)
 local
  y9=CP()
 local
@@ -14149,7 +14293,15 @@ end
 local
  uk=Sp()
 local
- Yb=uk and uk:FindFirstChild( "RaceTransformed" )and uk.RaceTransformed.Value==true if ry.HopNear and not Yb 
+ Yb=uk and uk:FindFirstChild( "RaceTransformed" )and uk.RaceTransformed.Value==true if Yb 
+then
+ Bj._wasTf=true 
+elseif
+ Bj._wasTf 
+then
+ Bj._wasTf=false vy()
+end
+ if ry.HopNear and not Yb 
 then
  
 local
@@ -14403,7 +14555,9 @@ return
 end
  
 local
- Om=sj()or rK()or(Xy()and not Td())if(not Om)and(os.clock()-Fh> 4 )
+ Om=sj()or rK()or(Xy()and not Td())
+local
+ fhWait=(xS.Phase== "TRAINING" )and  14 or  4 if(not Om)and(os.clock()-Fh>fhWait)
 then
  Fh=os.clock()vy()
 end
@@ -15303,11 +15457,11 @@ end
 function
 ()aO(r1== "MAIN" and ry.Enabled)while q4()
 do
- task.wait((xS.StatusSynced and xS.LeverPulled)and  5 or  2 )if not q4()
+ task.wait((xS.Phase== "TRAINING" and 18)or((xS.StatusSynced and xS.LeverPulled)and  6 or  2 ))if not q4()
 then
  break 
 end
- if not(sj()or rK()or(Xy()and not Td()))
+ if xS.Phase~= "TRAINING" and not(sj()or rK()or(Xy()and not Td()))
 then
  aO(r1== "MAIN" and ry.Enabled)
 end
