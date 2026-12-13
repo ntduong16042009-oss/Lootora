@@ -14457,6 +14457,66 @@ local
 then
  pcall(Zr)sN,Vw=aA()
 end
+ -- HELP reset state: stop movement before sending reset and wait for confirmed respawn.
+ if ry.Help and ry.Help.Reset then
+  local now = os.clock()
+  local char, hum, root = Sp()
+  local phase = Vw and type(sN)=="table" and sN.phase or nil
+  local sameMain = Vw and type(sN)=="table" and tostring(sN.jobId or "")==tostring(game.JobId)
+  local inArena = root and Td() and (root.Position-AB).Magnitude<340
+  local fightAt = xS.PvpFightSignalAt or 0
+  local doneAt = xS.DoneAt or 0
+  local countdown = xS.CountAt or 0
+  local fightFresh = fightAt>0 and now-fightAt<50
+  local doneFresh = doneAt>0 and now-doneAt<75 and countdown<=doneAt
+  local state = xS.HelpResetRound
+  if state then
+   uT()
+   if not state.Respawned then
+    if char and char~=state.Character and hum and hum.Health>0 then
+     state.Respawned=true
+     state.RespawnAt=now
+     xS.ResetDone=true
+    else
+     if char==state.Character and hum and hum.Health>0 and now-state.LastAttempt>=2 then
+      state.LastAttempt=now
+      pcall(function() hum.Health=0 end)
+     end
+     cV(DO("Help: Dang cho reset / hoi sinh...", "Helper: Waiting for reset / respawn..."))
+     task.wait(0.25)
+     return
+    end
+   end
+   local nextCountdown = countdown>state.StartedAt and not sj() and not inArena and (not sameMain or phase~="PVP_FIGHT")
+   local mainFinished = sameMain and phase and phase~="PVP_FIGHT" and phase~="TRIAL_ACTIVE" and phase~="TRIAL_WAIT_TEAM" and not sj() and not inArena
+   if now-state.RespawnAt>=3 and (nextCountdown or mainFinished or (not sameMain and not fightFresh and now-state.RespawnAt>=75)) then
+    xS.HelpResetRound=nil
+    xS.ResetDone=false
+    if fightAt<=state.StartedAt then xS.PvpFightSignalAt=nil end
+    if doneAt<=state.StartedAt then xS.DoneAt=nil end
+   else
+    cV(DO("Help: Da reset, cho Main ket thuc vong PvP...", "Helper: Reset confirmed, waiting for Main to finish PvP..."))
+    task.wait(0.4)
+    return
+   end
+  elseif char and hum and (sj() or (inArena and (fightFresh or (sameMain and phase=="PVP_FIGHT" and (Xy() or doneFresh))))) then
+   uT()
+   xS.HelpResetRound={Character=char,StartedAt=now,LastAttempt=now,Respawned=false}
+   xS.ResetDone=false
+   cV(DO("Help: Xong Trial, dang reset nhan vat...", "Helper: Trial complete, resetting character..."))
+   pcall(function() hum.Health=0 end)
+   task.wait(0.25)
+   return
+  elseif char and Td() and (doneFresh or (inArena and fightFresh)) then
+   uT()
+   cV(DO("Help: Xong Trial, cho tin hieu PvP de reset...", "Helper: Trial complete, waiting for PvP signal to reset..."))
+   task.wait(0.2)
+   return
+  end
+ else
+  xS.HelpResetRound=nil
+  xS.ResetDone=false
+ end
  if hs(ua)and not Vw 
 then
  uT()cV(DO( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
@@ -14599,19 +14659,9 @@ local
 then
  uT()if ry.Help and ry.Help.Reset 
 then
- if not xS.ResetDone 
-then
- 
-local
- HB,Ma=Sp()if Ma and Ma.Health> 0 
-then
- xS.ResetDone=true cV(DO( "Xong \225\186\163i Trial! T\225\187\177 Reset nh\195\162n v\225\186\173t nh\198\176\225\187\157ng Main th\225\186\175ng PvP!" , "Trial complete! Resetting for Main!" ))Ma.Health= 0 task.wait( 3 )
-return
- 
-end
- 
-end
- 
+ -- PvP reset is handled by HelpResetRound above; never route to a race door here.
+ task.wait(0.2)
+
 else
  
 local
