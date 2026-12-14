@@ -1,10 +1,10 @@
 -- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
--- Helper Trial reset latch / respawn guard (based on V4(9)).
+-- HelperResetRevision: 2 | Trial return detection, movement cancellation and confirmed respawn.
 local source=[========[
 -- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
--- Helper Trial reset latch / respawn guard (based on V4(9)).
+-- HelperResetRevision: 2 | Trial return detection, movement cancellation and confirmed respawn.
 
 local Qs=(type(getgenv)== "function" and getgenv())or _G 
 local jx=(Qs.__LootoraFromTeleport==true)Qs.__LootoraFromTeleport=nil 
@@ -68,7 +68,7 @@ local sF=S1 .. "/done_mains.json"
 local q4=S1 .. "/joined_servers_" ..tostring(th.Name).. ".json" 
 local HS=S1 .. "/lever_" ..tostring(th.Name).. ".json" 
 local aE=S1 .. "/config_" ..tostring(th.Name).. ".json" 
-local HA=S1 .. "/vm_boot_cache.lua" 
+local HA=S1 .. "/vm_boot_help_reset_v2.lua" 
 local Bt=S1 .. "/loader_url.txt" 
 local PY=S1 .. "/v3_" ..tostring(th.Name).. ".json" 
 local iQ=S1 .. "/force_fm_" ..tostring(th.Name).. ".json" 
@@ -252,7 +252,7 @@ local function l6()
 local ae=(type(getgenv)== "function" and getgenv())or _G 
 return clearqueueonteleport or clear_teleport_queue or clearteleportqueue or(syn and syn.clear_queue_on_teleport)or(fluxus and fluxus.clear_queue_on_teleport)or(delta and delta.clear_queue_on_teleport)or(codex and codex.clear_queue_on_teleport)or ae.clearqueueonteleport or ae.clear_teleport_queue 
 end 
-local B3=table.concat({ "-- __LootoraKaitunV4Boot" , "repeat task.wait(0.2) until game:IsLoaded() and game:GetService('Players') and game:GetService('Players').LocalPlayer" , "local _env = (type(getgenv) == 'function' and getgenv()) or _G" , "local _lk = tostring(game.PlaceId) .. ':' .. tostring(game.JobId)" , "if _env.__LootoraKaitunBootKey == _lk and type(_env.__LootoraKaitunBootAt) == 'number' and (os.time() - _env.__LootoraKaitunBootAt) < 8 then return end" , "_env.__LootoraKaitunBootKey = _lk" , "_env.__LootoraKaitunBootAt = os.time()" , "_env.__LootoraFromTeleport = true" , "_env.config = %s" , "_env.LootoraKaitunV4Url = %q" , "local _ld = loadstring or load" , "local function _comp(s)" , "    if type(s) ~= 'string' or #s < 1000 then return nil, 0 end" , "    local ok, fn = pcall(_ld, s)" , "    if ok and type(fn) == 'function' then" , "        return fn, tonumber(string.match(s, 'Build:%%s*(%%d+)')) or 0" , "    end" , "    return nil, 0" , "end" , "local _cFn, _cBuild = nil, 0" , "if type(isfile) == 'function' and type(readfile) == 'function' and isfile(%q) then" , "    local okR, raw = pcall(readfile, %q)" , "    if okR then _cFn, _cBuild = _comp(raw) end" , "end" , "local _u = _env.LootoraKaitunV4Url" , "local _sep = string.find(_u, '?', 1, true) and '&' or '?'" , "local _req = (syn and syn.request) or (http and http.request) or (fluxus and fluxus.request) or http_request or request" , "local _maxT = _cFn and 2 or 6" , "for _t = 1, _maxT do" , "    local _fu = _u .. _sep .. 'v=' .. tostring(os.time()) .. '_' .. tostring(_t)" , "    local _ok, _src = pcall(game.HttpGet, game, _fu)" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) and type(_req) == 'function' then" , "        local rok, res = pcall(_req, { Url = _fu, Method = 'GET' })" , "        if rok and type(res) == 'table' and type(res.Body) == 'string' then _ok, _src = true, res.Body end" , "    end" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) then" , "        _ok, _src = pcall(game.HttpGet, game, _u)" , "    end" , "    if _ok then" , "        local _rFn, _rBuild = _comp(_src)" , "        if _rFn and (not _cFn or _rBuild > _cBuild) then _rFn(); return end" , "    end" , "    if _cFn and _t >= _maxT then _cFn(); return end" , "    task.wait(1.2)" , "end" , "if _cFn then _cFn() end" ,}, "\010" )
+local B3=table.concat({ "-- __LootoraKaitunV4Boot" , "repeat task.wait(0.2) until game:IsLoaded() and game:GetService('Players') and game:GetService('Players').LocalPlayer" , "local _env = (type(getgenv) == 'function' and getgenv()) or _G" , "local _lk = tostring(game.PlaceId) .. ':' .. tostring(game.JobId)" , "if _env.__LootoraKaitunBootKey == _lk and type(_env.__LootoraKaitunBootAt) == 'number' and (os.time() - _env.__LootoraKaitunBootAt) < 8 then return end" , "_env.__LootoraKaitunBootKey = _lk" , "_env.__LootoraKaitunBootAt = os.time()" , "_env.__LootoraFromTeleport = true" , "_env.config = %s" , "_env.LootoraKaitunV4Url = %q" , "local _ld = loadstring or load" , "local function _comp(s)" , "    if type(s) ~= 'string' or #s < 1000 then return nil, 0 end" , "    local ok, fn = pcall(_ld, s)" , "    if ok and type(fn) == 'function' then" , "        return fn, tonumber(string.match(s, 'Build:%%s*(%%d+)')) or 0" , "    end" , "    return nil, 0" , "end" , "local _cFn, _cBuild = nil, 0" , "if type(isfile) == 'function' and type(readfile) == 'function' and isfile(%q) then" , "    local okR, raw = pcall(readfile, %q)" , "    if okR then _cFn, _cBuild = _comp(raw) end" , "    if okR and _cFn and string.find(raw, 'HelperResetRevision: 2', 1, true) then _cFn(); return end" , "end" , "local _u = _env.LootoraKaitunV4Url" , "local _sep = string.find(_u, '?', 1, true) and '&' or '?'" , "local _req = (syn and syn.request) or (http and http.request) or (fluxus and fluxus.request) or http_request or request" , "local _maxT = _cFn and 2 or 6" , "for _t = 1, _maxT do" , "    local _fu = _u .. _sep .. 'v=' .. tostring(os.time()) .. '_' .. tostring(_t)" , "    local _ok, _src = pcall(game.HttpGet, game, _fu)" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) and type(_req) == 'function' then" , "        local rok, res = pcall(_req, { Url = _fu, Method = 'GET' })" , "        if rok and type(res) == 'table' and type(res.Body) == 'string' then _ok, _src = true, res.Body end" , "    end" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) then" , "        _ok, _src = pcall(game.HttpGet, game, _u)" , "    end" , "    if _ok then" , "        local _rFn, _rBuild = _comp(_src)" , "        if _rFn and (not _cFn or _rBuild > _cBuild) then _rFn(); return end" , "    end" , "    if _cFn and _t >= _maxT then _cFn(); return end" , "    task.wait(1.2)" , "end" , "if _cFn then _cFn() end" ,}, "\010" )
 local function nv()
 local nm=P6()
 local pZ=string.format(B3,cp(l3),nm,HA,HA)Mo.__LootoraKaitunLoader=pZ 
@@ -884,6 +884,8 @@ end
 return nil 
 end 
 local function Te(...)
+if MB=="HELP" and select(1,...)=="RaceV4Progress" and select(2,...)=="Teleport"
+    and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return nil end
 local a0=zs:FindFirstChild( "Remotes" )
 local GM=a0 and a0:FindFirstChild( "CommF_" )
 if not GM then 
@@ -891,7 +893,10 @@ return nil
 end 
 local Jc=table.pack(...)
 local DP=nil 
-local w3=os.clock()task.spawn(function()DP=table.pack(pcall(GM.InvokeServer,GM,table.unpack(Jc, 1 ,Jc.n)))
+local w3=os.clock()task.spawn(function()
+if MB=="HELP" and Jc[1]=="RaceV4Progress" and Jc[2]=="Teleport"
+    and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then DP=table.pack(false,"helper round active") return end
+DP=table.pack(pcall(GM.InvokeServer,GM,table.unpack(Jc, 1 ,Jc.n)))
 end)
 while not DP and os.clock()-w3< 10 do task.wait(0.05)
 end 
@@ -1156,6 +1161,10 @@ return false
 end m1()kU()Te(Sj)
 return true 
 end YR(ii.Stepped:Connect(function(w1,Mx)
+if MB=="HELP" and kS.HelpMoveBlocked then
+    if kS.HelpMoveBlocked(JH or Y3) or (kS.HelpMoveOwnerCharacter and kS.HelpMoveOwnerCharacter~=th.Character)
+        or ((JH or Y3) and kS.HelpMoveOwnerEpoch~=(kS.HelpMoveEpoch or 0)) then m1() return end
+end
 local M6=JH or Y3 
 if not fg()or not l3 .Enabled or not M6 or k3()then 
 return 
@@ -1193,7 +1202,9 @@ if kj and(kj-w_).Magnitude>1.5 then nK.CFrame=CFrame.lookAt(w_,kj)
 else nK.CFrame=CFrame.new(w_)
 end 
 end))OQ=function(ko,Jf,lc,f1)
-if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
+if MB=="HELP" and kS.HelpMoveBlocked and kS.HelpMoveBlocked(ko) then m1() return false end
+local helpMoveEpoch=kS.HelpMoveEpoch or 0
+local helpMoveCharacter=th.Character
 if k3()then m1()
 return false 
 end Y3=nil kj=nil lc=lc or  8 jj=math.clamp(tonumber(l3 .TweenSpeed)or  200 , 50 , 200 )
@@ -1205,10 +1216,12 @@ return false
 end 
 if(yI.Position-ko).Magnitude<=lc then m1()
 return true 
-end JH=ko 
+end JH=ko
+if MB=="HELP" then kS.HelpMoveOwnerEpoch=helpMoveEpoch kS.HelpMoveOwnerCharacter=helpMoveCharacter end
 local ti=os.clock()+ 140 
 while fg()and l3 .Enabled and not k3()and os.clock()<ti do 
-if (MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt()) or (f1 and f1()) then m1()
+if (MB=="HELP" and ((kS.HelpMoveBlocked and kS.HelpMoveBlocked(ko))
+    or helpMoveEpoch~=(kS.HelpMoveEpoch or 0) or th.Character~=helpMoveCharacter)) or (f1 and f1()) then m1()
 return false 
 end 
 local ow,F0,h5=xK()
@@ -1221,7 +1234,9 @@ end task.wait(0.06)
 end m1()
 return false 
 end Qa=function(MM,zH,MS,lA,ze,Y_)
-if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
+if MB=="HELP" and kS.HelpMoveBlocked and kS.HelpMoveBlocked(MM) then m1() return false end
+local helpMoveEpoch=kS.HelpMoveEpoch or 0
+local helpMoveCharacter=th.Character
 if k3()then m1()
 return false 
 end MS=MS or  8 jj=math.clamp(tonumber(l3 .TweenSpeed)or  200 , 50 , 200 )
@@ -1230,14 +1245,17 @@ end
 local pD,cU,uT=xK()
 if not uT then 
 return false 
-end JH=nil kj=lA Y3=MM OP(uT,true)
+end JH=nil kj=lA Y3=MM
+if MB=="HELP" then kS.HelpMoveOwnerEpoch=helpMoveEpoch kS.HelpMoveOwnerCharacter=helpMoveCharacter end
+OP(uT,true)
 if Y_ or(uT.Position-MM).Magnitude<=MS then 
 return true 
 end 
 local HZ=os.clock()+ 18 
 while fg()and l3 .Enabled and not k3()and os.clock()<HZ do 
-if (MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt()) or (ze and ze()) then 
-m1()
+if MB=="HELP" and ((kS.HelpMoveBlocked and kS.HelpMoveBlocked(MM))
+    or helpMoveEpoch~=(kS.HelpMoveEpoch or 0) or th.Character~=helpMoveCharacter) then m1() return false end
+if ze and ze()then
 return false 
 end 
 local AX,p9,Ut=xK()
@@ -4531,6 +4549,7 @@ elseif wI(Te( "CheckTempleDoor" ))then kS.LeverVerifiedJobId=ao rM(true)
 end 
 end 
 local function yp()
+if MB=="HELP" and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return false end
 if Tj()then qy(false)
 return true 
 end CG()
@@ -4558,11 +4577,11 @@ if not OQ(Za,VL( "V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysteri
 return false 
 end 
 for Aq= 1 , 3 do m1()CG()
-if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then return false end
+if MB=="HELP" and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then return false end
 local tp=Te( "RaceV4Progress" , "Teleport" )
 local cA=os.clock()+ 3 
 while os.clock()<cA and not Tj()do
-if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
+if MB=="HELP" and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return false end
 task.wait(0.1)
 end 
 if Tj()then qy(false)
@@ -4745,7 +4764,7 @@ end
 end 
 return nil 
 end pd=function(I5,Z_,j2)
-if not Z_ and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
+if not Z_ and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return false end
 local tl=P8(I5)
 if not tl then Le(VL( "T\225\187\153c " ..tostring(I5).. " kh\195\180ng d\195\185ng c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian!" , "No Temple door for race " ..tostring(I5)))task.wait(2.5)
 return false 
@@ -6074,94 +6093,402 @@ return
 end pd(lT,true,function()qy(true)Mg()
 end)
 end 
--- HELP only: latch the completed round across death/respawn and stale Main sync.
-kS.HelpTrialInterrupt=function()
-    if MB~="HELP" or not(l3.Help and l3.Help.Reset) then return false end
-    if kS.HelpRound then return true end
-    local now=os.clock()
-    local used=kS.HelpConsumedAt or -1
-    local done=kS.DoneAt and kS.DoneAt>used and now-kS.DoneAt<90
-    local fight=kS.PvpFightSignalAt and kS.PvpFightSignalAt>used and now-kS.PvpFightSignalAt<50
-    return done or JU() or (fight and Tj())
-end
-kS.HelpTrialGuard=function(nH,gC)
-    if not(l3.Help and l3.Help.Reset) then
-        kS.HelpRound=nil kS.HelpAwaitNextTrial=nil kS.ResetDone=false
-        return false
+-- HELP_RESET_V2_BEGIN
+-- Observe the helper's own round; GUI notifications are additional evidence only.
+do
+    local state={Stage="IDLE",Epoch=0,ConsumedAt=os.clock(),LastPoll=-1,Participants={}}
+    kS.HelpResetV2=state
+    kS.HelpMoveEpoch=0
+
+    local function enabled()
+        return MB=="HELP" and fg() and l3.Enabled and l3.Help and l3.Help.Reset~=false
     end
-    local now=os.clock()
-    local r=kS.HelpRound
-    local char,hum,root=xK()
-    local main=aC()
-    local mainRoot=main and main.Character and main.Character:FindFirstChild("HumanoidRootPart")
-    local mainAtArena=mainRoot and (mainRoot.Position-C0).Magnitude<350
-    local phase=gC and nH and nH.phase or nil
-    local mainPvp=phase=="PVP_FIGHT"
-    local localFight=JU() or (kS.PvpFightSignalAt and kS.PvpFightSignalAt>(kS.HelpConsumedAt or -1)
-        and now-kS.PvpFightSignalAt<50 and root and Tj() and (root.Position-C0).Magnitude<350)
-    if not r then
-        if not kS.HelpTrialInterrupt() then return false end
-        r={Started=now,Wall=vd(),Character=th.Character,Stage="WAIT_PVP",Attempts=0}
-        kS.HelpRound=r kS.ResetDone=false
+    local function characterParts(player)
+        local char=player and player.Character
+        local hum=char and char:FindFirstChildOfClass("Humanoid")
+        local root=char and char:FindFirstChild("HumanoidRootPart")
+        return char,hum,root
     end
-    m1()
-    local fresh=gC and nH and tonumber(nH.updatedAt) and tonumber(nH.updatedAt)>r.Wall
-    if mainPvp and fresh then r.SawMainPvp=true end
-    local nextPhase=fresh and (phase=="TRAINING" or phase=="DONE" or phase=="HOPPING"
-        or phase=="WAIT_FULL_MOON" or phase=="WAIT_SLOT_FULL_MOON" or phase=="RACE_SWITCHED"
-        or phase=="PULL_LEVER" or phase=="UPGRADE_V2_V3" or phase=="GHOUL_V3_HELP"
-        or (phase=="TRIAL_WAIT_TEAM" and (r.SawMainPvp or r.Stage=="WAIT_MAIN")))
-    local function finish()
-        if r.Stage=="WAIT_MAIN" and not (nextPhase and phase=="TRIAL_WAIT_TEAM") then
-            kS.HelpAwaitNextTrial={Wall=vd(),At=os.clock()}
-        end
-        kS.HelpConsumedAt=os.clock()
-        kS.HelpRound=nil kS.ResetDone=false kS.DoneAt=nil kS.CountAt=0
-        kS.PvpFightSignalAt=nil kS.TrialStarted=false
+    local function alive(char,hum,root)
+        return char and char.Parent and hum and hum.Health>0 and root and root.Parent
     end
-    -- Never reset the newly spawned character, even if old PvP signals remain.
-    if r.Character and char and char~=r.Character then
-        r.Stage="WAIT_MAIN" r.RespawnAt=r.RespawnAt or now
-        kS.ResetDone=true
+    local function inTemple(root)
+        return root and (root.Position-Pe).Magnitude<1200
     end
-    if r.Stage=="WAIT_PVP" then
-        if localFight then
-            r.Stage="RESETTING" r.ResetAt=now r.Character=r.Character or th.Character
-        elseif (kS.FailAt and kS.FailAt>=r.Started) or (nextPhase and not mainAtArena and not DJ())
-            or (now-r.Started>100 and not mainAtArena and not DJ() and not mainPvp) then
-            finish() return false
-        else
-            Le(VL("Help: Xong Trial, dang cho mo PvP...", "Helper: Trial completed, waiting for PvP..."))
-            task.wait(0.25) return true
-        end
+    local function inArena(root)
+        if not root then return false end
+        local delta=root.Position-C0
+        -- The old 350-stud radius also included the Cyborg race door.
+        return math.abs(delta.Y)<90 and delta.X*delta.X+delta.Z*delta.Z<220*220
     end
-    if r.Stage=="RESETTING" then
-        local original=r.Character
-        local oldHum=original and original:FindFirstChildOfClass("Humanoid")
-        if original and th.Character==original and oldHum and r.Attempts<3 and now>=(r.NextTry or 0) then
-            r.Attempts=r.Attempts+1 r.NextTry=now+((r.Attempts==1) and 3 or 5)
-            pcall(function() oldHum.Health=0 end)
-            if r.Attempts>1 then
-                pcall(function() oldHum:ChangeState(Enum.HumanoidStateType.Dead) end)
-                pcall(function() original:BreakJoints() end)
+    local function fresh(value,now)
+        return type(value)=="number" and value>state.ConsumedAt and now-value<120
+    end
+    local function bump()
+        state.Epoch=state.Epoch+1
+        kS.HelpMoveEpoch=state.Epoch
+        m1()
+    end
+    local function stage(value,reason)
+        if state.Stage==value then return end
+        state.Stage=value
+        state.ChangedAt=os.clock()
+        state.Reason=reason
+        bump()
+    end
+    local function consume()
+        state.ConsumedAt=os.clock()
+        kS.DoneAt=nil
+        kS.PvpFightSignalAt=nil
+        kS.CountAt=0
+        kS.TrialStarted=false
+    end
+    local function clearRound(nextMain)
+        consume()
+        state.Character=nil
+        state.Participants={}
+        state.MissingParticipants={}
+        state.EnteredAt=nil
+        state.CompletionAt=nil
+        state.ReturnedAt=nil
+        state.ArenaReadyAt=nil
+        state.NextDoorAt=nil
+        state.RespawnAt=nil
+        state.ResetStartedAt=nil
+        state.Attempts=0
+        state.NextAttempt=nil
+        state.TrialCandidateAt=nil
+        state.Main=nil
+        state.MainValid=false
+        state.DoorMain=nextMain
+        state.DoorCharacter=nextMain and nextMain.Character or nil
+        kS.ResetDone=false
+        stage("IDLE","ready for a new round")
+    end
+    local function rememberParticipants()
+        state.Participants={}
+        state.MissingParticipants={}
+        local main=aC()
+        local players=C3:GetPlayers()
+        for _,player in ipairs(players) do
+            if player~=th and (player==main or SV(LO,player.Name,player.DisplayName)) then
+                state.Participants[player]=player.Character or false
             end
         end
-        Le(VL("Help: Dang reset, cho nhan vat hoi sinh...", "Helper: Resetting, waiting for respawn..."))
-        task.wait(0.3) return true
+        for _,name in ipairs(LO) do
+            if not SV({name},th.Name,th.DisplayName) then
+                local found=false
+                for _,player in ipairs(players) do
+                    if SV({name},player.Name,player.DisplayName) then found=true break end
+                end
+                if not found then state.MissingParticipants[name]=true end
+            end
+        end
     end
-    -- Respawn is confirmed. Block all temple/door/upgrade routes until Main is out of PvP.
-    if not mainAtArena and not localFight and not DJ() then
-        r.ClearSince=r.ClearSince or now
-    else
-        r.ClearSince=nil
+    local function beginTrial(char,now)
+        state.Character=char
+        state.EnteredAt=now
+        state.CompletionAt=nil
+        state.DoorMain=nil
+        state.DoorCharacter=nil
+        state.ReturnedAt=nil
+        state.ArenaReadyAt=nil
+        state.Attempts=0
+        state.ResetStartedAt=nil
+        state.NextDoorAt=nil
+        state.RespawnAt=nil
+        kS.ResetDone=false
+        kS.TrialStarted=true
+        rememberParticipants()
+        stage("TRIAL","helper entered a Trial area")
     end
-    if r.ClearSince and now-r.RespawnAt>=3 and ((nextPhase and now-r.ClearSince>=2)
-        or (now-r.ClearSince>=12 and (not mainPvp or not main)) or (now-r.ClearSince>=25)) then
-        finish() return false
+    local function sameServerMain()
+        local payload=state.Main
+        if not state.MainValid or type(payload)~="table" then return false end
+        local job=tostring(payload.jobId or "")
+        if job~="" then return string.lower(job)==string.lower(tostring(game.JobId)) end
+        local main=aC()
+        return main~=nil and (not payload.mainName or payload.mainName==""
+            or SV({payload.mainName},main.Name,main.DisplayName))
     end
-    Le(VL("Help: Da reset, cho Main xong PvP...", "Helper: Respawned, waiting for Main to finish PvP..."))
-    task.wait(0.4) return true
+    local function physicalNextRound()
+        local main=state.DoorMain
+        if main and main==aC() and main.Character==state.DoorCharacter and SQ(main) then return true end
+        state.DoorMain=nil
+        state.DoorCharacter=nil
+        return false
+    end
+    local function participantsReturned()
+        local main=aC()
+        local mc,mh,mr=characterParts(main)
+        if not alive(mc,mh,mr) or not inArena(mr) then return false end
+        for name in pairs(state.MissingParticipants or {}) do
+            local found=nil
+            for _,player in ipairs(C3:GetPlayers()) do
+                if SV({name},player.Name,player.DisplayName) then found=player break end
+            end
+            if not found then return false end
+            state.Participants[found]=found.Character or false
+            state.MissingParticipants[name]=nil
+        end
+        local peers=0
+        for player,roundChar in pairs(state.Participants) do
+            peers=peers+1
+            local char,hum,root=characterParts(player)
+            if player~=main then
+                if char and roundChar and char~=roundChar then
+                    -- A known helper has already been eliminated and respawned.
+                elseif char and hum and hum.Health<=0 then
+                    -- A known helper is already dead.
+                elseif not alive(char,hum,root) or not inArena(root) then
+                    -- Missing/streamed-out characters do not prove Trial completion.
+                    return false
+                end
+            end
+        end
+        return peers>=2
+    end
+    kS.HelpSetMain=function(payload,valid)
+        state.Main=payload
+        state.MainValid=valid==true
+    end
+    kS.HelpMarkTrial=function()
+        if not enabled() or state.Stage~="IDLE" then return end
+        local char,hum,root=characterParts(th)
+        if alive(char,hum,root) and not inTemple(root) and zQ() then
+            beginTrial(char,os.clock())
+        end
+    end
+    kS.HelpTrialTick=function(force)
+        if MB~="HELP" or not fg() then return end
+        if not(l3.Help and l3.Help.Reset~=false) then
+            if state.Stage~="IDLE" then clearRound() end
+            return
+        end
+        if not l3.Enabled then return end
+        local now=os.clock()
+        if not force and now-state.LastPoll<0.1 then return end
+        state.LastPoll=now
+        local char,hum,root=characterParts(th)
+        local ready=alive(char,hum,root)
+        local temple=ready and inTemple(root)
+        local arena=ready and inArena(root)
+
+        -- A new model stops all reset retries before its parts finish loading.
+        if state.Character and char and char~=state.Character and state.Stage~="WAIT_NEXT" then
+            stage("WAIT_RESPAWN","waiting for the replacement character's parts")
+        end
+        if state.Stage=="WAIT_RESPAWN" then
+            if ready and char~=state.Character then
+                state.RespawnAt=now
+                state.WaitSince=now
+                state.Attempts=state.Attempts or 0
+                kS.ResetDone=state.ResetStartedAt~=nil
+                consume()
+                stage("WAIT_NEXT","replacement character is alive")
+            end
+            return
+        end
+
+        if state.Stage=="RESETTING" or state.Stage=="RESET_FAILED" then
+            if state.Stage=="RESETTING" and char==state.Character and char and hum
+                and now>=(state.NextAttempt or 0) then
+                if state.Attempts>=3 then
+                    stage("RESET_FAILED","no replacement character after three attempts")
+                else
+                    state.Attempts=state.Attempts+1
+                    state.NextAttempt=now+((state.Attempts==1) and 3 or 5)
+                    local target=state.Character
+                    -- Every call remains tied to the old character, never a new spawn.
+                    if th.Character==target then
+                        pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Dead,true) end)
+                        pcall(function() hum.BreakJointsOnDeath=true end)
+                        pcall(function() hum.Health=0 end)
+                        pcall(function() hum:ChangeState(Enum.HumanoidStateType.Dead) end)
+                        if state.Attempts>=2 and th.Character==target then
+                            pcall(function() target:BreakJoints() end)
+                        end
+                    end
+                end
+            end
+            return
+        end
+
+        if state.Stage=="WAIT_NEXT" then
+            if not ready then return end
+            -- Joining Main in a different server starts a genuinely new session.
+            local payload=state.Main
+            if state.MainValid and type(payload)=="table" and payload.allowHelpJoin==true
+                and payload.isFullMoon==true and type(payload.jobId)=="string" and payload.jobId~=""
+                and string.lower(payload.jobId)~=string.lower(tostring(game.JobId)) then
+                clearRound()
+                return
+            end
+            if zQ() and not temple and now-(state.WaitSince or now)>2
+                and (char~=state.Character or fresh(kS.CountAt,now)) then
+                consume()
+                beginTrial(char,now)
+                return
+            end
+            local main=aC()
+            -- A changing timestamp on an old PVP/WAIT message is not a new round.
+            if main and SQ(main) and now-(state.WaitSince or now)>=3 then
+                state.NextDoorAt=state.NextDoorAt or now
+                if now-state.NextDoorAt>=3 then clearRound(main) end
+            else
+                state.NextDoorAt=nil
+            end
+            return
+        end
+        if not ready then return end
+
+        local inTrial=not temple and zQ()
+        local fight=(temple and JU()) or (arena and fresh(kS.PvpFightSignalAt,now))
+        if state.Stage=="IDLE" then
+            if inTrial then
+                state.TrialCandidateAt=state.TrialCandidateAt or now
+                if now-state.TrialCandidateAt>=0.15 then beginTrial(char,now) end
+            else
+                state.TrialCandidateAt=nil
+            end
+            if state.Stage=="IDLE" and fight then
+                state.Character=char
+                state.ReturnedAt=now
+                rememberParticipants()
+                stage("WAIT_PVP","local PvP signal")
+            elseif state.Stage=="IDLE" and fresh(kS.DoneAt,now) and (temple or inTrial) then
+                state.Character=char
+                state.CompletionAt=kS.DoneAt
+                state.ReturnedAt=temple and now or nil
+                rememberParticipants()
+                stage("WAIT_PVP","fresh Trial completion notification")
+            end
+        end
+        if state.Stage=="TRIAL" then
+            if fresh(kS.FailAt,now) and kS.FailAt>=state.EnteredAt then
+                state.WaitSince=now
+                consume()
+                stage("WAIT_NEXT","Trial failed; wait for Main to request another round")
+                return
+            end
+            if temple or fresh(kS.DoneAt,now) or fight then
+                state.ReturnedAt=temple and now or nil
+                stage("WAIT_PVP","Trial finished or returned to Temple")
+            end
+        end
+        if state.Stage=="WAIT_PVP" then
+            if fresh(kS.FailAt,now) and kS.FailAt>=(state.EnteredAt or state.ChangedAt) then
+                state.WaitSince=now
+                consume()
+                stage("WAIT_NEXT","Trial failed")
+                return
+            end
+            if temple then state.ReturnedAt=state.ReturnedAt or now end
+            -- Without GUI signals, use the observed Trial -> Temple transition and
+            -- the actual participants, settled in the arena, to identify PvP.
+            if (state.EnteredAt or state.CompletionAt) and state.ReturnedAt and arena and participantsReturned() then
+                state.ArenaReadyAt=state.ArenaReadyAt or now
+            else
+                state.ArenaReadyAt=nil
+            end
+            local returned=state.ArenaReadyAt and now-state.ArenaReadyAt>=2.5
+            if temple and (fight or returned) then
+                state.Attempts=0
+                state.NextAttempt=now
+                state.ResetStartedAt=now
+                stage("RESETTING",fight and "PvP signal" or "all observed participants returned")
+            end
+            -- No timeout releases an unreset helper back to its race door.
+        end
+    end
+    kS.HelpTrialInterrupt=function()
+        if not enabled() then return false end
+        kS.HelpTrialTick(false)
+        return state.Stage~="IDLE" and state.Stage~="TRIAL"
+    end
+    kS.HelpTempleBlocked=function()
+        if not enabled() then return false end
+        kS.HelpTrialTick(false)
+        if state.Stage~="IDLE" then return true end
+        if physicalNextRound() then return false end
+        local phase=sameServerMain() and state.Main.phase
+        return phase=="TRIAL_ACTIVE" or phase=="PVP_FIGHT"
+    end
+    kS.HelpMoveBlocked=function(destination)
+        if not enabled() then return false end
+        if kS.HelpTrialInterrupt() then return true end
+        return destination~=nil and (destination-Pe).Magnitude<1200 and kS.HelpTempleBlocked()
+    end
+    kS.HelpDoorReady=function(payload,valid,main,nearMain)
+        kS.HelpSetMain(payload,valid)
+        if kS.HelpTempleBlocked() then return false end
+        if not(l3.Help and l3.Help.Reset~=false) then
+            return nearMain or (valid and (payload.phase=="TRIAL_WAIT_TEAM" or payload.phase=="TRIAL_ACTIVE"
+                or payload.phase=="PVP_FIGHT" or N2() or Tj()))
+        end
+        if physicalNextRound() then return true end
+        local phase=valid and payload and payload.phase
+        if phase=="TRIAL_ACTIVE" or phase=="PVP_FIGHT" or phase=="TRAINING" or phase=="DONE" or phase=="PAUSED" then
+            return false
+        end
+        return (sameServerMain() and phase=="TRIAL_WAIT_TEAM") or (main~=nil and SQ(main))
+    end
+    kS.HelpTrialGuard=function(payload,valid)
+        kS.HelpSetMain(payload,valid)
+        if not enabled() then return false end
+        kS.HelpTrialTick(true)
+        if state.Stage=="IDLE" or state.Stage=="TRIAL" then return false end
+        -- Let the existing full-gear stop/Ghoul assistance handling run after respawn.
+        if state.Stage=="WAIT_NEXT" and sameServerMain() then
+            if payload.phase=="DONE" and payload.allMainsDone==true then return false end
+            if payload.phase=="GHOUL_V3_HELP" and l3.HelpGhoulV3 then clearRound() return false end
+        end
+        m1()
+        if state.Stage=="WAIT_PVP" then
+            Le(VL("Help V2: Đã xong Trial, giữ vị trí chờ đủ người vào PvP...","Help V2: Trial complete; waiting for participants in PvP..."))
+        elseif state.Stage=="RESET_FAILED" then
+            Le(VL("Help V2: Chưa hồi sinh sau 3 lần reset; đang khóa đường về cửa tộc.","Help V2: No respawn after 3 reset attempts; race-door route stays locked."))
+        elseif state.Stage=="RESETTING" or state.Stage=="WAIT_RESPAWN" then
+            Le(VL("Help V2: Đang reset, chờ nhân vật mới ("..tostring(state.Attempts or 0).."/3)...","Help V2: Resetting; waiting for a new character ("..tostring(state.Attempts or 0).."/3)..."))
+        else
+            Le(VL("Help V2: Đã ra khỏi vòng đấu, chờ Main đứng cửa cho Trial tiếp theo...","Help V2: Round ended; waiting for Main at its next Trial door..."))
+        end
+        task.wait(0.2)
+        return true
+    end
+    if MB=="HELP" then
+        YR(th.CharacterAdded:Connect(function(char)
+            if not fg() then return end
+            bump()
+            if state.Character and char~=state.Character and state.Stage~="WAIT_NEXT" then
+                stage("WAIT_RESPAWN","CharacterAdded replaced the round character")
+            end
+        end))
+        task.spawn(function()
+            local nextSync=0
+            while fg() do
+                if enabled() then
+                    local ok,err=pcall(function()
+                        local now=os.clock()
+                        if now>=nextSync then
+                            nextSync=now+1
+                            local payload,valid=j3()
+                            kS.HelpSetMain(payload,valid)
+                        end
+                        kS.HelpTrialTick(false)
+                    end)
+                    if not ok and os.clock()-(state.ErrorAt or -20)>=10 then
+                        state.ErrorAt=os.clock()
+                        warn("[Lootora HelpReset V2] "..tostring(err))
+                    end
+                end
+                task.wait(0.15)
+            end
+        end)
+    end
 end
+-- HELP_RESET_V2_END
+
 local function NZ()
 local nH,gC=j3()
 if kS.HelpTrialGuard(nH,gC) then return end
@@ -6171,7 +6498,8 @@ end
 if _g()== "Sea3" and N2()then fe()
 end
 if not gC or(type(nH)== "table" and nH.allowHelpJoin~=true and nH.allowGhoulJoin~=true)then pcall(Rr)nH,gC=j3()
-end 
+end
+if kS.HelpTrialGuard(nH,gC) then return end
 if hQ(Iz)and not gC then m1()Le(VL( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
 return 
 end 
@@ -6241,7 +6569,7 @@ if th.Team and th.Team.Name~=l3 .Team then BT(l3 .Team)
 end 
 local EH=tostring(tb( "Race" )or  "" )
 if JU()then m1()
-if l3 .Help and l3 .Help.Reset then
+if l3 .Help and l3 .Help.Reset~=false then
 kS.HelpTrialGuard(nH,gC)
 else 
 local cZ=false 
@@ -6259,9 +6587,9 @@ else OQ(C0,VL( "\196\144\225\187\169ng y\195\170n gi\225\187\175a s\195\162n PvP
 end 
 end 
 return 
-end 
+end
 if kS.HelpTrialGuard(nH,gC) then return end
-if zQ()or(DJ()and not Tj())then T1(EH)
+if zQ()or(DJ()and not Tj())then kS.HelpMarkTrial() T1(EH)
 return 
 end 
 if kS.CountAt and(os.clock()-kS.CountAt< 15 )and Tj()then 
@@ -6277,14 +6605,6 @@ if not gC or nH.sea== "Sea3" then Le(VL( "Acc Help \196\145ang qua Sea 3..." , "
 end 
 return 
 end 
-if kS.HelpAwaitNextTrial then
-local hold=kS.HelpAwaitNextTrial
-local freshNext=gC and nH and nH.phase=="TRIAL_WAIT_TEAM" and (tonumber(nH.updatedAt) or 0)>=hold.Wall
-local localNext=bs and (not gC or nH.phase=="IN_SERVER" or nH.phase=="FRIEND_ONLINE") and os.clock()-hold.At>=3 and SQ(bs)
-if freshNext or localNext then kS.HelpAwaitNextTrial=nil
-else m1() Le(VL("Help: Da reset, cho Trial tiep theo cua Main...", "Helper: Respawned, waiting for Main's next Trial...")) task.wait(0.5) return
-end
-end
 if(kS.DoorNeedClockAt and(os.clock()-kS.DoorNeedClockAt< 12 ))or(os.clock()-Qp> 12 )then kS.DoorNeedClockAt=nil Qp=os.clock()Mg()
 if(kS.UpgradeCode== 2 or kS.UpgradeCode== 4 or kS.UpgradeCode== 7 )then 
 local qM=tonumber(tb( "Fragments" ))or  0 
@@ -6297,7 +6617,7 @@ return
 end 
 end 
 end 
-if Xv or(gC and(nH.phase== "TRIAL_WAIT_TEAM" or nH.phase== "TRIAL_ACTIVE" or nH.phase== "PVP_FIGHT" or N2()or Tj()))then 
+if kS.HelpDoorReady(nH,gC,bs,Xv) then 
 if yp()then pd(EH,false,function()qy(true)Mg()
 if(kS.UpgradeCode== 2 or kS.UpgradeCode== 4 or kS.UpgradeCode== 7 )then 
 local pg=tonumber(tb( "Fragments" ))or  0 
@@ -6565,9 +6885,9 @@ end)
 ]========]
 if type(writefile)=="function" then
  if type(makefolder)=="function" then pcall(makefolder,"LootoraKaitunV4") end
- pcall(writefile,"LootoraKaitunV4/vm_boot_cache.lua",source)
+ pcall(writefile,"LootoraKaitunV4/vm_boot_help_reset_v2.lua",source)
 end
 local compile=loadstring or load
-local fn,err=compile(source,"@LootoraKaitunV4_FullMoon_ConsoleFix")
+local fn,err=compile(source,"@LootoraKaitunV4_HelpReset_V2")
 if not fn then error(err) end
 return fn()
