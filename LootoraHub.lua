@@ -3612,6 +3612,368 @@ _lootoraReplace(32,string.sub([=[!pV[20]=QV pV[21]=zt pV[22]=sW pV[23]=NB pV[24]
 _lootoraReplace(33,string.sub([=[!fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);]=],2),string.sub([=[!if yj and type(yj.Dictionary)=="table"then yj.Dictionary["Auto Blaze Ember"]="Tự Thu Thập Blaze Ember";yj.Dictionary["Farm Dragon Hunter quests and automatically collect Blaze Embers"]="Tự làm nhiệm vụ Dragon Hunter và tự động nhặt Blaze Ember" end;fZ.Every(0.15,function()pcall(Y4 .QuickTouchNearbyEmbers)end);fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);]=],2))
 _lootoraReplace(34,string.sub([=[!for vK,Bg in ipairs(workspace:GetDescendants())do if Bg:IsA(_K[313097])then Bg.Enabled=false elseif Bg:IsA(_K[313049])then Bg.Enabled=false elseif Bg:IsA(_K[316961])then Bg.Enabled=false elseif Bg:IsA(_K[316783])then Bg.Enabled=false elseif Bg:IsA(_K[316597])then Bg.Enabled=false end end]=],2),string.sub([=[!for vK,Bg in ipairs(workspace:GetDescendants())do if not(Bg:FindFirstAncestor(_K[317764])or Bg:FindFirstAncestor(_K[315922]))then if Bg:IsA(_K[313097])then Bg.Enabled=false elseif Bg:IsA(_K[313049])then Bg.Enabled=false elseif Bg:IsA(_K[316961])then Bg.Enabled=false elseif Bg:IsA(_K[316783])then Bg.Enabled=false elseif Bg:IsA(_K[316597])then Bg.Enabled=false end end end]=],2))
 _lootoraReplace(35,string.sub([=[!tM.KeepEffects={_K[315119],]=],2),string.sub([=[!tM.KeepEffects={_K[317764],_K[311303],"AttachedAzureEmber",_K[315119],]=],2))
+_lootoraReplace(36,string.sub([=[!  ["Posessed Mummy"]={Vector3 .new(-9530.61,200.86,5763.13)},
+};
+c.KnownGiverSpots={
+  ["Cake Quest Giver 1"]=Vector3 .new(-2099,67,-12128),]=],2),string.sub([=[!  ["Posessed Mummy"]={Vector3 .new(-9530.61,200.86,5763.13)},
+  ["Ship Deckhand"]={Vector3 .new(1163.8,138.3,33058.8),Vector3 .new(915.4,126.0,33150.2)},
+  ["Ship Engineer"]={Vector3 .new(919.5,43.5,32987.3)},
+  ["Ship Steward"]={Vector3 .new(919.4,125.1,33436.0)},
+  ["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+};
+c.KnownGiverSpots={
+  ["Rear Crew Quest Giver"]=Vector3 .new(1037.8,125.1,32911.6),
+  ["Front Crew Quest Giver"]=Vector3 .new(968.8,125.1,33244.6),
+  ["Cake Quest Giver 1"]=Vector3 .new(-2099,67,-12128),]=],2))
+_lootoraReplace(37,string.sub([=[!local function XR(nv)local WY=l:FindFirstChild(_K[312224])for bM in nv.Path:gmatch(_K[318654])do WY=WY and WY:FindFirstChild(bM)end local qC if WY then if WY:IsA(_K[312265])then qC=WY.Position else qC=nv.Fallback end else qC=nv.Fallback end return qC+(nv.Offset or Vector3 .zero)end]=],2),string.sub([=[!local function XR(nv)
+  if not nv then return nil end;
+  local qC=nv.Fallback;
+  if type(nv.Path)=="string"and nv.Path~=""then
+    local WY=l:FindFirstChild(_K[312224]);
+    for bM in nv.Path:gmatch(_K[318654])do WY=WY and WY:FindFirstChild(bM)end;
+    if WY then
+      local _bp=WY:IsA(_K[312265])and WY or WY:FindFirstChildWhichIsA(_K[312265],true);
+      local _p=_bp and _bp.Position or nil;
+      if _p and(math.abs(_p.X)>20 or math.abs(_p.Z)>20)and(not qC or(_p-qC).Magnitude<450)then
+        qC=_p
+      end
+    end
+  end;
+  return qC+(nv.Offset or Vector3 .zero)
+end;
+c.IsCursedShipInterior=function(nv)
+  if typeof(nv)~=_K[312575]then return false end;
+  if c.IsInRaid and c.IsInRaid()then return false end;
+  local _s2=(game.PlaceId==4442272183)or(fZ and fZ.GetSea and fZ.GetSea()=="Sea2");
+  if not _s2 then return false end;
+  return nv.Z>26000 and nv.Z<40000 and nv.X>-2500 and nv.X<4500
+end;
+c.IsCursedShipBoundary=function(_a,_b)
+  if typeof(_a)~=_K[312575]or typeof(_b)~=_K[312575]then return false end;
+  return c.IsCursedShipInterior(_a)~=c.IsCursedShipInterior(_b)
+end]=],2))
+_lootoraReplace(38,string.sub([=[!f.portals={{Name=_K[317028],Contains=function(nv)if(c.IsInRaid and c.IsInRaid())or(fZ and fZ.GetSea and fZ.GetSea()~="Sea2")then return false end return rw(nv)==_K[317028]end,EntrancePortal={Path=_K[315402],Fallback=Vector3 .new(-6508.56,89.04,-132.84),Offset=Vector3 .new(0,3,0),},ExitPortal={Path=_K[318852],Fallback=Vector3 .new(923.21,126.98,32852.83),Offset=Vector3 .new(0,3,0),},EntranceDestination={Path=_K[318852],Fallback=Vector3 .new(923.21,126.98,32852.83),},ExitDestination={Path=_K[315402],Fallback=Vector3 .new(-6508.56,89.04,-132.84),},},{Name=_K[311791],Contains=function(nv)if(c.IsInRaid and c.IsInRaid())or(fZ and fZ.GetSea and fZ.GetSea()~=_K[315116])then return false end return rw(nv)==_K[311791]end,]=],2),string.sub([=[!f.portals={{Name=_K[317028],Contains=c.IsCursedShipInterior,EntrancePortal={Path=_K[315402],Fallback=Vector3 .new(-6508.5581054688,89.034996032715,-132.83953857422),Offset=Vector3 .new(0,2,0),},ExitPortal={Path=_K[318852],Fallback=Vector3 .new(923.21252441406,126.9760055542,32852.83203125),Offset=Vector3 .new(0,2,0),},EntranceDestination={Path=_K[318852],Fallback=Vector3 .new(923.21252441406,126.9760055542,32852.83203125),},ExitDestination={Path=_K[315402],Fallback=Vector3 .new(-6508.5581054688,89.034996032715,-132.83953857422),},},{Name=_K[311791],Contains=function(nv)if typeof(nv)~=_K[312575]or(c.IsInRaid and c.IsInRaid())then return false end local _s1=(game.PlaceId==2753915549)or(fZ and fZ.GetSea and fZ.GetSea()==_K[315116])if not _s1 then return false end if nv.X>50000 and math.abs(nv.Z-1850)<6500 then return true end return nv.X>25000 and rw(nv)==_K[311791]end,]=],2))
+_lootoraReplace(39,string.sub([=[!local function Vv(nv,WY,qC,bM)local gK,uO=c.FindPortal(nv,WY.Position)if gK then local v5=gK local ZI=uO local nx=XR local Zd if ZI then Zd=v5 .ExitPortal else Zd=v5 .EntrancePortal end local Tk=nx(Zd)if(Tk-WY.Position).Magnitude>10 then local Ws=Tk if F(Ws,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then TF(Ws,WY,bM,(_K[313214]):format(v5 .Name,e(Ws)))task.wait(0.2)return true end end local em=(_K[312149]):format(v5 .Name,e(Ws))bM(em)B0(Ws,{Height=0})task.wait(0.5)return true end if not ZI then if not v5 .EntranceDestination then return v5 .Enter(qC)end end local kl=XR local er if ZI then er=v5 .ExitDestination else er=v5 .EntranceDestination end local c2=kl(er)local hO=game:GetService(_K[312940]).LocalPlayer h(nil)hO:AddTag(_K[315378])local mf,NP,IM=c.Invoke(_K[316261],c2)local PR=d local P9=(_K[318800]).format local LG=_K[318800]local Bo=v5 .Name local C6=ZI local dv,H3,vd,GR,d4,f7,qE,AN,W9,Sp if C6 then dv=C6 H3=hO vd=mf GR=NP d4=IM f7=PR qE=P9 AN=LG W9=Bo Sp=_K[316447]else dv=C6 H3=hO vd=mf GR=NP d4=IM f7=PR qE=P9 AN=LG W9=Bo Sp=_K[317774]end local X4=qE(AN,W9,Sp,d4)f7(X4)if vd then local Ws=GR if typeof(Ws)==_K[312575]then WY.CFrame=CFrame.new(Ws)task.wait(3)H3:RemoveTag(_K[315378])return true end end H3:RemoveTag(_K[315378])if not dv then if v5 .Enter then if v5 .Enter(qC)then return true end end end task.wait(1)return true end return false end ]=],2),string.sub([=[!local function Vv(nv,WY,qC,bM)
+  local v5,ZI=c.FindPortal(nv,WY.Position);
+  if not v5 then return false end;
+  local Zd=ZI and v5 .ExitPortal or v5 .EntrancePortal;
+  local Tk=XR(Zd);
+  local _reach=(v5 .Name==_K[317028])and 14 or 10;
+  if(Tk-WY.Position).Magnitude>_reach then
+    if c.StreamAround and(Tk-WY.Position).Magnitude<1800 then pcall(c.StreamAround,Tk)end;
+    if F(Tk,WY.Position)>_K[317923]and WY.Position.Y<_K[319403]then
+      TF(Tk,WY,bM,(_K[313214]):format(v5 .Name,e(Tk)));
+      task.wait(0.2);
+      return true
+    end;
+    bM((_K[312149]):format(v5 .Name,e(Tk)));
+    B0(Tk,{Height=0});
+    task.wait(0.35);
+    return true
+  end;
+  if not ZI and not v5 .EntranceDestination then
+    return v5 .Enter(qC)
+  end;
+  local er=ZI and v5 .ExitDestination or v5 .EntranceDestination;
+  local c2=XR(er);
+  local hO=game:GetService(_K[312940]).LocalPlayer;
+  local _startPos=WY.Position;
+  h(nil);
+  local _chr=hO and hO.Character;
+  local _hum=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+  if _hum and(_hum.SeatPart or _hum.Sit)then
+    if c.LeaveSeat then pcall(c.LeaveSeat,_hum)end;
+    pcall(function()_hum.Sit=false end)
+  end;
+  WY.AssemblyLinearVelocity=Vector3 .zero;
+  WY.AssemblyAngularVelocity=Vector3 .zero;
+  if c._walkOnlyBoundary then
+    c._walkOnlyBoundary[v5 .Name..(ZI and "_Out"or "_In")]=nil
+  end;
+  if c.StreamAround and c2 then pcall(c.StreamAround,c2)end;
+  if hO then pcall(hO.AddTag,hO,_K[315378])end;
+  local mf,NP,IM=c.Invoke(_K[316261],c2);
+  d((_K[318800]):format(v5 .Name,ZI and _K[316447]or _K[317774],IM));
+  local _landed=(mf and typeof(NP)==_K[312575])and NP or nil;
+  if _landed and WY.Parent then
+    WY.CFrame=CFrame.new(_landed)
+  end;
+  local function _hasTeleported()
+    local _cNow=hO and hO.Character;
+    local _hNow=(_cNow and _cNow:FindFirstChild(_K[312770]))or WY;
+    if not _hNow or not _hNow.Parent then return false,nil end;
+    if(c2 and(_hNow.Position-c2).Magnitude<450)or(_hNow.Position-_startPos).Magnitude>450 then
+      return true,_hNow
+    end;
+    return false,_hNow
+  end;
+  local _t0=os.clock()+0.35;
+  local _moved,_hrpNow=false,WY;
+  while os.clock()<_t0 do
+    _moved,_hrpNow=_hasTeleported();
+    if _moved then break end;
+    task.wait(0.07)
+  end;
+  if not _moved then
+    pcall(function()
+      local _touchParts={};
+      local _seen={};
+      if Zd and type(Zd.Path)=="string"and Zd.Path~=""then
+        local _cur=l:FindFirstChild(_K[312224]);
+        for _seg in Zd.Path:gmatch(_K[318654])do _cur=_cur and _cur:FindFirstChild(_seg)end;
+        if _cur then
+          if _cur:IsA(_K[312265])then _touchParts[#_touchParts+1]=_cur;_seen[_cur]=true end;
+          for _,_d in ipairs(_cur:GetDescendants())do
+            if _d:IsA(_K[312265])and not _seen[_d]then
+              _touchParts[#_touchParts+1]=_d;_seen[_d]=true
+            end
+          end
+        end
+      end;
+      local _rawDoor=Zd and Zd.Fallback or Tk;
+      for _,_bp in ipairs(workspace:GetPartBoundsInRadius(_rawDoor,32))do
+        if _bp:IsA(_K[312265])and not _seen[_bp]and(_bp:FindFirstChildOfClass(_K[312334])or _bp.Name=="TeleportSpawn"or _bp.Name=="Entrance"or _bp.Name=="Exit")then
+          _touchParts[#_touchParts+1]=_bp;_seen[_bp]=true
+        end
+      end;
+      local _hUse=(hO and hO.Character and hO.Character:FindFirstChild(_K[312770]))or WY;
+      for _,_tp in ipairs(_touchParts)do
+        if _hUse and _hUse.Parent and _tp and _tp.Parent then
+          _hUse.AssemblyLinearVelocity=Vector3 .zero;
+          _hUse.CFrame=CFrame.new(_tp.Position);
+          if type(firetouchinterest)=="function"then
+            pcall(firetouchinterest,_hUse,_tp,0);
+            task.wait(0.04);
+            pcall(firetouchinterest,_hUse,_tp,1)
+          else
+            task.wait(0.06)
+          end
+        end
+      end
+    end);
+    if c2 then
+      local _ok2,_ret2=c.Invoke(_K[316261],c2);
+      if _ok2 and typeof(_ret2)==_K[312575]then
+        _landed=_ret2;
+        local _h2=(hO and hO.Character and hO.Character:FindFirstChild(_K[312770]))or WY;
+        if _h2 and _h2.Parent then _h2.CFrame=CFrame.new(_ret2)end
+      end
+    end;
+    local _t1=os.clock()+1.45;
+    while os.clock()<_t1 do
+      _moved,_hrpNow=_hasTeleported();
+      if _moved then break end;
+      task.wait(0.08)
+    end
+  end;
+  if _moved and _hrpNow and _hrpNow.Parent then
+    local _settle=os.clock()+0.8;
+    while os.clock()<_settle do
+      if not _hrpNow.Parent then break end;
+      _hrpNow.AssemblyLinearVelocity=Vector3 .zero;
+      _hrpNow.AssemblyAngularVelocity=Vector3 .zero;
+      if _landed and(_hrpNow.Position-_landed).Magnitude>220 then
+        _hrpNow.CFrame=CFrame.new(_landed)
+      end;
+      task.wait(0.08)
+    end;
+    if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+    return true
+  end;
+  if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+  if not ZI and v5 .Enter then
+    if v5 .Enter(qC)then return true end
+  end;
+  task.wait(0.5);
+  return true
+end ]=],2))
+_lootoraReplace(40,string.sub([=[!  local function _resolveMapSpec(spec)
+    if not spec then return nil end
+    local pos = spec.Fallback
+    if type(spec.Path) == "string" and spec.Path ~= "" then
+      pcall(function()
+        local cur = l:FindFirstChild("Map")
+        for seg in spec.Path:gmatch("[^%.]+") do
+          cur = cur and cur:FindFirstChild(seg)
+        end
+        if cur then
+          local p = cur:IsA("BasePart") and cur.Position or cur:GetPivot().Position
+          if p then pos = p + (spec.Offset or Vector3.zero) end
+        end
+      end)
+    end
+    return pos
+  end]=],2),string.sub([=[!  local function _resolveMapSpec(spec)
+    if not spec then return nil end
+    local pos = spec.Fallback
+    if type(spec.Path) == "string" and spec.Path ~= "" then
+      pcall(function()
+        local cur = l:FindFirstChild("Map")
+        for seg in spec.Path:gmatch("[^%.]+") do
+          cur = cur and cur:FindFirstChild(seg)
+        end
+        if cur then
+          local bp = cur:IsA("BasePart") and cur or cur:FindFirstChildWhichIsA("BasePart", true)
+          local p = bp and bp.Position or nil
+          if p and (math.abs(p.X) > 20 or math.abs(p.Z) > 20) and (not spec.Fallback or (p - spec.Fallback).Magnitude < 450) then
+            pos = p
+          end
+        end
+      end)
+    end
+    if pos and spec.Offset then
+      pos = pos + spec.Offset
+    end
+    return pos
+  end]=],2))
+_lootoraReplace(41,string.sub([=[!      {Key = "S2_ShipIn", Name = "Cursed Ship Interior", Path = "GhostShipInterior.TeleportSpawn", Fallback = Vector3.new(923.213, 126.976, 32852.832)},
+      {Key = "S2_ShipOut", Name = "Cursed Ship Deck", Path = "GhostShip.TeleportSpawn", Fallback = Vector3.new(-6508.558, 89.035, -132.840)},]=],2),string.sub([=[!      {Key = "S2_ShipIn", Name = "Cursed Ship Interior", Path = "GhostShipInterior.TeleportSpawn", Fallback = Vector3.new(923.21252441406, 126.9760055542, 32852.83203125)},
+      {Key = "S2_ShipOut", Name = "Cursed Ship Deck", Path = "GhostShip.TeleportSpawn", Fallback = Vector3.new(-6508.5581054688, 89.034996032715, -132.83953857422)},]=],2))
+_lootoraReplace(42,string.sub([=[!  local function _settleAfterPortal(plr, WY, targetHint)
+    local settleEnd = os.clock() + 1.85
+    while os.clock() < settleEnd do
+      if not WY or not WY.Parent then break end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+      if targetHint and typeof(targetHint) == "Vector3" and (WY.Position - targetHint).Magnitude > 220 then
+        WY.CFrame = CFrame.new(targetHint)
+      end
+      task.wait(0.1)
+    end
+    if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+  end
+
+  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    h(nil)
+    WY.AssemblyLinearVelocity = Vector3.zero
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + 0.9
+    local moved = false
+    while os.clock() < deadline do
+      if not WY.Parent then break end
+      if (WY.Position - destPos).Magnitude < 380 or (WY.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.08)
+    end
+    if moved and WY.Parent and (WY.Position - beforePos).Magnitude > 350 then
+      _settleAfterPortal(plr, WY, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(WY.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 120
+    return false
+  end
+
+]=],2),string.sub([=[!  local function _settleAfterPortal(plr, WY, targetHint)
+    local settleEnd = os.clock() + 0.9
+    while os.clock() < settleEnd do
+      local chr = plr and plr.Character
+      local hrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not hrp or not hrp.Parent then break end
+      hrp.AssemblyLinearVelocity = Vector3.zero
+      hrp.AssemblyAngularVelocity = Vector3.zero
+      if targetHint and typeof(targetHint) == "Vector3" and (hrp.Position - targetHint).Magnitude > 220 then
+        hrp.CFrame = CFrame.new(targetHint)
+      end
+      task.wait(0.08)
+    end
+    if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+  end
+
+  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    h(nil)
+    local chr0 = plr.Character
+    local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+    if hum0 and (hum0.SeatPart or hum0.Sit) then
+      if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+      pcall(function() hum0.Sit = false end)
+    end
+    WY.AssemblyLinearVelocity = Vector3.zero
+    WY.AssemblyAngularVelocity = Vector3.zero
+    if c.StreamAround then pcall(c.StreamAround, destPos) end
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + 1.8
+    local moved = false
+    local activeHrp = WY
+    while os.clock() < deadline do
+      local chr = plr.Character
+      activeHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not activeHrp or not activeHrp.Parent then break end
+      if (activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.08)
+    end
+    if moved and activeHrp and activeHrp.Parent and ((activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 350) then
+      _settleAfterPortal(plr, activeHrp, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(activeHrp.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if not WY or not WY.Parent or not nv then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    if w.UsePortals == false and gK.Name ~= _K[317028] then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 20
+    return false
+  end
+
+]=],2))
+_lootoraReplace(43,string.sub([=[!j5=function(nv,WY,qC,bM,gK)if c.IsInRaid and c.IsInRaid()then return false end if w.UsePortals~=false and c.FastBoundaryPortal and c.FastBoundaryPortal(nv,WY,qC,bM)then return true end local _eff,_needVvNow=nv,false if c.ResolveSurfaceFastTarget then _eff,_needVvNow=c.ResolveSurfaceFastTarget(nv,WY)end if _needVvNow then if w.UsePortals==false then if c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position))then if Vv(nv,WY,qC,bM)then return true end end else if Vv(nv,WY,qC,bM)then return true end end end if _eff and _eff.Y>-_K[318280]and WY.Position.Y>-_K[318280]then if w.UsePortals~=false and c.TryInstantRequestPortal and c.TryInstantRequestPortal(_eff,WY,bM,800)then return true end if w.UsePortalC~=false and c.PortalFruitWarp and c.PortalFruitWarp(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.SmartPortalTravel and c.SmartPortalTravel(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.WalkPortalTravel and c.WalkPortalTravel(_eff,WY,qC,bM,gK)then return true end end if w.UsePortals==false then if c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position))then if Vv(nv,WY,qC,bM)then return true end end else if Vv(nv,WY,qC,bM)then return true end if zY(nv,WY,qC,bM)then return true end end]=],2),string.sub([=[!j5=function(nv,WY,qC,bM,gK)if c.IsInRaid and c.IsInRaid()then return false end local _forceBound=(c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position)))or(c.IsCursedShipBoundary and c.IsCursedShipBoundary(nv,WY.Position));if(w.UsePortals~=false or _forceBound)and c.FastBoundaryPortal and c.FastBoundaryPortal(nv,WY,qC,bM)then return true end local _eff,_needVvNow=nv,false if c.ResolveSurfaceFastTarget then _eff,_needVvNow=c.ResolveSurfaceFastTarget(nv,WY)end if _needVvNow then if(w.UsePortals~=false or _forceBound)and Vv(nv,WY,qC,bM)then return true end end if _eff and _eff.Y>-_K[318280]and WY.Position.Y>-_K[318280]then if w.UsePortals~=false and c.TryInstantRequestPortal and c.TryInstantRequestPortal(_eff,WY,bM,800)then return true end if w.UsePortalC~=false and c.PortalFruitWarp and c.PortalFruitWarp(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.SmartPortalTravel and c.SmartPortalTravel(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.WalkPortalTravel and c.WalkPortalTravel(_eff,WY,qC,bM,gK)then return true end end if w.UsePortals==false then if _forceBound and Vv(nv,WY,qC,bM)then return true end else if Vv(nv,WY,qC,bM)then return true end if zY(nv,WY,qC,bM)then return true end end]=],2))
+_lootoraReplace(44,string.sub([=[!elseif z8 then local _dZ=(z8-W7.Position).Magnitude if c.StreamAround and _dZ<1800 then c.StreamAround(z8)end]=],2),string.sub([=[!elseif z8 then local _dZ=(z8-W7.Position).Magnitude if _dZ>1100 and j5(z8,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dZ<1800 then c.StreamAround(z8)end]=],2))
 
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
