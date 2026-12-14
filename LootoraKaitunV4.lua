@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1797240160 | TrialSync and PvP phase fix
+-- Lootora Kaitun V4 | Build: 1798800010 | AutoStop FullGear + AntiFall Farm + FastTP (Portal/CPortal)
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1797240160 | TrialSync and PvP phase fix
+-- Lootora Kaitun V4 | Build: 1798800010 | AutoStop FullGear + AntiFall Farm + FastTP (Portal/CPortal)
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -14,7 +14,7 @@ local __lootora_source = [====[
 
 local Qs=(type(getgenv)==("function")and getgenv())or _G 
 local jx=(Qs.__LootoraFromTeleport==true)Qs.__LootoraFromTeleport=nil 
-local JW=(not jx)and(type(Qs.config)==("table"))Qs.config=Qs.config or{Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A"),},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if not game:IsLoaded()then
+local JW=(not jx)and(type(Qs.config)==("table"))Qs.config=Qs.config or{Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A"),},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if not game:IsLoaded()then
  game.Loaded:Wait()
 end
 local C3=game:GetService(("Players"))
@@ -86,7 +86,7 @@ local PY=S1 ..("/v3_")..tostring(th.Name)..(".json")
 local iQ=S1 ..("/force_fm_")..tostring(th.Name)..(".json")
 local 
 function pX(sc)
-local RG={Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A")},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if type(sc)~=("table")then
+local RG={Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A")},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if type(sc)~=("table")then
  return RG 
 end
  for UO,z0 in pairs(sc)do
@@ -101,7 +101,7 @@ end
  RG.TweenSpeed=math.clamp(tonumber(RG.TweenSpeed)or (200),(50),(200))RG.FPS=tonumber(RG.FPS)or (60)if RG.Team~=("Pirates")and RG.Team~=("Marines")then
  RG.Team=("Marines")
 end
- RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))return RG 
+ RG.AutoStopFullGear=(RG.AutoStopFullGear~=false)RG.FastTP=(RG.FastTP~=false)RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))return RG 
 end
 local 
 function RJ()if type(isfolder)==("function")and type(makefolder)==("function")then
@@ -933,6 +933,14 @@ end
  JS(false)
 end
 )
+F2(wt,("T\225\187\177 d\225\187\171ng khi \196\145\195\163 Full Gear"),("Auto Stop When Full Gear"),l3 .AutoStopFullGear~=false,
+function(vStop)l3 .AutoStopFullGear=(vStop==true)JS(false)
+end
+)
+F2(wt,("TP nhanh (C\225\187\149ng d\225\187\139ch chuy\225\187\131n / C Portal)"),("Fast TP (Portals / C Portal)"),l3 .FastTP~=false,
+function(vTp)l3 .FastTP=(vTp==true)JS(false)
+end
+)
 local HL=Yl(wt,("Ng\195\180n ng\225\187\175"),("Language"),{("Ti\225\186\191ng Vi\225\187\135t"),("English")},le()and ("Ti\225\186\191ng Vi\225\187\135t")or ("English"),("Ch\225\187\141n ng\195\180n ng\225\187\175"),("Select language"),
 function(CF)l3 .Language=(CF==("English"))and ("en")or ("vi")JS(false)if Ls then
  Ls()
@@ -1372,14 +1380,14 @@ local mi=is:FindFirstChild(("LootoraHoverAtt"))if not mi then
  mi=Instance.new(("Attachment"))mi.Name=("LootoraHoverAtt")mi.Parent=is 
 end
  if not H3 then
- H3=Instance.new(("LinearVelocity"))H3 .Name=("LootoraHoverLV")H3 .Attachment0=mi H3 .RelativeTo=Enum.ActuatorRelativeTo.World H3 .VelocityConstraintMode=Enum.VelocityConstraintMode.Vector H3 .ForceLimitsEnabled=false H3 .VectorVelocity=Vector3 .zero H3 .Parent=is 
+ H3=Instance.new(("LinearVelocity"))H3 .Name=("LootoraHoverLV")H3 .Attachment0=mi H3 .RelativeTo=Enum.ActuatorRelativeTo.World H3 .VelocityConstraintMode=Enum.VelocityConstraintMode.Vector H3 .ForceLimitsEnabled=true H3 .MaxForce=(100000)H3 .VectorVelocity=Vector3 .zero H3 .Parent=is 
 else
- H3 .Attachment0=mi H3 .VectorVelocity=Vector3 .zero H3 .Enabled=true 
+ H3 .Attachment0=mi H3 .ForceLimitsEnabled=true H3 .MaxForce=(100000)H3 .VectorVelocity=Vector3 .zero H3 .Enabled=true 
 end
 end
 )if not is:FindFirstChild(("LootoraHoverLV"))and not ol then
  pcall(
-function()ol=Instance.new(("BodyVelocity"))ol.Name=("LootoraHoverBV")ol.MaxForce=Vector3 .new(1e6,1e6,1e6)ol.Velocity=Vector3 .zero ol.Parent=is 
+function()ol=Instance.new(("BodyVelocity"))ol.Name=("LootoraHoverBV")ol.MaxForce=Vector3 .new((100000),(100000),(100000))ol.Velocity=Vector3 .zero ol.Parent=is 
 end
 )
 end
@@ -1479,7 +1487,37 @@ else
  nK.CFrame=CFrame.new(w_)
 end
 end
-))OQ=
+))YR(ii.Heartbeat:Connect(
+function()
+local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
+ return 
+end
+local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
+ return 
+end
+ nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
+ if(nK.Position-M6).Magnitude<=2.4 then
+  if kj and(kj-M6).Magnitude>1.5 then
+   nK.CFrame=CFrame.lookAt(M6,kj)
+  else
+   nK.CFrame=CFrame.new(M6)
+  end
+ end
+end
+))kS._PauseMotionForTp=
+function(keepVel)JH=nil Y3=nil kj=nil 
+local _,_,hrp=xK()if hrp then
+ OP(hrp,keepVel==true)hrp.AssemblyLinearVelocity=Vector3 .zero hrp.AssemblyAngularVelocity=Vector3 .zero 
+end
+end
+ kS._HoldHoverAt=
+function(holdPos,lookPos)
+local _,_,hrp=xK()if not hrp then
+ return 
+end
+ JH=nil kj=lookPos Y3=holdPos or hrp.Position OP(hrp,true)hrp.AssemblyLinearVelocity=Vector3 .zero hrp.AssemblyAngularVelocity=Vector3 .zero 
+end
+ OQ=
 function(ko,Jf,lc,f1)if k3()then
  m1()return false 
 end
@@ -1492,6 +1530,18 @@ end
  if(yI.Position-ko).Magnitude<=lc then
  m1()return true 
 end
+ if l3 .FastTP~=false and(yI.Position-ko).Magnitude>(1550)and type(kS._FastTravel)==("function")then
+  pcall(kS._FastTravel,ko,Jf,f1)
+  if Jf then
+   Le(Jf)
+  end
+  Bo,GZ,yI=xK()if not yI then
+   m1()return false 
+  end
+  if(yI.Position-ko).Magnitude<=lc then
+   m1()yI.AssemblyLinearVelocity=Vector3 .zero return true 
+  end
+ end
  JH=ko 
 local ti=os.clock()+(140)while fg()and l3 .Enabled and not k3()and os.clock()<ti do
  if f1 and f1()then
@@ -1517,6 +1567,15 @@ end
 local pD,cU,uT=xK()if not uT then
  return false 
 end
+ if(not Y_)and l3 .FastTP~=false and(uT.Position-MM).Magnitude>(1750)and type(kS._FastTravel)==("function")then
+  pcall(kS._FastTravel,MM,zH,ze)
+  if zH then
+   Le(zH)
+  end
+  pD,cU,uT=xK()if not uT then
+   return false 
+  end
+ end
  JH=nil kj=lA Y3=MM OP(uT,true)if Y_ or(uT.Position-MM).Magnitude<=MS then
  return true 
 end
@@ -2812,7 +2871,7 @@ end
  return true 
 end
  sw=
-function(n9,wl,qR,P9,si)
+function(n9,wl,qR,P9,si,primaryMob)
 local mV=workspace:FindFirstChild(("Enemies"))if not mV then
  return{}
 end
@@ -2822,10 +2881,19 @@ local jO={}for pS,Ca in ipairs(mV:GetChildren())do
 local b0,TT,d1=rq(Ca)if b0 and d1 and d1 .Position.Y>-(250)and(d1 .Position-n9).Magnitude<Kl then
  if not P9 or(d1 .Position-P9).Magnitude<(si or (650))then
  pcall(
-function()d1 .CanCollide=false d1 .AssemblyLinearVelocity=Vector3 .zero if(d1 .Position-n9).Magnitude>(6)then
- d1 .CFrame=CFrame.new(n9)
-end
+function()
+ d1 .AssemblyLinearVelocity=Vector3 .zero d1 .AssemblyAngularVelocity=Vector3 .zero 
  TT.WalkSpeed=(0)TT.JumpPower=(0)
+ if Ca==primaryMob then
+  if d1 .Position.Y<(n9 .Y-3.5)then
+   d1 .CFrame=CFrame.new(n9)
+  end
+ else
+  d1 .CanCollide=false 
+  if(d1 .Position-n9).Magnitude>(4.8)or d1 .Position.Y<(n9 .Y-3.5)then
+   d1 .CFrame=CFrame.new(n9)
+  end
+ end
 end
 )table.insert(jO,Ca)
 end
@@ -2834,6 +2902,118 @@ end
 end
  return jO 
 end
+ kS._PortalSkill={
+  FindTool=function()
+   local df=string.lower(tostring(tb(("DevilFruit"))or ("")))
+   for _,bag in ipairs({th.Character,th:FindFirstChildOfClass(("Backpack"))})do
+    if bag then
+     for _,tl in ipairs(bag:GetChildren())do
+      if tl:IsA(("Tool"))and tl:FindFirstChild(("EatRemote"),true)==nil then
+       local nm=string.lower(tostring(tl.Name or ("")))
+       if nm==("portal-portal")or nm==("portal")or string.find(nm,("portal"),(1),true)or(Cm(tl)==("Fruit")and string.find(df,("portal"),(1),true))then
+        local lvObj=tl:FindFirstChild(("Level"))or tl:FindFirstChild(("Mastery"))
+        local lv=lvObj and lvObj:IsA(("ValueBase"))and tonumber(lvObj.Value)or nil
+        if lv and lv<(200)then
+         return nil,("low_mastery")
+        end
+        return tl,nil
+       end
+      end
+     end
+    end
+   end
+   return nil,("no_portal")
+  end,
+  CheckC=function(tl)
+   return oZ(tl,("C"))
+  end,
+  CastC=function(tl)
+   ON()
+   local ch,hu,hrp=xK()
+   if not ch or not hu or not hrp or not tl or tl.Parent~=ch then
+    return false
+   end
+   nR(ch)
+   local oG=Db.GlobalMod
+   local sr=Instance.new(("BindableEvent"))
+   local mPos=Vector2 .new((400),(300))
+   pcall(function()
+    local gs=game:GetService(("GuiService"))
+    mPos=sY:GetMouseLocation()-gs:GetGuiInset()
+   end)
+   local inp={KeyCode=Enum.KeyCode.C,UserInputState=Enum.UserInputState.Begin,Position=mPos,Changed=sr.Event}
+   if oG and type(oG.casFunc)==("function")then
+    task.spawn(function()
+     pcall(oG.casFunc,("DevilFruit"),Enum.UserInputState.Begin,inp,Enum.KeyCode.C)
+    end)
+   end
+   local sBtn=Zu(tl,("C"))
+   local firedSig=false
+   if sBtn then
+    firedSig=Nt(sBtn,false)
+   end
+   local vimOk,vx,vy=false,(0),(0)
+   if sBtn then
+    vimOk,vx,vy=P2(sBtn,true)
+   end
+   local keyOk=false
+   pcall(function()
+    game:GetService(("VirtualInputManager")):SendKeyEvent(true,Enum.KeyCode.C,false,game)
+    keyOk=true
+   end)
+   task.wait(0.08)
+   inp.UserInputState=Enum.UserInputState.End
+   pcall(sr.Fire,sr,("UserInputState"))
+   if firedSig and sBtn then
+    Nt(sBtn,true)
+   end
+   if vimOk then
+    pcall(function()
+     game:GetService(("VirtualInputManager")):SendMouseButtonEvent(vx,vy,(0),false,game,(1))
+    end)
+   end
+   if keyOk then
+    pcall(function()
+     game:GetService(("VirtualInputManager")):SendKeyEvent(false,Enum.KeyCode.C,false,game)
+    end)
+   end
+   pcall(sr.Destroy,sr)
+   return true
+  end,
+  ClickButton=function(btn)
+   if not btn or not btn.Parent then
+    return false
+   end
+   pcall(function()
+    local cur=btn.Parent
+    while cur and cur~=th do
+     if cur:IsA(("ScrollingFrame"))then
+      local sfPos=cur.AbsolutePosition
+      local sfSize=cur.AbsoluteSize
+      local bPos=btn.AbsolutePosition
+      local bSize=btn.AbsoluteSize
+      if bPos.Y<sfPos.Y or(bPos.Y+bSize.Y)>(sfPos.Y+sfSize.Y)then
+       local delta=(bPos.Y+bSize.Y*0.5)-(sfPos.Y+sfSize.Y*0.5)
+       cur.CanvasPosition=Vector2 .new(cur.CanvasPosition.X,math.max((0),cur.CanvasPosition.Y+delta))
+      end
+      break
+     end
+     cur=cur.Parent
+    end
+   end)
+   task.wait(0.03)
+   local s1=Nt(btn,false)
+   local vOk,bx,by=P2(btn,true)
+   task.wait(0.05)
+   local s2=Nt(btn,true)
+   if vOk then
+    pcall(function()
+     game:GetService(("VirtualInputManager")):SendMouseButtonEvent(bx,by,(0),false,game,(1))
+    end)
+   end
+   return s1 or s2 or vOk
+  end,
+ }
 end
 local BY=o6(q4)or{}do
 local Jx=os.time()for Wx,uC in pairs(BY)do
@@ -5219,6 +5399,568 @@ local t6=EW()if t6 and t6:IsA(("BasePart"))then
 end
  return(hO-C0).Magnitude<(350)
 end
+do
+ local entranceCooldowns={}
+ local nextCPortalAt=(0)
+ local tpBusy=false
+ local templeEntranceVec=Vector3 .new(28286.35546875,14895.3017578125,102.62469482421875)
+ local seaEntrances={
+  Sea3={
+   {Id=("Castle"),LabelVi=("Ph\195\161o \196\144\195\160i Tr\195\170n Bi\225\187\131n"),LabelEn=("Castle on the Sea"),Pos=Vector3 .new(-5075.50927734375,314.5155029296875,-3150.0224609375)},
+   {Id=("Mansion"),LabelVi=("Dinh Th\225\187\177 R\195\185a N\225\187\149i"),LabelEn=("Mansion"),Pos=Vector3 .new(-12463.8740234375,374.9144592285156,-7550.2236328125),AltPos=Vector3 .new(-12471.169921875,374.94024658203125,-7551.677734375)},
+   {Id=("Hydra"),LabelVi=("\196\144\225\186\163o Hydra"),LabelEn=("Hydra Island"),Pos=Vector3 .new(5749.7861328125,611.9736938476562,-276.2497863769531),AltPos=Vector3 .new(5661.5322265625,1013.3587036132812,-334.9619140625)},
+   {Id=("Temple"),LabelVi=("\196\144\225\187\129n Th\225\187\157i Gian"),LabelEn=("Temple of Time"),Pos=templeEntranceVec,TempleOnly=true},
+  },
+  Sea2={
+   {Id=("SwanMansion"),LabelVi=("Dinh Th\225\187\177 Swan"),LabelEn=("Swan Mansion"),Pos=Vector3 .new(-287.46246337890625,306.130615234375,597.9988403320312)},
+   {Id=("SwanRoom"),LabelVi=("Ph\195\178ng Swan"),LabelEn=("Swan Room"),Pos=Vector3 .new(2284.912109375,15.152046203613281,905.48291015625)},
+   {Id=("ShipOut"),LabelVi=("T\195\160u B\225\187\139 Nguy\225\187\129n"),LabelEn=("Cursed Ship"),Pos=Vector3 .new(-6508.55810546875,89.03499603271484,-132.83953857421875)},
+   {Id=("ShipIn"),LabelVi=("Trong T\195\160u B\225\187\139 Nguy\225\187\129n"),LabelEn=("Inside Cursed Ship"),Pos=Vector3 .new(923.2125244140625,126.97600555419922,32852.83203125),InsideShipOnly=true},
+  },
+  Sea1={
+   {Id=("Sky2"),LabelVi=("\196\144\225\186\163o Tr\195\170n Tr\225\187\157i 2"),LabelEn=("Upper Yard"),Pos=Vector3 .new(-4607.82275390625,872.54248046875,-1667.556884765625)},
+   {Id=("Sky3"),LabelVi=("\196\144\225\186\163o Tr\195\170n Tr\225\187\157i 3"),LabelEn=("Sky 3"),Pos=Vector3 .new(-7894.61767578125,5547.1416015625,-380.29119873046875)},
+   {Id=("Underwater"),LabelVi=("Th\195\160nh Ph\225\187\145 D\198\176\225\187\155i N\198\176\225\187\155c"),LabelEn=("Underwater City"),Pos=Vector3 .new(61163.8515625,11.6796875,1819.7841796875),UnderwaterOnly=true},
+   {Id=("Whirlpool"),LabelVi=("Xo\195\161y N\198\176\225\187\155c"),LabelEn=("Whirlpool"),Pos=Vector3 .new(3864.6884765625,6.736950397491455,-1926.214111328125)},
+  },
+ }
+ local cPortalZones={
+  Sea3={
+   {Id=("Haunted Castle"),LabelVi=("L\195\162u \196\144\195\160i Ma \195\129m"),Pos=Vector3 .new(-(9515),(142),(5535)),Keys={("haunted castle"),("haunted"),("l\195\162u \196\145\195\160i ma"),("lau dai ma")}},
+   {Id=("Sea of Treats"),LabelVi=("Bi\225\187\131n B\195\161nh K\225\186\185o"),Pos=Vector3 .new(-(2077),(70),-(12320)),Keys={("sea of treats"),("cake land"),("cake"),("loaf"),("ice cream"),("chocolate"),("peanut"),("candy"),("bi\225\187\131n b\195\161nh"),("v\195\185ng \196\145\225\186\165t b\195\161nh"),("b\195\161nh k\225\186\185o")}},
+   {Id=("Great Tree"),LabelVi=("\196\144\225\186\161i Th\225\187\165"),Pos=Vector3 .new((2681),(1682),-(7190)),Keys={("great tree"),("\196\145\225\186\161i th\225\187\165"),("dai thu")}},
+   {Id=("Floating Turtle"),LabelVi=("R\195\185a N\225\187\149i"),Pos=Vector3 .new(-(12463),(375),-(7550)),Keys={("floating turtle"),("mansion"),("r\195\185a n\225\187\149i"),("rua noi"),("dinh th\225\187\177")}},
+   {Id=("Castle on the Sea"),LabelVi=("Ph\195\161o \196\144\195\160i Tr\195\170n Bi\225\187\131n"),Pos=Vector3 .new(-(5075),(314),-(3150)),Keys={("castle on the sea"),("ph\195\161o \196\145\195\160i tr\195\170n bi\225\187\131n"),("l\195\162u \196\145\195\160i tr\195\170n bi\225\187\131n")}},
+   {Id=("Hydra Island"),LabelVi=("\196\144\225\186\163o Hydra"),Pos=Vector3 .new((5749),(611),-(276)),Keys={("hydra island"),("hydra"),("\196\145\225\186\163o hydra")}},
+   {Id=("Port Town"),LabelVi=("Th\225\187\139 Tr\225\186\165n C\225\186\163ng"),Pos=Vector3 .new(-(290),(44),(5368)),Keys={("port town"),("th\225\187\139 tr\225\186\165n c\225\186\163ng")}},
+   {Id=("Tiki Outpost"),LabelVi=("Ti\225\187\129n \196\144\225\187\147n Tiki"),Pos=Vector3 .new(-(16218),(9),(439)),Keys={("tiki outpost"),("tiki"),("ti\225\187\129n \196\145\225\187\147n tiki")}},
+  },
+  Sea2={
+   {Id=("Kingdom of Rose"),LabelVi=("V\198\176\198\161ng Qu\225\187\145c Hoa H\225\187\147ng"),Pos=Vector3 .new(-(380),(73),(298)),Keys={("kingdom of rose"),("cafe"),("rose"),("v\198\176\198\161ng qu\225\187\145c hoa h\225\187\147ng"),("qu\195\161n c\195\160 ph\195\170")}},
+   {Id=("Green Zone"),LabelVi=("Khu R\225\187\171ng Xanh"),Pos=Vector3 .new(-(2448),(73),-(3210)),Keys={("green zone"),("khu r\225\187\171ng xanh"),("v\195\185ng xanh")}},
+   {Id=("Graveyard"),LabelVi=("Ngh\196\169a \196\144\225\187\139a"),Pos=Vector3 .new(-(5429),(49),-(745)),Keys={("graveyard"),("ngh\196\169a \196\145\225\187\139a")}},
+   {Id=("Snow Mountain"),LabelVi=("N\195\186i Tuy\225\186\191t"),Pos=Vector3 .new((561),(401),-(5297)),Keys={("snow mountain"),("n\195\186i tuy\225\186\191t")}},
+   {Id=("Hot and Cold"),LabelVi=("N\195\179ng V\195\160 L\225\186\161nh"),Pos=Vector3 .new(-(5924),(15),-(5059)),Keys={("hot and cold"),("n\195\179ng v\195\160 l\225\186\161nh")}},
+   {Id=("Cursed Ship"),LabelVi=("T\195\160u B\225\187\139 Nguy\225\187\129n"),Pos=Vector3 .new(-(6508),(89),-(132)),Keys={("cursed ship"),("t\195\160u b\225\187\139 nguy\225\187\129n")}},
+   {Id=("Ice Castle"),LabelVi=("L\195\162u \196\144\195\160i B\196\131ng"),Pos=Vector3 .new((5505),(40),-(6178)),Keys={("ice castle"),("awakened ice"),("l\195\162u \196\145\195\160i b\196\131ng")}},
+   {Id=("Forgotten Island"),LabelVi=("\196\144\225\186\163o L\195\163ng Qu\195\170n"),Pos=Vector3 .new(-(3054),(237),-(10148)),Keys={("forgotten island"),("\196\145\225\186\163o l\195\163ng qu\195\170n")}},
+   {Id=("Dark Arena"),LabelVi=("\196\144\225\186\165u Tr\198\176\225\187\157ng B\195\179ng T\225\187\145i"),Pos=Vector3 .new((3780),(22),-(3499)),Keys={("dark arena"),("\196\145\225\186\165u tr\198\176\225\187\157ng b\195\179ng t\225\187\145i")}},
+  },
+  Sea1={
+   {Id=("Middle Town"),LabelVi=("Th\225\187\139 Tr\225\186\165n Trung T\195\162m"),Pos=Vector3 .new(-(655),(8),(1573)),Keys={("middle town"),("th\225\187\139 tr\225\186\165n trung t\195\162m")}},
+   {Id=("Jungle"),LabelVi=("R\225\187\171ng R\225\186\173m"),Pos=Vector3 .new(-(1602),(37),(153)),Keys={("jungle"),("r\225\187\171ng r\225\186\173m")}},
+   {Id=("Upper Yard"),LabelVi=("\196\144\225\186\163o Tr\195\170n Tr\225\187\157i"),Pos=Vector3 .new(-(4607),(872),-(1667)),Keys={("upper yard"),("skyland"),("sky"),("\196\145\225\186\163o tr\195\170n tr\225\187\157i")}},
+   {Id=("Prison"),LabelVi=("Nh\195\160 T\195\185"),Pos=Vector3 .new((4854),(6),(740)),Keys={("prison"),("nh\195\160 t\195\185")}},
+   {Id=("Colosseum"),LabelVi=("\196\144\225\186\165u Tr\198\176\225\187\157ng"),Pos=Vector3 .new(-(1428),(7),-(2792)),Keys={("colosseum"),("\196\145\225\186\165u tr\198\176\225\187\157ng")}},
+   {Id=("Magma Village"),LabelVi=("L\195\160ng Dung Nham"),Pos=Vector3 .new(-(5231),(9),(8467)),Keys={("magma"),("l\195\160ng dung nham")}},
+   {Id=("Underwater City"),LabelVi=("Th\195\160nh Ph\225\187\145 D\198\176\225\187\155i N\198\176\225\187\155c"),Pos=Vector3 .new((61163),(12),(1819)),Keys={("underwater"),("th\195\160nh ph\225\187\145 d\198\176\225\187\155i n\198\176\225\187\155c")}},
+   {Id=("Fountain City"),LabelVi=("Th\195\160nh Ph\225\187\145 \196\144\195\160i Phun"),Pos=Vector3 .new((5132),(4),(4037)),Keys={("fountain"),("th\195\160nh ph\225\187\145 \196\145\195\160i phun")}},
+  },
+ }
+ local function isInCombatNow()
+  if th:GetAttribute(("InCombat"))==true then
+   return true
+  end
+  local icGui=Zc(th,("PlayerGui"),("Main"),("InCombat"))
+  if icGui and icGui:IsA(("GuiObject"))and icGui.Visible then
+   return true
+  end
+  return false
+ end
+ local function isGuiActuallyVisible(obj)
+  if not obj or not obj:IsA(("GuiObject"))or not obj.Visible then
+   return false
+  end
+  local p=obj.Parent
+  while p and p~=th do
+   if p==DN then
+    return false
+   end
+   if p:IsA(("GuiObject"))and not p.Visible then
+    return false
+   end
+   if p:IsA(("LayerCollector"))and not p.Enabled then
+    return false
+   end
+   p=p.Parent
+  end
+  return true
+ end
+ local ignoredGuiRoots={[("LootoraKaitunV4_UI")]=true,[("Notifications")]=true,[("Chat")]=true,[("Backpack")]=true,[("TouchGui")]=true,[("Freecam")]=true}
+ local function invokeEntranceVec(vec)
+  local _,_,hrp=xK()
+  if not hrp then
+   return false
+  end
+  local startPos=hrp.Position
+  if(startPos-vec).Magnitude<(320)then
+   return true
+  end
+  if type(kS._PauseMotionForTp)==("function")then
+   kS._PauseMotionForTp(false)
+  end
+  pcall(th.AddTag,th,("Teleporting"))
+  local res=Te(("requestEntrance"),vec)
+  local _,_,h2=xK()
+  if typeof(res)==("Vector3")and h2 then
+   h2 .CFrame=CFrame.new(res)
+  end
+  local waitEnd=os.clock()+0.65
+  local moved=false
+  while os.clock()<waitEnd do
+   local _,_,hNow=xK()
+   if not hNow then
+    break
+   end
+   if(hNow.Position-vec).Magnitude<(750)or(hNow.Position-startPos).Magnitude>(650)then
+    moved=true
+    break
+   end
+   task.wait(0.05)
+  end
+  pcall(th.RemoveTag,th,("Teleporting"))
+  local _,_,hEnd=xK()
+  if moved and hEnd then
+   if type(kS._HoldHoverAt)==("function")then
+    kS._HoldHoverAt(hEnd.Position)
+   end
+   return true
+  end
+  return false
+ end
+ local function tryEntranceEntry(entry)
+  if not entry then
+   return false
+  end
+  local cdKey=tostring(game.PlaceId)..(":")..tostring(entry.Id)
+  if os.clock()<(entranceCooldowns[cdKey]or (0))then
+   return false
+  end
+  Le(VL(("C\225\187\149ng d\225\187\139ch chuy\225\187\131n nhanh -> ")..entry.LabelVi..("..."),("Portal Fast TP -> ")..entry.LabelEn..("...")))
+  if invokeEntranceVec(entry.Pos)then
+   return true
+  end
+  if entry.AltPos and invokeEntranceVec(entry.AltPos)then
+   return true
+  end
+  entranceCooldowns[cdKey]=os.clock()+22.0
+  return false
+ end
+ local function pickBestEntrance(sea,curPos,targetPos,targetInTemple)
+  local list=seaEntrances[sea]
+  if not list then
+   return nil,math.huge
+  end
+  local curDist=(targetPos-curPos).Magnitude
+  local best,bestDist=nil,math.huge
+  for _,ent in ipairs(list)do
+   local cdKey=tostring(game.PlaceId)..(":")..tostring(ent.Id)
+   if os.clock()>=(entranceCooldowns[cdKey]or (0))then
+    local allowed=true
+    if ent.TempleOnly and not(targetInTemple and(kS.LeverPulled or kS.TempleDoorOpen))then
+     allowed=false
+    elseif(not ent.TempleOnly)and targetInTemple then
+     if(curPos-ent.Pos).Magnitude<(500)then
+      allowed=false
+     end
+    end
+    if ent.InsideShipOnly and targetPos.Z<(25000)then
+     allowed=false
+    end
+    if ent.UnderwaterOnly and targetPos.X<(40000)then
+     allowed=false
+    end
+    if allowed then
+     local d=(targetPos-ent.Pos).Magnitude
+     if ent.AltPos then
+      d=math.min(d,(targetPos-ent.AltPos).Magnitude)
+     end
+     if(d+(1350))<curDist and(curPos-ent.Pos).Magnitude>(380)and d<bestDist then
+      best,bestDist=ent,d
+     end
+    end
+   end
+  end
+  return best,bestDist
+ end
+ local function pickBestCPortal(sea,curPos,targetPos)
+  if os.clock()<nextCPortalAt or isInCombatNow()then
+   return nil,math.huge,nil
+  end
+  local ps=kS._PortalSkill
+  if type(ps)~=("table")or type(ps.FindTool)~=("function")then
+   return nil,math.huge,nil
+  end
+  local tool=ps.FindTool()
+  if not tool then
+   return nil,math.huge,nil
+  end
+  local list=cPortalZones[sea]
+  if not list then
+   return nil,math.huge,nil
+  end
+  local curDist=(targetPos-curPos).Magnitude
+  local best,bestDist=nil,math.huge
+  for _,zn in ipairs(list)do
+   local d=(targetPos-zn.Pos).Magnitude
+   if(d+(2100))<curDist and(curPos-zn.Pos).Magnitude>(650)and d<bestDist then
+    best,bestDist=zn,d
+   end
+  end
+  if not best then
+   return nil,math.huge,nil
+  end
+  return best,bestDist,tool
+ end
+ local function findWarpUiButton(pg,preVis,zone)
+  local bestBtn,bestScore,warpRoot=nil,-(1),nil
+  local skillsFolder=Zc(pg,("Main"),("Skills"))
+  local topHud=Zc(pg,("Main"),("TopHUDList"))
+  for _,root in ipairs(pg:GetChildren())do
+   if not ignoredGuiRoots[root.Name]and(not root:IsA(("LayerCollector"))or root.Enabled)then
+    for _,obj in ipairs(root:GetDescendants())do
+     if obj:IsA(("GuiObject"))and(not skillsFolder or not obj:IsDescendantOf(skillsFolder))and(not topHud or not obj:IsDescendantOf(topHud))and isGuiActuallyVisible(obj)then
+      local blob=""
+      local nm=string.lower(tostring(obj.Name or ("")))
+      if obj:IsA(("TextButton"))or obj:IsA(("TextLabel"))then
+       blob=nm..(" | ")..string.lower(tostring(obj.Text or ("")))
+      else
+       blob=nm
+      end
+      local matchedKey=false
+      for _,kw in ipairs(zone.Keys)do
+       if string.find(blob,kw,(1),true)then
+        matchedKey=true
+        break
+       end
+      end
+      if matchedKey then
+       local btn=nil
+       if obj:IsA(("GuiButton"))then
+        btn=obj
+       else
+        btn=obj:FindFirstChildWhichIsA(("GuiButton"),true)
+        if not btn then
+         local anc=obj.Parent
+         for _=(1),(3)do
+          if not anc or anc==pg then
+           break
+          end
+          if anc:IsA(("GuiButton"))then
+           btn=anc
+           break
+          end
+          anc=anc.Parent
+         end
+        end
+       end
+       if btn and isGuiActuallyVisible(btn)and btn.AbsoluteSize.X>(12)and btn.AbsoluteSize.Y>(10)then
+        local score=(not preVis[btn]and not preVis[obj])and (10)or (0)
+        local anc=btn.Parent
+        local ancRoot=nil
+        while anc and anc~=pg do
+         local an=string.lower(tostring(anc.Name or ("")))
+         if not preVis[anc]then
+          score=score+(4)
+          ancRoot=ancRoot or anc
+         end
+         if string.find(an,("portal"),(1),true)or string.find(an,("warp"),(1),true)or string.find(an,("teleport"),(1),true)or string.find(an,("map"),(1),true)then
+          score=score+(8)
+          ancRoot=anc
+         end
+         anc=anc.Parent
+        end
+        if nm==string.lower(zone.Id)then
+         score=score+(5)
+        end
+        if score>bestScore then
+         bestScore=score
+         bestBtn=btn
+         warpRoot=ancRoot or btn.Parent
+        end
+       end
+      end
+     end
+    end
+   end
+  end
+  return bestBtn,warpRoot
+ end
+ local function findConfirmOrCloseButtons(container)
+  if not container or not container.Parent then
+   return nil,nil
+  end
+  local confirmBtn,closeBtn=nil,nil
+  for _,obj in ipairs(container:GetDescendants())do
+   if obj:IsA(("GuiButton"))and isGuiActuallyVisible(obj)then
+    local s=string.lower(tostring(obj.Name or ("")))..(" ")..(obj:IsA(("TextButton"))and string.lower(tostring(obj.Text or ("")))or (""))
+    if not confirmBtn and(string.find(s,("teleport"),(1),true)or string.find(s,("warp"),(1),true)or string.find(s,("confirm"),(1),true)or string.find(s,("travel"),(1),true)or string.find(s,("d\225\187\139ch chuy\225\187\131n"),(1),true)or string.find(s,("x\195\161c nh\225\186\173n"),(1),true))then
+     confirmBtn=obj
+    elseif not closeBtn and(s==("x ")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("\196\145\195\179ng"),(1),true)or string.find(s,("hu\225\187\183"),(1),true))then
+     closeBtn=obj
+    end
+   end
+  end
+  return confirmBtn,closeBtn
+ end
+ local function tryCPortalZone(zone,tool,abortFn)
+  local ps=kS._PortalSkill
+  local pg=th:FindFirstChildOfClass(("PlayerGui"))
+  local ch,hu,hrp=xK()
+  if not ps or not pg or not ch or not hu or not hrp or not tool or isInCombatNow()then
+   return false
+  end
+  local startPos=hrp.Position
+  local startLook=hrp.CFrame.LookVector
+  if startLook.Magnitude<0.5 then
+   startLook=Vector3 .new((0),(0),-(1))
+  else
+   startLook=Vector3 .new(startLook.X,(0),startLook.Z)
+   startLook=(startLook.Magnitude>0.1)and startLook.Unit or Vector3 .new((0),(0),-(1))
+  end
+  if type(kS._HoldHoverAt)==("function")then
+   kS._HoldHoverAt(startPos)
+  end
+  if not GE(tool)then
+   return false
+  end
+  local eqDeadline=os.clock()+0.28
+  while os.clock()<eqDeadline do
+   if Zc(pg,("Main"),("Skills"),tool.Name)then
+    break
+   end
+   task.wait(0.04)
+  end
+  local cState,cScale=ps.CheckC(tool)
+  if cState==("UNLEARNED_NOW")then
+   nextCPortalAt=os.clock()+60.0
+   return false
+  elseif cState==("COOLDOWN")and(tonumber(cScale)or (0))>0.03 then
+   nextCPortalAt=os.clock()+math.clamp((tonumber(cScale)or 0.5)*16.0,3.5,18.0)
+   return false
+  end
+  local preVis={}
+  for _,root in ipairs(pg:GetChildren())do
+   if not ignoredGuiRoots[root.Name]then
+    for _,g in ipairs(root:GetDescendants())do
+     if g:IsA(("GuiObject"))and isGuiActuallyVisible(g)then
+      preVis[g]=true
+     end
+    end
+   end
+  end
+  local preParts={}
+  local wo=workspace:FindFirstChild(("_WorldOrigin"))
+  for _, container in ipairs({wo,workspace})do
+   if container then
+    for _,child in ipairs(container:GetChildren())do
+     preParts[child]=true
+    end
+   end
+  end
+  Le(VL(("C Portal (World Warp) -> ")..zone.LabelVi..("..."),("C Portal (World Warp) -> ")..zone.Id..("...")))
+  if not ps.CastC(tool)then
+   return false
+  end
+  local targetBtn,warpContainer=nil,nil
+  local uiWait=os.clock()+1.45
+  while fg()and os.clock()<uiWait do
+   if abortFn and abortFn()then
+    break
+   end
+   local _,_,hNow=xK()
+   if not hNow or isInCombatNow()then
+    break
+   end
+   targetBtn,warpContainer=findWarpUiButton(pg,preVis,zone)
+   if targetBtn then
+    break
+   end
+   task.wait(0.06)
+  end
+  if not targetBtn then
+   nextCPortalAt=os.clock()+6.0
+   local _,hu2=xK()
+   if hu2 then
+    pcall(hu2 .UnequipTools,hu2)
+   end
+   return false
+  end
+  if type(kS._PauseMotionForTp)==("function")then
+   kS._PauseMotionForTp(true)
+  end
+  ps.ClickButton(targetBtn)
+  local clickedConfirm=false
+  local warpDeadline=os.clock()+2.55
+  local castAt=os.clock()
+  local stepIdx=(0)
+  while fg()and os.clock()<warpDeadline do
+   if abortFn and abortFn()then
+    break
+   end
+   local _,_,hNow=xK()
+   if not hNow then
+    break
+   end
+   if(hNow.Position-startPos).Magnitude>(220)or(hNow.Position-zone.Pos).Magnitude<(480)then
+    task.wait(0.14)
+    local _,_,hSettled=xK()
+    if hSettled and type(kS._HoldHoverAt)==("function")then
+     kS._HoldHoverAt(hSettled.Position)
+    end
+    nextCPortalAt=os.clock()+13.5
+    return true
+   end
+   if(not clickedConfirm)and(os.clock()-castAt)>=0.24 then
+    clickedConfirm=true
+    local cfmBtn=findConfirmOrCloseButtons(warpContainer)
+    if cfmBtn and cfmBtn~=targetBtn then
+     ps.ClickButton(cfmBtn)
+    elseif isGuiActuallyVisible(targetBtn)then
+     ps.ClickButton(targetBtn)
+    end
+   end
+   local riftPart=nil
+   for _,container in ipairs({workspace:FindFirstChild(("_WorldOrigin")),workspace})do
+    if container and not riftPart then
+     for _,child in ipairs(container:GetChildren())do
+      if not preParts[child]and child~=th.Character and child.Name~=("Enemies")then
+       if child:IsA(("BasePart"))and(child.Position-startPos).Magnitude<(42)then
+        riftPart=child
+        break
+       elseif child:IsA(("Model"))then
+        for _,sub in ipairs(child:GetDescendants())do
+         if sub:IsA(("BasePart"))and(sub.Position-startPos).Magnitude<(42)then
+          riftPart=sub
+          break
+         end
+        end
+       end
+      end
+     end
+    end
+   end
+   if riftPart then
+    if type(firetouchinterest)==("function")then
+     pcall(firetouchinterest,hNow,riftPart,(0))
+     pcall(firetouchinterest,hNow,riftPart,(1))
+    end
+    pcall(function()
+     hNow.CFrame=CFrame.new(riftPart.Position)
+    end)
+   elseif(os.clock()-castAt)>=0.42 then
+    stepIdx=(stepIdx%(4))+(1)
+    local fwdDist=stepIdx*3.2
+    pcall(function()
+     hNow.CFrame=CFrame.new(startPos+startLook*fwdDist,startPos+startLook*(fwdDist+(5)))
+    end)
+   end
+   task.wait(0.06)
+  end
+  local _,closeBtn=findConfirmOrCloseButtons(warpContainer)
+  if closeBtn then
+   ps.ClickButton(closeBtn)
+  end
+  local _,huEnd,hrpEnd=xK()
+  if huEnd then
+   pcall(huEnd.UnequipTools,huEnd)
+  end
+  if hrpEnd and(hrpEnd.Position-startPos).Magnitude>(220)then
+   if type(kS._HoldHoverAt)==("function")then
+    kS._HoldHoverAt(hrpEnd.Position)
+   end
+   nextCPortalAt=os.clock()+13.5
+   return true
+  end
+  nextCPortalAt=os.clock()+8.0
+  return false
+ end
+ kS._TryTempleEntrance=function()
+  if _g()~=("Sea3")or Tj()or l3 .FastTP==false then
+   return Tj()
+  end
+  if not(kS.LeverPulled or kS.TempleDoorOpen)then
+   return false
+  end
+  local cdKey=tostring(game.PlaceId)..(":Temple")
+  if os.clock()<(entranceCooldowns[cdKey]or (0))then
+   return false
+  end
+  Le(VL(("D\225\187\139ch chuy\225\187\131n c\225\187\149ng v\195\160o th\225\186\179ng \196\144\225\187\129n Th\225\187\157i Gian..."),("Teleporting via Portal directly into Temple of Time...")))
+  CG()
+  if invokeEntranceVec(templeEntranceVec)and Tj()then
+   return true
+  end
+  entranceCooldowns[cdKey]=os.clock()+25.0
+  return Tj()
+ end
+ kS._FastTravel=function(targetPos,_,abortFn)
+  if tpBusy or k3()or not fg()or not l3 .Enabled or l3 .FastTP==false or typeof(targetPos)~=("Vector3")then
+   return false
+  end
+  if kS.TrialSyncWaiting==true then
+   return false
+  end
+  if kS.CountAt and(os.clock()-kS.CountAt<(18))then
+   return false
+  end
+  if JU()or zQ()or(DJ()and not Tj())or PvpPhase.Waiting()then
+   return false
+  end
+  local _,_,hrp=xK()
+  if not hrp then
+   return false
+  end
+  local inTempleNow=Tj()
+  local targetInTemple=(targetPos-Pe).Magnitude<(1500)
+  if inTempleNow and targetInTemple then
+   return false
+  end
+  local curPos=hrp.Position
+  local curDist=(targetPos-curPos).Magnitude
+  if curDist<(1550)and not(inTempleNow and not targetInTemple)then
+   return false
+  end
+  tpBusy=true
+  local didWarp=false
+  pcall(function()
+   local sea=_g()
+   local bestEnt,entDist=pickBestEntrance(sea,curPos,targetPos,targetInTemple)
+   local bestCP,cpDist,portalTool=pickBestCPortal(sea,curPos,targetPos)
+   if bestCP and portalTool and((not bestEnt)or(cpDist+(1600)<entDist))then
+    if inTempleNow and not targetInTemple then
+     local castleEnt=seaEntrances.Sea3 and seaEntrances.Sea3[(1)]
+     if castleEnt then
+      tryEntranceEntry(castleEnt)
+     end
+    end
+    if tryCPortalZone(bestCP,portalTool,abortFn)then
+     didWarp=true
+     return
+    end
+    local _,_,hAfter=xK()
+    if hAfter then
+     curPos=hAfter.Position
+     bestEnt,entDist=pickBestEntrance(sea,curPos,targetPos,targetInTemple)
+    end
+   end
+   if bestEnt then
+    if tryEntranceEntry(bestEnt)then
+     didWarp=true
+     local _,_,h2=xK()
+     if h2 and not targetInTemple then
+      local cp2,cpDist2,pTool2=pickBestCPortal(sea,h2 .Position,targetPos)
+      if cp2 and pTool2 and(cpDist2+(2200))<(targetPos-h2 .Position).Magnitude then
+       tryCPortalZone(cp2,pTool2,abortFn)
+      end
+     end
+    end
+   end
+  end)
+  tpBusy=false
+  return didWarp
+ end
+end
 local 
 function rM(Xq)kS.LeverPulled=true kS.TempleDoorOpen=true if Xq then
  kS.LeverVerifiedInTemple=true Qy(HS,{Done=true})
@@ -5274,6 +6016,11 @@ function yp()if Tj()then
  qy(false)return true 
 end
  CG()
+ if l3 .FastTP~=false and(kS.LeverPulled or kS.TempleDoorOpen)and type(kS._TryTempleEntrance)==("function")then
+  if kS._TryTempleEntrance()and Tj()then
+   qy(false)return true 
+  end
+ end
 local mv=Zc(workspace,("NPCs"),("Mysterious Force"))
 local Za=(mv and mv:GetPivot().Position)or jy 
 local Xo,vV,uK=xK()if not uK then
@@ -5988,6 +6735,7 @@ local bc do
 local nu=false 
 local lw=(0)
 local u3=("")
+local v4ProgPath=S1 ..("/v4_prog_")..tostring(th.Name)..(".json")
 local 
 function lf()if Eb(("Awakening"))~=nil then
  return true 
@@ -6047,10 +6795,26 @@ end
  rM(true)
 end
 local jC=tostring(tb(("Race"))or (""))if jC~=("")and u3~=("")and jC~=u3 then
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false 
 end
  if jC~=("")then
  u3=jC 
+ local savedAll=o6(v4ProgPath)
+ local savedRace=type(savedAll)==("table")and savedAll[jC]or nil
+ if type(savedRace)==("table")then
+  if(tonumber(kS.GearCount)or (0))==(0)and(tonumber(savedRace.GearCount)or (0))>(0)then
+   kS.GearCount=math.clamp(tonumber(savedRace.GearCount)or (0),(0),(4))
+  end
+  if(tonumber(kS.RaceLevel)or (0))==(0)and(tonumber(savedRace.RaceLevel)or (0))>(0)then
+   kS.RaceLevel=tonumber(savedRace.RaceLevel)or (0)
+  end
+  if(tonumber(kS.CurrentTier)or (0))==(0)and(tonumber(savedRace.CurrentTier)or (0))>(0)then
+   kS.CurrentTier=math.clamp(tonumber(savedRace.CurrentTier)or (0),(0),(6))
+  end
+  if not kS.GearDetailText and type(savedRace.GearDetailText)==("string")and savedRace.GearDetailText~=("")then
+   kS.GearDetailText=savedRace.GearDetailText 
+  end
+ end
 end
 local CY=_g()
 local BZ,xX=nil,nil if CY==("Sea3")then
@@ -6068,11 +6832,23 @@ local hl=bT[bi]or ("Omega")
 local v_=hl Le(VL(("\196\144ang g\225\186\175n Gear "),("Spending Gear "))..bi..(" (")..hl..(")..."))Te(("TempleClock"),("SpendPoint"),bi,hl)qi=Te(("TempleClock"),("Check"))or qi if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi then
 local A7=(hl==("Alpha"))and ("Omega")or ("Alpha")v_=A7 Te(("TempleClock"),("SpendPoint"),bi,A7)qi=Te(("TempleClock"),("Check"))or qi 
 end
+ if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi and Tj()then
+  local tMap=Zc(workspace,("Map"),("Temple of Time"))
+  local clkObj=tMap and(tMap:FindFirstChild(("TempleClock"),true)or tMap:FindFirstChild(("AncientClock"),true))
+  local clkPos=(clkObj and(clkObj:IsA(("BasePart"))and clkObj.Position or clkObj:GetPivot().Position))or Vector3 .new(28552.0,14953.0,-38.0)
+  if OQ(clkPos,VL(("\196\144ang t\225\187\155i \196\144\225\187\147ng H\225\187\147 C\225\187\149 g\225\186\175n ")..bi..("..."),("Moving to Ancient Clock to socket ")..bi..("...")),(9))then
+   v_=hl Te(("TempleClock"),("SpendPoint"),bi,hl)qi=Te(("TempleClock"),("Check"))or qi 
+   if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi then
+    local A7=(hl==("Alpha"))and ("Omega")or ("Alpha")v_=A7 Te(("TempleClock"),("SpendPoint"),bi,A7)qi=Te(("TempleClock"),("Check"))or qi 
+   end
+  end
+ end
  if type(qi)==("table")and(not qi.HadPoint or Wl(qi)~=bi)then
  BZ,xX=bi,v_ 
 end
 end
 end
+ kS.HasUnspentClockPoint=(type(qi)==("table")and qi.HadPoint==true)or false 
  j7=(type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails)or j7 VF=(type(qi)==("table")and tonumber(qi.RaceLevel))or VF kS.RaceLevel=VF 
 local y_=(VF>=(2))and (1)or (0)kS.GearCount=math.min(y_+(tonumber(j7 .A)or (0))+(tonumber(j7 .B)or (0)),(4))if type(j7 .Gears)==("table")and#j7 .Gears>(0)then
 local e8={}for ZT=(1),#j7 .Gears do
@@ -6092,6 +6868,15 @@ end
 local Jz,me,C7=Te(("UpgradeRace"),("Check"))kS.UpgradeCode=tonumber(Jz)kS.UpgradeCount=tonumber(me)or (0)kS.UpgradePrice=tonumber(C7)or (0)if kS.UpgradeCode~=nil and kS.UpgradeCode~=(9)then
  rM(true)
 end
+ if kS.UpgradeCode==(5)then
+  kS.RaceLevel=math.max(tonumber(kS.RaceLevel)or (0),(2))
+  kS.GearCount=(4)
+  kS.HasUnspentClockPoint=false
+ elseif kS.UpgradeCode==(8)or kS.UpgradeCode==(7)then
+  kS.RaceLevel=math.max(tonumber(kS.RaceLevel)or (0),(2))
+  kS.GearCount=math.max(tonumber(kS.GearCount)or (0),(4))
+  kS.HasUnspentClockPoint=false
+ end
  if(tonumber(kS.RaceLevel)or (0))>=(1)or(tonumber(kS.GearCount)or (0))>=(1)then
  Rv(tb(("Race")))
 end
@@ -6114,8 +6899,8 @@ end
 end
 end
 end
- if kS.UpgradeCode==(5)and kS.GearCount>=(4)then
- kS.CurrentTier=(6)
+ if kS.UpgradeCode==(5)then
+ kS.GearCount=(4)kS.CurrentTier=(6)
 elseif kS.GearCount>=(4)and((kS.UpgradeCode==(8)and(tonumber(kS.UpgradeCount)or (0))>=(2))or kS.UpgradeCode==(7)or(kS.CurrentTier>=(5)and kS.UpgradeCode~=nil and kS.UpgradeCode~=(9)))then
  kS.CurrentTier=(5)
 elseif kS.GearCount>(0)then
@@ -6127,6 +6912,9 @@ elseif CY==("Sea3")then
 end
  if CY==("Sea3")then
 local uc=tostring(tb(("Race"))or (""))if uc~=("")then
+ local savedAll=o6(v4ProgPath)or{}
+ savedAll[uc]={GearCount=kS.GearCount,CurrentTier=kS.CurrentTier,RaceLevel=kS.RaceLevel,GearDetailText=kS.GearDetailText,UpdatedAt=os.time()}
+ Qy(v4ProgPath,savedAll)
  kS.BaselineTierByRace=kS.BaselineTierByRace or{}if kS.BaselineTierByRace[uc]==nil then
  kS.BaselineTierByRace[uc]=kS.CurrentTier 
 elseif kS.BaselineTierByRace[uc]==(0)and kS.CurrentTier>=(1)then
@@ -6324,13 +7112,14 @@ end
 local tU=Mh(cX)if not tU then
 local uG=nil for rD,kk in ipairs(zs:GetChildren())do
  if cX[kk.Name]then
-local M2,hX,nY=rq(kk)if M2 and nY then
+local M2,hX,nY=rq(kk)if M2 and nY and nY.Position.Y>-(100)then
  uG=nY.Position break 
 end
 end
 end
 local zP=uG or uy(cX)or zA if zP then
- OQ(zP+Vector3 .new((0),(25),(0)),Z6,(24),UD)
+ local waitSpot=Vector3 .new(zP.X,math.max(zP.Y,(8))+(25),zP.Z)
+ Qa(waitSpot,Z6,(24),nil,UD,false)
 end
  tU=Mh(cX)if not tU then
  return false 
@@ -6339,32 +7128,47 @@ end
 local Ec,ci,jo=rq(tU)if not Ec or not jo then
  return false 
 end
-local CM=jo.Position+Vector3 .new((0),(19),(0))
+local floorMin=(zA and math.max(zA.Y-(85),(8)))or (8)
+local baseMobY=math.max(jo.Position.Y,floorMin)
+local CM=Vector3 .new(jo.Position.X,baseMobY+(19.5),jo.Position.Z)
 local RL,wT,cT=xK()if cT and(cT.Position-CM).Magnitude>(55)then
- if not OQ(CM,Z6,(22),UD)then
+ if not Qa(CM,Z6,(22),nil,UD,false)then
  return false 
 end
-end
- m1()if Z6 then
- Le(Z6)
+else
+ Qa(CM,Z6,(22),nil,UD,true)
 end
 local LZ=os.clock()while fg()and l3 .Enabled and not k3()and(os.clock()-LZ)<5.0 do
  if UD and UD()then
  break 
 end
-local DZ,ZC,op=rq(tU)if not DZ or not op or op.Position.Y<=-(250)or not tU:IsDescendantOf(workspace)then
+local DZ,ZC,op=rq(tU)if not DZ or not op or op.Position.Y<=-(180)or not tU:IsDescendantOf(workspace)then
  break 
 end
+ if op.Position.Y>baseMobY and op.Position.Y<(baseMobY+(45))then
+  baseMobY=op.Position.Y
+ end
+ if op.Position.Y<(baseMobY-(42))then
+  break
+ end
 local BR,ul,CT=xK()if not BR or not CT then
  break 
 end
- if(CT.Position-op.Position).Magnitude>(95)then
- OQ(op.Position+Vector3 .new((0),(19),(0)),Z6,(22),UD)m1()
-else
-local Fj=Vector3 .new(op.Position.X,op.Position.Y+(19),op.Position.Z)CT.AssemblyLinearVelocity=Vector3 .zero CT.AssemblyAngularVelocity=Vector3 .zero CT.CFrame=CFrame.new(Fj)
-local zv=sw(op.Position,cX,(310))O7(tU,zv)
+local safeMobY=math.max(op.Position.Y,baseMobY-(5),floorMin)
+local hoverPos=Vector3 .new(op.Position.X,safeMobY+(19.5),op.Position.Z)
+local bringPos=Vector3 .new(op.Position.X,safeMobY,op.Position.Z)
+ if(CT.Position-hoverPos).Magnitude>(95)then
+  Qa(hoverPos,Z6,(22),nil,UD,false)
+ else
+  Qa(hoverPos,Z6,(22),nil,UD,true)
+  CT.AssemblyLinearVelocity=Vector3 .zero CT.AssemblyAngularVelocity=Vector3 .zero 
+  local zv=sw(bringPos,cX,(310),nil,nil,tU)
+  O7(tU,zv)
+ end
+ task.wait(0.10)
 end
- task.wait(0.12)
+local _,_,endHrp=xK()if endHrp then
+ Qa(Vector3 .new(endHrp.Position.X,math.max(endHrp.Position.Y,baseMobY+(19.5)),endHrp.Position.Z),nil,(22),nil,nil,true)
 end
  return true 
 end
@@ -6536,10 +7340,8 @@ local V1,GX,zj=rq(TI.Character)if zj then
  Le(VL(("Ghoul V3: \196\144ang h\225\186\161 Acc Help ")..TI.Name..("..."),("Ghoul V3: Killing helper ")..TI.Name))
 local gd,c8,_v=xK()if _v and(_v.Position-zj.Position).Magnitude>(35)then
  OQ(zj.Position+Vector3 .new((0),(6),(0)),nil,(12))
-else
- m1()if _v then
- _v.CFrame=CFrame.new(zj.Position+Vector3 .new((0),(5),(4)),zj.Position)
-end
+ else
+ Qa(zj.Position+Vector3 .new((0),(5),(4)),nil,(12),zj.Position,nil,true)
  O7(TI.Character,{})
 end
 end
@@ -6560,8 +7362,8 @@ local RT,n0,Tv=rq(Cy.Character)
 local h6,AY,hp=xK()if Tv and hp then
  if(hp.Position-Tv.Position).Magnitude>(40)then
  OQ(Tv.Position+Vector3 .new((0),(6),(0)),VL(("Ghoul V3: \196\144ang h\225\186\161 ")..Cy.Name,("Ghoul V3: Killing ")..Cy.Name),(14))
-else
- m1()hp.CFrame=CFrame.new(Tv.Position+Vector3 .new((0),(6),(4)),Tv.Position)O7(Cy.Character,{})
+ else
+ Qa(Tv.Position+Vector3 .new((0),(6),(4)),nil,(14),Tv.Position,nil,true)O7(Cy.Character,{})
 end
 end
 elseif MB==("MAIN")then
@@ -6594,8 +7396,8 @@ local Pg,fw,SC=rq(J2 .Character)
 local D8,j6,IZ=xK()if SC and IZ then
  if(IZ.Position-SC.Position).Magnitude>(40)then
  OQ(SC.Position+Vector3 .new((0),(6),(0)),VL(("Skypiea V3: \196\144ang h\225\186\161 ")..J2 .Name,("Skypiea V3: Killing ")..J2 .Name),(14))
-else
- m1()IZ.CFrame=CFrame.new(SC.Position+Vector3 .new((0),(6),(4)),SC.Position)O7(J2 .Character,{})
+ else
+ Qa(SC.Position+Vector3 .new((0),(6),(4)),nil,(14),SC.Position,nil,true)O7(J2 .Character,{})
 end
 end
 else
@@ -6700,7 +7502,8 @@ elseif(c9-z3)>3.4 and(BV.Position-WK.Position).Magnitude<(65)then
  hc[Cj]=c9+12.0 Zk=nil 
 end
 local IU=c9*3.2 
-local oH=WK.Position+Vector3 .new(math.cos(IU)*(7),(23),math.sin(IU)*(7))if(BV.Position-oH).Magnitude>(52)then
+local safeTrialY=math.max(WK.Position.Y+(23),g9 .Y+(12))
+local oH=Vector3 .new(WK.Position.X+math.cos(IU)*(7),safeTrialY,WK.Position.Z+math.sin(IU)*(7))if(BV.Position-oH).Magnitude>(52)then
  Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang \195\161p s\195\161t di\225\187\135t qu\195\161i / Boss..."),("Trial: Engaging mobs...")),(18),nil,
 function()return not N8()
 end
@@ -6838,6 +7641,79 @@ end
  m1()Le(VL(("V\195\178ng PvP: \196\144ang \196\145\225\187\163i 2 Acc Help Reset / ho\195\160n t\225\186\165t v\195\178ng \196\145\225\186\165u..."),("PvP Arena: Waiting Helpers reset / round end...")))
 end
 end
+do
+ local function allMainsFinished(doneTbl)
+  doneTbl=type(doneTbl)==("table")and doneTbl or(o6(sF)or{})
+  if hQ(Iz)then
+   return doneTbl[al(th.Name)]==true
+  end
+  for _,acc in ipairs(Iz)do
+   local k=al(acc)
+   if k~=("")and not doneTbl[k]then
+    return false
+   end
+  end
+  return true
+ end
+ kS.IsFullGearDone=function()
+  if l3 .AutoStopFullGear==false then
+   return false
+  end
+  local targetTier=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
+  if kS.UpgradeCode==(5)then
+   return true
+  end
+  if kS.StatusSynced and(tonumber(kS.CurrentTier)or (0))>=targetTier and not kS.HasUnspentClockPoint then
+   return true
+  end
+  if targetTier<=(4)and(tonumber(kS.GearCount)or (0))>=targetTier and not kS.HasUnspentClockPoint then
+   return true
+  end
+  return false
+ end
+ kS.StopOnFullGear=function()
+  if MB~=("MAIN")or not kS.IsFullGearDone()then
+   return false
+  end
+  if type(kS.TrialSyncCancel)==("function")then
+   pcall(kS.TrialSyncCancel,("full_gear_done"))
+  end
+  m1()
+  Mg()
+  if not kS.IsFullGearDone()then
+   return false
+  end
+  local Rm=tostring(tb(("Race"))or (""))
+  local qD=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
+  local A_=o6(sF)or{}
+  local b6=al(th.Name)
+  local wN=al(th.DisplayName)
+  local hP=b6 ..(":")..al(Rm)
+  A_[b6]=true
+  if wN~=("")then
+   A_[wN]=true
+  end
+  A_[hP]=true
+  Qy(sF,A_)
+  local P3=tostring(kS.GearDetailText or l3 .Main.Gear or ("A-B-A"))
+  Ik(("\240\159\143\134 \196\144\195\163 Up Full Gear T\225\187\153c V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!"),("T\195\160i kho\225\186\163n **")..th.Name..("** \196\145\195\163 n\195\162ng **Full Gear** (**")..tostring(kS.GearCount)..("/4 Gear** \226\128\162 `")..P3 ..("` \226\128\162 **Tier V4 ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..("**) cho t\225\187\153c **")..tostring(Rm)..("**!\010\240\159\155\145 Script \196\145\195\163 **t\225\187\177 \196\145\225\187\153ng d\225\187\171ng** ho\195\160n t\225\186\165t."),(3066993),("full_gear_")..b6 ..("_")..al(Rm)..("_t")..tostring(qD))
+  local Vq=allMainsFinished(A_)
+  m1()
+  Qy(iQ,{Active=false})
+  local r8=VL(("\240\159\143\134 \196\144\195\131 UP FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gear \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 \196\144\195\131 T\225\187\176 \196\144\225\187\152NG D\225\187\170NG!"),("\240\159\143\134 FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gears \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 AUTO STOPPED!"))
+  kS.CompletedStopMsg=r8
+  kS.AutoStoppedByFullGear=true
+  kS.AutoStoppedAtRace=tostring(Rm or (""))
+  l3 ._AutoStoppedMain={Active=true,Race=tostring(Rm or (""))}
+  Le(r8)
+  V5(("DONE"),false,{allMainsDone=Vq,fullGearStop=true,completedRace=Rm})
+  l3 .Enabled=false
+  ec.EnableKaitunToggle.Set(false,false)
+  Qy(aE,l3)
+  JS(false)
+  return true
+ end
+end
 local ov do
 local rY=Vector3 .new(-(9515),(172),(5785))
 local Tr=Vector3 .new(-(2077),(70),-(12320))
@@ -6931,32 +7807,54 @@ end
 end
 )return Gn[b5]or YH 
 end
+local wasAwakened=false
+local lastTrainSyncAt=(0)
 local 
 function mD()if not Tj()then
  return false 
 end
- m1()Le(VL(("\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..."),("Exiting Temple of Time to mainland for V4 Training...")))pcall(th.AddTag,th,("Teleporting"))
+ if type(kS._PauseMotionForTp)==("function")then
+  kS._PauseMotionForTp(false)
+ else
+  m1()
+ end
+ Le(VL(("\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..."),("Exiting Temple of Time to mainland for V4 Training...")))pcall(th.AddTag,th,("Teleporting"))
 local MC=Te(("requestEntrance"),X4)
 local t8,Ov,eL=xK()if typeof(MC)==("Vector3")and eL then
  eL.CFrame=CFrame.new(MC)
 end
- task.wait(1.2)pcall(th.RemoveTag,th,("Teleporting"))if Tj()and Ov and Ov.Health>(0)then
- Ov.Health=(0)task.wait(4.2)
-end
+ task.wait(0.85)pcall(th.RemoveTag,th,("Teleporting"))
+ local _,Ov2,eL2=xK()
+ if Tj()and Ov2 and Ov2 .Health>(0)then
+  Ov2 .Health=(0)task.wait(4.2)
+ elseif eL2 and type(kS._HoldHoverAt)==("function")then
+  kS._HoldHoverAt(eL2 .Position)
+ end
  return true 
 end
 local 
 function YE()
+ if not l3 .Enabled or(MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone())then
+  return true
+ end
 local Zh=xK()if not Zh then
  return true 
 end
 local BG=Zh:FindFirstChild(("RaceEnergy"))
-local tj=Zh:FindFirstChild(("RaceTransformed"))if BG and BG.Value>=(1)and(not tj or not tj.Value)and(os.clock()-gQ>(4))then
- return true 
-end
- if l3 .HopNear and(not tj or not tj.Value)and cO()then
- return true 
-end
+local tj=Zh:FindFirstChild(("RaceTransformed"))
+local isAwk=(tj~=nil and tj.Value==true)
+ if wasAwakened and not isAwk then
+  return true
+ end
+ if BG and BG.Value>=(1)and not isAwk and(os.clock()-gQ>(4))then
+  return true 
+ end
+ if(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))and((tonumber(tb(("Fragments")))or (0))>=(kS.UpgradePrice or (0)))then
+  return true
+ end
+ if l3 .HopNear and not isAwk and cO()then
+  return true 
+ end
  return false 
 end
 local 
@@ -6994,10 +7892,10 @@ end
  du=os.clock()+(60)return nil,false 
 end
 local iO,fz,IE=xK()if IE and(IE.Position-bb.Center).Magnitude>(1400)then
- OQ(bb.Center+Vector3 .new((0),(35),(0)),VL(("\196\144ang bay t\225\187\155i b\195\163i Train V4 (")..bb.Label..(")..."),("Flying to ")..bb.Label..(" area...")),(60))
+ Qa(bb.Center+Vector3 .new((0),(35),(0)),VL(("\196\144ang t\225\187\155i b\195\163i Train V4 (")..bb.Label..(")..."),("Moving to ")..bb.Label..(" area...")),(60),nil,nil,false)
 end
-local hk=yj(bU.Giver,bU.Quest,bU.Fallback)if OQ(hk+Vector3 .new((0),2.5,(0)),VL(("\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 ")..bU.Mob..(" (")..bb.Label..(")..."),("Taking ")..bU.Mob..(" quest...")),(9))then
- m1()task.wait(0.25)Te(("StartQuest"),bU.Quest,bU.Index)task.wait(0.35)
+local hk=yj(bU.Giver,bU.Quest,bU.Fallback)if Qa(hk+Vector3 .new((0),4.5,(0)),VL(("\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 ")..bU.Mob..(" (")..bb.Label..(")..."),("Taking ")..bU.Mob..(" quest...")),(9),nil,nil,false)then
+ task.wait(0.20)Te(("StartQuest"),bU.Quest,bU.Index)task.wait(0.30)
 local RU=j4()
 local D1=bU.Quest..tostring(bU.Index)if RU then
  R0[D1]=(0)return bU.Mob,true 
@@ -7013,12 +7911,33 @@ end
 function()if _g()~=("Sea3")then
  Le(VL(("\196\144ang qua Sea 3 \196\145\225\187\131 Train T\225\187\153c V4..."),("Traveling to Sea 3 for V4 Training...")))nb(("Sea3"))task.wait((10))return 
 end
+ if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+  if kS.StopOnFullGear()then
+   return
+  end
+ end
  if mD()then
  return 
 end
- V5(("TRAINING"),false)
 local _1=xK()
-local yL=_1 and _1:FindFirstChild(("RaceTransformed"))and _1 .RaceTransformed.Value==true if l3 .HopNear and not yL then
+local yL=_1 and _1:FindFirstChild(("RaceTransformed"))and _1 .RaceTransformed.Value==true 
+ if(wasAwakened and not yL)or(os.clock()-lastTrainSyncAt>6.0)then
+  wasAwakened=yL
+  lastTrainSyncAt=os.clock()
+  Mg()
+  if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+   if kS.StopOnFullGear()then
+    return
+   end
+  end
+  if kS.UpgradeCode==(0)and(tonumber(kS.GearCount)or (0))<(4)then
+   return
+  end
+ else
+  wasAwakened=yL
+ end
+ V5(("TRAINING"),false)
+ if l3 .HopNear and not yL then
 local k7,aQ=cO()if k7 then
  Dy(VL(("C\195\179 ng\198\176\225\187\157i l\225\186\161 g\225\186\167n <500 studs (")..tostring(aQ)..(")"),("Player within 500 studs (")..tostring(aQ)..(")")),(9),false)return 
 end
@@ -7026,9 +7945,14 @@ end
  if(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))then
 local _S=tonumber(tb(("Fragments")))or (0)if _S>=(kS.UpgradePrice or (0))then
 local h7=kS.UpgradeCode 
-local Iy=kS.UpgradePrice or (0)Le(VL(("\196\144ang mua n\195\162ng c\225\186\165p V4 (")..tostring(Iy)..(" Fragments)..."),("Buying V4 Upgrade...")))Te(("UpgradeRace"),("Buy"))task.wait((1))Mg()if kS.UpgradeCode~=h7 then
+local Iy=kS.UpgradePrice or (0)Le(VL(("\196\144ang mua n\195\162ng c\225\186\165p V4 (")..tostring(Iy)..(" Fragments)..."),("Buying V4 Upgrade...")))Te(("UpgradeRace"),("Buy"))task.wait((1))Mg()
+ if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+  kS.StopOnFullGear()
+  return
+ end
+ if kS.UpgradeCode~=h7 then
 local Sa=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
-local KO=(kS.UpgradeCode==(5)and kS.GearCount>=(4))or(kS.CurrentTier>=Sa)if not KO then
+local KO=(kS.UpgradeCode==(5))or(kS.CurrentTier>=Sa)if not KO then
 local D5=tostring(tb(("Race"))or (""))Ik(("\240\159\148\165 \196\144\195\163 Train Xong & Mua N\195\162ng C\225\186\165p V4!"),("\196\144\195\163 ho\195\160n th\195\160nh l\198\176\225\187\163t luy\225\187\135n t\225\187\153c v\195\160 mua n\195\162ng c\225\186\165p (")..tostring(Iy)..(" Frag) cho **")..D5 ..("** \226\128\148 s\225\186\181n s\195\160ng b\198\176\225\187\155c ti\225\186\191p theo!"),(15105570),("train_buy_")..D5 ..("_")..tostring(h7)..("_t")..tostring(kS.CurrentTier))
 end
 end
@@ -7136,19 +8060,10 @@ else
 end
  return 
 end
-local qD=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
-local I7=(kS.UpgradeCode==(5)and kS.GearCount>=(4))or(kS.StatusSynced and kS.CurrentTier>=qD)if I7 then
- Mg()
-local A_=o6(sF)or{}
-local b6=al(th.Name)
-local wN=al(th.DisplayName)
-local hP=b6 ..(":")..al(Rm)A_[b6]=true if wN~=("")then
- A_[wN]=true 
-end
- A_[hP]=true Qy(sF,A_)
-local P3=tostring(kS.GearDetailText or l3 .Main.Gear or ("A-B-A"))Ik(("\240\159\143\134 \196\144\195\163 Up Full Gear T\225\187\153c V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!"),("T\195\160i kho\225\186\163n **")..th.Name..("** \196\145\195\163 n\195\162ng **Full Gear** (**")..tostring(kS.GearCount)..("/4 Gear** \226\128\162 `")..P3 ..("` \226\128\162 **Tier V4 ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..("**) cho t\225\187\153c **")..tostring(Rm)..("**!\010\240\159\155\145 Script \196\145\195\163 **t\225\187\177 \196\145\225\187\153ng d\225\187\171ng** ho\195\160n t\225\186\165t."),(3066993),("full_gear_")..b6 ..("_")..al(Rm)..("_t")..tostring(qD))
-local Vq=dH(A_)m1()Qy(iQ,{Active=false})
-local r8=VL(("\240\159\143\134 \196\144\195\131 UP FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gear \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 \196\144\195\131 T\225\187\176 \196\144\225\187\152NG D\225\187\170NG!"),("\240\159\143\134 FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gears \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 AUTO STOPPED!"))kS.CompletedStopMsg=r8 kS.AutoStoppedByFullGear=true kS.AutoStoppedAtRace=tostring(Rm or (""))l3 ._AutoStoppedMain={Active=true,Race=tostring(Rm or ("")),}Le(r8)V5(("DONE"),false,{allMainsDone=Vq,fullGearStop=true,completedRace=Rm,})l3 .Enabled=false ec.EnableKaitunToggle.Set(false,false)Qy(aE,l3)JS(false)return 
+if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+ if kS.StopOnFullGear()then
+  return 
+ end
 end
 local lT=tostring(tb(("Race"))or (""))if JU()then
  kS.TrialStarted=false kS.DoneAt=nil Rd()Qp=(0)return 
@@ -7188,6 +8103,14 @@ end
 local y4=(kS.UpgradeCode==(0))if not y4 and kS.UpgradeCode==nil and kS.GearCount==(0)then
 local Qm=tonumber((Te(("UpgradeRace"),("Check"))))kS.UpgradeCode=Qm y4=(Qm==(0))or(Qm==nil and kS.LeverPulled==true)
 end
+ if(tonumber(kS.GearCount)or (0))>=(4)and not kS.HasUnspentClockPoint then
+  y4=false
+  if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+   if kS.StopOnFullGear()then
+    return
+   end
+  end
+ end
  if not y4 then
  ov()return 
 end
@@ -7243,7 +8166,7 @@ end
  if hQ(Iz)and not gC then
  m1()Le(VL(("H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..."),("Fill Main's username in Main.Account!")))task.wait(2.5)return 
 end
- if gC and type(nH)==("table")and nH.phase==("DONE")and nH.allMainsDone==true then
+ if gC and type(nH)==("table")and nH.phase==("DONE")and(nH.allMainsDone==true or nH.fullGearStop==true)then
 local wG=tostring(nH.completedRace or nH.mainRace or (""))
 local fQ=tonumber(nH.seq)or (0)
 local E_=aC()
@@ -7680,7 +8603,7 @@ if type(__lootora_compile) ~= "function" then
     error("[Lootora Kaitun V4] Executor does not provide loadstring/load", 0)
 end
 local __lootora_run, __lootora_error = __lootora_compile(
-    __lootora_source, "@LootoraKaitunV4_10_TrialSync_PvPFix.lua"
+    __lootora_source, "@LootoraKaitunV4_FullGear_AntiFall_FastTP.lua"
 )
 if type(__lootora_run) ~= "function" then
     error("[Lootora Kaitun V4] " .. tostring(__lootora_error), 0)
