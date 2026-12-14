@@ -1,5 +1,5 @@
--- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills.
--- Built from the uploaded LootoraHub(5).txt; mob grouping code is preserved.
+-- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense.
+-- Built from LootoraHub; mob grouping (gom quái) and all existing features are 100% preserved.
 -- Run the entire contents of this file to use this fix.
 
 return(function(...)local _0x13ed9,_0xfc178=type,typeof;if not _0xfc178 or _0xfc178(game)~='Instance'then return end;local _0xdca9a=_0x13ed9(clonefunction)=='function'and clonefunction or function(_f)return _f end;local _0xb28c0=(_0x13ed9(debug)=='table'and _0x13ed9(debug.info)=='function')and _0xdca9a(debug.info)or nil;local _0x6fdfe=_0xdca9a(loadstring or load);local _0x6aa5d,_0xa276d,_0x30aad,_0xdac47,_0x835c8,_0x2f892,_0x615b1=_0xdca9a(string.byte),_0xdca9a(string.char),_0xdca9a(string.sub),_0xdca9a(table.concat),table.unpack or unpack,_0xdca9a(rawset),_0xdca9a(setmetatable);local _0x878cb=bit32;local _0x2cd6e,_0x24277,_0x43d79,_0xe5ba0,_0x9c656,_0x90ad0=_0xdca9a(_0x878cb.bxor),_0xdca9a(_0x878cb.band),_0xdca9a(_0x878cb.bor),_0xdca9a(_0x878cb.lshift),_0xdca9a(_0x878cb.rshift),_0xdca9a(_0x878cb.lrotate);local _0x11a6c={0xDC,0xE0,0xAF,0x83,0x22,0x06,0x7F,0x2A,0x1B,0xF3,0xC4,0xFA,0x97,0xAA,0xDD,0x62,0x67,0x5B,0x7E,0x00,0xB4,0xDD,0x98,0x89,0x8A,0x80,0x52,0x53,0x5C,0x1E,0x59,0x5B,0xA1,0xCD,0xF1,0xF1,0x84,0x5B,0x3B,0x50,0x7B,0x36,0x15,0xF1,0xF3,0x84,0x90,0xA3,0x7D,0x66,0x4D,0x1E,0x50,0x47,0xAE,0x9F,0x86,0x92,0xC2,0x2D,0x5A,0x08,0x61,0x33,0x56,0xD9,0x8B,0xC7,0xB9,0xB0,0xC3,0x26,0x7B,0x15,0x34,0x33,0xFA,0xCB,0xCC,0xF4,0xAE,0x8C,0x71,0x7A,0x08};local _0x49c29={};for _i=1,#_0x11a6c do _0x49c29[_0x2cd6e(_0x11a6c[_i],_0x24277(181+(_i-1)*23,255))]=_i-1 end;_0x11a6c=nil;local _0x4cbeb={
@@ -493,7 +493,6 @@ _lootoraReplace(14,string.sub([=[!qz(GN,em,Te,Gd,LG)return end Sx=ep]=],2),strin
 _lootoraReplace(15,string.sub([=[!if vt then c.Equip(P9,GN)return end if Sx then c.SeaM1(]=],2),string.sub([=[!if vt then c.Equip(P9,GN)return end if c.SeaDragonstormIdle(NP,P9,LG,Bo)then return end if Sx then c.SeaM1(]=],2))
 _lootoraReplace(16,string.sub([=[!return TF(wP,MP,U0,rw,KJ)end if QV then]=],2),string.sub([=[!if q and wP.Name=="Dragonstorm" then local _seaDelay,_seaReason,_seaFired,_seaReady=c.SeaDragonstormM1(pV,pV:FindFirstChild("Engine")or pV:FindFirstChild("HumanoidRootPart")or D(pV),wP,bJ,KJ,false) if not _seaReady then return task.wait(_seaDelay)end end return TF(wP,MP,U0,rw,KJ)end if QV then]=],2))
 _lootoraReplace(17,string.sub([=[!local NB=table.find(wd,_K[316778])]=],2),string.sub([=[!if table.find(wd,_K[317807])or table.find(wd,_K[316778])then if c.SeaDragonstormIdle(pV,bJ,KJ,cp)then return end end local NB=table.find(wd,_K[316778])]=],2))
-
 _lootoraReplace(18,string.sub([=[!Y4 .TradeKitsune=function(Hw,Zh,_hint,_strict25)
   local wd=oR.Net(_K[312780]);
   if not wd then return false end;
@@ -1399,6 +1398,2220 @@ end;
 _lootoraReplace(19,string.sub([=[!local wd={In=_K[317635],Name=_K[317271],Vietnamese=_K[315829],Desc=_K[313225],Sea=_K[317083],Run=Y4 .Kitsune,Ready=Y4 .KitsuneReady,Lock=Y4 .KitsuneLock,}local QV={In=_K[317635],Name=_K[312829],Vietnamese=_K[319343],Desc=_K[315498],Sea=_K[317083],Run=Y4 .Mirage,Ready=fy.IslandReady(_K[315396]),}local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end return _K[313043]end,}local sW={In=_K[317635],Name=_K[317230],Lock=Y4 .PrehistoricLock,Vietnamese=_K[318842],Desc=_K[318055],Sea=_K[317083],Run=Y4 .Prehistoric,Ready=function()local wP=l.Map:FindFirstChild(_K[311303])if wP then if wP==Y4 .DoneIsland then return end elseif not Y4 .HasMagnet()then if fZ.IsOn(_K[318897])then return end end return fy.IslandReady(_K[311303])()end,}local NB={In=_K[318210],Name=_K[319201],Vietnamese=_K[316400],Desc=_K[315010],Run=nK.Chest,Ready=fy.ChestReady,}local Bd={In=_K[318210],Name=_K[318645],Vietnamese=_K[312781],Desc=_K[316256],Run=nK.Berry,Ready=fy.BerryReady,Slice=_K[311671],Rest=_K[312702],Every=5,}pV[1]=bJ pV[2]=KJ pV[3]=cp pV[4]=QG pV[5]=PA pV[6]=An pV[7]=Iu pV[8]=FP pV[9]=ES pV[10]=B8 pV[11]=l6 pV[12]=Hw pV[13]=Zh pV[14]=rw pV[15]=wd pV[16]=QV pV[17]=zt pV[18]=sW pV[19]=NB pV[20]=Bd fy.Autos=pV end fy.Ui={}fy.Ui.Boss=yj:AddTab({Name=_K[319208],Desc=_K[318693],Icon=_K[315979]})fy.Ui.Summon=fy.Ui.Boss:AddSection({Name=_K[313083],Desc=_K[317033],Icon=_K[315979]})fy.Ui.Hunt=fy.Ui.Boss:AddSection({Name=_K[316870],Desc=_K[318205],Icon=_K[315868]})fy.Ui.Events=yj:AddTab({Name=_K[316393],Desc=_K[316144],Icon=_K[316889]})fy.Ui.Leviathan=fy.Ui.Events:AddSection({Name=_K[317666],Desc=_K[315398],Icon=_K[316025]})fy.Ui.Islands=fy.Ui.Events:AddSection({Name=_K[317635],Desc=_K[313051],Icon=_K[319064]})fy.Ui.Farm=fy.Ui.Events:AddSection({Name=_K[313004],Desc=_K[317353],Icon=_K[319043]})]=],2),string.sub([=[!local wd={In=_K[317635],Name="Auto Kitsune Full",Flag="ZAutoKitsune",Vietnamese="Tự Động Kitsune Full",Desc="Automatically run the full Kitsune Island workflow",Sea=_K[317083],Run=Y4 .Kitsune,Ready=Y4 .KitsuneReady,Lock=Y4 .KitsuneLock,}local QV={In=_K[317635],Name=_K[312829],Vietnamese=_K[319343],Desc=_K[315498],Sea=_K[317083],Run=Y4 .Mirage,Ready=fy.IslandReady(_K[315396]),}local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end return _K[313043]end,}local sW={In=_K[317635],Name=_K[317230],Lock=Y4 .PrehistoricLock,Vietnamese=_K[318842],Desc=_K[318055],Sea=_K[317083],Run=Y4 .Prehistoric,Ready=function()local wP=l.Map:FindFirstChild(_K[311303])if wP then if wP==Y4 .DoneIsland then return end elseif not Y4 .HasMagnet()then if fZ.IsOn(_K[318897])then return end end return fy.IslandReady(_K[311303])()end,}local NB={In=_K[318210],Name=_K[319201],Vietnamese=_K[316400],Desc=_K[315010],Run=nK.Chest,Ready=fy.ChestReady,}local Bd={In=_K[318210],Name=_K[318645],Vietnamese=_K[312781],Desc=_K[316256],Run=nK.Berry,Ready=fy.BerryReady,Slice=_K[311671],Rest=_K[312702],Every=5,}pV[1]=bJ pV[2]=KJ pV[3]=cp pV[4]=QG pV[5]=PA pV[6]=An pV[7]=Iu pV[8]=FP pV[9]=ES pV[10]=B8 pV[11]=l6 pV[12]=Hw pV[13]=Zh pV[14]=rw pV[15]=wd pV[16]={In=_K[317635],Name="Auto Find Kitsune Island",Vietnamese="Tự Tìm Đảo Kitsune",Desc="Sail out to find Kitsune Island and stop when it spawns",Sea=_K[317083],Run=Y4 .FindKitsune,Ready=Y4 .FindKitsuneReady,}pV[17]={In=_K[317635],Name="Auto Shrine",Vietnamese="Tự Tương Tác Đền Kitsune",Desc="Automatically interact with Kitsune Shrine to activate Blue Moon",Sea=_K[317083],Run=Y4 .ShrineOnly,Ready=Y4 .ShrineReady,}pV[18]={In=_K[317635],Name="Auto Azure Ember",Vietnamese="Tự Thu Thập Lửa Xanh",Desc="Automatically chase and collect Azure Embers during Blue Moon",Sea=_K[317083],Run=Y4 .CollectEmberOnly,Ready=Y4 .AzureEmberReady,Lock=Y4 .AzureEmberLock,}pV[19]={In=_K[317635],Name="Auto Trade Ember",Vietnamese="Tự Đổi Lửa Xanh",Desc="Automatically trade Azure Embers at Kitsune Shrine for rewards",Sea=_K[317083],Run=Y4 .TradeEmberOnly,Ready=Y4 .TradeEmberReady,}pV[20]=QV pV[21]=zt pV[22]=sW pV[23]=NB pV[24]=Bd fy.Autos=pV end fy.Ui={}fy.Ui.Boss=yj:AddTab({Name=_K[319208],Desc=_K[318693],Icon=_K[315979]})fy.Ui.Summon=fy.Ui.Boss:AddSection({Name=_K[313083],Desc=_K[317033],Icon=_K[315979]})fy.Ui.Hunt=fy.Ui.Boss:AddSection({Name=_K[316870],Desc=_K[318205],Icon=_K[315868]})fy.Ui.Events=yj:AddTab({Name=_K[316393],Desc=_K[316144],Icon=_K[316889]})fy.Ui.Leviathan=fy.Ui.Events:AddSection({Name=_K[317666],Desc=_K[315398],Icon=_K[316025]})fy.Ui.Islands=fy.Ui.Events:AddSection({Name=_K[317635],Desc=_K[313051],Icon=_K[319064]})fy.Ui.Farm=fy.Ui.Events:AddSection({Name=_K[313004],Desc=_K[317353],Icon=_K[319043]})do if yj and type(yj.Dictionary)=="table"then yj.Dictionary["Select Ember"]="Chọn Số Lượng Lửa Xanh";yj.Dictionary["Choose the amount of Azure Embers to collect before trading"]="Chọn số lượng lửa xanh muốn thu thập trước khi tự động đổi";yj.Dictionary["Auto Kitsune Full"]="Tự Động Kitsune Full";yj.Dictionary["Automatically run the full Kitsune Island workflow"]="Tự động thực hiện toàn bộ quy trình: tìm đảo, bật đền, nhặt & đổi lửa xanh";yj.Dictionary["Auto Find Kitsune Island"]="Tự Tìm Đảo Kitsune";yj.Dictionary["Sail out to find Kitsune Island and stop when it spawns"]="Tự lái thuyền ra biển tìm đảo Kitsune và dừng khi đảo xuất hiện";yj.Dictionary["Auto Shrine"]="Tự Tương Tác Đền Kitsune";yj.Dictionary["Automatically interact with Kitsune Shrine to activate Blue Moon"]="Tự bay tới và tương tác với đền Kitsune để kích hoạt Trăng Xanh";yj.Dictionary["Auto Azure Ember"]="Tự Thu Thập Lửa Xanh";yj.Dictionary["Automatically chase and collect Azure Embers during Blue Moon"]="Tự động bay đuổi theo và thu thập Lửa Xanh (Azure Ember)";yj.Dictionary["Auto Trade Ember"]="Tự Đổi Lửa Xanh";yj.Dictionary["Automatically trade Azure Embers at Kitsune Shrine for rewards"]="Tự động đổi Lửa Xanh tại đền Kitsune lấy phần thưởng khi đủ mốc" end;Y4 .MoonLabel=fy.Ui.Islands:AddLabel("Trăng: 🌙 Đang đọc... | Đảo: Chưa xuất hiện");Y4 .EmberLabel=fy.Ui.Islands:AddLabel("🔥 Lửa Xanh: 0 / 25 • Trên đảo: 0");fZ.Add(fy.Ui.Islands,_K[317600],{Name="Select Ember",Vietnamese="Chọn Số Lượng Lửa Xanh",Desc="Choose the amount of Azure Embers to collect before trading",Flag="ZSelectEmber",Min=5,Max=25,Step=1,Default=25,Callback=function(_v)Y4 .KitsuneSettings.SelectEmber=tonumber(_v)or 25;pcall(Y4 .RefreshKitsuneUi,false)end,});fZ.RefreshKitsuneStatus=function()pcall(Y4 .RefreshKitsuneUi,false)end;fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);task.defer(function()pcall(Y4 .RefreshKitsuneUi,true)end) end ]=],2))
 _lootoraReplace(20,string.sub([=[!oR.Auto(fy.Ui[bJ.In],bJ)end end]=],2),string.sub([=[!oR.Auto(fy.Ui[bJ.In],bJ)end if yj and yj.Flags and yj.Flags["ZAutoKitsune"]and not yj.Flags["ZAutoKitsuneFull"]then yj.Flags["ZAutoKitsuneFull"]=yj.Flags["ZAutoKitsune"]end end]=],2))
 _lootoraReplace(21,string.sub([=[!if fZ and type(fZ.RefreshLeviIdk)==_K[317186]then task.defer(function()pcall(fZ.RefreshLeviIdk,false,false)end)end end if kS then pcall(HJ,kS)end]=],2),string.sub([=[!if fZ and type(fZ.RefreshLeviIdk)==_K[317186]then task.defer(function()pcall(fZ.RefreshLeviIdk,false,false)end)end if fZ and type(fZ.RefreshKitsuneStatus)==_K[317186]then pcall(fZ.RefreshKitsuneStatus)task.defer(function()pcall(fZ.RefreshKitsuneStatus)end)end end if kS then pcall(HJ,kS)end]=],2))
+_lootoraReplace(22,string.sub([=[!c.ReadSkillFrame=function(NP)local IM=NP and NP:FindFirstChild(_K[318959])local PR=NP and NP:FindFirstChild(_K[318097])if IM then if PR then if IM.TextColor3==Color3 .new(1,1,1)then return PR.Size.X.Scale end return nil end return nil end return nil end local function nx(NP,IM)local PR=c.ReadSkillFrame(IM)if PR then if O.skillCooldownSeconds[NP]==math.huge then O.skillCooldownSeconds[NP]=nil end local P9=O.skillUsedAt[NP]if P9 then local LG=PR local Bo=P9 local C6=LG if C6>0.05 then if C6<0.95 then O.skillCooldownSeconds[NP]=(os.clock()-Bo)/(1-C6)PR=C6 else PR=C6 end else PR=C6 end end O.skillReadyAt[NP]=os.clock()+PR*(O.skillCooldownSeconds[NP]or 10)return end O.skillCooldownSeconds[NP]=math.huge end]=],2),string.sub([=[!c.ReadSkillFrame=function(NP)
+  if not NP then return nil end;
+  local _lk=NP:FindFirstChild("Locked");
+  if _lk and _lk:IsA("GuiObject")and _lk.Visible then return nil end;
+  local IM=NP:FindFirstChild(_K[318959]);
+  local PR=NP:FindFirstChild(_K[318097]);
+  if IM and PR then
+    local _tc=IM.TextColor3;
+    if _tc.R>0.82 and _tc.G>0.82 and _tc.B>0.82 then
+      return PR.Size.X.Scale
+    end
+  end;
+  return nil
+end;
+local function nx(NP,IM)
+  local PR=c.ReadSkillFrame(IM);
+  if PR then
+    if O.skillCooldownSeconds[NP]==math.huge then O.skillCooldownSeconds[NP]=nil end;
+    local P9=O.skillUsedAt[NP];
+    if P9 then
+      if PR>0.05 and PR<0.95 then
+        O.skillCooldownSeconds[NP]=(os.clock()-P9)/(1-PR)
+      end
+    end;
+    O.skillReadyAt[NP]=os.clock()+PR*(O.skillCooldownSeconds[NP]or 10);
+    return
+  end;
+  if IM~=nil then
+    local _lk=IM:FindFirstChild("Locked");
+    local _tt=IM:FindFirstChild(_K[318959]);
+    if(_lk and _lk:IsA("GuiObject")and _lk.Visible)or(_tt and _tt.TextColor3.R<0.65 and _tt.TextColor3.G<0.65)then
+      O.skillCooldownSeconds[NP]=math.huge
+    end
+  end
+end]=],2))
+_lootoraReplace(23,string.sub([=[!local function Tk(NP,IM)local PR=getmetatable(NP)if type(PR)==_K[315647]then if type(PR.__index)==_K[317186]then if PR.__newindex==nil then local P9=PR.__index local LG=rawget(NP,_K[313312])rawset(NP,_K[313312],nil)PR.__index=function(Bo,C6)if C6==_K[313312]then return IM end return P9(Bo,C6)end PR.__newindex=function(Bo,C6,dv)if C6==_K[313312]then LG=dv return end rawset(Bo,C6,dv)end return function()PR.__index=P9 PR.__newindex=nil rawset(NP,_K[313312],LG)end,nil end return nil,_K[312325]end return nil,_K[315347]end return nil,_K[317607]end ]=],2),string.sub([=[!local function Tk(NP,IM)local PR=getmetatable(NP)if type(PR)==_K[315647]then if type(PR.__index)==_K[317186]then if PR.__newindex==nil then local P9=PR.__index local LG=rawget(NP,_K[313312])rawset(NP,_K[313312],nil)PR.__index=function(Bo,C6)if C6==_K[313312]then return IM end return P9(Bo,C6)end PR.__newindex=function(Bo,C6,dv)if C6==_K[313312]then LG=dv return end rawset(Bo,C6,dv)end return function()PR.__index=P9 PR.__newindex=nil rawset(NP,_K[313312],LG)end,nil end return nil,_K[312325]end return nil,_K[315347]end return nil,_K[317607]end c.PinMouse=Tk;]=],2))
+_lootoraReplace(24,string.sub([=[![_K[318897]]=_K[315131],[_K[317230]]=_K[315131],]=],2),string.sub([=[![_K[318897]]=_K[315131],["Auto Blaze Ember"]=_K[315131],[_K[317230]]=_K[315131],]=],2))
+_lootoraReplace(25,string.sub([=[!iJ.Farm=function(Zw,XR,fQ,uR)local Vv=fZ.CountMaterial(XR)if Vv>=fQ then return true end local zY=uR if not zY then zY=iJ.Mobs(XR)if not zY then return false end end Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ)iJ.Fight(Zw,zY)end]=],2),string.sub([=[!iJ.Farm=function(Zw,XR,fQ,uR)
+  local Vv=fZ.CountMaterial(XR);
+  if Vv>=fQ then return true end;
+  if XR==_K[316184]and type(fZ.RunBlazeEmber)==_K[317186]then
+    if fZ.GetSea()~=_K[317083]then return false end;
+    Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+    fZ.RunBlazeEmber(Zw);
+    return nil
+  end;
+  local zY=uR;
+  if not zY then
+    zY=iJ.Mobs(XR);
+    if not zY then return false end
+  end;
+  Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+  iJ.Fight(Zw,zY)
+end]=],2))
+_lootoraReplace(26,string.sub([=[!Cast=function(Hw,Zh)local rw,wd,QV=fZ.GetBody()if QV then local zt=wd local sW=QV if zt.SeatPart then zt.Sit=false end B0(Hw,{Height=0})if(sW.Position-Hw).Magnitude>12 then return task.wait(0.2)end local NB,Bd,wP=P({_K[312197],_K[315406],_K[313251],_K[319183]},fy.CastKeys())if NB then local GL=Bd local ZP=wP local Wd=GL local MP if Wd then if NB.Parent==sW.Parent then local TF=sW local U0=NB local iP=ZP local Vl=Wd local Hp=Q local ft=O.skillHoldSeconds[iP.._K[312142]..Vl]local zj,Gy,ps if ft then zj=Vl Gy=Hp ps=ft else zj=Vl Gy=Hp ps=0.1 end Gy(U0,zj,ps,Zh,TF)return end MP=NB else MP=NB end zt:EquipTool(MP)task.wait(0.15)return end return task.wait(0.2)end end,]=],2),string.sub([=[!AttackPoint=function(Hw,Zh,_hitPart)
+  local _chr,zt,sW=fZ.GetBody();
+  if not _chr or not zt or zt.Health<=0 or not sW then return task.wait(0.12)end;
+  if zt.SeatPart then zt.Sit=false end;
+  c.ForceNoHold=false;
+  local _mainKind=M();
+  local _mainUi=(_mainKind==_K[318889])and _K[313251]or _mainKind;
+  local _curTl=_chr:FindFirstChildOfClass(_K[318550]);
+  local _curKd=_curTl and c.ToolKind(_curTl)or nil;
+  if not _curTl or not _curKd or _curKd=="PhysicalFruit"then
+    pcall(B,_mainKind);
+    _curTl=_chr:FindFirstChildOfClass(_K[318550]);
+    if not _curTl then
+      local _fb=Cw(_mainUi)or Cw(_K[315406])or Cw(_K[312197])or Cw(_K[313251])or Cw(_K[319183]);
+      if _fb then pcall(zt.EquipTool,zt,_fb);_curTl=_chr:FindFirstChildOfClass(_K[318550])end
+    end
+  end;
+  B0(Hw,{Height=0,SmoothTime=0});
+  local _dH=(sW.Position-Hw).Magnitude;
+  local _dA=(sW.Position-Zh).Magnitude;
+  if _dH>18 and _dA>22 then return task.wait(0.08)end;
+  sW.AssemblyLinearVelocity=Vector3 .zero;
+  sW.AssemblyAngularVelocity=Vector3 .zero;
+  local _dir=Zh-sW.Position;
+  if _dir.Magnitude>0.25 then
+    pcall(function()sW.CFrame=CFrame.lookAt(sW.Position,Zh)end)
+  end;
+  local _order={_mainUi};
+  for _,_wk in ipairs({_K[312197],_K[315406],_K[313251],_K[319183]})do
+    if _wk~=_mainUi then _order[#_order+1]=_wk end
+  end;
+  local _kMap=fy.CastKeys();
+  local NB,Bd,wP=P(_order,_kMap);
+  if NB and Bd then
+    if NB.Parent~=_chr then
+      pcall(zt.EquipTool,zt,NB);
+      task.wait(0.08)
+    end;
+    if NB.Parent==_chr then
+      local _hd=O.skillHoldSeconds[tostring(wP).._K[312142]..tostring(Bd)]or 0.1;
+      Q(NB,Bd,_hd,Zh,sW);
+      pcall(B,_mainKind);
+      return
+    end
+  elseif NB and not Bd and NB.Parent~=_chr and(os.clock()-(fy._probeSkillAt or 0))>1.2 then
+    fy._probeSkillAt=os.clock();
+    pcall(zt.EquipTool,zt,NB);
+    task.wait(0.1);
+    local _n2,_b2,_w2=P({wP},_kMap);
+    if _n2 and _b2 and _n2.Parent==_chr then
+      local _hd2=O.skillHoldSeconds[tostring(_w2).._K[312142]..tostring(_b2)]or 0.1;
+      Q(_n2,_b2,_hd2,Zh,sW);
+      pcall(B,_mainKind);
+      return
+    end
+  end;
+  pcall(B,_mainKind);
+  _curTl=_chr:FindFirstChildOfClass(_K[318550]);
+  if not _curTl then
+    local _fb2=Cw(_mainUi)or Cw(_K[315406])or Cw(_K[312197])or Cw(_K[313251])or Cw(_K[319183]);
+    if _fb2 then pcall(zt.EquipTool,zt,_fb2);task.wait(0.08);_curTl=_chr:FindFirstChildOfClass(_K[318550])end
+  end;
+  if _curTl then
+    local _pg=pV.LocalPlayer and pV.LocalPlayer:FindFirstChild(_K[317275]);
+    local _mn=_pg and(_pg:FindFirstChild(_K[313031])or _pg:FindFirstChild("Main (minimal)"));
+    local _skGui=_mn and _mn:FindFirstChild(_K[312965]);
+    local _tFrame=_skGui and _skGui:FindFirstChild(_curTl.Name);
+    if not _tFrame then
+      local _tKd=c.ToolKind(_curTl);
+      local _tUi=(_tKd==_K[318889])and _K[313251]or _tKd;
+      local _fKeys=_tUi and _kMap[_tUi]or nil;
+      if type(_fKeys)==_K[315647]then
+        fy._fbCd=fy._fbCd or{};
+        local _now=os.clock();
+        for _,_fk in ipairs(_fKeys)do
+          local _cid=_curTl.Name..tostring(_fk);
+          if _now>=(fy._fbCd[_cid]or 0)then
+            fy._fbCd[_cid]=_now+4.0;
+            local _hd3=O.skillHoldSeconds[tostring(_tUi).._K[312142]..tostring(_fk)]or 0.1;
+            Q(_curTl,_fk,_hd3,Zh,sW);
+            return
+          end
+        end
+      end
+    end;
+    c.FightAt=os.clock();
+    local _tkd=c.ToolKind(_curTl);
+    if _tkd==_K[319183]then
+      local _gp=_hitPart;
+      if not _gp then
+        if not fy._aimPart then
+          local _ap=Instance.new("Part");
+          _ap.Name="LootoraAimProxy";
+          _ap.Anchored=true;
+          _ap.CanCollide=false;
+          _ap.CanQuery=false;
+          _ap.CanTouch=false;
+          _ap.Transparency=1;
+          _ap.Size=Vector3 .new(1,1,1);
+          fy._aimPart=_ap
+        end;
+        fy._aimPart.Position=Zh;
+        _gp=fy._aimPart
+      end;
+      pcall(R,_curTl,_gp)
+    else
+      local _uDir=(_dir.Magnitude>0.2)and _dir.Unit or Vector3 .new(0,-1,0);
+      local _aimCf=CFrame.lookAt(Zh,Zh+_uDir);
+      local _rs=game:GetService(_K[317698]);
+      local _ms=_rs:FindFirstChild("Mouse")and g(_rs.Mouse)or nil;
+      local _unpin=nil;
+      if _ms then
+        if c.PinMouse then _unpin=c.PinMouse(_ms,_aimCf)end;
+        pcall(function()_ms.Hit=_aimCf end)
+      end;
+      local _ct=_rs:FindFirstChild("Controllers");
+      local _cm=_ct and _ct:FindFirstChild("CombatController");
+      local _cc=_cm and c.Need(_cm)or nil;
+      if _cc and type(_cc.Attack)==_K[317186]then
+        pcall(_cc.Attack,_cc)
+      end;
+      local _lcr=_curTl:FindFirstChild(_K[318408]);
+      if _lcr and _lcr:IsA("RemoteEvent")then
+        pcall(_lcr.FireServer,_lcr,_uDir,1)
+      end;
+      pcall(_curTl.Activate,_curTl);
+      local _cb=fZ.GetCombat and fZ.GetCombat()or nil;
+      if _cb then
+        _cb.comboIndex=(tonumber(_cb.comboIndex)or 0)%3+1;
+        if _cb.registerAttack then
+          pcall(_cb.registerAttack.FireServer,_cb.registerAttack,0.15,_cb.comboIndex)
+        end;
+        if _hitPart then
+          pcall(c.SendHits,_cb,_hitPart,{})
+        end
+      end;
+      if _unpin then pcall(_unpin)end
+    end
+  end;
+  return task.wait(0.12)
+end,
+Cast=function(Hw,Zh,_hitPart)
+  return fy.AttackPoint(Hw,Zh,_hitPart)
+end,]=],2))
+_lootoraReplace(27,string.sub([=[!Y4 .Ember=function(_center,_maxD)
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
+  local _hrp=_chr and _chr:FindFirstChild(_K[312770]);
+  local _refPos=(_hrp and _hrp.Position)or _center;
+  local _best,_bestD=nil,math.huge;
+  local _now=os.clock();
+  local _sk=Y4 .SkipEmberUntil;
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034]);
+  for _ci=1,2 do
+    local _ct=(_ci==1)and l or _isl;
+    if _ct then
+      for _,QV in ipairs(_ct:GetChildren())do
+        if QV.Name==_K[315922]and not QV:GetAttribute(_K[311909])then
+          local sW=QV:FindFirstChild(_K[317678])or QV:FindFirstChildWhichIsA("BasePart");
+          if sW and sW:IsA("BasePart")and not sW:GetAttribute(_K[311909])and sW.Position.Y>-5 and not(_sk and(_sk[sW]or 0)>_now)then
+            local _okRange=true;
+            if _center and _maxD and(sW.Position-_center).Magnitude>_maxD then
+              _okRange=false
+            end;
+            if _okRange then
+              if not _refPos then return sW end;
+              local _d=(sW.Position-_refPos).Magnitude;
+              if _d<_bestD then
+                _bestD=_d;
+                _best=sW
+              end
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _best
+end;
+Y4 .ShrinePos=function(Zh)
+  if not Zh then return nil end;
+  for _,_nm in ipairs({"ShrineActive","ShrineInactive"})do
+    local _md=Zh:FindFirstChild(_nm);
+    if _md then
+      for _,_bp in ipairs(_md:GetDescendants())do
+        if _bp:IsA("BasePart")and _bp.Name:find("NeonShrinePart",1,true)then
+          return _bp.Position
+        end
+      end;
+      local _p=Y4 .PivotPos(_md);
+      if _p then return _p end
+    end
+  end;
+  for _,_bp in ipairs(Zh:GetDescendants())do
+    if _bp:IsA("BasePart")and _bp.Name:find("NeonShrinePart",1,true)then
+      return _bp.Position
+    end
+  end;
+  return Y4 .PivotPos(Zh)
+end;
+Y4 .BlueMoonState=function(Zh)
+  local _attr=bJ:GetAttribute(_K[312710])==true;
+  local _tmOn,_rem=Y4 .RaidTimerInfo();
+  local _piv=Y4 .PivotPos(Zh);
+  local _emb=_piv and Y4 .Ember(_piv,3500)or nil;
+  if _emb then Y4 .LastEmberSeenAt=os.clock()end;
+  if _attr or _tmOn then
+    Y4 .SawLiveBM=Zh;
+    if Y4 .BMIsland~=Zh then
+      Y4 .BMIsland=Zh;
+      Y4 .BMStartAt=os.clock()
+    end;
+    return true,_rem
+  end;
+  if _emb then
+    if Y4 .BMIsland~=Zh then
+      Y4 .BMIsland=Zh;
+      Y4 .BMStartAt=os.clock()
+    end;
+    return true,_rem
+  end;
+  if Zh and Zh:FindFirstChild("ShrineActive")then
+    if Y4 .SawLiveBM==Zh then
+      return false,0
+    end;
+    if Y4 .BMIsland~=Zh then
+      Y4 .BMIsland=Zh;
+      Y4 .BMStartAt=os.clock()
+    end;
+    local _el=os.clock()-(Y4 .BMStartAt or os.clock());
+    if _el<300 then
+      local _sinceEmb=os.clock()-(Y4 .LastEmberSeenAt or Y4 .BMStartAt or os.clock());
+      if not Y4 .IsFullMoonWindow()and _sinceEmb>40 then
+        return false,0
+      end;
+      return true,math.max(0,300-_el)
+    end
+  end;
+  return false,0
+end;
+]=],2),string.sub([=[!Y4 .KitsuneModel=function()
+  local _m=l.Map and l.Map:FindFirstChild(_K[316034]);
+  if _m then return _m end;
+  local _rs=game:GetService(_K[317698]);
+  local _st=_rs:FindFirstChild("MapStash");
+  return _st and _st:FindFirstChild(_K[316034])or nil
+end;
+Y4 .KitsunePos=function(Zh)
+  local _md=Zh or Y4 .KitsuneModel();
+  if _md then
+    for _,_nm in ipairs({"ShrineActive","ShrineInactive"})do
+      local _sm=_md:FindFirstChild(_nm);
+      if _sm then
+        for _,_bp in ipairs(_sm:GetDescendants())do
+          if _bp:IsA("BasePart")then
+            local _p=_bp.Position;
+            if math.abs(_p.X)>25 or math.abs(_p.Z)>25 then return _p end
+          end
+        end
+      end
+    end;
+    local _anyBp=_md:FindFirstChildWhichIsA("BasePart",true);
+    if _anyBp then
+      local _p=_anyBp.Position;
+      if math.abs(_p.X)>25 or math.abs(_p.Z)>25 then return _p end
+    end;
+    local _pv=Y4 .PivotPos(_md);
+    if _pv and(math.abs(_pv.X)>25 or math.abs(_pv.Z)>25)then return _pv end
+  end;
+  local _wo=l:FindFirstChild("_WorldOrigin");
+  local _locs=_wo and _wo:FindFirstChild("Locations");
+  local _kl=_locs and(_locs:FindFirstChild(_K[315692])or _locs:FindFirstChild(_K[316034]));
+  local _kp=_kl and Y4 .PivotPos(_kl)or nil;
+  if _kp and(math.abs(_kp.X)>25 or math.abs(_kp.Z)>25)then return _kp end;
+  return nil
+end;
+Y4 .FindEmberPart=function(QV,_chr)
+  if not QV or typeof(QV)~="Instance"then return nil end;
+  local _nm=QV.Name;
+  if _nm~=_K[315922]and _nm~="AzureEmber"and _nm~="BlazeEmber"then return nil end;
+  if _chr and QV:IsDescendantOf(_chr)then return nil end;
+  if QV:GetAttribute(_K[311909])==true then return nil end;
+  local sW=(QV:IsA("BasePart")and QV)
+    or QV:FindFirstChild(_K[317678])
+    or QV:FindFirstChild(_K[317678],true)
+    or QV:FindFirstChildWhichIsA("BasePart",true);
+  if not sW or not sW:IsA("BasePart")then return nil end;
+  if _chr and sW:IsDescendantOf(_chr)then return nil end;
+  if sW:GetAttribute(_K[311909])==true then return nil end;
+  local _p=sW.Position;
+  if _p.X~=_p.X or _p.Y<=-5 then return nil end;
+  if math.abs(_p.X)<20 and math.abs(_p.Z)<20 then return nil end;
+  return sW
+end;
+Y4 .ScanEmberParts=function(_center,_maxD,_ignoreSkip)
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character or nil;
+  local _now=os.clock();
+  local _sk=(not _ignoreSkip)and Y4 .SkipEmberUntil or nil;
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034])or nil;
+  local _wo=l:FindFirstChild("_WorldOrigin");
+  local _out={};
+  local _seen={};
+  local function _checkObj(QV)
+    local sW=Y4 .FindEmberPart(QV,_chr);
+    if not sW or _seen[sW]then return end;
+    _seen[sW]=true;
+    if _sk and(_sk[sW]or 0)>_now then return end;
+    if _center and _maxD and(sW.Position-_center).Magnitude>_maxD then return end;
+    _out[#_out+1]=sW
+  end;
+  for _,_ct in ipairs({l,_isl,l.Map,_wo})do
+    if _ct then
+      for _,QV in ipairs(_ct:GetChildren())do
+        _checkObj(QV)
+      end
+    end
+  end;
+  for _,_attName in ipairs({"AttachedAzureEmber","AttachedBlazeEmber"})do
+    local _attObj=l:FindFirstChild(_attName);
+    if _attObj then
+      for _,_d in ipairs(_attObj:GetDescendants())do
+        if _d:IsA("Beam")then
+          local _a0=_d.Attachment0 and _d.Attachment0.Parent;
+          local _a1=_d.Attachment1 and _d.Attachment1.Parent;
+          if _a0 and _a0.Parent then _checkObj(_a0.Parent);_checkObj(_a0)end;
+          if _a1 and _a1.Parent then _checkObj(_a1.Parent);_checkObj(_a1)end
+        end
+      end
+    end
+  end;
+  return _out
+end;
+Y4 .Ember=function(_center,_maxD)
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
+  local _hrp=_chr and _chr:FindFirstChild(_K[312770]);
+  local _cUse=_center;
+  if _cUse and math.abs(_cUse.X)<25 and math.abs(_cUse.Z)<25 then
+    _cUse=nil
+  end;
+  local _refPos=(_hrp and _hrp.Position)or _cUse;
+  local _list=Y4 .ScanEmberParts(_cUse,_cUse and _maxD or nil,false);
+  if #_list==0 and Y4 .SkipEmberUntil and next(Y4 .SkipEmberUntil)~=nil then
+    _list=Y4 .ScanEmberParts(_cUse,_cUse and _maxD or nil,true)
+  end;
+  local _best,_bestD=nil,math.huge;
+  for _i=1,#_list do
+    local sW=_list[_i];
+    if not _refPos then return sW end;
+    local _d=(sW.Position-_refPos).Magnitude;
+    if _d<_bestD then
+      _bestD=_d;
+      _best=sW
+    end
+  end;
+  return _best
+end;
+Y4 .ShrinePos=function(Zh)
+  local _md=Zh or Y4 .KitsuneModel();
+  if _md then
+    for _,_nm in ipairs({"ShrineActive","ShrineInactive"})do
+      local _sm=_md:FindFirstChild(_nm);
+      if _sm then
+        for _,_bp in ipairs(_sm:GetDescendants())do
+          if _bp:IsA("BasePart")and _bp.Name:find("NeonShrinePart",1,true)then
+            local _p=_bp.Position;
+            if math.abs(_p.X)>25 or math.abs(_p.Z)>25 then return _p end
+          end
+        end;
+        local _p=Y4 .PivotPos(_sm);
+        if _p and(math.abs(_p.X)>25 or math.abs(_p.Z)>25)then return _p end
+      end
+    end;
+    for _,_bp in ipairs(_md:GetDescendants())do
+      if _bp:IsA("BasePart")and _bp.Name:find("NeonShrinePart",1,true)then
+        local _p=_bp.Position;
+        if math.abs(_p.X)>25 or math.abs(_p.Z)>25 then return _p end
+      end
+    end
+  end;
+  return Y4 .KitsunePos(_md)
+end;
+Y4 .BlueMoonState=function(Zh)
+  local _md=Zh or(l.Map and l.Map:FindFirstChild(_K[316034]))or nil;
+  local _attr=bJ:GetAttribute(_K[312710])==true;
+  local _attAz=l:FindFirstChild("AttachedAzureEmber")~=nil;
+  local _tmOn,_rem=Y4 .RaidTimerInfo();
+  local _piv=Y4 .KitsunePos(_md);
+  local _emb=Y4 .Ember(_piv,_piv and 4000 or nil);
+  if _emb then Y4 .LastEmberSeenAt=os.clock()end;
+  local _key=_md or "KitsuneRemote";
+  if _attr or _tmOn or _attAz then
+    if _md then Y4 .SawLiveBM=_md end;
+    if Y4 .BMIsland~=_key then
+      Y4 .BMIsland=_key;
+      Y4 .BMStartAt=os.clock()
+    end;
+    return true,_rem
+  end;
+  if _emb and(_piv~=nil or _md~=nil)then
+    if Y4 .BMIsland~=_key then
+      Y4 .BMIsland=_key;
+      Y4 .BMStartAt=os.clock()
+    end;
+    return true,_rem
+  end;
+  if _md and _md:FindFirstChild("ShrineActive")then
+    if Y4 .SawLiveBM==_md then
+      return false,0
+    end;
+    if Y4 .BMIsland~=_md then
+      Y4 .BMIsland=_md;
+      Y4 .BMStartAt=os.clock()
+    end;
+    local _el=os.clock()-(Y4 .BMStartAt or os.clock());
+    if _el<300 then
+      local _sinceEmb=os.clock()-(Y4 .LastEmberSeenAt or Y4 .BMStartAt or os.clock());
+      if not Y4 .IsFullMoonWindow()and _sinceEmb>45 then
+        return false,0
+      end;
+      return true,math.max(0,300-_el)
+    end
+  end;
+  return false,0
+end;
+]=],2))
+_lootoraReplace(28,string.sub([=[!Y4 .CountMapEmbers=function(_center)
+  local _cnt=0;
+  local _seen={};
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034]);
+  for _ci=1,2 do
+    local _ct=(_ci==1)and l or _isl;
+    if _ct then
+      for _,QV in ipairs(_ct:GetChildren())do
+        if not _seen[QV]and QV.Name==_K[315922]and not QV:GetAttribute(_K[311909])then
+          _seen[QV]=true;
+          local sW=QV:FindFirstChild(_K[317678])or QV:FindFirstChildWhichIsA("BasePart");
+          if sW and sW:IsA("BasePart")and not sW:GetAttribute(_K[311909])and sW.Position.Y>-5 then
+            if not _center or(sW.Position-_center).Magnitude<=3500 then
+              _cnt=_cnt+1
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _cnt
+end;
+]=],2),string.sub([=[!Y4 .CountMapEmbers=function(_center)
+  local _cUse=_center;
+  if _cUse and math.abs(_cUse.X)<25 and math.abs(_cUse.Z)<25 then _cUse=nil end;
+  local _list=Y4 .ScanEmberParts(_cUse,_cUse and 4000 or nil,true);
+  return #_list
+end;
+]=],2))
+_lootoraReplace(29,string.sub([=[!Y4 ._isEmberGone=function(QV)
+  if not QV or not QV.Parent then return true end;
+  if not QV:IsDescendantOf(l)then return true end;
+  if QV:GetAttribute(_K[311909])then return true end;
+  local _pr=QV.Parent;
+  if _pr and _pr~=l and _pr:GetAttribute(_K[311909])then return true end;
+  return false
+end;
+Y4 .ChaseEmber=function(Hw,QV,_eff,_targetOv)
+  local _target=tonumber(_targetOv)or Y4 .GetTargetEmber();
+  Hw.Log(_K[315052].." ("..tostring(_eff).."/"..tostring(_target)..")");
+  local _deadline=os.clock()+2.8;
+  while fZ.IsActive(Hw)and os.clock()<_deadline do
+    if Y4 ._isEmberGone(QV)then break end;
+    local _,_,GL=fZ.GetBody();
+    if not GL then break end;
+    local _ep=QV.Position;
+    local _dist=(GL.Position-_ep).Magnitude;
+    if _dist<=30 then
+      h(nil);
+      local _picked=false;
+      for _tk=1,7 do
+        if not fZ.IsActive(Hw)then break end;
+        if Y4 ._isEmberGone(QV)then _picked=true;break end;
+        local _,_,_g2=fZ.GetBody();
+        if not _g2 then break end;
+        local _p2=QV.Position;
+        _g2.AssemblyLinearVelocity=Vector3 .zero;
+        _g2.CFrame=CFrame.new(_p2);
+        pcall(oR.Touch,QV);
+        task.wait(0.06);
+        if Y4 ._isEmberGone(QV)then _picked=true;break end
+      end;
+      Y4 .AzureDirty=true;
+      if _picked then
+        if not Y4 .PickedParts then Y4 .PickedParts={}end;
+        if not Y4 .PickedParts[QV]then
+          Y4 .PickedParts[QV]=true;
+          Y4 .SessionPicked=(Y4 .SessionPicked or 0)+1
+        end;
+        pcall(Y4 .RefreshKitsuneUi,false)
+      else
+        Y4 .SkipEmberUntil=Y4 .SkipEmberUntil or{};
+        Y4 .SkipEmberUntil[QV]=os.clock()+0.65
+      end;
+      return
+    elseif _dist>1500 then
+      h(nil);
+      if not fZ.MoveTo(Hw,_ep,_K[312424],22)then return end
+    else
+      B0(_ep,{Height=0});
+      task.wait(0.07)
+    end
+  end;
+  h(nil)
+end;
+Y4 .ShouldTradeNow=function(Zh,QV,_eff,_targetOv)
+  if not Zh or os.clock()<(Y4 .TradeCooldownUntil or 0)then return false,false end;
+  local _target=math.clamp(math.floor((tonumber(_targetOv)or Y4 .GetTargetEmber())+0.5),1,25);
+  local _minFloor=math.min(10,_target);
+  local _cur=tonumber(_eff)or Y4 .EffectiveAzure(false);
+  local _hitTarget=(_cur>=_target);
+  local _bm,_remSec=Y4 .BlueMoonState(Zh);
+  if _bm then
+    local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+    local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+    local _endSoon=(_cur>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+    local _mapEmpty=(QV==nil and((_cur>=math.min(15,_target)and _noEmbDur>=22)or(_cur>=_minFloor and _noEmbDur>=34)));
+    if _hitTarget or _endSoon or _mapEmpty then
+      return true,(_hitTarget and not _endSoon)
+    end;
+    return false,false
+  end;
+  if _hitTarget then return true,false end;
+  if Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh and not Y4 .FinalPrayed and _cur>=_minFloor then
+    return true,false
+  end;
+  return false,false
+end;
+Y4 .FindKitsuneReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl then
+    if _isl==Y4 .DoneKitsune or Y4 .FoundIslandArrived==_isl then return nil end;
+    return 96
+  end;
+  if q then return nil end;
+  if Y4 .IsFullMoonSailWindow()then return 85 end;
+  return 20
+end;
+Y4 .FindKitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh and Zh~=Y4 .DoneKitsune then
+    Y4 .SyncIslandState(Zh);
+    oR.Leave();
+    local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(Zh);
+    if _sp then
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,12,0),_K[315692],30)
+    end;
+    h(nil);
+    Y4 .FoundIslandArrived=Zh;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    local _vi=(yj and yj.Language==_K[315929]);
+    return _vi and "Đã tìm thấy Đảo Kitsune!"or "Kitsune Island spawn found"
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return _m~=nil and _m~=Y4 .DoneKitsune
+  end)
+end;
+Y4 .ShrineReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh or Zh==Y4 .DoneKitsune then return nil end;
+  if Y4 .BlueMoonState(Zh)then return nil end;
+  if Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh then return nil end;
+  if Y4 .ShrineOnlyIsland==Zh and(Y4 .ShrineOnlyTries or 0)>=8 then return nil end;
+  local _inact=Zh:FindFirstChild(_K[317753]);
+  local _act=Zh:FindFirstChild("ShrineActive");
+  if not _inact and _act then return nil end;
+  if not Y4 .IsFullMoonSailWindow()and not _inact then return nil end;
+  return 98
+end;
+Y4 .ShrineOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  if Y4 .ShrineOnlyIsland~=Zh then
+    Y4 .ShrineOnlyIsland=Zh;
+    Y4 .ShrineOnlyTries=0
+  end;
+  oR.Leave();
+  if Y4 .BlueMoonState(Zh)then
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,0.5)
+  end;
+  local _piv=Y4 .PivotPos(Zh);
+  if not _piv then return fZ.Wait(Hw,0.2)end;
+  local zt=Zh:FindFirstChild(_K[317753]);
+  local _sp=Y4 .ShrinePos(Zh)or(zt and Y4 .PivotPos(zt))or _piv;
+  local _stand=_sp+Vector3 .new(0,3,0);
+  if Y4 .IsFullMoonSailWindow()and not Y4 .IsFullMoonWindow()then
+    Hw.Log("Wait Full Moon Night");
+    fZ.MoveTo(Hw,_stand+Vector3 .new(0,12,0),_K[315238],20);
+    return fZ.Wait(Hw,0.6)
+  end;
+  if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    local Bd=oR.Net(_K[317268]);
+    if Bd then
+      Hw.Log(_K[315519]);
+      pcall(Bd.FireServer,Bd)
+    end;
+    Y4 .ShrineOnlyTries=(Y4 .ShrineOnlyTries or 0)+1;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,2.5)
+  end;
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .TradeEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return nil end;
+  local _piv=Y4 .PivotPos(Zh);
+  local QV=_piv and Y4 .Ember(_piv,3500)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(false);
+  local _ok=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if _ok then return 102 end;
+  return nil
+end;
+Y4 .TradeEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  local _piv=Y4 .PivotPos(Zh);
+  local QV=_piv and Y4 .Ember(_piv,3500)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(os.clock()-(Y4 .AzureCacheAt or 0))>2.0);
+  local _ok,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if not _ok then return fZ.Wait(Hw,0.3)end;
+  if not Y4 .BlueMoonState(Zh)and Y4 .HadBlueMoon then
+    Y4 .FinalPrayed=true
+  end;
+  Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .AzureEmberLock=function()
+  if fZ.IsOn("Auto Kitsune Full")then return false end;
+  if fZ.IsOn("Auto Trade Ember")and Y4 .TradeEmberReady()~=nil then return false end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if not _isl or _isl==Y4 .DoneKitsune then return false end;
+  return Y4 .BlueMoonState(_isl)==true
+end;
+Y4 .AzureEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Zh and Y4 .PivotPos(Zh)or nil;
+  local _emb=Y4 .Ember(_piv,_piv and 3500 or nil);
+  local _bm=Zh and Y4 .BlueMoonState(Zh)or false;
+  if not _bm and not _emb then return nil end;
+  return _K[312266]
+end;
+Y4 .CollectEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh then Y4 .SyncIslandState(Zh)end;
+  oR.Leave();
+  local _piv=Zh and Y4 .PivotPos(Zh)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local rw=Zh and Y4 .BlueMoonState(Zh)or false;
+  if rw and not Y4 .HadBlueMoon then
+    Y4 .HadBlueMoon=true;
+    if Y4 .CycleBaseAzure==nil then
+      Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+    end
+  end;
+  local QV=Y4 .Ember(_piv,_piv and 3500 or nil);
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+  if Zh and fZ.IsOn("Auto Trade Ember")then
+    local _doTr,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+    if _doTr then
+      Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+      return
+    end
+  end;
+  if QV then
+    Y4 .NoEmberSince=nil;
+    Y4 .ChaseEmber(Hw,QV,_eff,_target);
+    if Zh and fZ.IsOn("Auto Trade Ember")then
+      local _effAfter=Y4 .EffectiveAzure(false);
+      if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+      end
+    end;
+    return
+  end;
+  if rw and Zh then
+    Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+    local _sp=Y4 .ShrinePos(Zh)or _piv;
+    Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+    if _sp then
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22)
+    end;
+    fZ.Wait(Hw,0.4);
+    return
+  end;
+  return fZ.Wait(Hw,0.3)
+end;
+Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if not _isl or _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .BlueMoonState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl then
+    if _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .BlueMoonState(_isl);
+    if _bm then return _K[312266]end;
+    if Y4 .IsFullMoonSailWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+Y4 .Kitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  if Zh then
+    if Zh==Y4 .DoneKitsune then
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    Y4 .SyncIslandState(Zh);
+    Hw.Seen=true;
+    oR.Leave();
+    local _piv=Y4 .PivotPos(Zh);
+    if not _piv then return fZ.Wait(Hw,0.2)end;
+    local _target=Y4 .GetTargetEmber();
+    local _minFloor=math.min(10,_target);
+    local rw,_remSec=Y4 .BlueMoonState(Zh);
+    local QV=Y4 .Ember(_piv,3500);
+    local zt=Zh:FindFirstChild(_K[317753]);
+    if rw then
+      if not Y4 .HadBlueMoon then
+        Y4 .HadBlueMoon=true;
+        if Y4 .CycleBaseAzure==nil then
+          Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+        end
+      end;
+      Y4 .BMEndSince=nil;
+      local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+      if os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+        local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+        local _hitTarget=(_eff>=_target);
+        local _endSoon=(_eff>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+        local _mapEmpty=(QV==nil and((_eff>=math.min(15,_target)and _noEmbDur>=22)or(_eff>=_minFloor and _noEmbDur>=34)));
+        if _hitTarget or _endSoon or _mapEmpty then
+          Y4 .TradeKitsune(Hw,Zh,_eff,_hitTarget and not _endSoon,_target);
+          return
+        end
+      end;
+      if QV then
+        Y4 .NoEmberSince=nil;
+        Y4 .ChaseEmber(Hw,QV,_eff,_target);
+        local _effAfter=Y4 .EffectiveAzure(false);
+        if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+          Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+        end;
+        return
+      end;
+      Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+      local _sp=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22);
+      fZ.Wait(Hw,0.4);
+      return
+    end;
+    if Y4 .HadBlueMoon then
+      Y4 .BMEndSince=Y4 .BMEndSince or os.clock();
+      if(os.clock()-Y4 .BMEndSince)<2.0 then
+        return fZ.Wait(Hw,0.4)
+      end;
+      if not Y4 .FinalPrayed then
+        Y4 .FinalPrayed=true;
+        local _azEnd=Y4 .AzureCount(true);
+        if _azEnd>=_minFloor then
+          Y4 .TradeKitsune(Hw,Zh,_azEnd,false,_target)
+        end
+      end;
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonSailWindow()then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonWindow()then
+      local _spw=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log("Wait Full Moon Night");
+      fZ.MoveTo(Hw,_spw+Vector3 .new(0,15,0),_K[315238],22);
+      return fZ.Wait(Hw,0.6)
+    end;
+    if zt and(Y4 .TouchTries or 0)<6 then
+      local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(zt)or _piv;
+      local _stand=_sp+Vector3 .new(0,3,0);
+      if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+        h(nil);
+        local _,_,_hrp=fZ.GetBody();
+        if _hrp then
+          _hrp.AssemblyLinearVelocity=Vector3 .zero;
+          _hrp.CFrame=CFrame.new(_stand)
+        end;
+        local Bd=oR.Net(_K[317268]);
+        if Bd then
+          Hw.Log(_K[315519]);
+          pcall(Bd.FireServer,Bd)
+        end;
+        Y4 .TouchTries=(Y4 .TouchTries or 0)+1;
+        pcall(Y4 .RefreshKitsuneUi,false);
+        return fZ.Wait(Hw,3.5)
+      end;
+      return
+    end;
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_piv).Magnitude>95 and(Y4 .TouchTries or 0)<6 then
+      fZ.MoveTo(Hw,_piv+Vector3 .new(0,25,0),_K[315692],45);
+      return
+    end;
+    Y4 .NearIslandSince=Y4 .NearIslandSince or os.clock();
+    if(Y4 .TouchTries or 0)>=6 or(os.clock()-Y4 .NearIslandSince)>=8 then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return fZ.Wait(Hw,0.5)
+  end;
+  if Hw.Seen then
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  if not Y4 .IsFullMoonSailWindow()then
+    oR.Leave();
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return(_m~=nil and _m~=Y4 .DoneKitsune)or not Y4 .IsFullMoonSailWindow()
+  end)
+end;
+]=],2),string.sub([=[!Y4 ._isEmberGone=function(QV)
+  if not QV or not QV.Parent then return true end;
+  if not QV:IsDescendantOf(l)then return true end;
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
+  if _chr and QV:IsDescendantOf(_chr)then return true end;
+  if QV:GetAttribute(_K[311909])==true then return true end;
+  local _pr=QV.Parent;
+  if _pr and _pr~=l and _pr:GetAttribute(_K[311909])==true then return true end;
+  local _p=QV.Position;
+  if _p.X~=_p.X or _p.Y<=-5 or(math.abs(_p.X)<20 and math.abs(_p.Z)<20)then return true end;
+  return false
+end;
+Y4 ._touchEmberObj=function(QV,_hrp)
+  if not QV or not QV.Parent then return end;
+  if _hrp and _hrp.Parent and(QV.Position-_hrp.Position).Magnitude<=85 then
+    pcall(function()QV.CFrame=_hrp.CFrame end);
+    local _par=QV.Parent;
+    if _par and _par~=l and _par:IsA("Model")then
+      for _,_ch in ipairs(_par:GetDescendants())do
+        if _ch:IsA("BasePart")and _ch~=QV then
+          pcall(function()_ch.CFrame=_hrp.CFrame end)
+        end
+      end
+    end
+  end;
+  local _touchTarget=(QV.Parent and QV.Parent~=l and QV.Parent:IsA("Model"))and QV.Parent or QV;
+  pcall(oR.Touch,_touchTarget);
+  local _promptHost=(QV.Parent and QV.Parent~=l)and QV.Parent or QV;
+  local _pp=_promptHost:FindFirstChildWhichIsA(_K[317823],true);
+  if _pp and _pp.Enabled then
+    pcall(Y4 .TriggerPrompt,_pp)
+  end
+end;
+Y4 ._recordAzurePicked=function(QV)
+  Y4 .AzureDirty=true;
+  if not Y4 .PickedParts then Y4 .PickedParts={}end;
+  if QV and not Y4 .PickedParts[QV]then
+    Y4 .PickedParts[QV]=true;
+    Y4 .SessionPicked=(Y4 .SessionPicked or 0)+1
+  end;
+  pcall(Y4 .RefreshKitsuneUi,false)
+end;
+Y4 .AnyEmberAutoOn=function()
+  return fZ.IsOn("Auto Azure Ember")
+    or fZ.IsOn("Auto Kitsune Full")
+    or fZ.IsOn("Auto Blaze Ember")
+    or fZ.IsOn(_K[318897])
+    or fZ.IsOn("Auto Dragonheart")
+    or fZ.IsOn("Auto Dragonstorm")
+end;
+Y4 .QuickTouchNearbyEmbers=function()
+  if not Y4 .AnyEmberAutoOn()then return end;
+  local _,_,_hrp=fZ.GetBody();
+  if not _hrp then return end;
+  local _list=Y4 .ScanEmberParts(_hrp.Position,95,true);
+  if #_list==0 then return end;
+  local _kitPos=Y4 .KitsunePos(nil);
+  for _i=1,#_list do
+    local _ep=_list[_i];
+    if not Y4 ._isEmberGone(_ep)then
+      Y4 ._touchEmberObj(_ep,_hrp);
+      task.defer(function()
+        if Y4 ._isEmberGone(_ep)then
+          if _kitPos and(_hrp.Position-_kitPos).Magnitude<4000 then
+            Y4 ._recordAzurePicked(_ep)
+          elseif fZ.InvalidateMatCache then
+            fZ.InvalidateMatCache()
+          end
+        end
+      end)
+    end
+  end
+end;
+Y4 .ChaseEmber=function(Hw,QV,_eff,_targetOv,_isBlaze)
+  if not QV or Y4 ._isEmberGone(QV)then return false end;
+  local _target=tonumber(_targetOv)or Y4 .GetTargetEmber();
+  if _isBlaze then
+    Hw.Log(_K[317356])
+  else
+    Hw.Log(_K[315052].." ("..tostring(_eff).."/"..tostring(_target)..")")
+  end;
+  local _rs=game:GetService(_K[315893]);
+  local _deadline=os.clock()+3.2;
+  local _minDist=math.huge;
+  local _picked=false;
+  while fZ.IsActive(Hw)and os.clock()<_deadline do
+    if Y4 ._isEmberGone(QV)then
+      if _minDist<=95 then _picked=true end;
+      break
+    end;
+    local _,_hm,GL=fZ.GetBody();
+    if not GL then break end;
+    if _hm and _hm.SeatPart then _hm.Sit=false end;
+    local _ep=QV.Position;
+    local _dist=(GL.Position-_ep).Magnitude;
+    if _dist<_minDist then _minDist=_dist end;
+    if _dist<=75 then
+      h(nil);
+      local _c1,_c2=nil,nil;
+      local function _syncFrame()
+        if Y4 ._isEmberGone(QV)then return end;
+        local _,_,_g=fZ.GetBody();
+        if not _g then return end;
+        local _pNow=QV.Position;
+        if _pNow.X==_pNow.X and _pNow.Y>-5 then
+          _g.AssemblyLinearVelocity=Vector3 .zero;
+          _g.AssemblyAngularVelocity=Vector3 .zero;
+          _g.CFrame=CFrame.new(_pNow);
+          pcall(function()QV.CFrame=_g.CFrame end)
+        end
+      end;
+      pcall(function()
+        if _rs.PreSimulation then
+          _c1=_rs.PreSimulation:Connect(_syncFrame)
+        end;
+        _c2=_rs.Heartbeat:Connect(_syncFrame)
+      end);
+      for _tk=1,12 do
+        if not fZ.IsActive(Hw)then break end;
+        if Y4 ._isEmberGone(QV)then _picked=true;break end;
+        _syncFrame();
+        local _,_,_g2=fZ.GetBody();
+        if not _g2 then break end;
+        Y4 ._touchEmberObj(QV,_g2);
+        task.wait(0.045);
+        if Y4 ._isEmberGone(QV)then _picked=true;break end
+      end;
+      if _c1 then pcall(function()_c1:Disconnect()end)end;
+      if _c2 then pcall(function()_c2:Disconnect()end)end;
+      if _picked or Y4 ._isEmberGone(QV)then
+        _picked=true
+      end;
+      if not _isBlaze then
+        if _picked then
+          Y4 ._recordAzurePicked(QV)
+        else
+          Y4 .AzureDirty=true;
+          Y4 .SkipEmberUntil=Y4 .SkipEmberUntil or{};
+          Y4 .SkipEmberUntil[QV]=os.clock()+0.25
+        end
+      else
+        if _picked and fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+        if not _picked then
+          Y4 .SkipEmberUntil=Y4 .SkipEmberUntil or{};
+          Y4 .SkipEmberUntil[QV]=os.clock()+0.25
+        end
+      end;
+      return _picked
+    elseif _dist>2400 then
+      h(nil);
+      if c.StreamAround then pcall(c.StreamAround,_ep,0.15)end;
+      if not fZ.MoveTo(Hw,_ep,_isBlaze and _K[316184]or _K[312424],55)then return false end
+    else
+      if _dist>300 and c.StreamAround and(os.clock()-(Y4 ._embStreamAt or 0))>0.35 then
+        Y4 ._embStreamAt=os.clock();
+        pcall(c.StreamAround,_ep,0.12)
+      end;
+      local _spd=math.max(tonumber(w.TweenSpeed)or 300,385);
+      B0(QV,{Height=0,SmoothTime=0,Speed=_spd});
+      task.wait(0.04)
+    end
+  end;
+  h(nil);
+  if not _picked and Y4 ._isEmberGone(QV)and _minDist<=95 then
+    _picked=true
+  end;
+  if _picked then
+    if not _isBlaze then
+      Y4 ._recordAzurePicked(QV)
+    elseif fZ.InvalidateMatCache then
+      fZ.InvalidateMatCache()
+    end
+  end;
+  return _picked
+end;
+Y4 .ShouldTradeNow=function(Zh,QV,_eff,_targetOv)
+  if not Zh or os.clock()<(Y4 .TradeCooldownUntil or 0)then return false,false end;
+  local _target=math.clamp(math.floor((tonumber(_targetOv)or Y4 .GetTargetEmber())+0.5),1,25);
+  local _minFloor=math.min(10,_target);
+  local _cur=tonumber(_eff)or Y4 .EffectiveAzure(false);
+  local _hitTarget=(_cur>=_target);
+  local _bm,_remSec=Y4 .BlueMoonState(Zh);
+  if _bm then
+    local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+    local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+    local _endSoon=(_cur>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+    local _mapEmpty=(QV==nil and((_cur>=math.min(15,_target)and _noEmbDur>=22)or(_cur>=_minFloor and _noEmbDur>=34)));
+    if _hitTarget or _endSoon or _mapEmpty then
+      return true,(_hitTarget and not _endSoon)
+    end;
+    return false,false
+  end;
+  if _hitTarget then return true,false end;
+  if Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh and not Y4 .FinalPrayed and _cur>=_minFloor then
+    return true,false
+  end;
+  return false,false
+end;
+Y4 .FindKitsuneReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(_isl);
+  if _isl or _kp then
+    local _tag=_isl or "KitsuneLoc";
+    if(_isl and _isl==Y4 .DoneKitsune)or Y4 .FoundIslandArrived==_tag then return nil end;
+    return 96
+  end;
+  if q then return nil end;
+  if Y4 .IsFullMoonSailWindow()then return 85 end;
+  return 20
+end;
+Y4 .FindKitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if(Zh and Zh~=Y4 .DoneKitsune)or(not Zh and _kp)then
+    if Zh then Y4 .SyncIslandState(Zh)end;
+    oR.Leave();
+    local _sp=Y4 .ShrinePos(Zh)or _kp;
+    if _sp then
+      if c.StreamAround then pcall(c.StreamAround,_sp,0.2)end;
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,12,0),_K[315692],30)
+    end;
+    h(nil);
+    local _zNow=l.Map:FindFirstChild(_K[316034]);
+    Y4 .FoundIslandArrived=_zNow or "KitsuneLoc";
+    pcall(Y4 .RefreshKitsuneUi,false);
+    local _vi=(yj and yj.Language==_K[315929]);
+    return _vi and "Đã tìm thấy Đảo Kitsune!"or "Kitsune Island spawn found"
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return(_m~=nil and _m~=Y4 .DoneKitsune)or(not _m and Y4 .KitsunePos(nil)~=nil)
+  end)
+end;
+Y4 .ShrineReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and not _kp then return nil end;
+  if Zh and Zh==Y4 .DoneKitsune then return nil end;
+  if Y4 .BlueMoonState(Zh)then return nil end;
+  if Zh and Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh then return nil end;
+  if Zh and Y4 .ShrineOnlyIsland==Zh and(Y4 .ShrineOnlyTries or 0)>=8 then return nil end;
+  if Zh then
+    local _inact=Zh:FindFirstChild(_K[317753]);
+    local _act=Zh:FindFirstChild("ShrineActive");
+    if not _inact and _act then return nil end;
+    if not Y4 .IsFullMoonSailWindow()and not _inact then return nil end
+  elseif not Y4 .IsFullMoonSailWindow()then
+    return nil
+  end;
+  return 98
+end;
+Y4 .ShrineOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and _kp then
+    oR.Leave();
+    if c.StreamAround then pcall(c.StreamAround,_kp,0.2)end;
+    fZ.MoveTo(Hw,_kp+Vector3 .new(0,18,0),_K[315692],35);
+    Zh=l.Map:FindFirstChild(_K[316034])
+  end;
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  if Y4 .ShrineOnlyIsland~=Zh then
+    Y4 .ShrineOnlyIsland=Zh;
+    Y4 .ShrineOnlyTries=0
+  end;
+  oR.Leave();
+  if Y4 .BlueMoonState(Zh)then
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,0.5)
+  end;
+  local _piv=Y4 .KitsunePos(Zh);
+  if not _piv then return fZ.Wait(Hw,0.2)end;
+  local zt=Zh:FindFirstChild(_K[317753]);
+  local _sp=Y4 .ShrinePos(Zh)or(zt and Y4 .PivotPos(zt))or _piv;
+  local _stand=_sp+Vector3 .new(0,3,0);
+  if Y4 .IsFullMoonSailWindow()and not Y4 .IsFullMoonWindow()then
+    Hw.Log("Wait Full Moon Night");
+    fZ.MoveTo(Hw,_stand+Vector3 .new(0,12,0),_K[315238],20);
+    return fZ.Wait(Hw,0.6)
+  end;
+  if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    local Bd=oR.Net(_K[317268]);
+    if Bd then
+      Hw.Log(_K[315519]);
+      pcall(Bd.FireServer,Bd)
+    end;
+    Y4 .ShrineOnlyTries=(Y4 .ShrineOnlyTries or 0)+1;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,2.5)
+  end;
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .TradeEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Y4 .KitsunePos(Zh);
+  if not Zh and not _piv then return nil end;
+  local QV=_piv and Y4 .Ember(_piv,4000)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(false);
+  if not Zh then
+    if _eff>=_target then return 102 end;
+    return nil
+  end;
+  local _ok=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if _ok then return 102 end;
+  return nil
+end;
+Y4 .TradeEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Y4 .KitsunePos(Zh);
+  if not Zh and _piv then
+    oR.Leave();
+    if c.StreamAround then pcall(c.StreamAround,_piv,0.2)end;
+    fZ.MoveTo(Hw,_piv+Vector3 .new(0,18,0),_K[315692],35);
+    Zh=l.Map:FindFirstChild(_K[316034]);
+    _piv=Y4 .KitsunePos(Zh)
+  end;
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  local QV=_piv and Y4 .Ember(_piv,4000)or nil;
+  local _target=Y4 .GetTargetEmber();
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(os.clock()-(Y4 .AzureCacheAt or 0))>2.0);
+  local _ok,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+  if not _ok then return fZ.Wait(Hw,0.3)end;
+  if not Y4 .BlueMoonState(Zh)and Y4 .HadBlueMoon then
+    Y4 .FinalPrayed=true
+  end;
+  Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+  return fZ.Wait(Hw,0.2)
+end;
+Y4 .AzureEmberLock=function()
+  if fZ.IsOn("Auto Kitsune Full")then return false end;
+  if fZ.IsOn("Auto Trade Ember")and Y4 .TradeEmberReady()~=nil then return false end;
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Y4 .KitsunePos(_isl);
+  if Y4 .Ember(_piv,_piv and 4000 or nil)~=nil or Y4 .Ember(nil,nil)~=nil then
+    return true
+  end;
+  if Y4 .BlueMoonState(_isl)==true then return true end;
+  return false
+end;
+Y4 .AzureEmberReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Y4 .KitsunePos(Zh);
+  local _emb=Y4 .Ember(_piv,_piv and 4000 or nil)or Y4 .Ember(nil,nil);
+  local _bm=Y4 .BlueMoonState(Zh);
+  if _emb or _bm then
+    if Zh and Y4 .DoneKitsune==Zh then Y4 .DoneKitsune=nil end;
+    return _K[312266]
+  end;
+  if _piv and(not Zh or Zh~=Y4 .DoneKitsune)then
+    local _,_,_hrp=fZ.GetBody();
+    local _far=not _hrp or(_hrp.Position-_piv).Magnitude>420;
+    if not Zh or(_far and(os.clock()-(Y4 ._kitStreamProbeAt or 0))>8.0)then
+      return _K[312266]
+    end
+  end;
+  return nil
+end;
+Y4 .CollectEmberOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _piv=Y4 .KitsunePos(Zh);
+  if Zh then Y4 .SyncIslandState(Zh)end;
+  oR.Leave();
+  local _target=Y4 .GetTargetEmber();
+  local rw=Y4 .BlueMoonState(Zh);
+  if rw and not Y4 .HadBlueMoon then
+    Y4 .HadBlueMoon=true;
+    if Y4 .CycleBaseAzure==nil then
+      Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+    end
+  end;
+  local QV=Y4 .Ember(_piv,_piv and 4000 or nil)or Y4 .Ember(nil,nil);
+  if not QV and _piv then
+    local _,_,_hrp=fZ.GetBody();
+    if not Zh or(_hrp and(_hrp.Position-_piv).Magnitude>420)then
+      if c.StreamAround then pcall(c.StreamAround,_piv,0.2)end;
+      local _sp0=Y4 .ShrinePos(Zh)or _piv;
+      fZ.MoveTo(Hw,_sp0+Vector3 .new(0,18,0),_K[315692],30);
+      Y4 ._kitStreamProbeAt=os.clock();
+      Zh=l.Map:FindFirstChild(_K[316034]);
+      if Zh then Y4 .SyncIslandState(Zh)end;
+      _piv=Y4 .KitsunePos(Zh);
+      rw=Y4 .BlueMoonState(Zh);
+      QV=Y4 .Ember(_piv,_piv and 4000 or nil)or Y4 .Ember(nil,nil)
+    end
+  end;
+  local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+  if Zh and fZ.IsOn("Auto Trade Ember")then
+    local _doTr,_strict=Y4 .ShouldTradeNow(Zh,QV,_eff,_target);
+    if _doTr then
+      Y4 .TradeKitsune(Hw,Zh,_eff,_strict,_target);
+      return
+    end
+  end;
+  if QV then
+    Y4 .NoEmberSince=nil;
+    local _isBlaze=(not rw and not Zh and _piv==nil);
+    Y4 .ChaseEmber(Hw,QV,_eff,_target,_isBlaze);
+    if Zh and fZ.IsOn("Auto Trade Ember")then
+      local _effAfter=Y4 .EffectiveAzure(false);
+      if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+      end
+    end;
+    return
+  end;
+  if rw and(Zh or _piv)then
+    Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+    local _sp=Y4 .ShrinePos(Zh)or _piv;
+    Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+    if _sp then
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22)
+    end;
+    fZ.Wait(Hw,0.25);
+    return
+  end;
+  return fZ.Wait(Hw,0.25)
+end;
+Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl and _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .BlueMoonState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(_isl);
+  if _isl or _kp then
+    if _isl and _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .BlueMoonState(_isl);
+    if _bm then return _K[312266]end;
+    if _isl and _isl:FindFirstChild("ShrineActive")then return _K[312266]end;
+    if Y4 .IsFullMoonSailWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+Y4 .Kitsune=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and _kp then
+    oR.Leave();
+    if c.StreamAround then pcall(c.StreamAround,_kp,0.2)end;
+    fZ.MoveTo(Hw,_kp+Vector3 .new(0,22,0),_K[315692],35);
+    Zh=l.Map:FindFirstChild(_K[316034])
+  end;
+  if Zh then
+    if Zh==Y4 .DoneKitsune then
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    Y4 .SyncIslandState(Zh);
+    Hw.Seen=true;
+    oR.Leave();
+    local _piv=Y4 .KitsunePos(Zh);
+    if not _piv then return fZ.Wait(Hw,0.2)end;
+    local _target=Y4 .GetTargetEmber();
+    local _minFloor=math.min(10,_target);
+    local rw,_remSec=Y4 .BlueMoonState(Zh);
+    local QV=Y4 .Ember(_piv,4000);
+    local zt=Zh:FindFirstChild(_K[317753]);
+    if rw then
+      if not Y4 .HadBlueMoon then
+        Y4 .HadBlueMoon=true;
+        if Y4 .CycleBaseAzure==nil then
+          Y4 .CycleBaseAzure=Y4 .AzureCount(true,false)
+        end
+      end;
+      Y4 .BMEndSince=nil;
+      local _eff=Y4 .EffectiveAzure(Y4 .AzureDirty or(QV==nil and(os.clock()-(Y4 .AzureCacheAt or 0))>2.0));
+      if os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+        local _elBM=Y4 .BMStartAt and(os.clock()-Y4 .BMStartAt)or 0;
+        local _noEmbDur=Y4 .NoEmberSince and(os.clock()-Y4 .NoEmberSince)or 0;
+        local _hitTarget=(_eff>=_target);
+        local _endSoon=(_eff>=_minFloor and((_remSec and _remSec<=42)or _elBM>=255));
+        local _mapEmpty=(QV==nil and((_eff>=math.min(15,_target)and _noEmbDur>=22)or(_eff>=_minFloor and _noEmbDur>=34)));
+        if _hitTarget or _endSoon or _mapEmpty then
+          Y4 .TradeKitsune(Hw,Zh,_eff,_hitTarget and not _endSoon,_target);
+          return
+        end
+      end;
+      if QV then
+        Y4 .NoEmberSince=nil;
+        Y4 .ChaseEmber(Hw,QV,_eff,_target,false);
+        local _effAfter=Y4 .EffectiveAzure(false);
+        if _effAfter>=_target and os.clock()>=(Y4 .TradeCooldownUntil or 0)then
+          Y4 .TradeKitsune(Hw,Zh,_effAfter,true,_target)
+        end;
+        return
+      end;
+      Y4 .NoEmberSince=Y4 .NoEmberSince or os.clock();
+      local _sp=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log(_K[319106].." ("..tostring(_eff).."/"..tostring(_target)..")");
+      fZ.MoveTo(Hw,_sp+Vector3 .new(0,18,0),_K[315692],22);
+      fZ.Wait(Hw,0.25);
+      return
+    end;
+    if Y4 .HadBlueMoon then
+      Y4 .BMEndSince=Y4 .BMEndSince or os.clock();
+      if(os.clock()-Y4 .BMEndSince)<2.0 then
+        return fZ.Wait(Hw,0.4)
+      end;
+      if not Y4 .FinalPrayed then
+        Y4 .FinalPrayed=true;
+        local _azEnd=Y4 .AzureCount(true);
+        if _azEnd>=_minFloor then
+          Y4 .TradeKitsune(Hw,Zh,_azEnd,false,_target)
+        end
+      end;
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonSailWindow()and not Zh:FindFirstChild("ShrineActive")and not l:FindFirstChild("AttachedAzureEmber")and not QV then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonWindow()and not Zh:FindFirstChild("ShrineActive")then
+      local _spw=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log("Wait Full Moon Night");
+      fZ.MoveTo(Hw,_spw+Vector3 .new(0,15,0),_K[315238],22);
+      return fZ.Wait(Hw,0.6)
+    end;
+    if zt and(Y4 .TouchTries or 0)<6 then
+      local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(zt)or _piv;
+      local _stand=_sp+Vector3 .new(0,3,0);
+      if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+        h(nil);
+        local _,_,_hrp=fZ.GetBody();
+        if _hrp then
+          _hrp.AssemblyLinearVelocity=Vector3 .zero;
+          _hrp.CFrame=CFrame.new(_stand)
+        end;
+        local Bd=oR.Net(_K[317268]);
+        if Bd then
+          Hw.Log(_K[315519]);
+          pcall(Bd.FireServer,Bd)
+        end;
+        Y4 .TouchTries=(Y4 .TouchTries or 0)+1;
+        pcall(Y4 .RefreshKitsuneUi,false);
+        return fZ.Wait(Hw,3.5)
+      end;
+      return
+    end;
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_piv).Magnitude>95 and(Y4 .TouchTries or 0)<6 then
+      fZ.MoveTo(Hw,_piv+Vector3 .new(0,25,0),_K[315692],45);
+      return
+    end;
+    Y4 .NearIslandSince=Y4 .NearIslandSince or os.clock();
+    if(Y4 .TouchTries or 0)>=6 or(os.clock()-Y4 .NearIslandSince)>=8 then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return fZ.Wait(Hw,0.5)
+  end;
+  if Hw.Seen then
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  if not Y4 .IsFullMoonSailWindow()then
+    oR.Leave();
+    Y4 .LeaveKitsune(Hw,nil);
+    return _K[315836]
+  end;
+  return fy.Search(Hw,function()
+    local _m=l.Map:FindFirstChild(_K[316034]);
+    return(_m~=nil and _m~=Y4 .DoneKitsune)or(not _m and Y4 .KitsunePos(nil)~=nil)or not Y4 .IsFullMoonSailWindow()
+  end)
+end;
+]=],2))
+_lootoraReplace(30,string.sub([=[!Y4 .ActiveRock=function(Hw)
+  if not Hw then return nil end;
+  for _,zt in ipairs(Y4 .Children(Hw,_K[317764]))do
+    local sW=oR.Path(zt,_K[313281],_K[315554],_K[314938]);
+    if sW and sW.Enabled then return zt end
+  end;
+  return nil
+end;
+Y4 .DragonEgg=function(Hw)
+  if not Hw then return nil end;
+  local _skip=Y4 .SkippedEggs or{};
+  for _,zt in ipairs(Y4 .Children(Hw,_K[312155]))do
+    local sW=zt:FindFirstChild(_K[315451]);
+    if sW and not _skip[sW]then
+      local _pr=sW:FindFirstChildWhichIsA(_K[317823],true);
+      if _pr and _pr.Enabled then return sW end
+    end
+  end;
+  return nil
+end;
+Y4 .NextDinoBone=function(_piv)
+  local _skip=Y4 .SkippedBones or{};
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
+  local _hrp=_chr and _chr:FindFirstChild(_K[312770]);
+  local _ref=(_hrp and _hrp.Position)or _piv;
+  local _best,_bestPart,_bestD=nil,nil,math.huge;
+  local _containers={l,Y4 .LavaIsland};
+  for _,_ct in ipairs(_containers)do
+    if _ct then
+      for _,_ch in ipairs(_ct:GetChildren())do
+        if _ch.Name==_K[313120]and not _skip[_ch]then
+          local _bp=_ch:IsA(_K[312265])and _ch or _ch:FindFirstChildWhichIsA(_K[312265],true);
+          if _bp and(not _piv or(_bp.Position-_piv).Magnitude<1600)then
+            local _d=_ref and(_bp.Position-_ref).Magnitude or 0;
+            if _d<_bestD then
+              _bestD=_d;
+              _best=_ch;
+              _bestPart=_bp
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _best,_bestPart
+end;
+Y4 .TriggerPrompt=function(wd)
+  if not wd or not wd.Enabled then return false end;
+  local _did=false;
+  if type(fireproximityprompt)=="function"then
+    if pcall(fireproximityprompt,wd)then _did=true end
+  end;
+  local _hd=math.clamp(tonumber(wd.HoldDuration)or 0,0,2.5);
+  if pcall(wd.InputHoldBegin,wd)then
+    _did=true;
+    task.wait(math.max(_hd+0.12,0.18));
+    pcall(wd.InputHoldEnd,wd)
+  elseif not _did then
+    pcall(function()
+      local _vim=game:GetService("VirtualInputManager");
+      local _kc=wd.KeyboardKeyCode or Enum.KeyCode.E;
+      _vim:SendKeyEvent(true,_kc,false,game);
+      task.wait(math.max(_hd+0.12,0.2));
+      _vim:SendKeyEvent(false,_kc,false,game)
+    end);
+    _did=true
+  end;
+  return _did
+end;
+Y4 .Prompt=function(Hw,Zh,rw)
+  if not Zh then return false end;
+  local wd=Zh:IsA(_K[317823])and Zh or Zh:FindFirstChildWhichIsA(_K[317823],true);
+  if not wd or not wd.Enabled then return false end;
+  local QV=(wd.Parent and wd.Parent:IsA(_K[312265])and wd.Parent)or(Zh:IsA(_K[312265])and Zh)or Zh:FindFirstChildWhichIsA(_K[312265],true);
+  if not QV then return false end;
+  local _stand=QV.Position+Vector3 .new(0,3,0);
+  if fZ.MoveTo(Hw,_stand,rw,6)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    Hw.Log(_K[312486]..rw);
+    Y4 .TriggerPrompt(wd);
+    fZ.Wait(Hw,0.8);
+    return true
+  end;
+  return true
+end;
+Y4 .Unlava=function(Hw)
+  local Zh=Hw and Hw.Parent;
+  if not Zh then return end;
+  if Hw:IsA(_K[312334])then
+    if Zh.Name==_K[316318]or Hw:FindFirstAncestor(_K[316318])then return end;
+    task.defer(pcall,Hw.Destroy,Hw)
+  elseif Zh.Name==_K[318772]then
+    task.defer(pcall,Hw.Destroy,Hw)
+  end
+end;
+Y4 .Golems=function()
+  local _,_,rw=fZ.GetBody();
+  local wd={};
+  if not rw then return wd end;
+  for _,GL in ipairs(l.Enemies:GetChildren())do
+    local ZP,_,MP=x(GL);
+    if ZP and MP and(MP.Position-rw.Position).Magnitude<_K[311671]then
+      table.insert(wd,GL)
+    end
+  end;
+  return wd
+end;
+Y4 .Prehistoric=function(Hw)
+  local wd=l.Map:FindFirstChild(_K[311303]);
+  if not wd then
+    if Hw.Seen then
+      Y4 .Started=false;
+      Y4 .LeaveIslandSafe(Hw,nil,false);
+      return _K[319003]
+    end;
+    return fy.Search(Hw,function()
+      local _m=l.Map:FindFirstChild(_K[311303]);
+      return _m~=nil and _m~=Y4 .DoneIsland
+    end)
+  end;
+  if wd==Y4 .DoneIsland then
+    Y4 .Started=false;
+    Y4 .LeaveIslandSafe(Hw,wd,true);
+    return _K[319003]
+  end;
+  Hw.Seen=true;
+  oR.Leave();
+  if Y4 .LavaIsland~=wd then
+    Y4 .LavaIsland=wd;
+    Y4 .BusyAt=os.clock();
+    Y4 .Started=false;
+    Y4 .SawVolcanoActive=false;
+    Y4 .LastRelicHp=nil;
+    Y4 .ActTries=0;
+    Y4 .NearCoreSince=nil;
+    Y4 .EggTries={};
+    Y4 .SkippedEggs={};
+    Y4 .BoneTries={};
+    Y4 .SkippedBones={};
+    for _,_ft in ipairs(wd:GetDescendants())do Y4 .Unlava(_ft)end;
+    table.insert(yj.Connections,wd.DescendantAdded:Connect(Y4 .Unlava))
+  end;
+  local Bd=Y4 .PivotPos(wd);
+  if not Bd then return fZ.Wait(Hw,0.2)end;
+  local NB=wd:FindFirstChild(_K[317145]);
+  local _egg=NB and Y4 .DragonEgg(NB);
+  local _bone,_bonePart=Y4 .NextDinoBone(Bd);
+  local _enemy=oR.NearestEnemy(Bd,_K[315123]);
+  local _rock=NB and Y4 .ActiveRock(NB);
+  local _actObj=NB and NB:FindFirstChild(_K[316265]);
+  local _actPr=_actObj and(_actObj:IsA(_K[317823])and _actObj or _actObj:FindFirstChildWhichIsA(_K[317823],true));
+  local _canActivate=_actPr~=nil and _actPr.Enabled==true and(Y4 .ActTries or 0)<6;
+  local _relic=NB and NB:FindFirstChild(_K[317655]);
+  local _rHp=_relic and _relic:FindFirstChild(_K[316436]);
+  local _rMax=_relic and _relic:FindFirstChild(_K[315038]);
+  local _tmOn=Y4 .RaidTimerInfo();
+  local _relicDead=false;
+  if _rHp then
+    local _cur=tonumber(_rHp.Value)or 0;
+    local _mx=tonumber(_rMax and _rMax.Value)or _cur;
+    if _cur<=0 and Y4 .Started then
+      _relicDead=true
+    elseif _cur>0 and _cur<_mx then
+      Y4 .Started=true
+    end;
+    if Y4 .LastRelicHp~=nil and _cur~=Y4 .LastRelicHp and _cur>0 then
+      Y4 .BusyAt=os.clock()
+    end;
+    Y4 .LastRelicHp=_cur
+  end;
+  if _tmOn or _rock or _enemy then
+    Y4 .Started=true;
+    Y4 .SawVolcanoActive=true;
+    Y4 .BusyAt=os.clock()
+  end;
+  if _egg then
+    Y4 .Started=true;
+    Y4 .BusyAt=os.clock();
+    Y4 .EggTries[_egg]=(Y4 .EggTries[_egg]or 0)+1;
+    Y4 .Prompt(Hw,_egg,_K[319437]);
+    if(Y4 .EggTries[_egg]or 0)>=3 then
+      local _pr2=_egg:FindFirstChildWhichIsA(_K[317823],true);
+      if _egg.Parent and _pr2 and _pr2.Enabled then
+        Y4 .SkippedEggs[_egg]=true
+      end
+    end;
+    return
+  end;
+  if _bone and _bonePart then
+    Y4 .Started=true;
+    Y4 .BusyAt=os.clock();
+    Y4 .BoneTries[_bone]=(Y4 .BoneTries[_bone]or 0)+1;
+    Hw.Log(_K[315899]);
+    if fZ.MoveTo(Hw,_bonePart.Position,_K[315185],4)then
+      h(nil);
+      local _,_,_hrp=fZ.GetBody();
+      if _hrp then
+        _hrp.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp.CFrame=CFrame.new(_bonePart.Position)
+      end;
+      pcall(oR.Touch,_bonePart);
+      local _bPr=_bone:FindFirstChildWhichIsA(_K[317823],true);
+      if _bPr and _bPr.Enabled then Y4 .TriggerPrompt(_bPr)end;
+      fZ.Wait(Hw,0.35)
+    end;
+    if(Y4 .BoneTries[_bone]or 0)>=3 and _bone.Parent then
+      Y4 .SkippedBones[_bone]=true
+    end;
+    return
+  end;
+  if _rock then
+    local _rp=Y4 .PivotPos(_rock);
+    if _rp then
+      Hw.Log(_K[316051]);
+      fy.Cast(_rp+Vector3 .new(0,30,0),_rp);
+      return
+    end
+  end;
+  if _canActivate and not _tmOn then
+    Y4 .ActTries=(Y4 .ActTries or 0)+1;
+    Y4 .BusyAt=os.clock();
+    if Y4 .Prompt(Hw,_actObj,_K[317986])then
+      Y4 .Started=true;
+      Y4 .BusyAt=os.clock();
+      return
+    end
+  end;
+  if _enemy then
+    fZ.Attack(Hw,_enemy,Y4 .Golems);
+    if c.UnfreezeBody then pcall(c.UnfreezeBody)end;
+    return
+  end;
+  local _,_,_hrp=fZ.GetBody();
+  if _hrp and(_hrp.Position-Bd).Magnitude>140 and not Y4 .Started then
+    fZ.MoveTo(Hw,Bd+Vector3 .new(0,_K[319307],0),_K[316326],_K[312266]);
+    return
+  end;
+  local _idle=os.clock()-(Y4 .BusyAt or 0);
+  if Y4 .Started then
+    local _doneNow=(_relicDead and _idle>=2.5)
+      or(Y4 .SawVolcanoActive and not _tmOn and _idle>=5.0)
+      or(not _tmOn and _idle>=18.0);
+    if _doneNow then
+      Y4 .DoneIsland=wd;
+      Y4 .Started=false;
+      Y4 .LeaveIslandSafe(Hw,wd,true);
+      return _K[319407]
+    end;
+    Hw.Log(_K[317838]);
+    local _ft=(_relic and Y4 .PivotPos(_relic))or Bd;
+    fZ.MoveTo(Hw,_ft+Vector3 .new(0,25,0),_K[311712],20);
+    fZ.Wait(Hw,0.5);
+    return
+  end;
+  Y4 .NearCoreSince=Y4 .NearCoreSince or os.clock();
+  if(os.clock()-Y4 .NearCoreSince)>=12.0 or _idle>=25.0 then
+    Y4 .DoneIsland=wd;
+    Y4 .Started=false;
+    Y4 .LeaveIslandSafe(Hw,wd,true);
+    return _K[318290]
+  end;
+  fZ.MoveTo(Hw,Bd+Vector3 .new(0,40,0),_K[316326],60);
+  fZ.Wait(Hw,0.5)
+end Y4 .ReadQuest=function()local Hw=oR.Net(_K[313011])local Zh=oR.Call(Hw,{Context=_K[318172]})local rw if type(Zh)==_K[315647]then local wd=Zh if wd.Text then rw=wd else rw=oR.Call(Hw,{Context=_K[318326]})end else rw=oR.Call(Hw,{Context=_K[318326]})end if type(rw)==_K[315647]then return tostring(rw.Text)end end Y4 .BlazeEmber=function(Hw)local Zh=Y4 .Ember()if Zh then Hw.Log(_K[317356])return fZ.MoveTo(Hw,Zh.Position,_K[316184],4)end if Hw.Quest then if os.clock()-(Hw.CheckAt or 0)>4 then local wd=oR.Call(oR.Net(_K[313011]),{Context=_K[318172]})Hw.CheckAt=os.clock()local QV if type(wd)==_K[315647]then if wd.Text then QV=tostring(wd.Text)or nil else QV=nil end else QV=nil end Hw.Quest=QV end if not Hw.Quest then if not fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then return end Hw.Quest=Y4 .ReadQuest()Hw.CheckAt=os.clock()end elseif not Hw.Quest then if not fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then return end Hw.Quest=Y4 .ReadQuest()Hw.CheckAt=os.clock()end local rw=string.lower(Hw.Quest or _K[317349])for wd,QV in{_K[318419],_K[319470]}do if string.find(rw,string.lower(QV),1,true)then return oR.KillAny(Hw,{QV},fZ.Shared.Spawn(QV))end end if string.find(rw,_K[312101],1,true)then for wd,QV in cp.BlazeTrees do Hw.Log(_K[318676])fy.CastFor(Hw,QV+Vector3 .new(0,25,0),QV,3,Y4 .Ember)end return end Hw.Log(_K[312275]..tostring(Hw.Quest))Hw.Quest=nil fZ.Wait(Hw,5)end Y4 .HasMagnet=function()return fZ.CountMaterial(_K[318700])>0 or fZ.HasItem(_K[318700])end Y4 .Magnet=function(Hw)local Zh=fZ.CountMaterial(_K[318980])local rw=fZ.CountMaterial(_K[316184])if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return _K[319224]end return _K[315120]end local wd=Zh local QV=rw local zt=wd if zt<10 then Hw.Log(_K[311821]..zt.._K[312618])return oR.KillAny(Hw,{_K[317325]},fZ.Shared.Spawn(_K[317325]))end if QV<15 then Hw.Log(_K[312639]..QV.._K[318487])return Y4 .BlazeEmber(Hw)end if fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then local sW=oR.Net(_K[318940])if sW then Hw.Log(_K[311330])oR.Call(sW,_K[313138],_K[318700],1,{})fZ.Wait(Hw,2)return end return _K[312410]end end ]=],2),string.sub([=[!Y4 .RockHitPart=function(zt)
+  if not zt then return nil end;
+  if zt:IsA(_K[312265])then return zt end;
+  return zt:FindFirstChild("volcanorock")
+    or zt:FindFirstChild(_K[313281])
+    or zt:FindFirstChildWhichIsA(_K[312265],true)
+end;
+Y4 .IsRockActive=function(zt)
+  if not zt or not zt.Parent then return false end;
+  local sW=oR.Path(zt,_K[313281],_K[315554],_K[314938]);
+  if sW and sW.Enabled then return true end;
+  local _vr=zt:FindFirstChild("volcanorock");
+  if _vr and _vr:IsA(_K[312265])then
+    local _c=_vr.Color;
+    local _r,_g,_b=math.floor(_c.R*255+0.5),math.floor(_c.G*255+0.5),math.floor(_c.B*255+0.5);
+    if _r>=165 and _g<=85 and _b<=85 then return true end
+  end;
+  return false
+end;
+Y4 .ActiveRock=function(Hw)
+  if not Hw then return nil,nil end;
+  local _,_,_hrp=fZ.GetBody();
+  local _ref=_hrp and _hrp.Position or nil;
+  local _best,_bestPart,_bestD=nil,nil,math.huge;
+  for _,zt in ipairs(Y4 .Children(Hw,_K[317764]))do
+    if Y4 .IsRockActive(zt)then
+      local _rp=Y4 .RockHitPart(zt);
+      local _pos=(_rp and _rp.Position)or Y4 .PivotPos(zt);
+      if _pos then
+        if not _ref then return zt,_rp end;
+        local _d=(_pos-_ref).Magnitude;
+        if _d<_bestD then
+          _bestD=_d;
+          _best=zt;
+          _bestPart=_rp
+        end
+      end
+    end
+  end;
+  return _best,_bestPart
+end;
+Y4 .CoolVolcanoRock=function(Hw,_rock,_rockPart)
+  if not _rock then return end;
+  c.ForceNoHold=false;
+  pcall(B,M());
+  local _deadline=os.clock()+2.0;
+  while fZ.IsActive(Hw)and os.clock()<_deadline do
+    if not Y4 .IsRockActive(_rock)then break end;
+    local _hp=_rockPart and _rockPart.Parent and _rockPart or Y4 .RockHitPart(_rock);
+    local _rp=(_hp and _hp.Position)or Y4 .PivotPos(_rock);
+    if not _rp then break end;
+    Hw.Log(_K[316051]);
+    fy.AttackPoint(_rp+Vector3 .new(0,9.5,0),_rp,_hp)
+  end;
+  pcall(B,M())
+end;
+Y4 .DragonEgg=function(Hw)
+  if not Hw then return nil end;
+  local _skip=Y4 .SkippedEggs or{};
+  for _,zt in ipairs(Y4 .Children(Hw,_K[312155]))do
+    local sW=zt:FindFirstChild(_K[315451]);
+    if sW and not _skip[sW]then
+      local _pr=sW:FindFirstChildWhichIsA(_K[317823],true);
+      if _pr and _pr.Enabled then return sW end
+    end
+  end;
+  return nil
+end;
+Y4 .NextDinoBone=function(_piv)
+  local _skip=Y4 .SkippedBones or{};
+  local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
+  local _hrp=_chr and _chr:FindFirstChild(_K[312770]);
+  local _ref=(_hrp and _hrp.Position)or _piv;
+  local _best,_bestPart,_bestD=nil,nil,math.huge;
+  local _containers={l,Y4 .LavaIsland};
+  for _,_ct in ipairs(_containers)do
+    if _ct then
+      for _,_ch in ipairs(_ct:GetChildren())do
+        if _ch.Name==_K[313120]and not _skip[_ch]then
+          local _bp=_ch:IsA(_K[312265])and _ch or _ch:FindFirstChildWhichIsA(_K[312265],true);
+          if _bp and(not _piv or(_bp.Position-_piv).Magnitude<1600)then
+            local _d=_ref and(_bp.Position-_ref).Magnitude or 0;
+            if _d<_bestD then
+              _bestD=_d;
+              _best=_ch;
+              _bestPart=_bp
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _best,_bestPart
+end;
+Y4 .TriggerPrompt=function(wd)
+  if not wd or not wd.Enabled then return false end;
+  local _did=false;
+  if type(fireproximityprompt)=="function"then
+    if pcall(fireproximityprompt,wd)then _did=true end
+  end;
+  local _hd=math.clamp(tonumber(wd.HoldDuration)or 0,0,2.5);
+  if pcall(wd.InputHoldBegin,wd)then
+    _did=true;
+    task.wait(math.max(_hd+0.12,0.18));
+    pcall(wd.InputHoldEnd,wd)
+  elseif not _did then
+    pcall(function()
+      local _vim=game:GetService("VirtualInputManager");
+      local _kc=wd.KeyboardKeyCode or Enum.KeyCode.E;
+      _vim:SendKeyEvent(true,_kc,false,game);
+      task.wait(math.max(_hd+0.12,0.2));
+      _vim:SendKeyEvent(false,_kc,false,game)
+    end);
+    _did=true
+  end;
+  return _did
+end;
+Y4 .Prompt=function(Hw,Zh,rw)
+  if not Zh then return false end;
+  local wd=Zh:IsA(_K[317823])and Zh or Zh:FindFirstChildWhichIsA(_K[317823],true);
+  if not wd or not wd.Enabled then return false end;
+  local QV=(wd.Parent and wd.Parent:IsA(_K[312265])and wd.Parent)or(Zh:IsA(_K[312265])and Zh)or Zh:FindFirstChildWhichIsA(_K[312265],true);
+  if not QV then return false end;
+  local _stand=QV.Position+Vector3 .new(0,3,0);
+  if fZ.MoveTo(Hw,_stand,rw,6)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    Hw.Log(_K[312486]..rw);
+    Y4 .TriggerPrompt(wd);
+    fZ.Wait(Hw,0.8);
+    return true
+  end;
+  return true
+end;
+Y4 .Unlava=function(Hw)
+  local Zh=Hw and Hw.Parent;
+  if not Zh then return end;
+  if Hw:IsA(_K[312334])then
+    if Zh.Name==_K[316318]or Hw:FindFirstAncestor(_K[316318])then return end;
+    task.defer(pcall,Hw.Destroy,Hw)
+  elseif Zh.Name==_K[318772]then
+    task.defer(pcall,Hw.Destroy,Hw)
+  end
+end;
+Y4 .Golems=function()
+  local _,_,rw=fZ.GetBody();
+  local wd={};
+  if not rw then return wd end;
+  for _,GL in ipairs(l.Enemies:GetChildren())do
+    local ZP,_,MP=x(GL);
+    if ZP and MP and(MP.Position-rw.Position).Magnitude<_K[311671]then
+      table.insert(wd,GL)
+    end
+  end;
+  return wd
+end;
+Y4 .Prehistoric=function(Hw)
+  local wd=l.Map:FindFirstChild(_K[311303]);
+  if not wd then
+    if Hw.Seen then
+      Y4 .Started=false;
+      Y4 .LeaveIslandSafe(Hw,nil,false);
+      return _K[319003]
+    end;
+    return fy.Search(Hw,function()
+      local _m=l.Map:FindFirstChild(_K[311303]);
+      return _m~=nil and _m~=Y4 .DoneIsland
+    end)
+  end;
+  if wd==Y4 .DoneIsland then
+    Y4 .Started=false;
+    Y4 .LeaveIslandSafe(Hw,wd,true);
+    return _K[319003]
+  end;
+  Hw.Seen=true;
+  oR.Leave();
+  if Y4 .LavaIsland~=wd then
+    Y4 .LavaIsland=wd;
+    Y4 .BusyAt=os.clock();
+    Y4 .Started=false;
+    Y4 .SawVolcanoActive=false;
+    Y4 .LastRelicHp=nil;
+    Y4 .ActTries=0;
+    Y4 .NearCoreSince=nil;
+    Y4 .EggTries={};
+    Y4 .SkippedEggs={};
+    Y4 .BoneTries={};
+    Y4 .SkippedBones={};
+    for _,_ft in ipairs(wd:GetDescendants())do Y4 .Unlava(_ft)end;
+    table.insert(yj.Connections,wd.DescendantAdded:Connect(Y4 .Unlava))
+  end;
+  local Bd=Y4 .PivotPos(wd);
+  if not Bd then return fZ.Wait(Hw,0.2)end;
+  local NB=wd:FindFirstChild(_K[317145]);
+  local _egg=NB and Y4 .DragonEgg(NB);
+  local _bone,_bonePart=Y4 .NextDinoBone(Bd);
+  local _enemy=oR.NearestEnemy(Bd,_K[315123]);
+  local _rock,_rockPart=nil,nil;
+  if NB then _rock,_rockPart=Y4 .ActiveRock(NB)end;
+  local _actObj=NB and NB:FindFirstChild(_K[316265]);
+  local _actPr=_actObj and(_actObj:IsA(_K[317823])and _actObj or _actObj:FindFirstChildWhichIsA(_K[317823],true));
+  local _canActivate=_actPr~=nil and _actPr.Enabled==true and(Y4 .ActTries or 0)<6;
+  local _relic=NB and NB:FindFirstChild(_K[317655]);
+  local _rHp=_relic and _relic:FindFirstChild(_K[316436]);
+  local _rMax=_relic and _relic:FindFirstChild(_K[315038]);
+  local _tmOn=Y4 .RaidTimerInfo();
+  local _relicDead=false;
+  if _rHp then
+    local _cur=tonumber(_rHp.Value)or 0;
+    local _mx=tonumber(_rMax and _rMax.Value)or _cur;
+    if _cur<=0 and Y4 .Started then
+      _relicDead=true
+    elseif _cur>0 and _cur<_mx then
+      Y4 .Started=true
+    end;
+    if Y4 .LastRelicHp~=nil and _cur~=Y4 .LastRelicHp and _cur>0 then
+      Y4 .BusyAt=os.clock()
+    end;
+    Y4 .LastRelicHp=_cur
+  end;
+  if _tmOn or _rock or _enemy then
+    Y4 .Started=true;
+    Y4 .SawVolcanoActive=true;
+    Y4 .BusyAt=os.clock()
+  end;
+  if _egg then
+    Y4 .Started=true;
+    Y4 .BusyAt=os.clock();
+    Y4 .EggTries[_egg]=(Y4 .EggTries[_egg]or 0)+1;
+    Y4 .Prompt(Hw,_egg,_K[319437]);
+    if(Y4 .EggTries[_egg]or 0)>=3 then
+      local _pr2=_egg:FindFirstChildWhichIsA(_K[317823],true);
+      if _egg.Parent and _pr2 and _pr2.Enabled then
+        Y4 .SkippedEggs[_egg]=true
+      end
+    end;
+    return
+  end;
+  if _canActivate and not _tmOn then
+    Y4 .ActTries=(Y4 .ActTries or 0)+1;
+    Y4 .BusyAt=os.clock();
+    if Y4 .Prompt(Hw,_actObj,_K[317986])then
+      Y4 .Started=true;
+      Y4 .BusyAt=os.clock();
+      c.ForceNoHold=false;
+      pcall(B,M());
+      return
+    end
+  end;
+  if _rock then
+    Y4 .CoolVolcanoRock(Hw,_rock,_rockPart);
+    return
+  end;
+  if _enemy then
+    fZ.Attack(Hw,_enemy,Y4 .Golems);
+    if c.UnfreezeBody then pcall(c.UnfreezeBody)end;
+    return
+  end;
+  if _bone and _bonePart then
+    Y4 .Started=true;
+    Y4 .BusyAt=os.clock();
+    Y4 .BoneTries[_bone]=(Y4 .BoneTries[_bone]or 0)+1;
+    Hw.Log(_K[315899]);
+    if fZ.MoveTo(Hw,_bonePart.Position,_K[315185],4)then
+      h(nil);
+      local _,_,_hrp=fZ.GetBody();
+      if _hrp then
+        _hrp.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp.CFrame=CFrame.new(_bonePart.Position)
+      end;
+      pcall(oR.Touch,_bonePart);
+      local _bPr=_bone:FindFirstChildWhichIsA(_K[317823],true);
+      if _bPr and _bPr.Enabled then Y4 .TriggerPrompt(_bPr)end;
+      fZ.Wait(Hw,0.35)
+    end;
+    if(Y4 .BoneTries[_bone]or 0)>=3 and _bone.Parent then
+      Y4 .SkippedBones[_bone]=true
+    end;
+    return
+  end;
+  local _,_,_hrp=fZ.GetBody();
+  if _hrp and(_hrp.Position-Bd).Magnitude>140 and not Y4 .Started then
+    fZ.MoveTo(Hw,Bd+Vector3 .new(0,_K[319307],0),_K[316326],_K[312266]);
+    return
+  end;
+  local _idle=os.clock()-(Y4 .BusyAt or 0);
+  if Y4 .Started then
+    local _doneNow=(_relicDead and _idle>=2.5)
+      or(Y4 .SawVolcanoActive and not _tmOn and _idle>=5.0)
+      or(not _tmOn and _idle>=18.0);
+    if _doneNow then
+      Y4 .DoneIsland=wd;
+      Y4 .Started=false;
+      Y4 .LeaveIslandSafe(Hw,wd,true);
+      return _K[319407]
+    end;
+    c.ForceNoHold=false;
+    pcall(B,M());
+    Hw.Log(_K[317838]);
+    local _ft=(_relic and Y4 .PivotPos(_relic))or Bd;
+    fZ.MoveTo(Hw,_ft+Vector3 .new(0,22,0),_K[311712],20);
+    fZ.Wait(Hw,0.35);
+    return
+  end;
+  Y4 .NearCoreSince=Y4 .NearCoreSince or os.clock();
+  if(os.clock()-Y4 .NearCoreSince)>=12.0 or _idle>=25.0 then
+    Y4 .DoneIsland=wd;
+    Y4 .Started=false;
+    Y4 .LeaveIslandSafe(Hw,wd,true);
+    return _K[318290]
+  end;
+  fZ.MoveTo(Hw,Bd+Vector3 .new(0,40,0),_K[316326],60);
+  fZ.Wait(Hw,0.5)
+end;
+Y4 ._extractDragonQuest=function(_tb)
+  if type(_tb)~=_K[315647]then return nil end;
+  if type(_tb.Text)==_K[318857]and _tb.Text~=_K[317349]then return _tb.Text end;
+  for _,_v in pairs(_tb)do
+    if type(_v)==_K[318857]and _v~=_K[317349]then
+      local _lw=string.lower(_v);
+      if string.find(_lw,"defeat",1,true)or string.find(_lw,"destroy",1,true)or string.find(_lw,"tree",1,true)or string.find(_lw,"hydra",1,true)or string.find(_lw,"venomous",1,true)then
+        return _v
+      end
+    end
+  end;
+  return nil
+end;
+Y4 .ReadQuest=function()
+  local Hw=oR.Net(_K[313011]);
+  local Zh=oR.Call(Hw,{Context=_K[318172]});
+  local _q=Y4 ._extractDragonQuest(Zh);
+  if _q then return _q end;
+  local rw=oR.Call(Hw,{Context=_K[318326]});
+  return Y4 ._extractDragonQuest(rw)or(type(rw)==_K[315647]and rw.Text and tostring(rw.Text))or(type(Zh)==_K[315647]and Zh.Text and tostring(Zh.Text))or nil
+end;
+Y4 .CollectAllBlazeEmbers=function(Hw,_waitSec)
+  local _got=false;
+  local _until=os.clock()+(_waitSec or 0);
+  repeat
+    local _eb=Y4 .Ember();
+    if _eb then
+      _got=true;
+      Y4 .ChaseEmber(Hw,_eb,fZ.CountMaterial(_K[316184]),15,true);
+      _until=math.max(_until,os.clock()+0.45)
+    elseif os.clock()<_until then
+      task.wait(0.08)
+    end
+  until not fZ.IsActive(Hw)or(not Y4 .Ember()and os.clock()>=_until);
+  return _got
+end;
+Y4 .BlazeEmberLock=function()
+  if fZ.IsOn("Auto Kitsune Full")then return false end;
+  if fZ.IsOn(_K[317230])and Y4 .PrehistoricLock()then return false end;
+  local _isl=l.Map and l.Map:FindFirstChild(_K[316034])or nil;
+  if _isl and Y4 .BlueMoonState(_isl)then return false end;
+  return Y4 .Ember()~=nil
+end;
+Y4 .BlazeEmberReady=function()
+  if Y4 .Ember()~=nil then return 99 end;
+  return _K[313043]
+end;
+Y4 .BlazeEmber=function(Hw)
+  if Y4 .Ember()then
+    Y4 .CollectAllBlazeEmbers(Hw,0.35);
+    return
+  end;
+  oR.Leave();
+  if Hw.Quest then
+    if os.clock()-(Hw.CheckAt or 0)>4 then
+      local wd=oR.Call(oR.Net(_K[313011]),{Context=_K[318172]});
+      Hw.CheckAt=os.clock();
+      Hw.Quest=Y4 ._extractDragonQuest(wd)
+    end;
+    if not Hw.Quest then
+      if Y4 .CollectAllBlazeEmbers(Hw,0.5)then return end;
+      if not fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then return end;
+      Hw.Quest=Y4 .ReadQuest();
+      Hw.CheckAt=os.clock()
+    end
+  else
+    if not fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then return end;
+    Hw.Quest=Y4 .ReadQuest();
+    Hw.CheckAt=os.clock()
+  end;
+  local rw=string.lower(Hw.Quest or _K[317349]);
+  for _,QV in ipairs({_K[318419],_K[319470]})do
+    if string.find(rw,string.lower(QV),1,true)then
+      oR.KillAny(Hw,{QV},fZ.Shared.Spawn(QV));
+      Y4 .CollectAllBlazeEmbers(Hw,0.95);
+      return
+    end
+  end;
+  if string.find(rw,_K[312101],1,true)then
+    for _,QV in ipairs(cp.BlazeTrees)do
+      if not fZ.IsActive(Hw)then return end;
+      if Y4 .Ember()then
+        Y4 .CollectAllBlazeEmbers(Hw,0.45);
+        return
+      end;
+      Hw.Log(_K[318676]);
+      fy.CastFor(Hw,QV+Vector3 .new(0,11,0),QV,3.2,Y4 .Ember);
+      if Y4 .CollectAllBlazeEmbers(Hw,0.65)then return end
+    end;
+    return
+  end;
+  Hw.Log(_K[312275]..tostring(Hw.Quest));
+  Hw.Quest=nil;
+  fZ.Wait(Hw,5)
+end;
+fZ.RunBlazeEmber=Y4 .BlazeEmber;
+Y4 .HasMagnet=function()
+  return fZ.CountMaterial(_K[318700])>0 or fZ.HasItem(_K[318700])
+end;
+Y4 .Magnet=function(Hw)
+  if Y4 .Ember()then
+    Y4 .CollectAllBlazeEmbers(Hw,0.4)
+  end;
+  local zt=fZ.CountMaterial(_K[318980]);
+  local QV=fZ.CountMaterial(_K[316184]);
+  if Y4 .HasMagnet()then
+    if fZ.IsOn(_K[317230])then return _K[319224]end;
+    return _K[315120]
+  end;
+  if zt<10 then
+    Hw.Log(_K[311821]..zt.._K[312618]);
+    return oR.KillAny(Hw,{_K[317325]},fZ.Shared.Spawn(_K[317325]))
+  end;
+  if QV<15 then
+    Hw.Log(_K[312639]..QV.._K[318487]);
+    return Y4 .BlazeEmber(Hw)
+  end;
+  if fZ.MoveTo(Hw,cp.Spots.DragonHunter,_K[311776],10)then
+    local sW=oR.Net(_K[318940]);
+    if sW then
+      Hw.Log(_K[311330]);
+      oR.Call(sW,_K[313138],_K[318700],1,{});
+      if fZ.InvalidateMatCache then fZ.InvalidateMatCache()end;
+      fZ.Wait(Hw,2);
+      return
+    end;
+    return _K[312410]
+  end
+end ]=],2))
+_lootoraReplace(31,string.sub([=[!local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end return _K[313043]end,}]=],2),string.sub([=[!local zt={In=_K[317635],Name=_K[318897],Vietnamese=_K[316890],Desc=_K[311724],Sea=_K[317083],Run=Y4 .Magnet,Lock=Y4 .BlazeEmberLock,Ready=function()if Y4 .HasMagnet()then if fZ.IsOn(_K[317230])then return end end if Y4 .Ember()then return 99 end return _K[313043]end,}]=],2))
+_lootoraReplace(32,string.sub([=[!pV[20]=QV pV[21]=zt pV[22]=sW pV[23]=NB pV[24]=Bd fy.Autos=pV]=],2),string.sub([=[!pV[20]=QV pV[21]=zt pV[22]={In=_K[317635],Name="Auto Blaze Ember",Vietnamese="Tự Thu Thập Blaze Ember",Desc="Farm Dragon Hunter quests and automatically collect Blaze Embers",Sea=_K[317083],Run=Y4 .BlazeEmber,Ready=Y4 .BlazeEmberReady,Lock=Y4 .BlazeEmberLock,}pV[23]=sW pV[24]=NB pV[25]=Bd fy.Autos=pV]=],2))
+_lootoraReplace(33,string.sub([=[!fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);]=],2),string.sub([=[!if yj and type(yj.Dictionary)=="table"then yj.Dictionary["Auto Blaze Ember"]="Tự Thu Thập Blaze Ember";yj.Dictionary["Farm Dragon Hunter quests and automatically collect Blaze Embers"]="Tự làm nhiệm vụ Dragon Hunter và tự động nhặt Blaze Ember" end;fZ.Every(0.15,function()pcall(Y4 .QuickTouchNearbyEmbers)end);fZ.Every(1,function()pcall(Y4 .RefreshKitsuneUi,false)end);]=],2))
+_lootoraReplace(34,string.sub([=[!for vK,Bg in ipairs(workspace:GetDescendants())do if Bg:IsA(_K[313097])then Bg.Enabled=false elseif Bg:IsA(_K[313049])then Bg.Enabled=false elseif Bg:IsA(_K[316961])then Bg.Enabled=false elseif Bg:IsA(_K[316783])then Bg.Enabled=false elseif Bg:IsA(_K[316597])then Bg.Enabled=false end end]=],2),string.sub([=[!for vK,Bg in ipairs(workspace:GetDescendants())do if not(Bg:FindFirstAncestor(_K[317764])or Bg:FindFirstAncestor(_K[315922]))then if Bg:IsA(_K[313097])then Bg.Enabled=false elseif Bg:IsA(_K[313049])then Bg.Enabled=false elseif Bg:IsA(_K[316961])then Bg.Enabled=false elseif Bg:IsA(_K[316783])then Bg.Enabled=false elseif Bg:IsA(_K[316597])then Bg.Enabled=false end end end]=],2))
+_lootoraReplace(35,string.sub([=[!tM.KeepEffects={_K[315119],]=],2),string.sub([=[!tM.KeepEffects={_K[317764],_K[311303],"AttachedAzureEmber",_K[315119],]=],2))
 
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
