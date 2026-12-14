@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 v5.2 | V4 Training Anti-Freeze v3 + Group4
+-- Lootora Kaitun V4 v5.2 | Original Attack + Group4 | Training Anti-Freeze v4
 
 local
  Qs=false 
@@ -2435,7 +2435,7 @@ local
 local
  LE=nil 
 local
- jI=os.clock()task.spawn(
+ jI=os.clock()local requestThread=task.spawn(
 function
 ()LE=table.pack(pcall(O2 .InvokeServer,O2,table.unpack(PL, 1 ,PL.n)))
 end
@@ -2443,6 +2443,7 @@ end
 do
  task.wait(0.05)
 end
+ if not LE and type(task.cancel)=="function" then pcall(task.cancel,requestThread) end
  if LE and LE[ 1 ] and LE.n >= 2 
 then
  
@@ -3220,7 +3221,10 @@ end
 then
  ON.PlatformStand=false 
 end
- LQ.AssemblyLinearVelocity=Vector3 .zero LQ.AssemblyAngularVelocity=Vector3 .zero 
+ if xS.Phase=="TRAINING" then
+ if LQ.AssemblyLinearVelocity.Magnitude>0.1 then LQ.AssemblyLinearVelocity=Vector3.zero end
+ if LQ.AssemblyAngularVelocity.Magnitude>0.1 then LQ.AssemblyAngularVelocity=Vector3.zero end
+ else LQ.AssemblyLinearVelocity=Vector3.zero LQ.AssemblyAngularVelocity=Vector3.zero end
 local
  QU=LQ.Position 
 local
@@ -3484,6 +3488,11 @@ local
  
 function
  r3()
+if xS.Phase=="TRAINING" then
+ local now=os.clock()
+ if now-(OH.TrainResolveAt or -100)<3 then return end
+ OH.TrainResolveAt=now
+end
 local
  Mb=Wu:FindFirstChild( "Modules" )if Mb and not OH.CombatUtil 
 then
@@ -3521,7 +3530,7 @@ end
 local
  _f=not(type(OH.GlobalMod)== "table" and type(OH.GlobalMod.casFunc)== "function" )
 local
- A3=(#OH.MouseMods== 0 )if(_f or A3)and(OH.GcScans or  0 )< 2 and type(getgc)== "function" and(os.clock()-OH.LastGcScanAt)>=45.0 
+ A3=(#OH.MouseMods== 0 )if (_f or A3) and (xS.Phase~="TRAINING" or not (OH.RegisterHit or type(OH.HitSender)=="function" or (OH.GlobalMod and type(OH.GlobalMod.SendHitsToServer)=="function"))) and(OH.GcScans or  0 )< 2 and type(getgc)== "function" and(os.clock()-OH.LastGcScanAt)>=45.0 
 then
  OH.GcScans=(OH.GcScans or  0 )+ 1 OH.LastGcScanAt=os.clock()pcall(
 function
@@ -3747,7 +3756,7 @@ return
 end
  
 local
- qU= 0 OA=
+ qU= 0 local busoPending=false OA=
 function
 ()
 local
@@ -3755,9 +3764,9 @@ local
 then
  
 local
- Up=os.clock()if(Up-qU)>=2.2 
+ Up=os.clock()if not busoPending and (Up-qU)>=2.2 
 then
- qU=Up task.spawn(Iu, "Buso" )
+ qU=Up busoPending=true task.spawn(function() pcall(Iu,"Buso") busoPending=false end)
 end
  
 end
@@ -3886,7 +3895,7 @@ return
 end
  Pi=
 function
-(sQ,Vc,lk)t7()OA()
+(sQ,Vc,lk)t7(xS.Phase=="TRAINING")OA()
 local
  Ot,Tw=Sp()if not Ot or not Tw 
 then
@@ -4003,7 +4012,7 @@ then
  if pcall(OH.GlobalMod.SendHitsToServer,zV,Su)
 then
  
-return
+return true
  
 end
  
@@ -4013,14 +4022,14 @@ then
  if pcall(OH.HitSender,zV,Su)
 then
  
-return
+return true
  
 end
  
 end
  if OH.RegisterHit 
 then
- pcall(OH.RegisterHit.FireServer,OH.RegisterHit,zV,Su)
+ return pcall(OH.RegisterHit.FireServer,OH.RegisterHit,zV,Su)
 end
  
 end
@@ -6054,7 +6063,7 @@ then
 local
  idx=#Ze+ 1 pcall(
 function
-()if not mC[Zv]or(nw-mC[Zv])>3.5 
+()if not mC[Zv]or(nw-mC[Zv])>(trainMembers and 8 or 3.5) 
 then
  mC[Zv]=nw for _,bp in ipairs(Zv:GetDescendants())
 do
@@ -12915,7 +12924,7 @@ function trainGroup:collect(anchor,names)
     return true
 end
 local function X5(po,sz,Fe,Zf,trainAttack)
-local farmOffset=trainAttack and Vector3.new(3,8,0) or Vector3.new(0,25,0)
+local farmOffset=Vector3.new(0,25,0)
 local
  T_={}for OC,Gn in ipairs(po)
 do
@@ -12926,7 +12935,8 @@ local
  yj
 local filter=skipGhost
 local groupBoss=trainAttack and (T_["Dough King"] or T_["Cake Prince"]) and true or false
-if trainAttack and trainGroup:prepare(sz,groupBoss) then
+local groupActive=trainAttack and trainGroup:prepare(sz,groupBoss)
+if groupActive then
     -- A quest can change between slices; finish the original group first.
     T_={}
     for mob in pairs(trainGroup.members) do T_[mob.Name]=true end
@@ -12934,6 +12944,7 @@ if trainAttack and trainGroup:prepare(sz,groupBoss) then
 end
  yj=q3(T_,nil,filter)if not yj
 then
+ if groupActive then uT() task.wait(0.2) return false end
  if q3(T_) then task.wait(0.3) return false end
 local
  yO=nil for b5,YH in ipairs(Wu:GetChildren())
@@ -13022,7 +13033,8 @@ end
 local
  hW=YE.Position+farmOffset if(tj.Position-hW).Magnitude> 75 
 then
- p9(hW,Fe, 6 ,nil,Zf,false)
+ local arrived=p9(hW,Fe, 6 ,nil,Zf,false)
+ if trainAttack and not arrived then uT() break end
 else
  p9(hW,nil, 4 ,nil,Zf,true)if(tj.Position-hW).Magnitude<= 18 
 then
@@ -13034,7 +13046,8 @@ end
 local
  bb=hw(YE.Position,T_,310,nil,nil,filter,trainAttack and trainGroup.members or nil)
 if trainAttack then
-    local hitMob,hitHealth=trainAttack(T_,filter,bb)
+    local hitMob,hitHealth
+    if (tj.Position-hW).Magnitude<=18 then hitMob,hitHealth=trainAttack(yj,bb) end
     if noteFarmAttempt(hitMob,hitHealth) then
         trainGroup.members[hitMob]=nil
         if hitMob==yj then break end
@@ -13046,6 +13059,7 @@ end
 end
  task.wait(0.12)
 end
+ if trainAttack then uT() end
  
 return
  true 
@@ -14025,58 +14039,12 @@ local
  xf={}
 local
  vt= 0
--- Bone/Cake-only attack: called by the existing farm loop, never a second Heartbeat.
-local trainFast={interval=0.2,range=12,move=0,parts={"HumanoidRootPart","UpperTorso","Head","ModelHitbox","Torso"},nextAt=0,combo=0,character=nil}
-local function trainFastAttack(names,skipMob,groupMobs)
-    local now=os.clock()
-    if now<trainFast.nextAt then return end
-    -- Do not send a burst to catch up after a stall.
-    trainFast.nextAt=now+trainFast.interval
-    t7(true) OA()
-    local character,humanoid,root=Sp()
-    if not character or not humanoid or humanoid.Health<=0 or not root then return end
-    if trainFast.character~=character then
-        trainFast.character=character
-        trainFast.combo=0
-    end
-    local weapon=k2()
-    if not weapon or not LY(weapon) or weapon.Parent~=character then return end
-    local remote
-    for _,child in ipairs(weapon:GetChildren()) do
-        if child:IsA("RemoteEvent") then remote=child break end
-    end
-    if not remote then return end
-    local enemies=workspace:FindFirstChild("Enemies")
-    if not enemies then return end
-    local closest,best=nil,math.huge
-    local targetMob,targetHealth
-    for _,mob in ipairs(groupMobs or {}) do
-        if mob.Parent==enemies and names[mob.Name] and (not skipMob or not skipMob(mob)) then
-            local hum=mob:FindFirstChildOfClass("Humanoid")
-            if hum and hum.Health>0 then
-                local part
-                for _,name in ipairs(trainFast.parts) do
-                    local candidate=mob:FindFirstChild(name)
-                    if candidate and candidate:IsA("BasePart") then part=candidate break end
-                end
-                part=part or mob:FindFirstChildWhichIsA("BasePart")
-                if part then
-                    local distance=(part.Position-root.Position).Magnitude
-                    if distance<=trainFast.range and distance<best then
-                        closest,best=part,distance
-                        targetMob,targetHealth=mob,hum.Health
-                    end
-                end
-            end
-        end
-    end
-    if not closest then return end
-    local flat=Vector3.new(closest.Position.X,root.Position.Y,closest.Position.Z)
-    if (flat-root.Position).Magnitude>0.01 then root.CFrame=CFrame.lookAt(root.Position,flat) end
-    local move=trainFast.move
-    if move<=0 then trainFast.combo=trainFast.combo%5+1 move=trainFast.combo end
-    local sent=pcall(remote.FireServer,remote,move)
-    if sent then return targetMob,targetHealth end
+-- Reuse the original attack path, not the alternate tool RemoteEvent.
+local function trainOldAttack(target,groupMobs)
+    local hum=target and target:FindFirstChildOfClass("Humanoid")
+    if not hum or hum.Health<=0 then return end
+    local health=hum.Health
+    if Pi(target,groupMobs) then return target,health end
 end
 local
  
@@ -14280,10 +14248,16 @@ function(QA,tP)
         if lod and lod:IsA("LocalScript") and lod.Disabled then lod.Disabled=false end
     end)
     if type(jQ.RequestStreamAroundAsync)=="function" then
-        Bj._streamBusy=true
-        task.spawn(function()
+        local ticket={}
+        Bj._streamBusy=ticket
+        ticket.thread=task.spawn(function()
             pcall(jQ.RequestStreamAroundAsync,jQ,point,3)
-            Bj._streamBusy=false
+            if Bj._streamBusy==ticket then Bj._streamBusy=false end
+        end)
+        task.delay(12,function()
+            if Bj._streamBusy==ticket and type(task.cancel)=="function" then
+                if pcall(task.cancel,ticket.thread) then Bj._streamBusy=false end
+            end
         end)
     end
     -- Do not move whole island models out of MapStash while training.
@@ -14464,7 +14438,9 @@ local
 local
  Yb=uk and uk:FindFirstChild( "RaceTransformed" )and uk.RaceTransformed.Value==true if Yb 
 then
- Bj._wasTf=true 
+ if not Bj._wasTf then
+    Bj._wasTf=true uT() task.wait(1.2) return
+ end
 elseif
  Bj._wasTf 
 then
@@ -14541,7 +14517,7 @@ local
     for mob in pairs(trainGroup.members) do
         if not seen[mob.Name] then seen[mob.Name]=true names[#names+1]=mob.Name end
     end
-    X5(names,JP.Center,DO("Train V4: group 4", "Training V4: finishing group"),Ts,trainFastAttack)
+    X5(names,JP.Center,DO("Train V4: group 4", "Training V4: finishing group"),Ts,trainOldAttack)
     return
  end
  if KW 
@@ -14550,7 +14526,7 @@ then
 local
  WC=pu({[ "Dough King" ]=true,[ "Cake Prince" ]=true})if WC 
 then
- X5({WC.Name},l9,DO( "Train V4 (Cake): \196\144ang h\225\186\161 " ..WC.Name.. " l\225\186\165y 1.000 Frag..." , "Killing " ..WC.Name),Ts,trainFastAttack)
+ X5({WC.Name},l9,DO( "Train V4 (Cake): \196\144ang h\225\186\161 " ..WC.Name.. " l\225\186\165y 1.000 Frag..." , "Killing " ..WC.Name),Ts,trainOldAttack)
 return
  
 end
@@ -14578,9 +14554,9 @@ end
 local
  iV=iT(JP)if iV and q3({[iV]=true})
 then
- X5({iV},JP.Center,DO( "\196\144ang Train V4 (" ..JP.Label.. "): \196\144\195\161nh " ..iV.. "..." , "Training V4 (" ..JP.Label.. "): " ..iV),Ts,trainFastAttack)
+ X5({iV},JP.Center,DO( "\196\144ang Train V4 (" ..JP.Label.. "): \196\144\195\161nh " ..iV.. "..." , "Training V4 (" ..JP.Label.. "): " ..iV),Ts,trainOldAttack)
 else
- X5(JP.AllMobs,JP.Center,DO( "\196\144ang Train V4 & c\195\160y n\225\187\153 khu " ..JP.Label.. "..." , "Training V4 at " ..JP.Label.. "..." ),Ts,trainFastAttack)
+ X5(JP.AllMobs,JP.Center,DO( "\196\144ang Train V4 & c\195\160y n\225\187\153 khu " ..JP.Label.. "..." , "Training V4 at " ..JP.Label.. "..." ),Ts,trainOldAttack)
 end
  
 end
