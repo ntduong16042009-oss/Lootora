@@ -1,47 +1,15923 @@
--- Protected by Lootora Obfuscator v2.4 | Lootora Kaitun V4 v5.5 | Build: 1797238000
-return(function(...)local q0=bit32;local q1,q2,q3,q4,q5=q0.bxor,q0.band,q0.rshift,q0.lshift,q0.bor;local q6,q7,q8,q9=string.byte,string.char,string.sub,string.gsub;local w0,w1,w2=table.concat,table.create or function()return{}end,math.floor;local w3=loadstring or load;local w4=w1(256);for z=0,255 do w4[z+1]=q7(z)end;local function w5(s)local h=2166136261;for z=1,#s do h=(q1(h,q6(s,z))*65599)%4294967296 end;return h end;local function w6(t,k)local n=#t;local o=w1(n);local st=q2(k,255);for z=1,n do local c=t[z];local p=q2(q1(q1(c,st),q2((z-1)*29+17,255)),255);o[z]=w4[p+1];st=q2(c+53,255)end;return w0(o)end;local function _lootoraReplace(s,p,r)local e=q9(p,"(%W)","%%%1");local d=q9(r,"%%","%%%%");return(q9(s,e,d))end;local function w7(e,a)local v={};for z=1,#a do v[q6(a,z)]=z-1 end;local m=#e%5;local p=(5-m)%5;if p>0 then e=e..string.rep(q8(a,85,85),p)end;local ne=#e;local o=w1(w2(ne/5)*4);local w=0;for z=1,ne,5 do local u=((((v[q6(e,z)]*85+v[q6(e,z+1)])*85+v[q6(e,z+2)])*85+v[q6(e,z+3)])*85+v[q6(e,z+4)]);w=w+1;o[w]=q2(w2(u/16777216),255);w=w+1;o[w]=q2(w2(u/65536),255);w=w+1;o[w]=q2(w2(u/256),255);w=w+1;o[w]=q2(u,255)end;if p>0 then for j=0,p-1 do o[w-j]=nil end end;return o end;local function w8(a,sd)local n=#a;local o=w1(n);local st=sd%4294967296;for z=1,n do local ix=z-1;st=(st*1664525+1013904223)%4294967296;local rt=q5(q4(st,13),q3(st,19));local kb=q2(q1(q1(q1(q3(st,16),q3(rt,7)),st),q2(ix,255)),255);local c=a[z];o[z]=q1(c,kb);st=q1(st,(c*2654435761)%4294967296)end;return o end;local function w9(cp,ul)local o=w1(ul);local ow=0;local z,n=1,#cp;while z<=n do local tk=cp[z];z=z+1;local lt=q3(tk,4);if lt==15 then repeat local b=cp[z];z=z+1;lt=lt+b until b~=255 end;for k=1,lt do ow=ow+1;o[ow]=w4[cp[z]+1];z=z+1 end;if z>n then break end;local of=cp[z]+cp[z+1]*256;z=z+2;local ml=q2(tk,15)+4;if ml==19 then repeat local b=cp[z];z=z+1;ml=ml+b until b~=255 end;local sp=ow-of;for k=1,ml do ow=ow+1;o[ow]=o[sp+k]end end;return w0(o)end;local K={"DPRFV7Gx,3Bdbl>%c;ZNW*qL6z2@A-K=`g9r1^OwtCj?+UeHya!#M$.E&/_Sn5Q40hsi)oIX(vpYkTu8f<m:J",
-1519641047,
-308934,
-2585953096,
-4194582170,
-"pKG,hM&dog6K-TddWOCMyGa<+-McAa1)mkC#vJ4vR^D%dOH2JrE-fbZQ7$BB=#zFjtti^!SP3b4ZEPay*1xBc%ab=NvmtWz,>-C<K3`;+*OQy7(cH:*ur8j>#sc$veoY_N/ipPy4OPm&Mzn:q#(o)g3+^XM8cKTvH9;(4c=fUt--lRhQLl3eUAZ#&#jyVD9`D.dLN<JRt;Ri+sIt;5gA$CVc.V,JNSl!lQNe,XCW^mN.<3rFsoVEQrgOFaT8e7a18v?2h?n%VV@cgWa:G2Ml5wZ/s.ZwLh8MPR0<$kl5&3!4=9o3ab:w6PZ6ik;j17Y0`obSLGrRE5wrXZUHri.`ff&sJ.2kP;#v8$w9B093+qSElPem3sX8>60sK4sPyX?e>9O:#NaQ_i-SVNZYexBLn2u%hlFZM/*B$t7CcI;#?do<gI1OJB`omSJ>ekNvYTX2:unC8Y^!2,y)AJ9w-#3PXd-lbW7K+oP5<MhOy00o=0nL&I9jo@TaMzvCNA?anNdDVyjWgBzOk&/>93MMyY7i%Y&IvuNV9VA&eQZ#2,,f%TY/);<6YU3Z<jSf;/<aMrzS:;SWI7A.hBG7t%vXiEGLX@vPdHdPdUjSqI^woT/T7Ljsq+?9R6s`6)hd0IDavx5xZt&RxSR/b%pi!0eB$VABN#;&6wYwqa9yi3H.3?)ecTkmNGg`Nj/GLFp>wu$X!nGd.p<B%Ehm$sl!kveZNglO46/dSc/cZ.6gYN$<pOk90#nkZ/F-xQT%@eld^@u^mTyBI;@y/S4&;dYo),qanyS(zMQVfSmO^I*_FUC<cQHGssHLpS@hMj#LrUrPC>-J`e4cvmD2C^.-3Xid`Sy?d#Co;M9X_-?inrl&3tRQywFUl?&Kmieb<3yLBb<KE%lN)`V,P*6_Ra9S)l0sZ=F^9.kOcz&L_i3g_1bxp0zG$K:.Q0lhQX-E@jebRzX`!kn4A(A_kpmFSj59=!s&w/$L&:vA9DG9y2K8E5Yx/OTaAmKU=cr?Mtw4rtw3$HLOpR8AGB^al,>-5h2m?WSEhMxB9yqKSPZcX04/.@s0ifBN`b_yRpx$Zjcg%`./gwT^d`cn02bnI2TtBO#+Ur>(rU9xYvYyEC5ri1iF&n-.f:=K,$w__v_&eM&SFT=k&7toeC#2cY?6x6gbxL9c#8I4KHDeiSjC4yYs9qBF)KxJi0FG$iaF#A-MFAIf!Jf-IkZi+WD`JSSY*R4.a)wwH5i-;.^37kV?Fj_Z4=S)%ga:KzyFALgB6Zm%D6;13jv=r.kA)p96>B7,rnvhK7@h;E;ew&bLkuuB+>uzD(Hj::x0A1c2#aY,sNIfG,<mv@gJNMEbYb,lO:59`Vlgwv;G.1W^>(IoDLe8-6Qy%Z;*$`JT@XDjWD^y64mxZP.Ym>l7))tQ5t/S+d-MsPklodHUdb@5kkd:23u2_zH)C95,qkrg_!Kk$cUjvVY#OeH$9!#(GQ^oCd@j(z-uSko<f+>_1#%QQ1caM1*-.dgb9q@t/%#x40f;O;?+4AsXVlG7uKfG193T`?om$z9b0ImzhxAk_.4*96Z&WOXBRdd8GK-Vo)GJxK4/G<0+-EA_?qRy-lg246yDrd4oa;/OHvkT+C&ytv7wqB*LQ1iKq32Vso!1ZdKhIUcM3;UjI4!w@-WAPk>vc@N3I6ac1zcX0+E7LyCBmk(MFs/0P5NA!boA788)wb6m7O2Ijijv5<,siiCAxzxPKsf(X!pun8xXreBl;z>ydiVPBtwA1XfBKyrg_)Uf`#i9DqECm*dPJV^.ygS#:.h)cr3sU=;-,7j@SpSC0mqTW4ED.d.3L^dfDWf_F)*NrSpGYLeEVA>8/bUiDk,P52lcXkZqyRfH^T?@jwFHbMg@oK0p7no/?B`?8kiBuZrMfS%,=o(cm?r>6**VMkF/DB<rjfCtLMo)lUVInl5D!z44hs*N?-EuB,gaLwf_/G<0A+a62.A)(Q>wjG:QVD%9G.(Rgd/IA3jh4^g/QQn3OlA$;D3eo@wr^o)f0@fHeStBD*A^9=flI70Sd)B7mB=R.d:eP)b)<bx#k$/s`@*?Y,)HOgd+#,iOS(;W1.MUL4qP<VJf,>#z6l3Q:V&epaJX#^Bt+b?Sj@.*E:w`ys:uMn`Biz=$GHGGj%gIkXoSG$-`Sum!wSu4:Y$?8(tH2*In=XTfKnernQ@h;I%44E(hi:p(07`65tZ`!))n7Lr&L.8CGgl4xt+?/tcIeM33p$8bp)7taggA!od.hjM22<hPfs!Xu#>J0^MK5%3<g1Zkf3VDY<UPBlc(&+0.y;yTG*Ou+5BpdI5plTg3SoSQ:#UO7OMFNj5yhGf^z>E^g$yl8$!Edv$9S;q`R7QTgEL$oY^x(1JFxVv!*L^??qY!B?if^BB=zY(J(lf4N>85cg+cTqXdl2IZ&o8Zsi?AQ5i.tg)*9VkCh8EKozFf4wWMvALbgSGkFesM2LNfC&3@*1C9qr`zNy:_r>/U*j_CGM/`o0C_-`2vw@XTo/Yzb*%A5lt1*wvrvgM^U-v7g=_;oSeBXbLK>vVtdYQ3NRn<LqlQVIF9$nAACY+R5U8XK$E-B^XmEZ2l#A0nE<A3U:G,+z=>n?r;2e0UO=8g@tN2n(!2GiHA0I^)ZpBkjn9WK51p@v><0dZBYg@,zBjcsHZReW<?D;7U?@v3l1O76C/,RB!e@nVCx$YP;O0iwy`_ydTlOM*iHN=$j@>U+UNs,qJXiInx0.DEDAS-Y=ZtXg3E6!g2g%lWOjWaOM$1j;1HNXrJQWYK85AIWXFid1<E$O,=&UXwCQ<u#XsZ)-x+U#G5XZJQOoV##bk/sfzB/aP0rRbwj0V`m>#XOKnH`!d.j_HaQn%XzxHFOR(A_Qjp?ieb6?fF*:QBuI=2qshIip`/q%Wv74$p/HDf(uRlHr!7Eg^jk@<dhdB;fl*r(K-LYfB*/Nyo!2G4):+UOO%TF30F.HC)pA<e64aA.&&c!%p1wb@MFDmkJj*4k<$T(<A,6nS0j?08F,EI6,VlD6sP;jaOot=)=15zKv`dY;BgO$9?Ht^YWW-d)zO^F&4FN9y;vuazU!;_/n,^myU+_SM1A_D!LUOr.Sgq/k>Er@e*$NQHBnccRo#M:,C^W(HLHDwIyk;$#EP5%Sk^Ts.J3lgddY>idUN@I@pyGKW?1MJ3qHOK?J@zV%S^39*jskk^?/KWO7joc-ET3D_6xX-pB11AiuJg2:mL0P@wO4;d6f>@g8lal@6#f_#J%@lp-yiS>H>dZqlR8Jk%Wv:`28D^XaERmKg3T%l__=&8xuxa.XbDm_oU`ljz#1$)JW35D7Mn%l)3t?<x5;4?xDb_3XC9vM`80T4d>;%X4)?s2V#GEfXq<+1-FEc?40wC5UIb&Q6k7dSC#/J<hnn2DS:e^ijj#^c.qU5jmhc/lQY7ohlm7dBc+El3Y#dLRfa3GW3I5F4giF@i?gpcF-q?L_91@mgvX2c00d.jVh!>bWd^,n8FeSNgC!UL^nl4Z?;N/J1a+rk5?f`fzL_,;=?Dr1U;V`I@Az1(n7ybgX@Q.?dB`Ym5:ScR#YO=f%cIzL9uTXv:.=O?j#Q<?gtwA9/V=Uc!Hyw0PzUfnrepdsxJwC9.sh=EE-1siDG`cq-(nKzTJoUsrKv+V(PI%3piL^3JSK+@WgfV3P:w1gK:nl6h082W5WtT9THrbML`7H1Cncxd(ht>!y+5#-K3d9c?3Y=?GMsVx:Hx=/^yWPPzm_^rGt=fvxTjE<YqKDBz1?1xjwel#*YT^Vva)&O1ub,po$F7>f9t^_Cf.Lq1ARvwPR8,ai!n=_P&b=Tb7-<uJnD)PEY8(w&nc)XcEVQUuaZ$w4!4y_.z0DpbvXp%Fod>2Z2j>2k+Uo%tH6YZP1g(:b,TtS$C,zlEKARi/z#i((IFF6N1rrB<;*>n/cDp/oByy>MtR==!LQ,Z-P:DpvzYoxaD7VgxfVUs?Dge^MajKSklV>+;MyMp;h=YH&P^.aZ!a81#;js`6_p^nUc>(K$bsrSXgmSBw?3)t.!0qPJ-(lI^?#hVAN-NyF(OV=i.nvcYY>AU+odB`)D8.lI+q;Q=Ehq?_<6)ff&lt;#NMuyj@Naz2Q(g5NeG-(sjoqE7o=ucW>eYZ*$Ne`4=L2*,1DS_wcrRO$=*&0d3lpZKc9aD:18>w%@ELs)lUB+s*Dw%5>f(-^ok)02L9p`?jbL:hmvM.@RXp**)L>M*-nuN)&lMjDO*0_RKlN;o^@K>u.<ZLhNyxkGXNvqaNM3z1uy9kfpmgFh=GPAPrs%7)AM6LxP:F^eGBG9;y4Xc4Oxox&:gq9QWOiG9WHDd%thtAC0s;>J!Yr03wi1HKkb(e4/u`e4E88o*Yr;7uAs8@CR@Ld,s,hw`</8Gl>#6^Ebtq90FmW@#NC1c=,icGwl:Eb>1XLq;_1c`.p*RxbXWz2/1o!D!I:NQz!(.&?7#$2S3(X>%_i,P?FDMDi9.km>S-bh=e7#VT!QxP*#wtuuz.6`xY=7BBMsmN#EldsSnYK%LSz$YXFYgd6jddM8jhMsZ/EZ9y$X1`N_ZqXz`dA_8ReV:Xy3$>6)R#S9KG%x_wh9fU3Occ:VJj@ny8A39h.Pn?)EeUpz*0+mVW8m`FgeW+(Tiv*2X,UGXmpVOSr5I#RM1vF>`H-v;Ky2h_5568IB=7&wRCiObtY+JTT#*2t$%+F(E8QYq54v)+Mov/V:uEBI5;k&$Vscj4yZ!a`f/USak%h?lLrW8Aud)1b5jE@2U$:SB0NAoWcfAX^YV4DvaR69ZQz*,oHwmqC-KPQF&<!C2*`Y..%XV7Cm.ux6$w9mh3-E)J#nqn=@`V&lW!Y.yhH5(fQjNcr8ygtCJaJij32:/fJlqYl7hdENs@do0PkrKl7ZzGq>(4o,Nd47.t5-b<`KvENh^-r0s2q.2x4kZT1<d0UA;R$OXlq7R1XO4Sl^ZKP`D;Mhr9bWA`sq+#XvnN9MhQ5d?AFXv8Z4U$ENsY%^F/rWeY@X$B@IX+$i@MC2K?kXAhuZ%L.d>Iunn%-NItL#zcnekmbL^X+z`D%ljiG<?vd94Hng$j(;t4K=NxB%>=U^1b@gzUUFUh,l3r)<CDI5Qy3H&yiniY$)6i9p.zIvz&9>i>jbR%ma-J=CwyfVxpht-IY4WxZ>5$Yhqbw+d=`p/(NWeHe1dUvu:5y=*l^u_V_D#*>DzStqaXjiK@na<;G`AMrmW.gaqP83ec(OIDoh06_RtU<aE)At1Lb^go1G_cA,ZF+VC$,fWfve?#.b7C+^n+Gk#r0C_m&9NwZV(=#``4vcJ;7Qm59J%<lrI)<VOg8MN&<SdiGwF)W+<eou<7d`:YS?8B0te7p/&0lMc^e#$r8I!L3zuGA5WL#q$fr5AZlFavCu8hSI`%^9w(p4CcNo:^T7XIyU=N>S(>.78nrlMC)Aa:gNaTG11ke2cUs/7jAJdc+iwM_`Ov.?&+5X9T997yyeKBcfXrkA>GToF==EyY,=s+bF-orpf0D)hVy*01zw5iPcFU&B?U@xg2_RBey<n&6uDB-zr)S3A7ipraCZrjtDxAggtb*pku0c*3x><IGox3RnXrYE_+(0/Kq`Pgw@>2%!V+tJE/#D.7-kRVFc7*<*xnsaJ.ryT&dOT(1q=uM9YmD?q4^0ZZ*Ctf!u!`jUzKCx$5b9nzEMGtWx!=H>m`O,)0`QwP8lU!CGVB&qiYhJROR#QoI-$1Xy<I<=goR?FwhBWwFB_fLi^Qpf^pKy-<Np*I(p7Zx<o),ya/L)wSkoBh0fbWtautxR*i6b=,7q1lLK@UtblRgMT>7oDuia<WJtHuZ>q5QkmI-$+d=!.Bjq-5+;$uO>sE.Qw75tdmh+DRB9M^LfZAQwM0NqC9$rKR*kwX9yI)DbD#!pR8m-B.VStVP47OSzOL5<lfO+lQ<NcC0q,NM:_M<*=jbdiC1pt`wS<(hfHm63r3$rqfEO^ip=L=lpH0v(.*:zL(xkH`fMTfsgozFam_<4aHCp(O8K1/YgT3#>n?!W5wWy8c#&>.vTKI`k=cR>?Lp/KPMuta(G3IH03<#eo1<IsDdQ`M0^#Qbr2N@!TDgh`8$=Y7VcothQ`Zx9AG(m*v$@p(w)hMZ,-qCr_0l6^t`g14TE5R%1OWr1gw9GS@!c>aAki26t897N0)HRoOIs6M%i=z`E-rAevOc*5`)*p/V!u&CO<PC&>p@QbR0XS&bnN.<9ICG3O92Hg@)l#97yDx_L7=z76SDrZVJ_dlU)7dh3!yJM.J^Wrj)B$S#n5aHGOBqeyFR:8c:cL@X`h7KF4o48gRevw$-`&/Wcr*jbOrNZ*C,t&2uKMLtv9EP4a&IkAm.Rb/N^Bu&0`J9rm>HL`a&gph;fDa*kj/C,4/Ky)W+p)8BIQS;Z&YLnO_rOf0DL$NNp1e8Fei_=v%<^VxS!D+Z;$jTTEa/p0G4>`Zvu0%sZ-=^NGLWncA9w)z-vM%xN*YOkIt&/64!%Z.!H9JWmwnLsY/`x;^?/9DF%3lGp_Vo%gF3IFRFeQMHx.8Rj05oE+4@KDxTMh-__b!2Wu?+1=-nK=(QurPv4Kj4K#Zb<xN5!;uL`Lk:@+bqD-FDGCgzZ6mPsW#Q)@h_b1F(MihIhm(bBqb>A%.tt<.z)XAHrSK!%s!:U2z3q?hJ@SK`Agd-o^QBcnFW&sR!p%PqPX1u>uu7$SjWa9#)##L#Td<>878oR!k;P$bK:dziKdpldY`uEsxd0J41Th*L=8,27A;f,?3wCDaRvEwZ0+Z1Ag5Enzz-$eRXWG3ye3uWlX6^1AGOO91s&Hh%2GWPc38z7kfN,YY4Rwv#5<I%<;Kp9@3nv?Y4Qqe#`y5J*Nc:.n=H:YH3%T<c$l(u%&o^$V/t!5-7sn>ILL``IA!/kzaY+NlYi`Sjc9C/&<,51lJfg&QJxs^>=)Y3gl%ba(m.sAPzzC$r!g%PcDgCg/t%cpNQu3GQ+C^L!%D0!u!tnJ;_uS-H!W8E?TacRiTkl)&FhR3XJ=1EufXpP?1%7zzb5W)3u#31/oN=;-(n;Ed9?7nIq@Y/@l<*%trkuU,sf7<?n)8V>qZ^&LP<eY8aK-/46?MTvkZBQX0(`aR&aq$bBL3QBAT:r6wDcSVOTuU(9l<,;ZA&G+8X<nTae76T.YMHiA$PIXQ=uudH:rqI@a^6P;`YZ8N8!gM%Kdhg*0EckF0GcipW^!bUuC2tE)*-;%sJ>.x4Gv>_Xj+ozY$@4azH3zIAzd7svMa/jVfM3irUJ!2x0@1x.7NEwAZzvbk5Mx!<*@ST<D13Q>RY3<CcXRh=)>TQg3&>UaAgeu`t7//)mo+#d@r7;3n44!Z$!YH/G.F1Mne*43w!WiO-x+8Q.o^says@<(Ikwi+0W#J+2=#ctuiLQ:.<LLoF4>fe5*B@0k.y-=y-+_8yaVa=T@/d,D?)GRUOP&dRHO?%3GKb/KgIAjK9FP9m!Q@;o)Y$$*ceQLhzy)cU^,:=@YB1lV<OebL6^DT`!g0`aqbpQAWECw>O23$7LyhTcOxTC&HBs8RKudcDs3GZwg15*5o`XK16IU#V5i#p<dUk749nzx)c;M3R#Yb9!k&pP-Q*,u%!l)>c_Y.;k^M<a_lL)RIn$Anagq4j7<jzT;bgHJ&eIy_8d*G)Ko`xmg!b^I$E$/lcxUYMaYo#NNdeN8mN($BPb4Sm)424Ov$Fw*-r!pLdlb+%BlK!Sugl;`_hzSS$WUGE$zc>l;<0HPxsH#8R/lYL*XhOlomBfD%C=Af5Hx-.,q;ipFfk;t1Gu!X;Pr-SDxjH$>K&(>ST8y^Kczb=q1Rct,Pc<q,K;GycBSoy+9!d*trVL.pyk`r;nKaD(f/c;Cy)OX;cAckeP.:Q5a#lHk.i-p_84z79rWNVsu4^?E9dtK-(&s?2KR3wkReUg@#_fiCrN8.L-Qa:;LVkX+QNJTa?pSLIABsr&qcYv<n%G-,jV+Wl,Fjj+=7Y8f84<%aT*hG$iboZ=auz=GjTArF.VIYx+4+y,KbLK36=C450Q2k$)^/d.#%3XlN$t9xO0rWSWhab^Gp,0CXwJI$?4Un#byy93mk:?QHkng^j3z?2%7)XU!_ok).`,EP8/1qrIt?/h>+%m..p^U?2v=iVVVL<O4v86dUzAJJl0lifBOMuh:SUN<z1YjL3/opu4$8P3fSvA+,cKnBxC/)kd3/LKt@w=$E/)K+=AXVAiXHlFmKY;Q%qg<<J8oJkWe03IT7,N+Q7B9@SAM_UbvXE%&SAMQBXxQI2BD0*1Bjd*avv_Mi,,xV3gFj8@Y5E%#s_b^c(IqIZp#d+FLuPU6S*TQbN`C^tN>1;!F(G#Zf(JjGVq1_8tKQR<8gPwp44Bp:+2W#2XuNuzbl6lEwIU#Z@DNjCF$_)aIz_FdM8xyBbZXjlykq0+dQ)^l-l,;bv1Nrb%6W37-x.00_CHWPfAn?#z^gOQ7kD,e#(ZJsO(9Jy79u3^X?FkM9EsPts`&?+Kxc5?k,a/utpx@.6os,KYiFF1qL)&R<Rj6jT6h$iu^K(99ieEEN$@qad&^_0eN)BbBAtPRL6#n,%#twHAOMH<IvLPv0--9MX,I49Ye:2QMn#X,_8o?$G7%O8O;3Y;3eOg@pcmvYEFR4i1z_4$(Sb2K(weln--g_VN(-Ft4ojlD4PYb4(9vq7N**Gh!JNKK)7)?l&gesewkKm0.(f%d9h*kiweM25HApQ,D,jt^hL4u3u=AUVPUCj_xvYId_E`VQQFfh^MTDSjA$M-gf,l*g+fUkC_ELO70Hb+mH8f-y?8jyfyQ1IEz?+bL;56#GU+UxHa<kMHtY8cClOgj47mUuj*Qrn_SijHUhh?9e#1k$pj>k5X9(HGrXQH2gR&dG?t8N_*1(eSLlOk3E^?3_e_PbUea9P&AkI#:5^.6GZCVjiE)KfbyS#=@V/k.AA?&%lZN^Vxr)cvcK-tUtHyZAWHAG5+X&ZtBszUp#S@/y4r9AyM;_=9YjrSW1S?1Va:4;XE_Ad4dcp3?D?Lp,<2;Q88x?nwHJFNrf?d*^cDU$U6?epI6ti?HyzH;QKukVL-w<I?g9(N_Vsoq`iA55<j!r@O2gVM:!oa*eb(5*sNO1%+tjl!WS+_-vqjBr_nyUsQSR=z9eDNH0-NE=CCpc@fH:%je/@2TSXRBv5WyC^:ZbT#;vuvzGlPQ(2QPgo&YTAO^+r64E(5;S,Xt#FV<Mcko-)E?drbbk@W5;OGO=%^Cz5YK(eS^Qs8tYz`OIHziB.E1wjlIF`u%=?j5@v;>0Hvaz(^hXWOW.^PifR!5aXq@3e7NNk1I.a7fMH-nZ!Zon^vkU-6tYTD&fk)jM%zN/rF6yrmeZ6CI:^ZRsvl4vpu_#l+2+!tIDK0DAEqYT$s5PZmsndbiE%%dkAN!S%D9>=J>-qOU6i^C(s/g+f!Ud`QN-,Sea7bG)_f$2PYa2sRw,?A/D?ml)Z3fv<y-50uJ!i$3.pF_oW?hhqV?Q@h_`cmbpq/JX>lQX:#oQowsjE,MI1QtkDEBd_lE!+C@Syiu9ct8rN6*RiVc9x#_>Ri,Vx8^U_A`1`Fq42u73wWBMM*/G`uN4u;5BE-3#HR@I*O=jaZxE5KU`A?WS/KHihHBUeDm=0qj)m>RbWlp$wq5Qr2;0Fc^.dWJP0Zh;I@rvMs3r1ES?tRWSJ#!Ur5Ia#)EYEe*DkWxrVh7`D+0X(?I.h?PmAq8#)5-BdD3:whE-M9b(zjhYaxF;F_Y>)`8UlsUkjO82@:-Cx:v28,r.#s.$Ay:M;:K`/HTFyRU`2a%ANz`_svzu4l>;vPU3BDa(JH@C8-S$/W.%1I-k#_A6;YVqkR@PqIOHkoWf+#Uu$z,II.7,ybsxk3lCUPP2o`H-r4WgxOPiTUhb@WPwLxQ`#>;Cr^w<ogc7VCI<s2G%Le4v;HxQ9OE??63$vw+K:&v5awP,gKgQHmS<Ne-?%Px8Mv8gq!I7Pasoscgx!1Hh-6;bh76RyLzP+iBBR,eRAm0Dg8.pz8ed;+GZ-CpS_qA!HpnHJFz=0.)_`50XNm9!94<$9A&0X`*oS^_g)T&FJL!;q9^.L^!D;Y1#(/_ual+:?JGP49/DZ09$MQKv!I75s3P_Lck4&OJ<2KYZ_uLmH-upx^+SDm^CWv8(jc=7$u.piWXQp9h;9XUc4h*M4uI1;rDp_knojlURzwa9Zt(3EsY,)kf$>wA(pWGIQ(<.IiGT)Y.bHM^e$g2*pFf=w(n;W<T.,,^A+.wsEf@.T5!)g-/UBt!I3VA&BxV&zvM%Ms/CtZ^+0#@YcI2CuIWd@Lpbj_Cvi/@tRyzf=PFyPx97w%GP<8#Z>+7A7LVg0NJiZgnyvR;uK$x<z3U_D%l:VF3ADBcl%-7dd39_h>1!Yc&j5LdYjZC74)W%5HZvgklGo+A5AQdO+J7MH4qC(VUHQs-;x.N%Bx>.GkkyNam;NVvw;f%z09V4MJ0_M:L<#<Zx*5ZP0;0!!Z8,-/Es,_*)P+ak-@V_&9>n^s^;c*7<qT.=qYaUJFh$k^n_2>&z$4E55H<pZANSLMwW+jEg+QcyKOl)WA.(8JGEqcJmF/Yi>2o@qM133ZU!Cj;tVK`$+_w&uR(PeC^7x@kW^gh?,Zs*!Qj@EBnha/fa>;^DyHzR=J#An:Fn0QTsjN2%Y+:ckk4O6YH9Iuq0>/R!v6I@,U-8t/j:,X<*/v%xmt*#Ch@mtn#$zVwB7_QLS0Prh4<4N>y.HM:LQS/lf%^knL+Qcm9pl_KNhpV@?nPiggKh8FHklT&SmPnCUcC!Bgh^lH*QG=;,WC,0gJtcEDAF`p,712YLIk6rV6Bw-0t-,X!jKX/>w<-h9b5_BkNtKL#x($-/t^ABs!=b.W+4u5wxgqT+^s;G3y8x?<pO=&_a&TP0Zp)R99,.tB?^2P7jtnfpQz4obxeD6VpQ.(Unkln?B9lV4^bv0umybz!EIXMo+dI*bhXg2C,s97+G$.Xrta&Lgu.cSN2>lkHp9j<@r0`VJ`ZHgzSPb.:.^gGeg&vPk10T#zxZQ(U$J)Z@HzE=p&-AmYEzQ<vvy8(Lj@@s+;_&UxN$IHT9<M^I^f;$oLGRW_,*4AzSQA7no$5206JdT:^:0z&Gt<Q(j^/vYu7Z8>%jqFw`1;b$Dg&mJeyTDIm0YGL>ig.-o4BAqK>NsqmNEFnBVfPfF2Ip$9IbJjA^Dz`w$x2V`4_JFf#fP5,&Ib3O+rr_Zh@9WFxFTdE$N^#el=N&>?b_4Z`lj<gI)ql;4tz=;fx4u;fyA@;CE+#<FCN?XxNk%fCqJ<yG-.K1(>`$cj6yMXwpC!psB(I0k,^ZnSwmErV$Sg1La7=@M#u<T5ScLdd6$,tft)@!Wl$879Cg76lL,xK+RQY6;.06KT>8*deA9<Fq2L56vCAbd%%2poco,t6B$bSGbP?Z,,H!?fZ*rQgnj5OAY`OVWjX)3FzEo+1qi$3DX^=(UTs%o7`Qm)v`c`s<upW25Z6D9.ihB#V;^j?e4!x?V#)aPnkc$P8xdXoOF)d0)wR*G2AaOt,F#W&xp(1UEJHj.>,);xaM@!,g,rOMsgvkE7nqJAjKCVf=C^oE7GHU_w`BNW%<oIOp3$EuIM@:.^WqLW$.deEUeSO`#NV10cUcz60C,ZETSso>F5s/ao.Wd=h(%%2<OAKO)S33X6iZt=B7OlMXoxV8a5+J`##9X<42U&c(#oM9<V.J%Iz+s7Atu^Qeo$skWec`o+yP>-1YSAT1TQ0QHJ469:E3TKA>7%r:Za>It-k31x*Odd6cUgqA0-rI)8r?Y6E!E:LeT$o0^qcB!k6`l;QO,Wz(t.Z$>R!sc7@!9^R3!btkoNPav6v0qxbYob,c##8wKIC7qsPda#N&yH0i+k,Wj0MEiCPZ$bCV1UjDs@@FxuS;$0^0O-203SKbsQD4GdrtR!E-+6i_3;ogh0LA0CsYx<.<md%:^=2jk%d=VA)vJx?2C#<a%X/6q$ui8)fJFFbKCP_F5kxT/*gbO++W@t2v^R.m",
-"CEI8sqc!y*pI>5NbwAZwbk_f1D&I*NZPl0p>!#UgVt`==E!)%r5S`>n?CnQsVn0K=j/)i?^ZW?SwrLWIDv&&c4cpMVox`W257>7AUCW7MKP2$p4^XNzUh>EAgBF7<S=h3D3.4F)=3+)7q_lrwYW@;WcVH*RPdswDm1Z@sjse/5Uua5/dOHbKw:k/2azTZ>lMzAUyklBpx3O,+42h&61=4azNWdv<wO)P2l)*a3Cz-FO8kz8DVv6>/pK9kE#QqZl;$oAfXD_287vrnqPx;+qYLE6i>@ff6(2t9nzYoh`>p24foqKn;E6F-we??LW0-eiCj*:R(AAy`Wa>q-L4zD).&<!a$vvlhQ>u+1Iw@SRcdttZPh$H>c1pifW-*%D^VJW7nJjv!J,!qa*>9JSvDgs<FG?WgSWTgYvtX:y!ujqw#3@$-_z:>Q*2BUlg$)ycf%-xRhaeJPMwkVg+g/sM1E86&kY)&Xs;ho&6iMeSR`=Lr.V$4A7z#y^)FUGb(37t0>qOfi&aALoQ%6!d0-%HgJn/gff7Gh$)n*lP(-Z*!IglsKK(d`Wk8t/8:Q?w4re^Khc(EC6mCRF=_`0p=XRE_2Pp)B5(Um?@wNQj).8e_r>ssd=-igpLB+::.H0Yk%ZMn7C?W/&#hj;KyP9I^lHgudL?P1n3nl21;P.>wRHTS-vpM1gz.e(VV0+J%W,b2&L0)we;<U@X3W5q=;I?vdfb?,$&>,c>Uw>cxV5BFxbuS#5.zh_(cGuV,!k4?O8?VxuH-Q0nU6dS.I&@X2bEN1i!%SU#i!duOhHDT7X_,E$np0Y9LX0O.hl(HF0l@7c2Whqz_Xq3vXX:@cRMz5Nrjw?XwLT/#ONXMzzrD:y7k?A1na^Y#+dGpt2miZFI.S,TkNdV,@WGtadr)Yz@4Q(uA868bqg?.FQN`,be-$CmDFL==(4I^@bOM,H8F>h&&XFydULn;OxQR54y;ZKfe:wg/T$-,La?J8.S4L3ieXnqHWDI`h24Dw.6-SQzCC;/v.bX5AZsE;8RXr^ts1_$8I;(+:2-t.6uk;l_MTdMYqv#82_N3B7WLFYDD@SF5R%#!Y#/Ze4BHE.<)q%Nv@OKs^i`DB%F#@0^(U,a8Kv9DX+s:v2))E3*&JDlwTRk%`34v,Kx2+W3EBP!q)n(ofruq/05WiRD(c4@Ol@DHTpdLGiy/wcJ$$z;:d>&jT7!NQc@WHWDSc2gMqL=&U<X//pWL44Jx1GaQ,*6j&j,yJX7w^BidBJ70^e<`s3er9XAPc0Q9%d6..*&/>.Ro#+_K!F#Vc,y&xgEI,FYhD-+SumrejPq)p>j%!z!rngL;83aA)>6OnL;0*$FuEq*wnoAw^#Z&wRVI!(^OUyv2YOBnAt884;!)JuyN*O&ppK3xsXj225gMXp92aDX`0<uH*xI0gqxK!kRNFrhRA+YUp@<u.0?ye2cGBw/A;y2j!6=M)o-dex0h_H@FcZ4;`XJMa3&<hz1<rKLJNJAofB)zFu.CWRcT0e92*(/NzbbJb3NltzpB%o?WrB/4mRiw>RxO04#,Hqy@7x,n!C*u!-Z_-3;m85flPMU3e)/FpasbOlmf4FUA4J@CVbAaUY$)gj6-@3A)`xHbgWr8a)l^,Twk>^f)0DO&!=,FG^i4y,-z5<yg39.8q.i#u2ixJQG9/BvE6NRrQpkGqkAh?^gv`*,MT.R(0FLk%elpDq1.!Ez2yD)tC5m9A-0T$!j3yVEV_0B+IKMpxu>EH9_#6zu%_yvkkBQJc5^5i_X_Rtw;B))2!;Q*OLmUHkobsc>:$kKM>Mp,I;1+yt>jG6TVWsmK%t$M_/,-.iLM>&84;xk,jVuooC<$`vA0`A8Fc`G`flsHbm_!`jM9(&M_lBt42/+HzWf>iaUSrYia62n!uJJ/^0oc4t@-d0$*#s$ar:cVv==-;3a/4:oR5(xO=F.OV`-z>YV2fIrOO(RK(3h-?jU>^Xv@do2H/:GhLxhMzhh;Wkw^2mP6vJnP#Y44Ljse8?q+P:hVj=De-Yg.e>$LtD:osdT<S8mnPJeJ*w$yMOcr8S0FM*u!dX4wncpBc2L4%6D6F_+RABMSS2oHpdRw$.CnH<r0F36-U6wME8TQCPEHq(XnRRSiii?;V,rp.lf$X3h)L@AppbMya3m!uhosC(pH%F$cb+7DH(Oj-^f^uV`Mx=5Vb*?Bfl41Rq=UoVt$<)q70Ysi?.fq22z)9oH%DTz`ueFa^7BZ`@fE:5P6wgdfLe?8LfJjWKx^z`ndL2(Hif1a&SX@Z:@0C-WPW%cwW=F(zQC.pk9b_=(u3Wl2H>LX=ioXt0*X4O/4ePbqjzr=,/U.O7i5hINtkrOU6/LH%yPNByHJ17YjySHA@6LHh5n%t<IW.fztbz;j2INNO2&`jfa7.k`88ZYye8JM09I#rlKr@@=tc_pE^k8Pu86N?mhkc5G<ICEV/5xPUcQlROIrM<3YPIq^>^(C@dqPF3pd@O*nwiNs=fI/ipE:sx99ZCr)mga0<2WUZpA?lx1k8p>Sn^;3r@oy)o5zQql9%vCi7p-#jtV4`ORw28UI80wXPW?Ne,8VU^8S>,Kovxw/efyLXd#;$o.l0HyF_?^XLcs3P/rt$kk`ldFCTRXIS1Ei38@nF<WHTylk@9&c&z&ag,p2Gl?2^NZyHsHWOg+JAN/wn0epH;_pKNIMR1$+fD8)u&Sfi<7N6/Csl3d%n*q;A$tD!ag,<4W02^DJjYBvLjwPaWonP?s_;s(7Yn)w)g(.XiH7cqxifqVTlE#,q>3>x^dcVRLRSOJ(QWQ2<yh#%z?o1.J<:I9B)xkYf2GIDLEE5A&&g@,%Kv0*rgW4:Jn2+P9v7Y8G51,j+9d?gCL:p`S6sPXwQ;4Q*Z:a:YygHI58=Kvw+e:aF7oSPyA>-_4+aiTw0CgOlVL%wLQWP$3az?y`Bc/lKqvfMOL:9f*Z3Pbv?E2te*CDHB_lh/&u+sS6SxoyNv8bi`o;X$P=3xE;EKD!y>2L.FiWl:%VUe?`>>0>9Th47(L<<,Pj5aj3(0Y)eRvu$vAzQ)p7=1vm0m97Xiq=H2VExbq8y%G4@Z(bm#jFOuZu6k:.V>Bm<0*bq;SQw+;x=(/avCiEfI6d0_p<uLZ&vw/H_Dyv&xe)R1r:z=?GTD9fvt&DNu>r?=*l5J2DR$j$G*4Q)HwBh2ve#a1^Uq.;Az049_4lxSYv)q77wzT5C&3fGdd$r)He)8OLEU#h^/zI)1*RZts@fMG!tp5>43-fEB3(e)Y8h1Tt8Jb7<(;^Ryb>crMBc2syiI-ij>@*a(trQj0!9hhr6%FbnAA@$LoupaaFgx#RcjkBV7<^2t3)2VMJo@p8Rnu<iVkP%6@VHVx?W9t47#1zBRT)EubX3.mZZelPtMZdAtpfT:XkWtZ7sd4&_>rX=8Z!yUaS@-Np4q?oHn**4A8k;)C^T@s3kh10j<<0XanT&5BRA6an&7SZ#gZGCrhe=#v:^#@/+jX/:/$ble6m%T?opqYl$<3zUH?qg5J-P4Y;kja7Z=//G#NXIz-tCZy-sSNO!;GU9O%VEdsX8Kffny;Ld9Hlvt+Pn-q:#abS7P1/mZ`/1)FLBerD8h>%EaEt+^Gy7^tk#YV0t`nJLA3h5bhR2Pj_f-vSc60ct=n@#DFuXn0bYv=,Bz%E&0$-/rHC6Sae1*G5UFgj6<CX+jP)MBA=kJlg&0=ICR0Eupa/D8h%Oplxt<>#-y<e_*?6w>G<MHwo2a/KwP>CnY9=6yxLx0-:7t4aWj$t3a!btk/y75et>X@MmE-XBYoW$j,>Qp?^A$JTxA#YLg^leQ2_^N:1aL55j=Ar^nn+DXv`*LR;v^#jIm%FHe<Oj^Gv9A=h9owyGT/lAa)&JoxzFO92Ka0Aq^ZH7_9BEQ4DGPyo2&Pq24STdVO:aApgc?vpFU.Q`G)/%1od!z@7A2HN>;(A?F90_ed)Es*P&uy`sxUX;YOk,(e9cu1bW7,@@mN!rS.BEpnCIDaKv1t3Ahi)5ksO0E7Q#Ty*Hrguw5TI.6iPBMF1Q-?YGwi?IjB2DBu6)>x)xCj-Yiyluz`XQOArLre>Yh&^y%>?cDWP%tJ1EwEoJZ*dM$!y0aR=-w@8aMmq0;Qseg>>^qkF+,,$zkrqiNlt9`U^!lsUe`GMN;TzASekg@Ju@fV5dLQklRh4F^+amokbEnLv8TKPn9MH/Yp2wv=YC89mFH6z14A/lw<f4d6@v-R*Mf7%=u;@tJ#oU%D57VH)HnE,;OR^mJv/.!Xde%+e?_&VG6gEEio48OV<a&.%F;KR$7l3e(pw`)6RL>$%c1+3ij1EdNve77pOFchToZKAiGed@1NL1!rV*fYK:p0tM-w7U;+N#S6cYvr`CI:vwASs%&uR*$Zx<0D!?bwUd#r^y*9C-CY_7Q3fs+;C%J(m!cT2+R7%mViqhzT3ge%q2s,W5wu/,XlqiMhu<TMYE#h*+7sVb<H4vd)Ygo-N=)Ef4Ma5_U.3k26i*:;=GtjUcDy`y=djDe`k.9sW2dp-cSeCdhw8=EjX211:`Vd0Aw;,0*GW7CMg!k)aanBHL6wPD_9tQRfkyhA4^W9kSCXVASOd1U9_0pM%^q$wTd)3,3c3^N&4h$Wm,b.eXe%07ox&`V)N^j^ipEOIWt:8NR%J.T:<km;Fwvyy9txcHjeFxdPW@hnelL)_zPak/QAF4?p!/lY5b?^3^<r>MW$:CBHHmK.,5/nZGKm8E:V8<70HZLWlh20a1Cs9?3zmhU9<ZpK)YzW6kA9FSm-uLBxkr7I!#tcOrFC-mNmDkGM(!@@jx^J@D$GZ@&1<>paE<*G:;K-ZV::Jrbi9X)XTZ/BSz`z@!f<0H8LS`DSLWQawjsx7fT)O>Eu,)&_r``4*m4qeG/4zU)hdQDzY;1KB5wUqh=7`a$)v2Z`8?M;y0OBift0MxDtzezT$;R1`>-P4!Q@)v2=90bdnw<O^PQiOaRw2`>lYw#E,B-TfpF:rYxHh38,)#>q<Ztj0M/axH:M?WAMG%f$n6reC/P^l^a@ko,BA2-wslEtLt>vr1mxUdJGv-Q-MgcQB:/QP:mCnLY5?%fV8UW0Jf?r*KJqbxVA?Bw4j,t0X(@?=DtmTz3AZ:O^Jg8KHRg<>;^5pfq-`)!Q1IhD?UN`/fb;aCcB!OKrja+*fv@Wdd%m:wpO/K=j:+:ir&ex<8C=:L+!WUgrK:GCrOa$z*A!ZqYIeMpdCDgY)w5aGR=h=phDU^U4v7Q$;&vs0s1e@#PIZqSO;wld^s_JafUV4(7y$51=;x0V+g)5^d9s7<Ygg1rgjcDOEt:PTB+VSvl0C:u;Lw,_>XO8O91%7U?*<X9_B@Zz?0b0+ow/?kG3e3/D8oqX.g&:t,;-Q<8/sI1O,oB&?/W:h>Z6egw=!779$K-,B$G@Q;Z!C;r`)Lndi,x?xb;MuMoN-#gIUVn5U&jaNXMq@:9mAH6EbBwhuyb7Yy*63.G3%)7IQRERjiCq#L)<nFt,(qnH!NGOKB&`$uVUbm,.+KVdZ$4+&(Y0D!7aXo_kaZmAgd&$-P%Z3w7$_#$oAy!k>)dhQG5-tjS*OGAY/h;&0_A3m0+djpj3xBq8+OY&Z8H*hgGYp#!+lxazCo?w0b=Q0Xb4X<h#;3Zn(&YIeETYcM),iL6&0vCpwMJ4W#%(a!3vI2cI1JS<sQ^@(7s1`?W+_0FUzBg4Ggx!CsYoKlORny;Up*_2z60^IL_zL_0jrK5#bS6yNEkX%4jTvzmsYm@O>>^O>+p)4.Qt,9@f_>TJa_W.!uP74*D@Hd*c_$#2RF>,XMuK`^xvQV*(/30)ue:9*,XZ%,3kryFYWerettHFxMAsf=f@3O2glHUDAU.F)Di9^pB#:tKTPDmu.QPq>@b=+qnLn%ZTzhZydE.d5q0QcqpSsC0hOqN*V)^LxB-HkpthIndoS98Vn@vec);v=WghBpggAzU.;a_`Q80cr$nRrKnxHsX<l(Cb1GxJ5QON%>@zSc<EPv:S&j2c4dequmR=+uy4dAX5TR:^91RYzO7zeb%u9`STrE?cy,_54CXh*ru53*&8AK_:#Z6L5C1DWvb2$pOlfs>ci3u-/P^=BRJSy+hvwVbz4=3;_JhFv;=kvJK,FG($/.&?jqmAplq2QD#(?P6qW=X+Uu8Uo(26_WnQ<+e40Yzj$!PKk1eI!Ag<5A66CpR7Ytj%Qaa*c?(ofOoJ=tAGS%Qoc1w?BsfExNjmhju_tqd1KiOmlfK6?n%kj#=.X8zs7pgtp+p>0oh<?t36eAVCW`jS<?JH&5@y:b<4RSK8N-/1ov7B*(PWbOz@U$i,Jy+Nz3jlc`tj)#G@6?.Dzw&)h/)MSouKkXgsEN@$GM;6Dx1IGk(-N%x$5V+``O>aS,-RE`<JiF>xd6>)A!ryc.,/W`ur?mw>,b-o<UM87V_!R0n:K,c_*LAQ%=bM2XDkQy/RUmPYDw4i!s/j!oO!<L;R:Wg4ho0/ie^/8XPIB9p^.Je-<z9o<j/vp,4iz<0&m1UZaL<GSDH&F$6XZNj>-H!rY?L0(3f0ueH?cb^LN9hH$Xn<V5>RQ*j=<DlI(sO>:4LIgn=?I=$W>0?CYm)OhRyOjs55q:>HwhK%3gW7,f-*zr#JUV1Hp(*4VbviCLc=!Ec3=$8VT#gOTehErO:/MVn#sVS7/dL!%GQGB@v!$`P43)XR:8>Mv6$hz2`Nr`=i8GCW2+Ntp_#-eAidxol5?+_ugl$q^lo;mQOeS^.u80xXmNT*68z)M#81=pV6s8t%6B`,38dpf64ZrpA;sda9?Wz$`tCE*z6zwW_54feA(tC9xhX$4>:Ebuq)W+oB%Y;kg9uy+Z$=&=-q+p1%+0bB/+D@aet#qjeH@dOJBly=X2&4b=Z$9FMQ3MGRu!kfdZTC%QeO2T=:oITZXiYqcnXA@TtK3<n>edd/Ya+XaD#2zIBsehYO/*jU%pymWBAgvU-QcUt+KO:n8G.CT%;D89R/g0)LS(M4dF>mxFvYN>lq*q!Rhb2Y,H:.Bvh>*r2lPSvsDI:n=Hon@dvDHSG0<-yas838KH%)$gQ=#uSBr.Uy95qDv?XVp3%;4Pq<UxrBny:>R%imTsceU/PVIG0.Db<XT_aHhLKZr^EcB1P8o@301VvCY9hhivU(jr/L0/5sigR(%MuBA.;S63/&T/t0s<aAAJ%5U#F=hsAbc#Cg4ujqd1;GadKOYd7AjMF%7-FRfuuDaSVGA5s^$6,ZbRo=drggF0zUdog<w<ad2MaAK_.F26u$B`TQ9ILV*qQ!kRyX,1q#C!0I?+TL!QqiFDtOqI,1&Uc#YG=9ZZ#^xO@yi9mUTgfV`5?WiCfc;)<i`>0*D@x,&A8B@AHBvM6fRsB(-tnNldyiVIUgQ+A2)?vW@_c>+voEm&n9$BUM9nn6)Fx_eO2*7.4Q$a9N^9=>F4Y8N,.b.pg5T1MbHu)Grcw;seledgWV1wpbet8wPGbj_6&Im)kLTSddqK.%/?N-hnuMb-le6qU-E%aVZ$qdi6y/6do^!v><L2xh^&(>9VM,-Xe=QEQx?S9nBi@As+UHQi;2PivSEHKx*smDjJ1L`0egXG_=RhP?Sf,CmdOcD5a`J87j`IkI?i-&=z<9+n!J%1jS$=:?aW6V!N,gmDgaNxIgS2X(8f.,ZHv:gQ+wP?ov5la)rE7yTlnKhtk7$W91CUc>@!)XwsKW&oY_v__fkoOQKh2xeDbWku4Nh9<`(4e+$Io7A=IGiyw-@O+<inL8TLLK>dE-^6g4?)t:P9ln*/N.oQCP!_1A_M-myQ2hW$cK6Z(yqQo:&F`/$*6G/Kp!0j+NF5:h)u@hDx/NtQQsNTeY&3$B4LU4tCLp#c@F>8K,R?2%cbW%1UO=UD$<l3Bb@BhvYTF7W&>`mH(Rwy+I>4W2JT)3r.OAL*sqaRqa^lQ@0p^)>4)?O&,(&;dG0DL/v&DPLzcx2E71pnFu>)R<tXm%UD>Pj$uBrQxK^kv77R&AZzb,F8*wI^B.b<jqG=_=,+nliOQI?s,yqbNR9UpWe`&n)DH4kT$_G)Bf>DtOeq5Y*pKG>McTbtCLEWiybfmy2O!@k24Uxvou5MSrUf&21>.).TEw3ZM>U!vwbL9zu4KeUrUPNBR<rVsxOV4jQ_i=c5tmb)Har$isMV&MF_a,z5%cg3a+ymKlVqRW4`n@OH)T`H;*M.<vTgVcx-Re0c#FDHlQ?lNX>eOF`m?<`5P.r^*6oZq+Ks!*_c!&-0JCB(_eA^LsFp:$.C2,hlB4v;$j95va0?08>XTa;#wpMKJUhFN*MVKf-.-boa2la;6Fi6&b+`41/i9HjH%lHP;!fu^N+L$`jER3,)^F9LpVEL>q374QO?TRe%Mf#&pEPRa*DEYN,L@Odg,eS=Zi-LFOz&BBj&&N)(<nioonVK^<+*e5fa8.$_oQv.=R0tToft13qjOP>btpNT@A;qv*QB181d>SCNkty+h%0rSPN/JxYy@b=_554Vp&@%)UPA@RglI*>#(IKNKyBfC+<X,=t$J.YIQ?gYU>%qYAOXj3pkQirI!b>&%A$.Nx87hPcssiRWejQftyy.0AREspyzfxCjL*0KqQw/5*CELLRR?Nq*`*xcE#/VRfs(0HZBF.aElKB4.!*DaeZQx7BHr^2+!I!$LFR7I:NS<pfmQst3R2mG>JZbRfR23RYGx$!?1#&=mCA:$!@dmQ)QJOnR<T#sN,sPpd@`zSC,PQn!PaTY#M1/>pI*jIP4??_*33;R^M;-X:tjyt07+yL#JoM7mZxS=W7g0^sH@F7iQH-AiySDbYYPSvmCA+-G1$jPA&^jALQzl%%)P^$k>Tsc?I`!nOs=/erLHC?TRGtE;5;$/E8dNRI6L-DWT>@EI2/lMMg%RB`F?gzJD?BTaAi#9yAb0?g``qNqTqu-M!K9ny_REKkZSd?Z@IQGmr,&/.N+`l^u>SEu`B/@RfEpYwqIvIXXq:6CE>Bg$tI&%?26mwdCDYLgAsiV8IGL4@%X;q(Rzw0+jleXHLRj5mhgoFig32b0g+SwnW+Qjod-9q)t9MTCbdYve>n:xD4vhFKbaMZ*8j_L(LP0<+MFJeG%:5`E_+Yx54riGdcdENg@2MRtFqGPUEqLBt`%nSs`z-GpnI<0u1Mk$^trA*qn6%?5+Q_(/O1r.bfyhD*&$0k$xr$^a@Y@XT-s%Ursoji,,AE_NCB66(i+PO1+4yBwtr$Qzxg+.1rP*je296>_1*YVF<#%eh>UT5,XG*WaB5=(k&`hnk.?p1_8#!79wF:!<%m-(ncO(H4Er>27>VO6GR6)T7/(jB,,Dor@?Qr*K)NgwPYu<!>vk`_oJ!3B^cOtgq+wO.iUeP;SFr=!:8->/%fEldat;hp4hysj&O@C#h#F@$;U4sDy$bIY;As:uk>s:%qBdR>bw)3<F7oSOaf)#j5C&T5CskO6j%Fpd6;>ZDAP10;M`hB,m;Ha=2S1Vn,ev4Bc%5sp6*L5G1JJ)GAFnk!Rn+-Pk#pJV%dIl.@7)E;dVo_w@Jb&rU2Zx407bt4p?Wj-W7Z.c@v&5>S?<lA5uMc*H,pfx7@Fc,IrA$K>LQ3$Of*evW@#xrjZEx0ON24IBFD>%5;eM&tI.+^2Bs:N1<U`zznw=NK0h!lS8e@o$&UZcQ5<a9dH$$>IJsoLe_hKGXKykGL9ROGajZp-2W7eyY.OLBbp/=_Ke6^_1>frT5bHGl$q*M035Aeq?-RwdhUB.XaD6A>&9r^Zx?mm/mzAKtR,V3DuoU^>Hnzt7:RA$#Q=>2Z#bbc7%XUF,z:p3,(WpFVS_Z>SM4mjCH@;qZajw/uj<@.qB3B4!GQ42!IlZtS*):t,;tKhHXa,,@5J$C;E3h3aX&y?l>4477c17;r9(NEGku?xIS3-F068E/(@_&J<0K%cP@RN*9:#J.%%J%<;G#Cw%#jAzl/EB/Z>x^psE6(O-?9&RDGSamWv8gDY4sz&7Q?ArtJlUR+q)A-XiR(!G>ME^!n==`U8+zgR&MXgBlb1jP2jSCcC&u.eGTaFw+*>B#;KNg=7F4X%+Y^L;RZ>wj(<-JNmCgV#gjEag,`:TAwlkYU#v^bc2@@^L_U@QfDgohC2L<lRoOUl$4<//N>a0pU<A)TRVrQ?/DQd.cYx2fYO/yiRh2D;+_++*wnY(MuBwqxq63H<.2bM_*kY^t?m$hO;QyIU<OVJX3Sh9o4Z<tpO$^hsSnhuT=E#K*0tR!W89h`1Inmf*ck^8:+D`K<1xTRJx/Qd*(a*>;1FXxxUGXiUH=/9jZzqVYlg;Xwe+BS`!<qW92<,9iG/8L#,MX&,dk-b_YI,,oxt2v!PL^yWxy8*S6*TK:sqA3rFdQJ&RU.,5LY:kLzG,S0+P?xRwu?+zriMR>i80I9FuO(DYHIAV)pHrmd8xWe0,&=L&?l?zK.J+!<CJo#Vt@_3G:@koHK?HTYx#&no%:jNdTum#H1uK`yUFG`jR6riC.s:/38%#3Q5gFZp/EsDXnz7Mx2/8#NJ;ORe+2A/Hg#b#t,UoV(kpNbTq(@:Bp7=XfqX:ufTgRly?<m9Mz%l(27J>y,z(SA5&+E/^J6gp##Ka/#ErP()^Su4d((FUqqi_cdo2.763cmN53c`dz<z72/+0$m^>3_<3VtcwU;b?5^dvQ9EiRDejbBa&GqUbPr^Mx+eOG66L7V)(3#x5/ZB?)`AZxkYcJ6kX*p^mT=1N6/zrEL!d3Qpw%c9PO)As^?th3:lp@z$zB;uxjxg=azR(!x3pnsAJ=wnvkD0)!-sx%?>oHW0u,-g*SUu?/p?6GyM^pdo?lljBYyBU#tHbcPI_d+5+6zJ#KE/gDV2Ha_h/ag$NDP`@`4DIOv<VcWq#_#0NYN:T:;;M9=*aiK<oVk,r>nb$vKj!PUxGLunC<,$=ZVus#AVZQKWaS2T,?k#Q`CrTaWtDRxkv*RF<&*=sYp59gExrA2/PV*g(:gAQoI(q7oTub*hkCoHu@:DL48*zasc5#K/vmZb-,#R+g1LcHGeW>53mO+Pl6ept?mpd)uKlpX4rHFDH>0el7XpEz7b&^=NAA&=%vc-*hTm/rwd=kPIM2YF5r:!DW+5)^InOMj2DX0nAt?bp#O>lX!v3S=VQGW<_ZRY,4Cy#Oa?$P#@Bw0Ij^Q5)^q(Kcr_eF7Wj#UWP?QQuI(w9w1,$Zi=tNKj<P38py37pkS?a^c_ujdn,DkpFh!^6EtG(**n7w)PAC:O_/G0Rz6oYKy$ZKa(Ehl#z3X7<.tJ>lI&4XuS4kL$I0N3$=(WCmm;UMHE8:VW09Ll>eqEp_;>#4pnNU,e6G9W=,q#<VN0&%0D=-wxQtbdQmDn-<LVu4G`ga#<eS8GQj#Ebr6!)E&1%h>+RFuzI%kxLO,,/T&i6lM#>$sE7xPQ.jn7UkI9fGG2LFZ!>cuo3INzzI3`!&3VpgMHJa6rPDk>gUCy^+B^^XqC8+H*fnn&C`b,*Bt:gi<Sf*T)Ab?/Rg&N^lmz,zPTd5qMCCx*I,O^w<Lfss=+XExm$:&K%*L>f?ntvlLbLEhgBrV0J:=y,Op%Z2Nt6RP(Pzm4z-LL8<Mj#S/<yx^G*QL;Q><<cs;b9U3kg3@So)KO)6by`,A+^l6)92uSF:Tczz-0Q2_N?.rzh9G%3rXX%#QXSTN;EX2,s@KF`Lwni)pGA>a1Kwh5n>3OK#r>CZk#TsTO)#+JDGk_._)h(XsNu-QP_(w+$Tq@MxO@)b50.wWDAP9MN`8mc#._F7+6sJ>:CGOOw$)OT65U_rzy%0$QOCf-/u^X&NQo%`co!6rc6C:Op3o9G(2roRtxYU=*P)D%3bcz9VwKRy$U+(-.y)ay`:A#IdS<q4q?`R38`Q0a^)uMF-b$4YI.Sd98C^fXTMy8OmDeswd2Fa^JxH&$ao&d%o=Bh?D7@/baO&o-@`M:ZfoM9X+Lz5VoY&mHX&GV4!x@xM_Z9)iA,vV/G)uPu6xEn6lo<zilm=!1i@&P830sRWibzH*4^Mct>p#?6D%A(1C",
-"RCLNF(8_y3my53+6adQ0p1g35S228P`CDO^QA@_lPdNvpJG4tanZ,FIlyoNo3@S#7#H-88wdM,3xdr#XtdYk:6Gw_J`e7bo@VH>I=qe&`#1AxU=ZaK+)Mc+D;7Rt`zc&;MDHwT6:-r+OCT9biDSMCfJRFP:(4j/2Yylo5EVUs<&(M!bre<.FoYfeLI+H5B@t=,?z8^m^T26a3Jo_9vm77B7jR1f%4l`j=sPxw+6ScQ6D;4Y5G?7@%BUk>3W#%I?WR)/ZwCATC!qU%OvU,rGVEeOPaI?PTfSYzhk+lM4d/T;u;vGA5^W=gRl8EqgV(rg6`R>i9dW)I;#fMtf@!5kvOjJcjssCSOLvE-(/wi.CPznQHwi:wJr$Udr(e#A2KG^>9*wxIA<,1Zq$c,HnJ3xrR32;U8V8;kIv+4KX.7YuW+7NI?=^DuCMf9wuN0X!uU?2J#CNq::p<8z9U`dU,+Gs*j>87g3m;MRrcb%E6F>G<V(x:S^LF@fBkZe3Rsj$^@rvfD2==Pm(Af>Q?zG6JN1pMYD+Z/kFYkrVr)snx@g,L2LH+5x-tLNV,r;wT.+u9py/ky5FC1,Rt39R_qy<cFj.%0NvH*-pjea+C@=4)X?!UKro:5q:.rz+k@x.D%(7C3(di_@J9yG?v/l-_(KoBWtdu4Ua&QTgT*g(mM=CdE<&<GnKoynWeE7&g4iw$QlZ-1$TNSE<8@;RV>Z,I8M=&B/hTE>!z_S%GZz;e,:TOkHUP.E!;6HNrz#^ZDr:QH0pMzO$-z5vRMHbaF7@,FDLsq?*%HbKtykvAN,4aDP`?d+3gR1*5L:@P-YHD2,Q&a9iRtoCGP/?>kaB2==N^E+BfZ*Z3ez3e.0zK>#+>tr=V2=4JvNJFP;Vx8vT63azGZO/=))<VRcTjkfS3U9HMt+-hDH,5,kx)h^z9xeg>8Pk;Bd1CcAMa>c/E%XA2F>/8o2q2-)?4K2;.4A89^fI)4>/Y*43D*=k`5ZW<*Sb%Ym>(lbP9Qob_Cr?g0>qU4to6c!*-`*o`&tB(2PKWEmMqcbwg%cC,)NWCZ`-LTP,,Jpi5uLvt.N)LsbsF0jxx.o5@M90zD/$^J)64+G,&KtTi0GZ1?.ry8.kY4s))quue%bA?rSU3U<wc(oxg-T70?CSBqxwwSVMoUKIq5=t!H)jqALl:g8AIM9y?&M0.r4a*V,TRfWn2+H6sBDzMb8$XM2>Sld(a@ok5&tz2Eo01Dy5vSc,/hR^9Epp$HJcq2hmM<0&`u@)+v<Q7fgv?JOG4e.Y;%Ur4$gK#<%tbGi(JWbC8ykhBZTU-u%NLBjxb>3v,df,nRTSTM!arA8odxiu%29drnAJj>!$T?Df1cn(^BZrBy)eh+@8tq;;nPgBK5Kk<9>u+t&iC%b3o*ImG*jJulg1scGX(Qf09TC+emL%y0p/@T9HprtAm(3+HZt:57K#KOrjfu3efSOKBhnRYJ!6k*.)bl<q0Q(A-2e%M4gxHsM2Fx08y=9PjwPD#S_/>W)qAWid$?kPQLmGe1g.WZ(SG2(HJzR-,7;>>Glc4G#HfpDm*zIwFAQCfetd;pIqaHpQD1O1):j.VnT2tr:.7L1-.n)Ff$2T?$kheZ(&R:.@VV.PO@9ywAb/2p:xaVj;P<bwKbdUeTPSL((lX5xlAQH1..yri8S_/Zwp?^OdR(8r1LDXBf_hz=Sq5!9(fOF1Cd*stKLKtb%fq?g-EA9xFx6*CBKrj.K<3nVdvE!%Uz>A1*jHk0#ljQj>?cra^$@z+kGRn3&%d@o#I&Fkn`?8n3$/*jF>*!WltGRxF6%zleks-PfP&?6YOYtqAtlVr,TtieB.zF+dVWZT.oSd@XhSGa.z1hj1VT0h2Sv0a!eN)/q=u+;wzFNtKYG7rINn0?A%k9Tr6F3*G%NJzN6iy0IUCu!T2XIOSzI%;%FJoendq8XCvmEeZQ(f^+>sPBL-3?Ed$4r1WyPfG`3Wbr6yF3vzmCPMJJO!RbcQ0>UJ26`yJE@!4$zX4Bf%oeXoS.EB:7Iqj!(oBbGM,9<tkB7qy*1558MT3FaDN@czKUtikQeuN:$Ui$(s)fpcyeC;E`!LA6C$H0<.@w8956O%@q_.HFVa)A,Vz`q&@0RO#6Y,u$PdZJW(vS,AK;0ObaPYHJxhK6OJ52u</,C?BnddlHcq%gtb8,sr1*C_yd#t&_obd9v!:F6M0AP(52*!PHZBvft,y>6AK*s_T>n7&R9+K_lgv-UmMJV8t&+Xg4pp.MVvba3u1j`$r,Se.:BHT)DVorDvrF,%xZ^Y.Zm-,sPU;j@E`fNfFb%klB<EC,p?uX%Qa1E3PJVZj@snSiX(.<=Q2XV9H.gHy)?;Ku2-Kxb0#90pDOTBcVFhjF9L#Xm3S:yclt/j,FNYT6g1zwiz$(!q=a.P=I/a9x/2aopkuTP8rq+#=(7bIcL3DOwt,xD^W5X,*QuVU5qWZzQU>&?(V4H2bQd_oiaIN,5Rbel^Q1Wu_^3XdS,Cd%BHmr+,MmLnKmKr2KVutdAsTi-jGFsw*ot?T%yP4lMbyeA<C%C?>&T0Q`Xo7GLW7OK//lcug1frf>LmH^B(<mvw<id=1/%PaAfF`cfF,ai!h+<(N&/+S+9Vx($&4m?)`Thn!`^&efBhbt!<@-o0;k3jV.8s0hddK^lqmCc:Z*Ojx_<ehil&R9w12<,fqyr-wg2iUIw7+Y6^RL<REKf@YZbeDR!gBscS/s>g?+fqwUb6mR6BUaioR_T,aSPH>FW`5y2T-h.wO*i(Uh6R,Q>)49^9Y,7ig>1V4Ec/mj=T4I<*RB$CxIWB6Q!SUGc=Ced@q!8^.njd0g,*6z1H?OF>kI0wlz;FF3hS>#Jd)8h7grthFcWcuFh!Z,_%RAbGQgw!AZh@Q8O&nYzTd<ySJD*#rJV4`5n2Ev8S#@Y2^<mOe59IVywX82=kdzZ=s*uo/OAujUC3l8n-)Za3ifhl=2Cr+;X,0p@k&-r=V2i!L8WpaoZ*1w&*cN@&,Z7>W)mVqTGc3lmWwGnb**t4)wemOcyP1wKuSC=e;z@jL,+XAeEI;;!oYRP-Zr>bE4b<eKicl?Y!QWrCtsJe,9^Owc;u;$bm!An3+N0mjzd$Gw9n&<`X5`wkv2b&j%>IHe.W<2oXaM_te_gl=mlphhSsvjII7/C;n4Y;PstuRl04k,IB_4*@x@BjUaAlV,aLYSS>Ihz?>;eoDe0q?xJST1zCP$c,p/dxfc_8F^Y`r^K!YhD>!rdD`rSh$,M+c0gDeGAJggxY9WZiGz9=eI..R#uS/2Sqa@ahp$ysgz:V1<s`X*=3x>&gXV;,k/-7zrlNPFc/MHhV$`fh1o(+v5F3rEnn,mP0V`WQ<v;z9`AWnBQRsu&$s=*;E=8`r31b^Zh0)0-pu<dw`n1EW@!a2.fW,M3P#<z)G=)H=5Zpv3)^Of/1<aG<=&qw&mBY:u6=CeUYa57%?Q2PTOn.T7(ZOUCj?)9TAbjTSg+A,3gpPnn5-S<m7zeJXDP+dPgIn68g>mp6jp+m!$R+0;+,-K@3_@,63u2zlE`*O&EOXu*XGTGuLX`:4ACb:wFUt1<O;`gVtAAqj^8VU340DqvxP=iW*-RtcMKScE2hsiFPt,e,Wpw)@f-(WH^bco7,Zu!#U&JPrns#<ulCIm.;6;I+LqrEAN5to+gi7?lQUJyu+@N.px`kXCCFk,cYM!0N;jp#k/f@+f.Eoz4i_zg&6S%Y^=m?e;!c5tLGgr@N5&xfE*O+zSh2x8kdHn(?P5(:2kdqT-p$eFksLsWQgz?!5!FsK>u-6tFIaH@4G:cG.Lh22bVnoUU%-32`mQ?l1VpZ*we#YD>`EJ8uqt2*6+dB#D(&jKSWbT2G2/;^VKsV(Z5qfKV&_:0B9y+*pY^g$447/6*uQp?S=;&=5.I7B`CH2%Rz>k:t`c5Mq4tXr;_=*)o^/L2^Q=Yol1RK/2XIex/&,J:Y-FnCM)VKZBLco`*7L?,hK%#&wgzpYM%zFQ^Ye?v/k6sFHFn9D(8b%*4T-E<+1d0dt0t29t(paYpLe(:!s#5YUz@*4kwGztTh*C(TH0q7<!E.b(RohRv:gofUwgui5W$rK>5.BhzoR/Ci58$-o(uq1#FmMdFAybvb2,-`bBnLPzxBZ:dg0*ENa+9L+StbL(0Oa<rA6/Mw*FHqrf>D2KOm<G8ovS-+6M,GH^m%eceP9)tf+=TpS->2ysu@TpOmXqH29ByDtS,0we5`b*`A1-5?N,!805O^eN4ubtK=XEBD-H&1XgikL1t%M#i-zV8aEL_jb`3ec)p3oy>5NkX*R@CrEL7jn?bB,d0z)T;cVwuf7SF?@V4c39xNm^Eu2?#k*LNn1N1jU9K7L*KqLNm<v2Z5lVdf^Hmdt^wP?twe.jhb<,gS4yz.S^MhK#ID47)U95QpT,Q_8z6bsuZ!;6oPHU3*K;H=dW#aypO#^;QohYD`QDAbP@bFWWMnKxQO6;ruC)PH%2UZ-Lvo-&SW<>1pSO;8ON^p?vmp=v0aiy%Z:ePSbHr#K1gjbZg!fj.(#RlpvW0^_I;3RZAcdbc/$x&1),4AIlDs6+k`F2xmsI5KO!1sw(f,m=+.BL.?<04pKkT>om;(yf9@^=Zq*aKDczHW$BN1@a5I+X!y-/QBCE5X>sN1)nf*E7Q8frb:U@?$9$M_2NwjBvcK79jh4AB#+!s0-;P$zoBC<r4-)yr`.-JQ,:u.?J!3s?dgWN1(84sSi<qI3XQ/YPbQW?Afr8$q7,wi2JXrLjO?R.7$ikMg%hxx;&Q%;a!L=^uCh`rGg!V_!RAPZG;=OurUTYFBWV&UV57L.,-8eOP&rsew(syIUPqh+o7UlaIf8fi(QTU4AOBdjaw`E<RQN6F^*+P!fCAH3V`Gd@YK^+bVURtNr/QnPmP.wsB>2Bq=#.B@kIy)6C<B9fIM7`V!A=uvZhfl6=a?RG4$L?m_MR;Vssr>n93;cqH;6HA;_K3D(GR9e0z?nxN%BMzSV&##a?Q<MUy_iA;%c@dq7HY_h7o0pxM4lRxAyLo.i8mx-!@Ao%WIwzT@^3gntWuV6vg-Uf*ZnCU#)$cr?(tkk^k4aS.Ze(FhNIEG1#Vcf$!wRKQL0Nsl=wP7sh#Sl+85iwt;DAA49ch6(!o6l8syDn#MtXc4B^=%X#6;,a8M/n:2C2r0fCyNL0OvPMc?$>FsxVR!KTR<lq3h&b&f+&(813UlIe;ac_n5EP41WPQ6wp2^<A2a^%CBP@Z3UH4TfJVmr>05nIK#f1!kxCFN&aTnKr2fAiO?6=1IbkM<9!HL55dz?Tsc4zcv6h3r6(p<`NvLR8VF8r3TEjX+z4ue#rw*yA-#MXK,bb`Eu`,?OnQPbH,UHCCXEnj2qnU$:QRf7v_3iKCR=;M5Oi!>)4W^OHmR/vT*9.e5ScBQSFKU+zVh,AnO44I1ENBOxl_Qt:uk)-,H`x@c@:!0Xswt3^YXe4ZvHqus2k^m%:eA%rwJy`==.#.TEY0Qy?2/ScxPsvHHloSpg*uW-;0fVONu7:HaX!(9vMCc+-FO.(yIzP-v;V7n/_$c1jGl/W5nLFQ>)v<&1%RIL*4zVYoEogqo$;zqm=Ytj4ML7q+>0kbI?KuR55BEu<z5yB>3awO,B#z^`wWqUlL_vpKitwEU?s,mQdB.`0%X@z1gQMac*gR.8x)%nSPyB*v1Xqxb%iD8SoSZJ`>;M5P,mPSj8ShTr<=yQ`l4MP.zC<Np8nJyn/f!GTxN&PV=C!q=pjOdy4Dvac/egB(OXiR6?Uvs&=5P)O=r*kt+V@I#a4p1#MVq?<b2)v97?m&`bhSs8@3#*WtE?KsSxkFG>r1MdqL&!oyFnZBFe)26Y.eE7JP6kW6x5*w5ULYi=g9MVc#$sS@4t>opcKoL7Bjg;<Oa$Ah?ZPy+99v0UzSnBP`e=30pqZL5XrmJp*fcSqL8hS*!Y#/gKd<&.*=%kM=bz41wYb8v0I89tXn+o!OebwC7=a0oW1zEbDS6&lH7/XW6Ngg,(6_N3F9Gr=!6W4yW;28b.:(o*Pm&!d5>g$#!jJ&o3k@8F@3f.x18diUDNz^bPo<23*ZTt01Ik)ph9RndbCR6PR:hUxFC2R6XwRau.(x1z5@m+?f=nRN/V1)s6Yc>Q;Suvh4r7+!&($R&dAbuS^s>3nT49fuh=B&7<_/HB2OHemvHk=sz2mik,qeE<w54Rg_;:Oj4$@uFZr4%DHSP^Qnq^,QH`g%@NwJZ*_erfpi>%jzgzdVnY6fdF!##v_n?ms8*NBhiKjb`06<os5MvinBPP(i-8TOO+<.$B`K04LUUhhnI+QfM!Q,(rK(`:>CGx^D=_JbvfubH(.>x>6neg0(rEp)ER9?_n>t+C?R.KSn#6SH>W-4@viPi!HXtg=an!@Pe;Mc,JplY(ap1jyly,(/I+_6`_r5-_<0b`QE+<W`)xF#Q<P<T<aC#y,4K@X*0E8%ugA7pr>EWLZlX9<h9!pUO=io=QJ>oo3xd7cwle.qypmj<>tS$O@Wp3,elAGQjg=Ft?d6faQSwiC4.>n>&,8jiR,Hx#?aKw-mvg_fqWc(Or+MLH=2*q/o-SFs*$/iS*D*4BY)N>>JoQ^7fOpx,iVa!Ajw/XW`)7(suzDqIn8Ce^5/N,A-Z6R>z7gyfR+huuxo`z#;OS/Ae:cvJVGJ;+`Y+frz_Oc#=ABEx4h</uUeeBeslxzongZ#Q6CsbAiedErhJ(F/;;Ns0Ks?7#(3V9U.Zr1D3UPi4));qa,$IXF@.cIm+BWw6rMX4gAz4w;fJe(?DCXLmnXhlBj?m.sz0NFEM:ov&Y=>zvryUYmeI?AEVv5,bD=VC;Yzq9rt.:D+DbQ(ySh(o89Ad3<hEfmNT^5a?W8Fl!DrECH-F32gN4p)N=s-&XA9oVZx,3d_ENrRaAr+M3<g&001e&q1SaOU3WiEMDy&@O5*ae#@CXc<coNiB^#d.(<X+)DGnn!_;1b$-@-chbtL1us6JmZb2Yl5=wt&BO+d!Do.2)4mdQ,Af+m4-O2#86k567NHIxEq3iB=EEd!Jrs`9kkQoXTg^HUkK?:fG6n0Al^9%#ijtdVKk6/1ITPibwhTpZ7UxGNRf!Me?9Fs,&YjsfsB`uDjdBdr_i%))r2tRdXgY5de1Uo6qtFg5xHW:tGuSxv#uY6Ip7/fXB;8%ijs1;Tv0rNfz`+$%qruydHq7Kre<ng-XW=sCSYvF-#,9eO?Q%!,m#UqjhHat54btmX%`UV?ZEBX##6W<zDPc49H0Ax)epnI+,ERW6g(#KQ^T@H#hgr.H^ozB&TwiUBD*H/oCwR&?@NW,1^T&$BNSAuVp-E9,`j#UFCbj.`EKX(WI^a$JHv$-dm!8@b4va&eY0s%>SN`*?0glr0F18Nqvw,`Rt;NZz(s%2+!9G,vF>`rx-t$zNT0@2U%czI3ji;/`^Wcmr5:iZ!pYVy#c;%cxc9C@T-1OQK6se`N)!bjE13oq-on+XOyftMSTi&l+NppPOIxe!J:ha#MR3hg<R`@P@y?Hie^1IG(B=tYO7^;d0B*HU5Y8uA.8MP1gvvqmYa/7ysJzL-uJbiAbGA(^PiREHB10Q+)!2lRkCO%xcyomdk_V=*750T6=-6otGSYAiR-6&Y0oMlC9q%7ogAH3==o6N#,*1+Q+2@Te$aj>=TU0Cz*%+*Kqx%7#MZP;UmiCd6kpi3/)v=Amf^?4V8r/DSX>#YiM8fk@6JEfOre=eTaHAiLZIj!ayyWumiGan;Pp@)g$+J0zRBbTB#XFNc2QHgg@-%6<HUjukon!q?lqx7>$.=jk1TAP@d<^+R2!ow;/hSrbwR(u/ZadbH?p&VXRK&Wk&e!6n?v:$_CybYPXy%`%-,Rq(W<_Nd8rXx_$/<)0%ziOZKYfdCgwugY*Q<T-s/mV8(w0zYS4xtsCI&c/qVJi4!79RprKx2+uEF`zmF_#D$^QaP>,287OkDKvHz=s4?SPAM,q4pUdYjle9NR!<M4Jzcdgzve$B^t748>pV_Npi)tu5.!+8/90)Sq(5=)>om`&vCRh5v&bSUbbI/L/34ecz((tK7q+Vg68G,)jS`-RM>e+oy8`H$cwe>t(TN*-X-g!$jH5-EcCAxCU4%6i)S@u+7QE%WwN0$74hs7xlr.;u$(MgME&m*$zf$mJr!hG7(<`:k-q%.$XfIc(z*1;Gwga,>uXo&;vnq9;Rw@OwA?kE_U9yMRGeDe4Jq>?Q/0SRdvT`152)T?5z*rWoZ)*F!allWNjnk3L,R`,s34F$K/lUsyPlZc_:MGqZo1yO5450T:8./gdcExdD!_H&sbpseu;ih?951@+34NegmX2C;x^5wWum>h26/rSKOn#&r+>T)7S-5Px,&scTxEFC&!lL&L$A_O6/D;*.`VhEK85(#>FbzC-agu0Q3PQVp;wX%q=VZo:m)LFo<y;sy8HrCHT?r4abfh>Q0XZO26Au>quL?GKx_7X`_zbn@gP@WZ%$o4%mN@0kON_!M!Lgwq$se6.E^O?uT?zIr-0ZTn@T@>T!<pJ/P#q(,s1i-eEi4vXSHUM4UI1cffy*XGE9-p*3fxj7w6/tQC#e$=R;mxhqmC@*s/9kBS23Y9K1OAR6x1^:L+SwTknN)5qE)%vn6A&x8<M^cuf8=Mki&/iIR!:Dy.rByl`EIBX)GOUy,jY?DjHQ6q#<7DxALOh/`@K=a+BSQzg`LH9BorhGb@+EAz1*RIV`UIEko)0eCzETXA;F+P.Ohh^,?)fgOObTK#0poX0`uFmVSzsDh*$B;:`G.#z7^gvpbP8.ZGdvQ/AAVmaY?gTwrg-GzqCprnv`xhHk:=dtF;1E.RB167R`Q2jWTA0%0b#x&Xh#5*Fy^k$>L_54^eVM#0B:u0MwQ,Dts!Nk7z;LN)iq(XU9UHXDyWQ*hFOo`OvT34y?QVTdney^9PjER2q*#eS>.jkLGRXs2*$`MCtrzyGWJZzhRN24vQqxk/w>Jy*R!KQg@s9ux:R$k>g;L?w3fl_sK6YYl_DB9_KX@JOnQ`5!d%Y2?4E<o,S.pa<+3?,c35f7AGp+Z4+;bl5.awK0m=^Iq(o(n,L1MFp>izZTu1<V%Unjy^f-MI@Ze./(hfKUb84%_cg3?NY3Q=m=1Ji2D`RGtHJi`pLp&v>&IC_p$5+HeWGed;_W#l0@9Z!Mxtl_!N&LhHOE/K6raN-#2dXj)5byxAvqdQ97nQ^T69G%Tr9&_H,Xv<S+=2Mv47`dUl4_C+*8:kF*zC0lf3nPL,t3Ij-DuT5tq,Z?DiWdSOv_`a5k6sbL5_8mfzr2seNNj:+o)F>zRAG)1rse0w+R:O*0dC@O5Cm_XN+&sn2xpE8N7uT`+q)LaG6?p9pbjZ5=mbvWhmEw)/kAU>3d:@Qe@C04hIa2OB=U&u8nARRhZ.t$:etw>,6Ea-*EXcr=>h?Ay),eG^>pZ9eHad9_1Y+r7uCvoRyLbb2dKArmdQ<F9J;Kl&?ytUgglhd-^`7yld;BdBJUX)5pG7L@e#.Lk>z4L=t?*6nyRQ6^/XFgy$6VQ!a/4nmAJNdl-3pg<^*0WLxd/vg9RQzN*<(z8<Yh?9<q>FD6@o/8=HD!mp)ule=Wtom:T_GrvoFGUU@?p1S?s@d727ha?U2LJd$2$jplH,Dsi`d)DA;9s8j(&Q/QPUS$;:Q8E7mbYz`>hT7A5Y+v*Gg15=43X0?!;XYw++EJ#D^^zTaOhytE$Z>:a+l8wxTOr6DfBIvO=:5s=@kp@lCbxq0w-oPUVko/pC+CoE//(,d@lxA4&:Q)d!CS*nkKi_BFh=baLm2unVn<vKaLW<sD+vY;dhR12,3FdY6X+kBV9S+BB910JVJqNoTku(L5_rwZOD1W+&<JlWayxdZSd6o3rzu5ej,kl!?IB<O2gIavvqw1TN$L+B^L7dwB+-ZERq6>gO/V$N$6VKJ(DtDBt=$.O6rjj%-V&2VNcj$_gmNrYL5$W)YvKWPYHnr`WaKHudWGhbOloH$O#-@zdxj<ijMsBe8A/gjM`#%6Ai:eI%xnbok3ZCV1NBimKk9<zo?Mfp?+&@eoeS?U!c5@fMVHJgF__lbzYIIa)S*6riquP,<j;s)p5s(Xj();%+/-qH>3Obv6hncmI3.4FagEwrot-#P`p@@Lrrg$)X17?;ur,BK2`G&15+avYvyr1>z82-;giestwj9%&s`=oyU8yD5C9eqFgrl-J)piP@(BS8m.DQQkXyBOjDHLfu<R+y1?*-Dw`Q!/(Y`E.cXvC.F_b!mFs3sU7tytyObOR+jlMc;GI7ha$d(h#yd&bc8=GEJi*;%?f?>;-EyD;Jl5=cMdC@BjSuZ6p1a2/W&2OM..UQ=<6zZ8^ZEEt>@^lPsJwv&DfsG@%+k4R.3G/EVYpbuOa/B49#pNiWlziJ$Nu+;MxbG/i`,hj:-2UsQjku9E`=qzEwGU*e0/QiqOpP`Ieny(r@+8?Jo5kU-rMKXo9E!4;Ogd3r3)`-oQ-PK$Hvn<.Fvyh;=Ps6k+FOsghp)hjLIQzY^*E%!<0%h7%j:,LWM_Izz0U=Ri2jM`w5Xt91+=0fCn`T;lRj,;H6CMA7WWFy`KtkY_u`x,2#Z&5,R?sWwzmAB1Y2B%JARRw^#s9(_k$W6:iMkqIH5jMzC^VZ8%<K.VmZ%*uXtiUh?p(E+!:tE/,!uWsr&.T)5OsDZt/J1fRB>KMW`akL3guX4-)*q?T.<w3=^cK5$WiY,5YX&o18vL5B@up1No(x,Y;mj@TXR$1.PaHN(61&mwUc*ZNu2sw^Ie.m_Bw-kB#.^&4sL`9rbfTfl#`7`0*-JY>w8d//MGH!^u#:u1@2sRa>7Nm)+!mLZZ#4HO%(M77Kyi41k,JHVfu?-bM90cN4#S3qWHGF7h4I#>##V<Ub:c%2U5/Q+!U8s&9T9h;mGPO8`P14h)cBhe($+8CRO5#K+TO!ee3r2/I5;Tt!RlFqK2bar08,esyt0d*c.`UiA1yCEDozkrj)^qA.ti<fpc8DA7EJ4v=F6Xd77(5klFit`h((LQwA9/xK5L)j.+kzYTy0nn^(IXrGS`o_s8(jEmmL)=^V69NIYS6vYaAe.l+NsLwOJ*8U=n`4sMj0GDgi`hTGbhz-#!b_Pp1!2v3A5g9>iKv`8ev2Z/HWKKKP2L>i@EayU>6MTCcaRggGashFm5%H!h6^q%66QrHG02:eFNfBg<955#rPo4Bho(_sVZti=HPyP-IncQoy`P5o%N)=exl,/%@A_Z721b@p8Cur&Q*I?rn3o8z3W/Iu>)&7K7o)x@7jXbtZQ>4Uc1erR!V1ti*QZ-W(0jsX,:vj;C,)H,G!(sbfa,?mJS0eLi#^a;t%rVP`Cpk?SI=j_/U<ymspw5Eg5yF%C-3%bb28<%pY/i(C5NFk-,W=A8rK&emf5`Y8og,#s@0^#Ok,Hc-.^s1K>q.af*;y1Q1D(&C-/NTl1uFMb4?x-*Ka!Z_Zg>UT_%IEo^TG8oZ<+;Bf8*>t%Q2yZ.58pf5TKfgnC:<$hLQ=6grVx_L/`yky7t1XtrxAFR_-L6wd_3oAayINyotgGQ#VJn=BCIh%i!j.$n%>EbB`(T%oG^YO5M5B5M.^5X/M#PCo-Zp>(f>oD4*v(h^mo!2.NxiSmB^il`QJF0WOO#&DG!r$4t=lhqKn`2V#%_YE_;HBE,7FjGfKYeU,wN,h8DJ).u6gyE!P=#/3ht@IXqF7;Xkt<)(Y4R8%#Eg)A$q2qwAg3RO.KdZhwJ@hg)8O;$Aia(%;^_=A=?FM`7+4s)QjEK.tnmN%0xr+=2`+OZXS9Y7NH!Vow?x*>q6N?U3X+rnO<K&5CYWq693hEg5>eh0PJwRdBg0SO+I.LTO4m#)C_c!P4Na;@e;U+/PGUOlH$Kaadkz;P:Xf%,Bq*Luzd^4WL3AxZ5p<z(X-8>Q%2?L1+sHl;(JywLrEFZ<VX^Z(oU5aNHte@rieE//1TmPS1$Q(C8/2<5veE+eB?@j&I2OUQflEqu)8i<)kXE3*KfBA7b?8!r351<",
-"0%:OSR)g^l7p1O^y@kZ*,b;P`kPJ3Ko3c#GH?t2KU?E9fu(5YQD,(l`XxaS?jbMHN6)obwdV)l^Zy-9OKZo5@Zq+&$X)Uwk5pkuj-+B.qv/Gq,0/*e)S$w0Y;IsnOqu?lF@.Ugk,.v+K/G0phob=l+Y)w))bMCj4;FSR^p-eoqdOc^3_*`bb&VwWq;c5n?3hg<smNyw_w$)UG6Rc4Du`K4Fc12E.B1se0(_/6faJK7l!W1L5K=RWH$+d7k7;xs_nhj1umwvVfP89Nk!YvtAz+*udthODZJ__)=@IZ=7v3L/W1Qu$8W/TQT:Pvd=gNwmfP>Yy!OJ(SgPC6p<BHc8M>eL5gQjE*LGDk-Eub4u34)X>KX2PzF5YX%XjZqG@ALvks,RUcl3)<`)*P8%F7!CUS-1C)BQNyorGNe%bPiM3;fk6V_t@p/L^h$^#%8;,o$BzgRlWn@cw+487HqUk3@eL<#+hk5SueV0_T?sD4Eo`,#K-/PnP!z7u$J.dv6X#6^0O>&.Fp_i3)-^9)g*qP4*(3u+U=+W84=FNz3-JSB1>!#Vil8WaBj`<erX0x4>vCUSD^XC7ka`0gRIuT(:df&,OQO^Xm0MNkI48IaF1BGdn0/&I9^?`nW6OGvX!He3<SV8TGrPifMKsh2)j!DugOrn!:3_Fq>WfM<1?t)W#L?4F)j@2y;#Jo1Mu8iZK8uvj<^P(<WTMn@j0=XfArFjr5m_B?ajsq@W0yhEvwWTOFxDxata`h`7X>)xn/_Mdn2#s#`u?E``Ya6EKA/QWWru4cCL+5!Tvd_e6QgN7G.W<Qnyc`4VJrrDZ9KFpnYM/,;)i3nhL@2+qxWbC$0sg#Z(U&Z?@hY99B+#038N_/GDm7b93(24lzE@7(i(o2JugOiGYYqftmsr/KUus)P2*(`.D=,`mK7s38om5<yyG_BWeXb<k>SH@n5lorRW2CwATmw_.mUmBK8EA22y-^Ln7G_4CR(8,V/#nyK5-_ra8^h/Db4JAqrz#9iHPmI6C9qQzM/UZk7aO23/q4hJ97p#EuYrxQRT#Ha?KT*qH2V3+FD3(*)w<%qxkK0JyC@w%@;Fq+nCM^X2S.3PNJo5YjRuV=M<mdoR^OeE<2cu`*Yl?n/mc-L-_S6WqukV(GmCKmN1.I0IA/k?=tUNqxs<$?cGn-uk;hH>$vJ*4!9OKyH5a#H,$M!g#qH8.,@t2M*1KI#YaoM%LfRL3P*fc!A)WQiDxY+TTK;xOuWi8ZSXMfQP4oCM@Q__f;x&K_x2d;!@imHDfR5u-.zH27U+S1Gmg42XxOTixUsY.h)&mFfW@??K*`Xww.$pw@_POtP5kmtJxU&@;gD?Fu%=eNDY=V7FI#N3:#Nj1ek-?F)eHfDp_XlRvvjJwwLT5waU)*ByN&@y_H:LK-$byPW`Kv_`tSy.$(+44!TA?C1ytmbrq`4<z$CXe=U&VHPF:3?B6-2>+:LtC)l`z4xf&SUWBgzC$C+$W,oXnHn#ejhAqOBiy%&I.3ihluY>J;Fa*U&TXIT8fe^U2eH28fT%5E-_>T!TUIP@GC*9/q`6<u(,Y_SDtz3ZsISFT=0aW-EOIGFtc_UEBm*QF/FZtfsOIH_;Q805$BNj80$Sq+x4L:iqi1>fJ@DB3#7?QA&*(ulhO,=?wWBSwXCBV;#%)28?@uQngWMVpL8rZEHjA(!L)/Z8nzgl&0Vq0vI8eG/rDQvv<ng5lWQ1xTK3d9JEtVv7enrtWdguxs<+Fhn5xtkm3t-kLpFK+7F6^N7n@3+&ptAHu)l!?!n%bi4:&#gNijQ1LWiCvT3W$7@ItOa18tt%rwSePt(<H&wmd^1!AO>-3a>Mj_aXcieWokuzp76J1N*al!PkBpen1GHe0/Wy<IN=?!uc,I;,y@Qyab;2ew6:aJPFK3I69Oc!Jf6DHPWi@PU9Wo45Q;LS?_Ko4^X#Qa4`I>NG/28ePe4RK;c/vh1^$VHHI:^uxqk+3Fj3+riEa,K_7gEf=`jeY-ZYa.wDd-9aKYAjKO*l;qPdc.1i26i1(Ba!B%0XB%pVawo/LkEvO;taSpEiuLt>2U6dyUm-fqgHF5IHTYS8pnAIS&HFpTd>XhaNHT&F(/!`<^AdpwQ1$Ec1/-vu%zYqD!;o_kIRMD&mk17s?qtdwZrc!l;/+f_DYfy5F?80bYy3pPk_3Ul3nf^cAI*<#-Ybu_^jdA&?x+YY,@/Wbi3A^>WyIt.`qctS)Af!:$c9t+@9*YUsptTJ!57#ZL^dI045%61q?7b_hFFgWjM^K:)FvchgP6GO)yHi#jNp0JJi_v2#N`WzfG,&(duJdcNtui*XRdvRXDn;hwrFFgy>DBGUG>s!<a^;VPBKZzP9Uu@#lX$Zm`8wJm&D#F(tXre`F)0zhog1Xj;:8+WOZfEKnQ,x&6vWJ>A@duDR8u>bFi%pl@TCqKL^5vS;xiS(@U_1^k>!QaTt&85i^p5?k4ueI=Dh2e!)9k(Ugy-#m8-jh1PyKI1O4j7(WmxwGf*Q^zcVSCSR<2GVFxZ4kV7?4qD?XqQ3wK>7Qeimu;6ds=l!(UbB3aT8R1HvoH^A_F:Xetn11%hP*HWli?$JdF1Hr03TBR3EWDRRvE0D^)XW%:x!->jbG#z:2Es!*-D(GN6TT<pc+z<WWWP%OB$(hU2%PsQb_<+AL,ZE`QgzctqR>x(uPg@c%cvai/u;Ynjt?O9ty5KdKM88ih)4<xEKxX54wO;h_T6`nQ)+HUEb?Bd!hzU*mQ^Vh?UxXw1o6hP6ro1#S7pkf2e42mL`*@;#aC/oSA0/m.>EI<^oK+F3QaWPyvU.AEI!Kdfjlmn<Icbs*rqK>?OV/*0f33(wK/*iY%IbF7l=.YjvS(/sj4Gd8!/S/+,9Xb5PQloM^G+h5CVRIe83ptf24X:1Ippy9b4T#L42--fYD28rQWDG7>spN3+ul+)RXI;A`kNlj)/LWXNdeYHXA:mUfv*KxtUx3W./A^Kakm_13#CF0zvfoAm#K1gDT-t90;0rKgXjTowO^EV(HQC4-IAf;FGHn$XNsT23iY.a2bRk9_^1Jw1F-UimEO6>:>N)^7;B-O<5n.k46:znF.n.WI3i22%rzMBtf;zZd;DN!!ik*$WtRiWk>`J5`Swa9eW49^z!&q%kEfo-)Qu:UYw:RsW7Ce/ZDYpjGOSiCV>^X^38Hlf&.0y@$gGgs?gSoY%FjFRRF&I*H>8Po@9KdUnqp=7C7p`N-@xfEXgp4#xvergxiXq$63;(.7bmG?faNc!=H9e@P0`SzNS?B-#,L5&K;XAuo3z0rp+C*h_#PL_CInmGcAkjQV_45IvW68;=2j)#<QRVzXmqh%N%S+7i+qG4yMhl#x-1C*>%MHQIGXNYe@7_7F3;@azS>8Tl&9al/sw@J?7dgAI!8^<$.>X9&zNvh,8UIjQ!nf2Z,7NuaUjO&MvR$8+h!J?APmnojk(<F2N_zE1f#55vThAdFzm2K)n9L>MV#L/hT2tPeLO?d!qgF^m,*SQK23decz_93gxWJ6o0a)/IAVtVIDvIseRV7Rz>v%>H3z;<K&;QSUy$<6PA&tH<Dfj<_8,Aw+fAu.UM,+effo9*;s$teftI;Iw@htnL&0Wsb.;>6dVk9&i*F?Y8ej155.t$bSP#5xN(do-7Oz6kMqF?;0$YE:-x-qg!-633uesmr&x-<vGX#-!:q`g`RE6&+Uqp(74p%a9HzgwTx/0insETFZ22F7=Y%Q&%i,fMHd_z3p`/1J?Rh&/#Z*ei0v+^.cQOHJr(j5rQO@?WDQ!`QATV*PLeqZmG:OWtV56)&f.NVq+pu5gV(u%0GOi*h.uexiQZ8jvQ4l%ubprt<Hf%sL(hTzP=)3C3CbAF_2$1ixt9LX(C)G8eA?l-a)tuf$9*9t@,xcJEHR4?N2qtJLrDqyKsKRtwAnGc-Fxja+T9Ep0h=EM5s1jsLYYZ/Xz!w`e*Y%HGWSZAm0I`%gqy)de=IDYy8=(.h9X;9b^l%OJvUVB%VC#xl3F,m`D8R;&q(eKMir0Kq;eRgHS&pJ8Gt@,FK.yKc)K$_>gdMoNws5.tS18;x-)&;9esx1on=r!V1-!4oQQFJWt!3):e4FF#TvKI.o?kmHTW+vZ>i6tt=It:Xs:_lMYx#E$1*g@!QM(0*tvCqSl-HA#pXz#L)sNVPjaK9mS_x8S&?cqIh^@Ct!yU*FxQ5(kvZfAG+,>/iF0*ECmmnF>o.O>>=F(VFl$!IXH!_I@78CR-Mp8pc6M@#rOS.+gd@<gmZv=hHkdl0o#t.D2Jc7/iC7K+$#6oCoQBG5rl=npChP*A/v$SGM2y.8a+2<un.kL<zuF;/_@uSGylRMC.up@Hhv>=yu(E`$W2o-?wg?c#xn_u&rvmVEUehn28Y_/St$*S):tOUsk`Mxc6jNL12$YSx==sinc*lmR01_QSbpjsw,V.pkUOe3YmThEDr:96cRzGN<YTxiDV/5KL08ZVBNTOHaHxJf-i1z@,eH84N)&0?Lz$9oW,wYf%R5S,Gn>P9+Yt>uj-><4L9in$Oe6o61U3bR8W+)=&Z?:_/%fe?DuX(jPI-yCmy,u#-.Zt>>yQQVgae86sA8#rP!`Nv/SjPPmF:8!W`i5T=SGh*PBw=k+swCLLolA4!Wakw*Q)2pqX*@Y6M+_pVp-rhYq4cenn0sq,icXv`GYc%gs`x=W?=WAY!M1TB7SG!4U!az/l0HLg6PkL1#meY7Jw.+Kp<S1&N+y@m4I$PWcR0hnXG>9`,`wAHihJhyI4AT/#eGg:pY9eWpn7b;NM34`p2>>fdptPzKg3*ut&:N3qs,Di/i)nyzqb*Z:=y9,CXCZjZBw5+EBMf/`M?UQq-Ey$>vqtQL,`&T715O<?0G*xA/tQ`tyH)X)EKvxxu6=*t_8IwER$gJ>-XdDv*I0>:aO8Li1vd!bePQ8A#e*(swg1jVOl-N<99OkjjUnowOE8+?xtvy#Ga54Z1DCu.@J2&?!2Z72T`jx._sTQEAHA(>#?nPwrNuJ$N5R2ql,A`%J@k_x#QbWy.aiMK4jCg@b?1G.,^(Ra*#lu<ROz@.2QC/./VyyyQc^QLq$_Sh_,V+*99>W7>QjOgbMOus`*o?Ta5<s;b_6-sGY_<3^k.wz)uFJ=9#</_?F2JcU_*eIYTWRmNaB;k$b&pS->TA<:=hjTIQFh$sud$k<>>TDGhm,J1D4=BFE)u3/>WZuaG1h=Jn_?7,4L=lok_HU^`NLhER=4a`P;bkn!gkFq2>@IR!@G)G!gp?y(#k,-0HPbGhmxpx/js+4%HpaYcaV5Q<C.zx2S&(Eb(6.0HU$.2E;@i5uR!zrLj!s1yOz%8=-1Y$gWXn@D?WyD4;T`QJvb$rWPqkj>2+>:O4,==%cBFRt1@c<zh_8VN6h_NsEpBoshwLQb7EqCQ8jIw4qi=TtTwzI_A?ZY7qP95-=)Z`3K3R!yiT(sy`<76Sd%,.;A%+1KS%:U4/MR4xI6$>ufQOD.,F*TvhM(BvESLMS8d5x-$F&Y5XGB5!<p5F?o.h,bf*,XSj^E`n8xH!j+:3>zF_=>7)RgwZu-W/wDDTQ8OMWb+kTt5u52<%zxNJ&F,h;y!#%#h%x0bq3+D?tK%VC/<nhg=m-avFtb98UnY>/@bKw7P?r^2Gl0tvt<s2uH.v(.!HS>b/Q-o?fTgh!3:s,@0ZsMC./qB$llGGb-F-N7VbUTtEHuPm/H0zN9YsJCGkh9:$aeXy&euAT$7H``T*lMyEW)E8Vkt=bCvp,RA6.3N?jq1uaH18+!z93v5`W?TIbxQh`mdwePgejn4N&y/:=j07kE7SI%IZ<w1pY6GbTaL8_k2zpxq)u+DVZA:toY-PID>BWm4asa7Pi<z?7+UX>jq^ZaEv>HN%PHZ71!Dzt9arzM?gHMqzRp;Qd$@j-BgnKl:w/JmR.<Qg<KMm<rU561<-J=p3^A/Ha9Ac#0w&Q?(/5<rfW2>)zDpQHefL^;w`t`3M#^4MhpfCRIM0#MnOL;D/@=iKh.quxV-mM7@Mu!ghNiV&Eu?>@QMKXCzwW@(LFbGEUf3u>Bp;QyUjf)A`s+;jj3;,yc9&57t,Ubn!13PK-1_k&xlGP>Ne)L5jn()i,dsT:Myev9R5_NB85f!jDyGF/J9W#!*Qsld%rmB-+vvqHw6e:PGvuS;t1b>o:B+gQzPLC*T7FVD39DJ@Q#Lk)bC3cTsX+ad(+uQ$>q/3p7M#I&K4kPi*dW(W,N#3JQ#d!Ti+YOiF7xx$D@2R`N$YWhNjnnsNo,/#A4@jnJSCfGj1r?qLu#8NHB?@T0wi.B57igZngTYT!M0OlhjBthUEzo6:H`/xu__Q!bG<>Q%rhAlfrDV()/^,SO$4#v>p-KJPjOnx%X<:X@A5v3n_WcDS=vNZylXbm38qngoEnlj$*Hg6*UKd<Bw!L_bKmVKH%(6GIiguIY3OkB`hR49NswlX7H/Zd7zvHYE)%qMaS@b9.i!MAs@)uC,R@-BZo;rCy_sR(h/*^n(q2Jqj;Eb$Ljd>353H96c8RH+kQzo$_^Q$a**JFG(+l1(h^/H+fjbZmVb:xE/DoU(-u*y;u!Ix/htCga1#z6M+GrMn6p$3%V!yCAB-KKA<P6.wK@d?`;4TC>;*l31/$sUH3,2Wo+C#3bipG,<>(lz!(Z?Xr-?ShwnMa0_/7q8$@U+(pO!M80&ot=1Kk5yLbQQ9Lr^1BOJy4tCCTtqT4@MdP>o.=HN*.>OB9kK6ms(ku#pAp2b06#YDPo4g0^(D?8jziH`7K_xn5qPt.VHOfE3B*wL.J^s:fK8RR&>mlQ=c?nrh`2BR0a0M;l/@&%`69#ZyP(m)K>YQjyX7geo=.,nw)Mir(/>AYwkO#b9oxC.`e^ka0n5?&Tl,+&u9X*!&wNJ8eOVJ.zJUa=MX63nzd#Zyf7,m.Mgm@CcBqwy(W@N+?I9ZjTtpXa=dCz+N1,I@I,`i-PIw7yu<9bVT8Ydi;&;C`++<pi+pPO`I8U+8faJ.`mb0b;85wZPe7N/eRG@m?r11csVqpV),=!W3#N:Ozl@DhJ!!A(`DYkqzN/>/)Zd$Ai?7VY0+09%:ocySqRPjMUP+RM7L!^D6l-L<P/dW_4?(?a9*C2`M0Wbb9LLt8`c15#BjaMS,66X/-?^Ft)+T4f$>p=M1zVk_Y=NlPjE=6exj5CA?nvAj>Ig93t#d5TZ-TgxC^_,(0I?afHRKp623LETAEHj;tyvw@R+jrgP=JFrZ%mHyVeI&DX5WR)MlZz+KHoBfUMKX;R/FTJ<iuMPg-cF=+NUG@AKfCXid^AF50wI!hIKCwc4#`q/;hkP&Z2O7PPrH66_uh)pxM/:L5@LIm##zK*enUWUlA1yc-#(ntBlp&?(aUH`%(,>nW@4^H<qY:FdfbzW/F*+2g`H#iGXrL-boiBA^U/t/t#7OcZWa;&<O#02&P-@@spGGy_CC&nCI6BENcDg%15SGu8N43rAgG_yrk%z^qT`;#-4WHPFkUxvK+,t9Mh;0&6xAUWx%%y1kOd`J7bno700oUPh=zHGfXOfGS44D#s`3jfvMD+pARD/!R)PqcynTIS6u$dx!B<;y*LhFZEdOf^%0YM,8(`=yxuAd#GcFE.bH4pbk5f,0P/=+^Hj/(J/`is`%MhN8`z$^qE7)A(LpO+<KXrMj5l&O?Mgt!B5O0lJdp)P/agv2UeHEY<UuB$8N;SwTpM,rMOAXnGtZpj)2(.qwal;od$C(&pAJCeG+&utRoIX2vstVcItpNF.ppo@h;zL,e,.C=T0wokmkT0?dtyC_JU<7Qth,7farvpt5pxy>UX:HVt,oKam0`%u(12C0`l0P(cG!dKVi7Rktbmi?F8u!rvw=dg,j3i$C;N.3*$HgfWYRpFZ66=:WCu=sz#1,@DH=GiO==Wggcc+b3#xFICF=zWrn#CihS?i!Euo(95KB$tb2=:&+&0Hbjp9ieEFKF1M).WVb-#U;UBwn!3S(Lx#A_c_uT@Gb=^^;d9*zLl9wR+(;L=^`h,uPl`PsW-O58lJKsucb=z.yXV)Aw1*z*2ok;j`Iv^Vu_,>7%ky!ryrp4E.-<4GsyIQ)/n9n&%AhbiEvtQR7bwHVE7Vyl4Io_%)^vD>B>pR<$jqsnJVzP41ir<=qHQjcC?@l`bgd-Fefz@%WD2(GQdZI4E$Vtq0avvF$iWQFV)bBQ80,h?M0>?WAJgrQ&(,@luMi/!@RPmlUFM;SESSWMcR*z<5!5d8A;iA)bgdD&<L!u$:),0VANvVjdC@)<IqaDrkwQ%=B+!pCc8GbP;E$R>D!HAM-d_,ZEoHZ5j-0EZ:7Et1#PO2#C3kRH:(FeRltd*pTAL;5Gvdi*^kZWmQe0,dcXzDBY+C_i(wT=)jXxXFJ)O?sLx6OU!ir3%*vRzLCU7iDxo&B*UKzpR$bVF26kT<Jgv6^G@cg^#-eS5s#-Xo(B;#I,GikUbqBj>b-%QHcO<rItK^CN0GoGb+(t`POBxSi1DxtE&5x(GU2Yt7&dpzhU-szbPc/Y*Pn++Z!0qq3(24*bC>Zvpwpc:7F(23^jE1J0yquJ#Cdc&e9>f<YCeo9t3viv>Ro1<NYwezp0X:>a0LTRs`<jDT&(2eWv_Xx)z*2C699rS^@@!R&.wA%=R%N$7=VARy#3YC/c,.VfI5WGU>1Ur(67WSmq_edqdgyWLiKcv1BEPcdN&KDTN6d`)g`XM^2ifa0..:cbc^OzL;YK)fx.%rpK,b;,P/UCuhgtO>%!I$9poAafW=vGOH$#?LuDy4hO)ALHMQ1wo19I3Q<Jz;TV)pm*n?zh&$d*FXC`g.8b0b5?y/`:,U48VRfVb#oUthhAn9<<nBjpfU?M!;o%n65T^LPrV3rtDr3`*5tB_(CPUT($lybu/DH/Dy/yUGP<nHR>TI?=q8&+dvF=g06Eo8.1`I_,&najv^RKyJA?$gTv;.%gO9s3`I<DZNhtW*.`87Xc/lrML#<M=g5(*kn;h3B-2$3EXZSuf86kiLVzU^;BX5s#4Rzrh66$$1;wdME`H_(M?Rbo$Kd(fNa0shm4vhC9%kL=^hnrM&UI+Wl7>c,baH;.itYgX5FNuI!;y3&uEA$1$FC=OA0%^,mv66.!yE-^JK6zvXa?R+xkQQr#AMC1/ROGdvS9M5s>IvMpK9s%lBf2E:TQAXGpEAIlMZa$&.ABIld>1ZVc%zd`h+U1IEjZbchddF)3Bp8PVBd.S?EArfmLVf8?gg#Z2JM31;P!>8<y=0gGs8G;)c<%r7)yI/w%;a3gr-3g,4Zk1N(s%=/:883<VV.TQtNSj9`EZTPWX#3!7Z9+*m4IHT3Kg+zIyeB1VWm?i!CE/-G?7qkkLB8C?guw/r*Bc6bw5bR:47mRsi/js9oT#:S#v#(!6eeDX!L(wa`A0%(=_M7PqEm@N,_cu>uh*!8qNUHQaBp72VYqlWPAE#=xHwodM6zU`,rAj!iXjYQjNm8Kg6t(TZ0_A1jSdECD^lHxZGU#/48O0D`9vnro:3olbq;Q#8<5z:=bUe99kt)PhZ^d#GXJs;zzBOnc!z1I7DS.,y70>Oo=@8n03axx8NN)s<NPD5xw_6zS+:(U84a9=?S@r?PBNgb2p:SPqghqMtrJt;#jaThP,k*w5MIrcC5!eegI33e(bV^gYQ8-fiuUswkhqGaXM2?qhbZzqwy1xi*;,;Dgj>R=lP#fy>R4&A*dWgMrYN>8fOHdS@Uy::Kr>:45))7.6IXK6-N@C:w^;e_ec_=1iw=Jntx9Q`K_H2e8WXgrq5hh5Yvc:vnzyondumA*lkxrDD,^<8_vg_m<ByqcUSAah#KSYMfdhN*?c-iKo/sh13,4m<U@9V,R8EmAQ=8=oabwIB2CZcdFbO6G/RN7zQ)h</&(BPd&!N%FrpGXyzstYnV;voGTye4O&cx,SlR$Gl.%OMu<=JCo-)TUJU:`Ncc>vqnK$?,ur4^cdU`@Z.rh$mm1CPUe-&rlmt0adf4ddWDt>Cw-6z?R$zAF=Dj,u/2&RPjsbx.(mx!NS<-YMhwNk?=axqs4?Wpu*H`yT(sXjs9)?FBD+n.oZkx+r5eNsPx#2;&IgNYX>b/P_F,7Aun<^?NXa0z9Biu=n`2DnD&Xq1!xhiWtgzZAw6h9IO,6>:cszHi?=^hYWuj&2VPg)y)=.aINF2W5tHoDZQ!e&fh#-7FcmM&JZI4%CPfKM+x7Bu^jEP/L=W*4Q8QA=W*)A@roPsQ>BK13__NRlu1&p#gz.MgKP&i`Bb$GpfGz=!z!L+<0ox=gOu7F`2?>rt$>fBn-y/FkkJcbUX8_l(9GETPq3%A`L=&:v68CYl1vO5lMIGsWhF*x?J30w?v1Ajf.XRxFm5*5YkNsq2*_H=QoKS>rb#bX10ExZw5O;:6nW3be8+mR)o.qp,$WBe>S$duWL_47/3l#K?#ili^28M@iJIAIO1liPI5ou.f->*XdPBoA4e(=_Q5-*?B7s,5Fb7gV.WF+1H<TAw0:jDNGbr*qRj5Z>1WxeVM-7yv5;;*k1AqPr#>2h)/7+7D0U_Ymn)YglD@lK:q&>JU<Bv48qd<foI^`>H`,Ee3!G`^;(SCxff1<e@fmJuM>ZL31K/Uy/v^xAzXOi*9V0C=,QkQ1XN64rW#w!n9w..rul3Y$CkgJ?%CDKRT6Fn,,24akK(qY`Ti5KNgSxrWOy-090#q:Qjij_f?Ff1H!jMWI0&nAqr^.!gC@*ErVN-GG*lCHVv4d&.T90UTK^QP?2QXS@zch+z_u:iQiS;2aui0K)unJ*drKZ,+8WEuOX,Z<wFZD(ywHo0ELjoR*i)WSOlib,$m84ytVWT^D&^0u?Gsbow:L>BH1FR`Vub7^nWPP2sAK@h38<=`_5`WvlAI,y`@pHmJuMNPj;.3PDG++1/`CYNBI,q5XtZLPNyvkN.T,UoyJeFC_Vt(T#9T5Xe66OqGHPzeE0ZRH0G?k)-li`d#0Q6h!f);g)r>#z-mD*Szy;L8WAs/29/14Q-WrM81dQ`o*TKPZ4)q2Z+vO_?Aj5ds*>web`iq;dyAbGj:w4y&6uLilv^I=MJ;Fx,hL1Z-?n*dio*4:2@eAa5Yj=A!2a5ofi(u(P)v%4aSmTJ5bU%d;zEL3z#YD=IUB9-plEo%^CfMq5RZ`Sy8ICIJ(>oIF^z5+wC1g6ISt.tlla.D52$)@L9tUlk:<G,We<ji/l*m;f@BB<In4S#G:@k^THYR&8EMl`57cH*e/F;(aY$g&0mIvLbJcwL&Q^SW.fTO$-r#h`vMQgXW`)e4SZbi2?kOZ!rg+;>CzmR:Ybghs#p?a?TisqL%K=%ou+cnMwgXbFid3D4KV^f6gdRQsX>Q2zo0-Mxm(mbx7>YUkl-Y#XZ1MMLSOrh)-m=?yM):7_^J>2dAvo#:o^jocZnRSlGc6rg#j;,FuAl2At`^0s3&I4X5Fe1zeI;F6f<g.lD&I4`j8^A!bwaY!:O+x(^yU91!v,(ivt:lm4CQgvOOn/>8La;uWL`Q9lC=pmV/e<W#Y8`^IA!AyA,U6ftn,4&CLD9)=PsAY);DN4k8n(gBX>(DAqPA:XvTGn@%!h)yqt`Du9elb92pKB2mgtrjVfeevA!7b$&EXu`yNih$p(Nv;8t1.cl=42NL=;%FjLiA?Xs!0#hf*iQ5h>0J%@@Gfo>L9A:N`izRqU+BD88CnmxC!(kTQjn+fRnknJWVM+R3_ClQO@YH!%Yw1t!`%x=f/YHGUvU+gsYOWs+A9#dW+%BmTwh>Iy13#Kkv7*zozRGNs1lXp#nLViB>sqbflNIFb>YCs,@O/r)C.@>R)KRmOkI!M3G05#cWOF#1$9pBfc!XY,je^&K?C5Cqj`1Q,XK+RnDIBGU1tSdnJY^--E/2X1t#hHS3jcjf9TEl,vTzYT0r0P?l;%rQxdYe23kVmbd+O/H<#/;B*Sx:sJ0Go7DVx;q.HbQ!<5Ge9$ZN7u8Zn)kmZTD5I_iP.15kbku%?sVdn#Gfx@nnpT3&w=>pRF,u+>>tgWKJ)red57tn",
-"dtex?`;Zf/)AZ@%-,W,p8KnVFY((t1YtZgi?/!,3:wVzN%Nc);47ah6/?n;T&aOoDK!LUJ68?^<Jb#@nEhXzzOAp30(aLBk_5)`(f1U-o`PRk*E8%yYU>/e9Zs8grJ*E?VW`-JjvoW#d!ONC;yQumIe5Bnbu;xC1_^@jp:mHY(y>o7/a8NZ7&@c.&&`S:cS.P!88CQV/(.Sh0Kvr=n(s+wve1!Sk)iYj!1<9kUg3;NHKQ;nAfmRr$vF#zC4$1$hC<L5^f`4qXv:;kQYMoqc(pa^XCwqhi8=#YPIPlr?ozh9cLFrg-<R4Bn%?3%wuD$ooCl#u+G$HID$kWI5zoN&a:tA/+Sn.KBE(*0pxP8+9wvp3pKS-GG(v%(8@PqJ%OjT/Ob<1d-E#3e=/2`7Zw#gL!HQ*m.YZe;MUtyBh-)v_%wSQ17-4)2HQzLtzzvufiriChJj-SwwNcNpv7Z3K7,Hv9X&PN3$o,58+(T,Aw!Wxt*bCs:SaU_C8UVCwtP0RqVDm!d#MQ&dd?QmVcz`MQ>er^adOu-rNGiItJ)o1T7EEE6+1!8hEP,dXHBe2)`nyDg==rOeI<beyp8S4RWJlI`FhS-z9r#SNit(6*XkY%!^QlZd81dy*kEAmlu6ZjWz4?L9g#CI9%+/x8mgL(W-.97cV_DZ=kH$zUTX<$_&Kpr8aM0ACQAkhJ.@:I>*44hsonXzzaT71ON?&sQG!FaaYO$!yPsvN3569L^1#=@CL+eitr/kFX5A%+SunPC6n87k0P+X#@)fzXw*J`aKzoJAjG0Aem1ZM*Lb1/.4Qg%-HK!y=9eSR!Hr$e=w&avUH!<TOb=;i(/lJw0Z&+KehI?Cl2B(9R*AMf5b:x6a>,n(&0anTj!WDk.jhPv*2fXmg1#sG@6(AY/>irEQfYsB,VEG&y.KWaUdw@r,!u&43#Yem`0kqU@!gM8^#kM1SHwJ$XV9WRbeC6H,4wq);3g,TsZ)9i?<&eH(/PWjX?CXE<LH8=8NevAK#Upg00k&b8HFG?#^3j,sp7;4AqdvD#`gS`vv$myKNwLvdq1LsX:wASAce)QS(lsD;s5C*x5YAWCh+1lO?1ft-G$^ZQkDLG1ymOC>(dUpWNRe=giT-F`Z05$a6)A0Bq/-s<!E>35,M6LOZ/I5V#)nA2E<,ZZZnnY_-Owa/oJPu4)BEgwx<B4K?E2##UmZexu:QD2C,TFNGUrl216m`Bl3)-M>ru4<4xJwP2vu7fj=.,z)XN+utp%9_L#3EOHS-Zje9H578V.X3HCSp#Jn;z2XMnGy:9e,%J%0V8b/pkk8>oN%2%VikNFE:*1^,1AA+:3znQe41>yLzd?.Pq._MDA.=ENVckj5@4Wck/6r/gE3qR2wr:6dl5kLA_jthWFa6EC8`9TrmFNA3F,1O)HmL=Kiv*ibYT)bnIj.l/,onxud!++fhM3$0v3%m?I&nXQ47&>Ja9*Xh;8.p!&gA3y?Gyk1O=Ffa;+cWcwKSt8w`mnoh%I<H.SK^`fs:j69.+*mVf*iaWyy6&!$n^xWlY_Ui9Tv3SY*UcHOnK+OWUn&`(/!5T>W*Do%b%kuvnpGH?>GHF3RIp5QKax6Ul/%K=N._U8$T;y#202!trjym>5q=Siv%#e*5D!NLE(Ojn(MZ@MvM2c^A!/I#>Gqevq52oPqkmw0M415YQ`^Z9l4j>pedUI.N.siPrLtZ0`^6M#LgJJYUAm3AO6T.q6o_cFdFRU/ijAZd7Tkr5=p6Fq/L.T>G-x)IB!bb;M?vy7e5YVq_`cvCu*Rmbpn4Bj(MZW(isLK9o%QsOWhkQ?c_:1Z+&BE9k(Rn1r:mNFhGN/Aed,GP.wo)=o4/GPno_D/,n@$Ia-:mb-qxf1V!#UzQ/)P,1yXmo2bLZ&6=_0n5=UuN11)<-*UM!HHg$4,s!$sIRBa41?2(A/!z@,VK/pt-YW:j2o^IU4@Okn.*cy.IqUNk90*5M,a-lOLM&<#SNTAA;o#fraqNkISt!BuwRx/f4hJpma!Le@aUjOZd_yZqp6C(Ux$0gstcI+,ROpk<3<N&@t7oZ200Gt>sSQZoHNy;9vh!z.t)u**;)jsFjTmSmrO3y#QO@(ESHb2JX14:AP9G!2!Fc;<5j0v:FQW#!>hSd#yWb=+*4f-^I^9x?XVil-TJ+C2G`oj01TW+A)X;tB/k?P?x1Aws+fZT&IBDN7MTo_gR!yvm<vz8iWp7z9fCA22%3;rg_y<z/TB@2tPD(t;3&1_D^PcUF*Q%?rGY.8WAK&_w@SWAJ`THmd*BLDU5YnAbCQ5dJXhS8X;Dv48upGQeyCDiQ+exJ@H`2y%ox33YCPtSh!PMuGiv#;f>CapsD>*Nd`R7@Tt9N.+9epTXt*G*%;-rTG0=rD-D=lvNbw)z@*@!Yb(m0tG_K<hh?3iCKGMmGG%EfAdXk:&P(T9)AG6=^B,8-#v`4)%.ueqZZ9!+b61>fl.vUtT`twuGKO/X:JVYsUJ(EB-34H;82YkpH<kN;9JF-y7a(j)v^EOGYM$k8o1_hy(EP7f=Fih3IKyt`P>X*M0(PuAe>EMltgGMgRl&Dgi(Rd)rO@=-9?ycfjpVnDb2OMSvl2q04^6EPca#KY?FQ&iZ=(KNWVOZ/4H^>@,+MTnaLrw+5-<;w!G8gTFqdn?:6OGL+8AXcz`IeYwx1ie@%GSc3dSaV*s#Iwa<Z;jI+Qm6`)HrSL-DL-H#q)a(i`+eA%KmtSLFYEJXImDtkE8WN$fwPV2RBbmlnxg!:^JNsimx_<wQm+1HNz(3%aPDqVGoJbBnvgTw&bBIm%r!uGEL;`v)#zk*FXD+c^`H(DX..*jXaRCxg.sSSkZgT0*JSumn/Q_-+>9t;Y?@S`Q+*^SG9CJ0E<06aFXc)nc+I4M$_y!G?R8UqefAsNZC9KWVP8(Pc/WJgo%A/48W@So(s.jPtjh$/*i;.Pjc++q;WTx,CXhx>R$EzPu.<I7kcCi%6)Dt?b^0AUV,b?lEZnK_+P<.<QaSh>fQbca&c`b5.5)+$KHO^RPuhd5e4:EDG4IHKOA<Tm-w9pvUtnpG+`qWPhp:1rPv1;?I8-8Z?vOqCpaT^3S^TBcV3_&zSsko#Ft2(Ci<eh2Zg!a0zY<yhL5&#x*x%4ed1yoD)bwUl!3zV$&Dc$`Iq(gf/:w*Yz2%gdmG8qMFdG@HpJCty.<n)hn3:l,tW!fe5/hg;D0g*OzSiiX,Jvq>=FRX(e9/r*)=%:6R&@)TbZ>%iI^/ug*%;?g-gVGBZZ-NKGb3R;Cl<LH8W8Nq8X-&<Oo^Ihg<J8oX$1r!`izPV/=%9:tyGm?dKh><d.4+0Cv-a8phm,P!5JS/>@v1&8BpOxHnY>sPC2+xkucp)?&Z@d*dHlIS&(ZFZ`OI29QC@nm*tmp*S7@kwGK/vZ)K:4XPL<M.y>+-$Hk9Fp/831PUjO#KP#=%SSfe8kwe1`$hMDt+imz4w9-DNID18z(%`o.0m^gt<a*%=>1.Wfo@u1jZL1QuduAVF9wMaH$7%e2@JzQ(zerpQgb9NHhYfcr>E7y+lH_%>2to7ld8s7>&!8)(BLy5b`^Omh@<.kC`;q_N6bHkfeEIeMm;eMX,KuDa6nu6h&(QSL2t3DAgf3D12cM&`oz0j4<%;rT.;G+m^,P_z$jbth&$Ysg(x_.O@Xr_Qd:s!;ZXg+@&:FxQ-%V6+`)X`a8wo3+?,qC4ZI8/xd;eYMZ.Xq+x?Brc7sFgx/6^x_fdqz+#xgVbDH,kJ0etz/Z`XycnSVy%46LQl7cSzS*PlWmb$TPtA3se5bCLkm?JFY6ICBMh+!UX8jOv/:C,Xa&B@PgJf,YLa2M%/.W3_rgbz_UurZL=(<8h/iX)k39nJ`G5.D0Pl+d&e,3&O;&x>9pM=N7$?jt?aiNQl3EBK::L#_U4BHs8;YvS1Mu(P&PC/dLv0Z$W!,o?K@eE`ymr@;yAVbNBaYo(pB,=LHrof?53WKy<Ewq4?SJ.X`qV6x?6v^N=M3T3)6Ea6q.ZQL`GCKa?<D9=giQ`dH#$#S`Uz>YlC:b*DaUjm3t)*PZqg,>J%/7&+AuDVkLpxjOy5b%xF,`,;jsZKCpbM%lJw(k3NhrG@ljOVTO>>Xpzu98B@ZEpe)MXbnrMW-S^zlW-IC/_`t6OP9_^&larQFSy-$pVF@G+nGa5d_f6E;Zp^ZTcgZ4#-Bkzl%+$;Vt0NO.EnaNW2D1_oods!Ynt8bxSAvb!K;;C`-mT<$Ld`JugffS+W8V>DdD7G0`2(*(NVOCb^cmcUwF96(TV7/t+2P$T*gOL)jRdBaepVV0Jmzm02p(f.4NaRMLOB8kSa!VBTTBF8MiZvaDOSZ.m<=d07hH3ez;U,4HQ_cW*gHi4lg&wH_a-pRiU8f=#(eB-dpC@vgN^_o-)#91:voe>.E$+yWtVz9/Wqy(EOXj7QrBi@#e6s>Oigpcn>6ur?l.u2nD6x&tu73To4zU!Q^6gstzghz!,=)SuQDTWrwJiL^Fa,K4j4ax7LWbVL1/gD5fTKG:Q+#+zcP0Y#+>I.H$:p%cG!sbYfAKFEb4JlEwT90PkoZph43/,)>o-^=1DR>`I#)PeS`$oP?`.d4rwEb4qV0V0mHJhD?St_#>.H95f,&km_!iA;dml,;M&T(Qsx8U8ydxz*dFVR#C&8ut^mC/AWr0X8_ka3?^5>ksvcrp;bjc4PH$.ux7=.(RZO*hqT;E8YpT<c2L6)AA<l(lePE<fIHpvtX6hfr*GL/dWXBZN.sLXn==t4A#2+vfNpwg33%,Pf(%_wuZ=,-U?U6?hTz::hqK!Dv/Wj$9;<eHr:N36iT5KFN0:+z3CjTQ>=MAT;eExtHkp#8y_AV0^Kn_Y8W/ZRj8.v@E!_ez)_S?dca<t$B9bI,(6sD8xw0FB^/.O?;g^:Tk7Eb8s0=M;V(Whr9Dr26oYi31cUe+$DYMzFSMqH2;*RJcgI4-!/0X8vcNjV`#@Qjf2bUz)/$q&V1i5n=Ta<co1$rA+sl&?Z;h=ulpVJ2gVy2Wcp=ucPrA,#f;N3OTMQ2_iP)uU6C5r3S?q+XskoJ_-C`y.P>&mim@er9visKh4pN_0Ux:YfH9meSStiv*/yj:))1jd_U-2mrkf2*8u4YZClkuESK+M*r4gl$`Es/aS.6qDF$^h6x>h$v/,AcBQwb3FadyKSC4AzNijMU_)kS/c/KFv!8SEaMk0Z;PzBOx_sP^w*R2IwSPlU#CRJ9?Bo^+`b.MD2-7ozb.UKw1T3_eFi&7Qj.n+u)L.6^%TiPzm7I_Vlv,GNlh#87bOxwT!^AWHEA$0F_rEqGB(IifY98w.G)L.>hfpj7J:&)^>H,u#:J00di/d/_rm3dsD8sI`F=D.9*!&Z4ibFA^yf4`I)pNsPsR&W%,JPo<==Ksj13)$1WVc?deq;r`VgUUY4A.<WUat7GWF>S40rrA*$2h7xnf#OOi>U-dfL6p8)jLoh_PgSFCe:yT0I@BYT$cqIX)8JV<q:IvTiXSn,RRoGyYZhffz`dxP%I2cKoR3!FxCUI=?*3F@-jWV2k:+YEvxC5oH?RxCpxv0fGbC`D@:pSP7Eu=.QQ46UrISfto$cb6@+TGM_k+5?NnGj#!7xY&X+;dW&7Q;kf7a<O8p36;j+Dl;f#zwhFzRcP!53b_TPiihpn0Xv>Qf4,YzeqJ.&SEU.NQ#u9L0(d!KC2s^ks^CFyla(f49v9aFR_(bRU?l^c`)Gw;G1X?l_c9nILp6vmYknB@$e`=a_LzocWXtA36h)KC_r&gTRrSJ*D(d^F41$CenLzKwOnJqH-dnG7P2S_3zUnG:s#X=7ZbXvA4t-ph@gi>93Y`-ye-Z@5G-fV(Bpk$(+Q&@CwSA%w7m>oG#AvJB`VyQ9(;NK4sHKm4>9`iEwTTfXHVVQLmHv-1sWu)(_4`^Nih91<5UL$asHhj#*qVe_;%A(^%`>1KXkjs3@O5H^a?t!Aiksr^ZTB-;cRgt.t,j&1mhJ!S?RXefy-v($2;C>2f9^WlSUKcL,g,%$xL2iM<Eq^7qN19`7&o6%`BHe>n1/*:=#1Y`.TeTT2Hn`x)h=sU3WHBRXEjL1K!,toQqGJru)>OqOanuB@w&wZ?a*t/46tg0EVad_E-Qhe0AU7=OlVhG-s*T^cS$Rnf0._,X%d1=JiMO6&gUDBg(tCKkT6(v1!H(*(qq-)i4u@R.qkYVuYfI.)dAG)U=6dqSnqaAwAs=Rxg9,nJ6.+Q&r#4alS(ZSU.yce)/rN(ZF#`yGH#.25g@2hbI)QtCBH7s2L:G!uaP5WzN@KKTB_ES3w-GssStg7e?FM+$7:WudjDz/IswJnHc;UguNcEFk7Yd%F7,I@FO)woE>!UD&6uXo.V^0ommd-gR3W#s?08s-SWwc9(&9.;MrigboBQ)m@/L3rEF1y6f(5W=B%:I`a;lViFdoejH-X6fd_qrE6=/X6YbGc._+FFRUku($=-FqHoP!af!ULeyoQww.2j@j.5bTD_Z4-=XX?UCnK4u^,r-Zo<W@BY%>u%fh%IiHrI,O&91?Z;ej2OJqsC4-iBU^fxzrRCoT?q(?Qb6@#OLlwSYey3+gj7LKXvDWV,9AqTY,O7v:50/NXwR*rKUQ^IKtTdEOY7TLnsH3VM3TxBMWo&LIIBe6!h:`4o;9#sbY2@T7XUJd<N`=@BomX3/(5dV.7$sZH9l#7@Dizx)M<US>SiV(33o%d%pAojoM:5+ayxI_@qCyI(Pl+w*UMWOMH3D!U0T?,?x7KYW**YX-Zrfg$W&K,pFpqh<dwQYE<S<tM;)*UE0!SE^z4+8cW1R>xBKLw4dgVGHn^>^v#DU+%S$t!Ul+06.kj5.Kq%HT?-jkE8H?N:ku(sMv;qSnNMaoUiw)h#<joaMOwN,SninXtB7bSeInOG+>+Ts4<9nrKDo-uXg86a9Jn-hAo_VPuJ=nuTs)FqHA1YBs(;a&d*_XU@a.dpuqNaq#3YT/y(5,&yqR$Gl#2m^@),DuH,H&7xW0YNo1<N*JLuiJ,%0rgASRPH2<4BSv;fEEqPq&wjYvu5?>@0_l9F.3n**TK+7T:8it<@XC,H/_#d#3Q&m;wjyVk/JWj*/s#N!MLZyEaSKucHjD,U6:2Ibr:$0?R0TMU<n#h$`g><>;^vgoyWeM(/fJ,$q.&m_0lQ*.FV)EQq,.gvet-+H^6J9M(=h7Md8TCpnWT#Kcn1K57$LNuw3G%p%u,q+E`Tuxk<X%nUnQ_A-j-y8wXgAw4KqetoAE;b%oJWT4ADFN.pz4v1gr`r-R:g<isl=$6W@B_RTJ0;^Hz1%7^EM(3g6yTyh!j0L^9H(s!=Q/8o:O7:L(eP(-(cF?lc+ss8t66w,;,Nm(D*ncx`b67&$$ujpD4&lCIKe4CU?fx#nQ2nr=9d<65AUII5z4ZfVA82_@MF5_0*ku2R8.(G.n5ZK^gA&XWsl;ZmmTcZ=hHzC*J=2!%k-ZrA2/p/6no>KR%2_IXwI3#ci#6Md8!6ecF4FFYFi=ccI(P+w$2_K(8=%CXc7;-&IYPoG_Ys=q%j,2XKY;cAgzE&-iULgaFv/6hj&&tiyAp%E7/K4<Wi?aer8rjLtWw_XQD$wzsq*d!3/,)I6K:@Vpy:Lq6)_ow$k>`9kei_SL4R<adjbypz%HHkSuB*(G_6Fw3u<gWci%wytG6,LEoZ;au4%up4k*sm_9gx_Vxk=:hIy6<&3B+3;rBl(NL(!-wz#I8WLOmf/aY6hP5>d/t<QKyd;T1A1--6K8Tpqy_H+=TeszGGhZ3s1V>Obm^TniG#U%@wNRx946ra;rJa72pP0%SPg+pSx9spF%*9_DP&j`<+=wJkMM8rYT.4ALhn?!K::8@0abTe4VmO)J<_tNjv5>ve6i12b3*`q9)HY9LeqDVD8;.=n>_Sc*J2^IC_wpZXewogCbFFU^WKCpb=qUdRxv(YA/XF+9KWF5zeVGve1l0J;TEjWa;5$o7rYVcy:pS+<nbXmqqU4d$qbP&.XLV+Q+;%f-8BO^_Nh1x%-rZtB3o<g-s<nSc=jsLpn7du;;o97wLpY4kMSGDpc=R)`1*aHhO%Kt7FnOJKLS&pE>*IgHHQ0&j$y9IbsxVfb4XT;z!?FDg`EeYXUq4ov!%1R`4TrzOM(/*h?=7Sl;6NT`V-vY__&FdE<rS`$XVpZ^.$s>fYHzRa)v3GNO*uNy7/SRBF<I;-C?yO`8b0fS`4Q;,!y(btc5Q>.!:vcj_D6lyck.%LV8YvM0kot#xr^n9@Hef%(aMdI_(C%;$N9gseN.7Re=0x/&Ukt60Tgb?Dbwn>??oHN2>BK4R#+Q1Pc5=CZCgV&qkcgffPhTzySU46aR.8q;>fDQ,.zgXzWbHM!i;fi)Vl2l0d-9mhIpf&popv=Rp7Ks!$YI85:&i1oYlM%>`O9a+!;Ji_0DYyvuq?POd3MHG:T>>I3eG/0dfCdmxID4!8V0a/&rg#Sh,ou3v`y)8%e/74rQ78nHhS/HCO$xU_yw(/tuhDb:ki3,7k;@)XM<pi+VG3^rOVE)Hrhykn(GDp!4:mEw%Fl3QFDGmNNHAaw&+H(:<;N^-(c`l@#a@GIgHYW$O)nLbYPn*Sj)4I)S2?c/o4PE)Vn.Hpg9_G^!R2e@fa->z`AzE).g<>z/$u3!$z/L*d1!B34ow$0UsiiaVa,Z@CEK8L=Q<s0iJL3O>mYMo).mG%C8+v&pKtIs%-0**Y9$iOD*)-5da_b/`go*X<kZ%<MroitG61P.*hn/40bq4H,J6OjEv(S+sR1PJwO$oRi3rrOxpNa1bklS*Rm=j6.MG8nQ;yaA.80f-!0y.z#,4aXAeUg)5J>7r46AOePBYW#Ig!MwC>-7q=0I7<__x*Z+yXk*Z;vn092UYJLo1xDKXkuf@(0WmNl=Eu4b/)V$*T;TuG)`tPbMH6VA/cGkbPdvY,a9pDZSy!N4bOv*r<xg*2%3Kc:R_@cCTeeKVw5xb`pBN>W.nP9MN5XpIZBxtfKEal?a2/@O^LG^+cuTO!^iRw5q&RRyxW2<5589xg=Fdh@k*^stKSPGM%=^sGd#V(PGRexxkgIYN9unZ1^B.*,`@neTi/Fe$?3s7cshqHa2THfDJ<f<NF7$kq6j>U?qkgR;-.uV8%NML4$XwfYMwF&&66fCu&4>^i:QgX9<qXxc5!D-`O!n84g`V7=JiPbl@0M>$=wyOUN?x5hDg..-d=-V/jPsY8/>H2M?fAcDyU3RrV*ANliHw6dTRa^_)+hufTMih;%O3z<YcRj&*+OBxo/K.8K0x(@P-1Zivz#EDPq=G-SD2wQd5eizhzKdh`U13s-=+D=GEHb<G_wIR9Dy)4Z23kZP7y6+nx#OQ+*!rZ,J2fUU/QC53B)7o,6KT5=HH+9.3PE%3nJ3zg/$Pz)2@B54^4Y^y/93p?;e5Zw2TYe0>FKnQgXpM`Anl3xMN=oHezHa4c-wIkb.?Gumh25=ovTkHAVdwgU5Gor)jvs2prn4%)yAWPJ8I.DXBU*U0:/uxMfd<1r<&-mFK&4!6JEaePHs62&gjA;Ex@sJmZ<lxzUQ)^bNO3Lq9)ci!gn4fC0p0!A$^&BIAoNnnlKo%7b;2.L=pw5sBkW$c:>Y7f10h*AZQ#9DIx1T`^PPTv2seS4A%=!phaUJ2`ib>HuQbAtyP`g&%sr0:qxtmui(PO1i22zU.(r?v-v9dZ=dU@OUNCko7/!C_Wbab*rdb2Si>lz!C!XOC/M!mb#CY+fl_`D!_<73&S`#.2UW7GdB$wDpgC#@b-r*AVR5LEH#M#Yw0ydU7NS/_+2QVqBm%on&qx*+ip0l%62n2l=<0Jt?p;z_CRMl1sj&)FT*+U9n^FB!7h(s<7Up#yPaZ-i<WKD>et*,p:oEt7#)2jvaTL8svdf8/rJMaG.n1lUnIm>kr.HS1aH.rYNehiE6azvdJ_/N6Nuuz;xe/7mXC1BOzmG/2SNrW&MBHRaGPEWk2e)UJ2ndzT3ZWUv6l-GUck#a7Bs<)A4$0`-G4u3Fby&j%Urh?Lc;qN6;2N>_T:rir24x`u=(;Y?tw$vw7``NgHb#%#(Cd&2BJ8WPrT7)zTYm>F3_?I9ptU-,Ah9!<XC6nclx.WR5odoP-tg,,P&)Z#Vc&+GqQ`nPd7weSz<Sl_RZ-zSllW9oUH?XXYYx(IWX_Qbu%H86*>/`JZ*2j^zqUx^0nM@:sE8Fg.m?3uQ93DBJ$*X9b2ofHuCL:W2at,3)B+Nxhs.QZo(ly<3<!ubK3gxO4x1e/0qbM4U7ac$p&$jV7:2v$P,*pnJl?AH<Je>qIBs/Ewqt>?<txQsimf0vnl^./SC;2K.gjwUZmg9?Nt**A0LyYg2N=EnipIb>X/F$xpIQHX:YX;JRm(%KSPfU-;dpM&CMj*qoV**U!2/-(:.r(Q,eK@QQ&LRLx8l3@,dF&yqRr-`7^*.V<t%sO96n^Ffaz@^cO/)c_o*Qo,y;LD@iO+v=>NQS_5rq:^38v!>c*Hp;Rpy=Y%3Q)4_&uviZLe&CyC>Az1.fJT&(+sQh_.CVTp=2kG>oIy@Rm-,#)C8.ZrU^(4t^V>@WafV*X)yK.^Y8/ojQQaWnM#!3joHm,(ihwKaqv`aSB/qx5%N_3bWu+r^B_$wMm.S1o1+!as7Q=nKLzZZrofz#xGcy8`42Ml(=*XB2xXn4wpqCenSPC7XcHVQxriMOraP0nr70g@,j_Max@PEMKn<lKsU<9@WoDWQ?;.O5z3C#5jf22*_hxZp9Up)L>X.o1MRtvwB8o(IF.ID&=WtqkFp0h5=Z`r4;i0hW/OAn.dp,lkI*_D=.)SIyaG:pqFihDoo=y_C(pEqrN7zrEcV?SsS6Itb7R;wa`;9`Lf2:-PcVCyLdd#NMVRV^_+nHRy,$>J9(6fJOk+R`az4WP:NKTor,1$VWEQ4_0I;s+$^CG/2>&i3W_zVI<4;quiV?ILmqjkxh-W43#?>MMT^8/tM&.cFFC+b=_4%DU)@QHgIq3_lo!t5bhh7XVj3cUM9w#&qwsuO`lW!kuv>5,b0F;$##atPA2&?SDF2mt_E`>U+jo>TU4NpWoUX+xwT1xc_.GRQt#;PQ<lYtBX&.(<paOtGa*?UlSO-Q.^G2_g(by/v+dBeI)nHHM-Fj<)qRY,&p%uI</VL0iqlFww)AN>8anYx2N-QN:gsl5ogr2/M70EN90`/:v+n`<knIEX&T;z2fbv#Mkr<^6sdr/_h98guyMqva#xAZ8,,2;-xXhoaNraNy:vtp,oHR5t;x-jN-L0qeIVI=nqV3e:;98K4Kzn(JI!-ko&ms<.:I.X>:z<z*ae,(CYL3Yo&8%(*=TROH0%XGx0qO*fz33e$K+k%DIACC?RA2$>=!jPi0Y8OAiA^&d-dXl(+33&c^+=a$nOBa#a`_=wFAwnJSKWk3ujaqA/m&jS<^(^k!oY0iO@!_!iHh<9=48$oBpqx;CXJh^$?=X/6lM1$3oYoVyT4@/&n?wMr6YwgIobYPisDEZv@f.O>%Uf8%Qf56*<5Z$G:Qg^d+diFF9,B=?uGU8K8xstyl61p3H;@5f+ExPLSK6,AEPo+YLXXXrRo3@AhTn$o)9zT>8w0iL`Ci@&q6Lpvi(OaJ0GPQ`EWf0d`9eT?a>pK7GQg`0uq!d6_+6^o-:D6Ok=-eL6^x+xsZoFS(oG<x4,UGZ@eU@H0)Mcr$%Ir/e$*=Nj(bI!!Py)q+XXn9k.b`tQF*YaH52$0#Ho5^ulV27$x+cseqy!YWHYwW!M-%!0?ojE9LyXS+n-o3DvoDM^5O(FPcbw,(pYUX2oKakh6-8;@Rl<G<^az..$V!Q7STY&+>iP?;9DZq9au_8HAZfW>m<=#YbpEnPu)8_$h5Yg60pj#x7ocKAhUkk1$On3IJsP*YtaIyT7?aT$aA>J>JrAOpizp7D;Im(bjNH2&T12FI5r(-GYR@5Y/lY:=)Ve-&@?T)/)@NlxVeS3zzr2rQ8Rb`o7-XyHF$Q`9sW1Gg;;F.yKso/(9iNAg&jB#aA)Ow14Ct=f7gIFep",
-"_4(VAH:q@UX@iGGb4T$a$5E#,X`>AJ$lSYbm,=Vn%SOMe<A^F-h7;2zDQQO;<5DIf7MKn/zSpUkaU@H)K;9d.4NiS<akjd6Ud)k:l#L-Br&_uj+A:?qZd!(i(Ox_KYa?W#zmg/(/puXpwZ?j%O(fdfirayV26>)f/lqx%DK_PLh&zg0=zgSw1I:MIoNpqoF0H=JtUmp`H!G0HfTDg-sIhD;eiFFm$5T)YKI?_LYjyEAy`Zb4kLDR.twBf=t-Y1!x#;^->-o(F+,a#Vx:aesuNi;KX!9iXw-LR=gxq6H##PKW`O4YDGLUM#FtTooO>YHVzC@4M.^2gs8>*mgI2m&b(gpD0Yb+pv1Sz6<^W/u`yv!.e_jz:fuhwlnXj%jO(+.==NkR3:Nn0PZAfkV$<O$OE$QGUMMu_8?l2qM<7=bvYXip?yhYc$vW1x=Z0(r_fy87c%h^v+_To9LN@n*4Qx@DjT+6u&>-w0=`%0%dF/K;$<kR8q9>h^-p4N_G5)<*pVjQJ.J>?y$D6%wt$I)^fRTxHkjL%lvc5M%Hl%0NCPu/FrzTMz-2AKy:=Kh>,MPswXuA$AW7^`@_9X2)B$r@3.8_VCg$%uZbhUfNje)EHY`w3@zRn8bo?nTIm1A-vDHo/?=,QyUHQKdH4<D^(F+HEcICmd1OaH#s7C?GJYW%<$&Uxo*d9+A5y6PhZWAlUjc=^62QMDZXhIY=jx3=0VnEeGYW(fs;62?g6:!)i-#uz%3AQB<4V_9tQXS4I@KUOA)Cb9EuXBucp/O4s3WrQuyv6-e_d*uAx)7oQEfudqDRWNq_ulR&LU!qSi?iHcm&>O;zOT@i0bHx4w2E>&$3X^xcWb%m!Z@=/4Af27B=rXbj:n0v6jLIk:rn/XG@;kaZLZSeb<#d3&I@.qy&`Q#)`9v%zrh@Kz4?AMVGmg=.e:8WnA&l_bmuladtps14QsO<NZRqNFK^btp8RMl!lhK^B4;uIAp?6Hcqbnh32oE^Es5.3?4ABPLo#L;9o%;>P`F*GJV/b_60*;bI/=<p?:^z`q:>FAd_L!l0(Y$&KjKkChl#uG?>rL.oJjj1TEU-ep7Y/>ctXK^6wJdw.*Yg_D!j=MQ*U$TJ:ll)+5_L0pOokPO*<`?(LqOi_.Y?Om17DEBHDW;vgV^s^u`LCJ5PL$4$M3hmVV=uUi//*oHI&2(av**=q)p$apT8YRgl73puX?$_n$Zqt@$hxe/Yuwu98SY$$nP9n!gZWC=bvP#YVw%Zh/2_YSfkl3`TfhfbxhP>Z7F-H!z)(sPt.7VfECWHt>h%VJC6TQ*u>VFN#p(XB)?TP`L$26XG/945+P!iN(h_Q%*ck#S@Nptw=n98zDAMnE@%Iw>2I&efr$./qY&Xrw-1IZMWBaLKa39o`kWhzb2nJNRltV!^_2SsbGWZX=1v(6^aT@8v245qSzd6<u5ltgd:kiawKgc0OcGmO=R*,$quLJ7@XBoWq/v8d73TPjS-,vhx-2>K1P/G#2S*28WdERrKs^2=wv;@!awb`Q`R2>M>vSN5>)z%DZ&ZC4v>G?hfenBLwUS?;-,cw_V@&_FyC<v_;zf<tkVsJ8z<)HtkV!`6ct8iV>tESr,&#BNpB+oyG^2EKE>!1qYCYrhie5jZ2t-!:5s`t`kEwTXlr5Cz:LI8C6Z&Ye1_edGw.;/2YXf%-TZk:#jKCg6:42QCis_APdN)M@DbaEkNLcfH?j1^6&lMt*U(*Ubicva%p7&C`dw#@y>?X._:QRjUwsfw8lVWc=JWwnZubRA8JZI#+P!xG?,X*mcwY?gEpRc+JBjg3TyI17P6UNyT2^>?esc>+pl.pWz8hTN^&oIh2c#Vz^HF=5W4ME8-3^N2$(y.Jomhqr2B!AZ1r#b=i7jq?6)1pp#V8%stz*10Wf*NR+GR3ARP_EyQaGoSLHaXtEodD8)i0c7Ow/HjgV0OJY>HyNoRubeH(hGiy:75NFA9Lc%pZNwvxuwmyJ65VfZvQ&0:QUqLO2YS64^5U#f%A9+Ak#c..mIHO0J0i/?3cgX.X2xAt84K#&(X7+BE)yEN%Q`Oy=0Qq3Rwhdw:;v25mL;8CVn!t+g69txFw53g5hq+/WB`u(d7EFXJ)H&qX`AzTjj&H=OT=<:S7d;j3I?3Q#j%rEZ*5=_^%nc4cIILf4,SOlbo3u8.RcjG.s13D@Ev!zcD)M1:SCS<GI53epXcX*39AIp`$WYo-1P_j*pQWH8#_I/Hr>OzO4f#XR1/_`MB8A;fM)X@g3?l74IUM(aL!xRDL?CU7V(TiRe8Raht6R$%cNaPlHS`VNK1vVW;<qh6-mH-f?U>;7#t4)h^UWqY&A?BwhY`(&@%?UC`Eyvyu(M:.Dj>%-V7lERnBisyk`+hKUKJSq-$+/^Db&UURpLxNphToG%LO?h;G>r;&p@v6oCqE/#SY?%GhpvWFnAWu8J@hHpYvV1H<sTWFS0UZ@F-Id@_GhHAV+t46K`+WSQdm_Aq?UCWM1k2Z`bNdclpea(;0E?b8r2U<uM`qr.4l)7H*Ll6c_/&$z@`QM)<U;65PZ_w;5:BfG5XCXK,z.*n<Jyx4mC>0@tOs!UcH@Mh+s!yF<ctvo/sL,9(doqiPrZfHcu1Opypqo#nv,>A;&p*R+_YECaz#EYsGDHz/F)xO<:a5@gX1wR9oJ.ibF@<@Lcc1AbcxZh0Wg&h&eS4MJJ8q@b(H$m?&n`HWrC.#+ELrA0%z$;CO))?,;Zm,>Yw4^5/p%SNUK3=f&AL0oT,e5*Gc_RGO<I2WSOrP+TK_$.p%5=Pc1KN2(w--bz/k8qH#X?jhmc;XyDQR`y%.SDI5+GFmEN`3!NC#3Y7v:L_X?wIdY-B?xLLxbx<Qv<U&S$WU:IYRl0zQpHE8hV1eFFcrkQ(aO?`1adwV$&6GD@/7SM1IajSu3oQn,kTx742jhk(SF(2P%me.Sw_bH`Y:Nr0)In7&g$=yGt=BtD;AX+VlW$OUnF@YCU22ulqh&wFdR%A?8wg-0T&A#_H4mX>?W)OEE7-mNo6Cf,CYpaZS8L9j_X2p2mEK(S6S3W$wEjj@A5T<Hl,N7_o7#?#R9myg)x*(C41kb;e^jM3V5W5y=mJuy5+V&k@X*yyyfOfg#Z/UE*&^GEZ9=Eh^ct@z:1y5-&T&FFYk>ko@+w?+F@CwfN:o_%1X3<@m7owg$8#3Uo1&uzCTeuCF1Rv>%-hoKAMIn.jM(._RfiIbp@O$Y2jr-v/A/c(n$OaKrn.rA%CqnT^4n%/@Cw-:N&ynXUK0y%qCWv?,`ys/7bl8LQ1lRbrq.!5RO1ScM7lgTtdBMW%F`vqQau0T$vi#R1hjY(Wwa?(NEmAFQ6-+LpomblpNQnD,pRZ0<-O,#YbitJ%VDdbMbr+)OW%9iZ_2?UBhM+1_JFWKK<OTgZ(%eHCL.65jE_oq.;57+Gl<No9G,*e_^S$T0)6IldnN4u?5&)=G-&32>)`1$%kMUu7no+VmN,ESR->bmfv5kQ$zJK;-np$MC>/bTCufVq=S5oi5!GNF^,<,vdXtpN,)</GFTqc2a-r@&88-p1uN:TVA(Z>@QPuj9dWwKHSZg-0uIEss`i!#$wCYp(u3<I>3lcPr=Yc3O&9M/<=p<=;<^?FBP5`k,T!Mq9LJt5pX9U5Edg$Ws2*cDeQWOB;!+P2<=3?#eTBmKhxwRA$@zll1Z#2Ti@nA8CIpUmb,5IwXu$?4m&qyL7j^3s=!m)09xA,Zlp?F$Y:ZSb1qiBRtpM3ZEsJ^VOJ;r(_P^zVDcH6iFkJ1&.=EBYd@z/O^gppsy>m6*j^xXXKe6rv6HJ5s7p:Q(#ztzrSZUjdY<h(jMy5e`##z-xEg_EfYyc!jwnSxI?y%q`TJ<T%n#S&uIr@Yj)&YiYL$KLdd(sd#:$5i0y1UatF%k#*90fSBP`:XD%m#bK5$/N;`67(.n+Bi0(cka=3.@d3bb+!WW#&5_`d%fTOZ+Yt.DOp#C!v++6@(MS1S;9apLHS-VEN?IKN:vDhn,9&$BEEief%PppBFvFE:t.TsW^l2E^)u4HRJ;Vgk9P?Jg9YzM`9=lkmn(IS.MmS0a^6z56ThnSzlsIt3L^hwKs?9o8(jwPVI_iYzzTn<V2hq>sdbb-d*&WnfIeK@)+(AM$#3ZBFxt*eOVnf%xIr+C_4`h8zzK;a@-3ny&DvTX)0ql7qtn#gRhod+v+nzRJp%WCaS!>8boY(nXT(DRZRF0j_N>uFH2c@j=((j(HG,,&,dcSW9fm8_gEOr(>EGKXGV%9Xroka)`5Ku0VikRmSnzGGRgZ1X2t9Eoy#o-f+`tp<W%A3%>ZmVb?Ho-,Xxjs9<=8ut`1gMc6idIGR)k(ZZX7<`31_1grvFOy.F35*d1d/m&4*TynsJ^P//ogFo/nZi^yX;+L8l=2jG(Q+s@xo;Wil,h8BTrkr#OD4C/aT,(2GTG!2<G)LXHhyi>a6#tC2w:Ke!.hBD(g4<hVI.U;s;bqZ*<k(5y9^RZ%<.-yQVV,55l4CUU1_:C^c^.K&CCJwL^t&WER/5&hH)zhiiPtjn=&ohjNH1MMWU8Z/+k6rbP@Zlo$72G.p1@veQZJwj.S#:+(7oBA59crdW!-,(rZVwc,s9SbWliqnrOdTafOq8ZjWLSiZc,XL4:zFV1i83y&yE4aeKg1`jJu_sgiir5Okt:aOez5<-!(0q?Gf%jmdW45,Sg9gsv8NpZ_9/QN2Q,FD,nx0IVTLgfSR?7AIWpN_OMZ#,38BpHG?Zh)26vJ(qV$y<^rc.cniO4NZ<Xv-fR9ts#g9gaqnnIEB^D>s@c=@(S(^=W&l9#!X2Q%$2:J^Z*.Wi.C(O.UIt9epdS>wD0N!ePO1pE+GqhB47nAQ5rGK?4.CcwkJ&R?dh`^q2*SAMggZc+HA6>krv3oCCw8OFF3N5+LzCoq`-_WOUD2U.Nr+avV*TU?wWdEH8p2dn.0&!bwHHfbV=Bm3>WcU:OOO&ob>761u_cR^l098)w8wTVK`R*7&7X@iG3yerevn#qyq`-u=#^NVPMt;X0ceRPhP7Ua,s4SN7B;>g!qIx.e:Zdn#@A1g,$Mqt5et;P+W-(dMR22kHL`/QpiJbseVA!9@DBk/MMsZCL?zf1S(@!+NKt?nFv-R@8WmJES6>+Y6g;zbg!w1uqx`?@iKKY--+5B%P<lFNQlP.xP!-rr*lz@aP.b>)!pPUrekp-jFquVoQ30=(#IV7H(W.@Oa)sF,)Uz_W>q?ea#HTQu4eR!BwQLtw$G6`Ui9@n(#g3B`(=04(2GU>*7i#K>NpK?xdd11ed#-i8$,o)IEmL#+prHqOs#lu#&K/1B).rLDpsXxWHT<lB;lG&GQbj?(EA/D*%cuDm2g_6vy9:4vBfwzzlva#$MV?%j8qwD@E7ALL`Y1x8RB81f(p9G-8<RT*s)YM>X_utrk7+G*wL,>P-.=u,O0gC/cfun5tmJ0t-wXOq.8BWQ2kshXf?a%wQYVyvLbEA<3YA0YEXoELKjuB1Z=D=qP.5!TOHV7ysK#SaQES;j//@+lZmv4q@1tGx%aiCrz><i;6QQd=sP/`>Hp3_<Xu3KobpGZ7!8-qU>f=a+Q=Ps*,x5L-7LWxBXh$dO/0$UJ7pYQ`SS#O/RrU?8*8*JTkIAu;KtE*4QtmgwOUZm.>@hwo_VoxFy;5.:4R9z8EkhBWEI_K@S4KKL#TPoX$yMaLRmPKbkzg!tE^eBiK=dTNpX=$GadRfS0F>r#%@QT@LiRro9J/<zakTHUMKFz/gx7)St:jLo-fk<HuLY!*WsBTDH2:8fCoROfq4k,M=x0Kr$Zcm^GbRkD0S/+3n/c,&aksbGhKuB59&tc31`+jHj8t#HVW8l;!x+6(;aa_rEx@a+_T.>&7%YLie(3Es>A86TsLrA%=Gh6sv(>@>R.%T9<79BA^!`UPL)/w0*yFaEkck1>jw2V;99p)E;I1$`HO0+=^sk1:^PU/C!CjHHTfd@%azI&2>YL)vX/w+^fci=D1<4=z_S,Q9z&@4kk^p6,T1QPSrQq^`p07VMk*9fSNTu)o3Rt),Wl&01M-O&WorouN%h1#$K=kqr-CyBV-im$K,+u`N73PiL`uQAw<Qml@BU4GGcaSr0)DM=_tG5zeSl8Mh5-^^H-r+9EM2>^FH>TwheZ(oIQw%UeBM2n9Sg;7A>gXWpK;:hxSZ(,=gY)322LRcr>^0$?N$>(iS=^v-LI;,aL&<Q^6PClUs+haPNE9hcX-Df8;+<uGkX7*erVoo7pgzk/`LXw_U@A!w9a8ADwgtG<3o2<6WRw^MefX%.Kb^h#cUVBz0!UsU<U=-.4`O#ubD?iM<>DRY=m`6OQaO+S?igGg$t@1!Dwav1Wx3*mOf`7eQuGUluUt/(Ed@C=9X:OU0X8NeRd?m@Ip$,QOV_8%0i?c=7B0ohNZ7iW`X!!xyZR6aVR`:YQe8T5#bT%xB2;8:p-L4nj>4cEpxHKnud521.,DZgo`vGCVpt>KSfL7vW#cgIy/&@#TNMOrh7Fux#oeOfC*IOFFoU)m(hGK1i.hLi*$w)7t<%kA3O7>a`:1e9r6Yeq/>aDx7A.6=7rFDOL2Ijcpcx`LIS*cTAG6?XBH=YcaQ=QQe%Sukre<SDZ0YbRGe>M5<^-ilAgq&DjY,4a6?KqZzb+<j.XK9Aa%OpGop@>ED.$FZ3/W5;/s!V=EqLS<3?M31%`k9`-y#bmDp7Y``Qlh^#+1!7+4Q+@wib,V&F.NmrI6aI%S-F1Sm2Mg7kDFWCaxQpj#Eal2^H#@xinf_+2LniuwGcCHJ!CbFD*6`TalduKn=?+`0k#FL&cO15<TE-B2(JMZ)$y=nP2`8YTqLqaGj:ok9_zD%/0+sM>XaxfA>ZZg,WZS0^1!+<7<5VzbP)L1=))=b`G/P4#Hfb`z3JzghDz:.XfJ7E#I.H3T,8*5R(S5`-,M!a$ba3lJ5PDueY1nh7;-GP)mKJQOHQ+da8+(U^p6,v):m/j+-OEzu5LJ$pdiSchmDiY;SOoKmnuhY``NpS<qK;dT,7z6;w(2hM+z(@YW!j#Ea.J/PaVsxL4KGxADe4iRLP(0YMWRM&DaJy7KrahuM/d2.R=ayaKbQ<s&IvK.fRr*0A/KZmxKl<i-fqu7o(bxoIFVIIi9DXy7;!t^N;vkBRyVUho)r^L=@A,*t7Oo:K6Dc;6LF*SKCp2v30tK`r4Nqy@MWX&f(qN/KST*_JdKbFfN-&`roJa.ThCaCnTIw*`Vr(+_p*5;bG$95-k),nQtlaypio(DM*t?<-CRL+_c+=SVLy0#szW4,*hy1w7CwZ0Src):3JXQC/^iYi3oZE7D)g<,qfs2fIj!c?cXZ.Bfp/N*C(Kx,@i`nl*2D$XukcdD=k*>X1.^>C`bqSt!I.QLPx/1Q-#-$/BJgQs`D@_#vL?w869gDx3r6e4:JY51r=V>lZ5KtFGJev-y`_XO3l7xHh,n+wt3jAQb:+B4#z9=,#:<1d2Q;Cs6)SW(y@$%7eoh*N&`Zf;FdI,Im^Sb_l7v8/uX)ogLItz7R>2!Y7*UMgh96QaK!9*3Z7H(V!;Ah.+KCKjuUc9an-.wdhPZozkp.UQ@>ORw2uXrpzSDhhw`BuIT/L6/jA<DTS:=CW,IL#y:C#dHkb^i8Q*j$QfZ8h7`P=`v$;x.5Q=sH@OC(d*XJpspwh>WIQ7kr_wOhxdf^&)hx=1jh(Al^1B4L8bl!()>`Ca.3<Ftj*&WebchnhPgWs7dR?@II@fR>(jmA#ijo^tn.-LY>$nHrz.`6kUA!4z-o-j_yljPTe1mHAbWIOIt2kJc0.xz,5LBt$9/xCZ8I,e7#J--a<!qU10USqf;4Q1(u5e#q5xN:G7zl/Jb;0KY>L.GceQ68cMuO7VZq<AuhBGZY^!6j!$Kj85.QIps<M&qFdkV&TFCNrBZ!GeeRgRdJskI*w%&euai7W<>jqgk7_DhB+up*sxbtpEi%H2Bz6=)pG6R#tfEzhuix/CfWi^$=$WCPj?+Dg^bTQ0pTj?S^GlVl0mTV@rKzjF#Yx.ssj;b5qbpyd:D@om^!XHm/vQx4eMPDFnvLQZI<y%4+c=7%l,K!0)fi@IQCpF(zvtq+-RM.bhI-A+y5ghcJ#f.%SySN$w6%d+qwfO?@fSVq!&6@Uld<gt#$%VmQKh/%+Y;$f@T023Mi7H:seHBt^VakwtBlt1Kd+:#VAqERg=p$^oV3J5N#e(>/pY>;)plRhfQvZX+EK16c,QKvs)b%M`.LcHjh0k`W58lfrj^,a@j2OF:;@s4@b7qn(BnVK0`X=OM-V^?0@0li6CX2LniRP&3S.cfEY@MV1K5cnZEo4IhGrdG.*(nZzdnK(E;;!&=Z@+leo/ra_WPl49jPIcV7LyVc)-t<qch@*0V?,7Q2e>&tGg)P0,*gF?JU<GQ$K&;,(#=7>DWwX,f7$M:iT;K1x6nFAObYU&tDOjkFKh-mCCM+k(N$9>*N0rRIY9bBFUSBFzi>Yb^L:rr76&hD_NFuK,dfU4J@CQIqpC_6i;?De3;`(<fv)2@eb6cc^3D/k%h&dv4&!Fa!SukSM=yb4xf^$:-)F#+r1._`i2L0acY?-`5gFUeM^Kwfb,P=f;E&rw^k#0Up((zAPq=R-HR>uzA?DE.J$ujQT%TEi03EXw:jgmr9CG(L*%O<AhBf&Iq!aPnTP_>K-&$<;rT%3@1XNdag.pa_Su33iFBgYwZK#,(wEJf#J*^.uXXE;&nSXD%`inIiHhSL+c<sYn(f=oYY`mVPygOFz1KxjGj)3e1pU/s;5*z*NU&xZ-M+;Ln;H5^D<b3n2Z$znph9Glix2U:N(c8_jxT.p!LZ(naXSZ)bfT70c6Y-^-@M@#,IKUVzS/_Iz>lI_qbz=os(=?/dFQKV:@Y*g4ReWl7ZUt9*;p@(x2b5u=Cv2)e73;CX>)Xp>9&ek<R7P)hkRuLT1*/7ViIB_SLj)ea59hhCps&p1fh64REZ%,c#cL@USK;Bprdr:GRcI9Qg(/V8b&=-nTieADPH1Htc`w2EK.%SR5OHfPLoM6wf50W35)Jcor%,XJK)cS*w3sm;r53H:vQ_?-ZrPrjCW@Iy-Y3ZAOb4#Csa,KLMygmVzFj>LjvC_tCM:Z/Zh7V>sD`PBBh^JEXT0gTTHK+0y7CjjD*pK$yYzGH^S,-VM;3*4z!vTukRmswJFMJ!2Zc32qbA8arlo(WWY/FY0mLl_ea&EicBO899b770!A=OxMD:26F208pS!+@0MeGHRIW1D2hoD)yt#9eE`Xxil9_n8b+XiBoY.mu4hrY.c(vPho_-&PZGap,2Q*Doo18)23l3w(%G2F`#+5CbTr$HeH.%(d&LwfWyegh06nLTOZoD$20Mk.St#==!bgb)LwT$<#Y1%AUHFBe0q!4(SSg^^7LFxlN%,7nFTE%e$5^UdqOsjUg60e;Xam+)ri-826f4e&U%gxE6<xkgfa2/_;W`9x1+bHHDG>,N)vbi9Zx=<(N?r$9!rD_sSM&^z<+JTO9hQbk)KP.J*O3^oM&BrDWrKtB6xBZKn<RS:x&P3H%-6rr>nsTMbSsc/JSu_Q2^u+)VU-xSmw*1ZAnZB6Xy+G/y)TE.G#q3aIgP/Lv%#Qz7L&Eft<Y>5k%pV`UhM-JtSt&dRRKg^akBT-`ZV%`%NKGJ$pBtJtr%-VS_%7;v%+-.-xs1a.DzfojnD71`oy`/D(7?fRr&9oE7%MRrErbH9&(ErL,di-YQBf:k5Fq9E-EPLW`:fj10&(&Y0`v`;zj`gj)90VxIb7R_U0&WOi!*Nl#m6y0%n9?&qhYdDXUISWv,c*c2RHILLE?#.H^(3?liyClzcf:c_$gUF2+wv9)5l/xQ,f+u#JvT4lGNq)t=C#/;5(6?<0_bH>xxk:?oAGLs8C?d8Y&%ft(HzimNkka%i35i$$)8L:eD&0RX*n#c%NRiQj6#n)+&M/>Y_*$IrgfBf-fB;G;R*e7H)dps<SfHtoFjtY-L8Uh@nd*dx+yxexv+u0:ES,stIPiiXsFlLa)6nOW7$;Wu0B=5%fzmyF/;;12f*Cuq0C&*o2i;oUOAyj^oG49Z+nhI8@wjl-iSyy#U/ksLlal?U6OTDF#(<Ea$ZQ5.na/FXv%)F2)y9o;hrOx>dHc!;F3O.E`Vb$&P643%=Xqz^Zy>SQn*i>Bl,*z@IOB9A$r:g5`8oruHZ$&rLI>9SCdgmcU1PQ6D#=rDV)uN;q4^csG4L/bH9NaDlMp(,fFKWg0U^npwRtl?NE`NJ=Y)B5vw*z$;SB;AB@VjH`QlSe,rXENk2mV;7<%lZ+jCF8BKMTa+I,t16EJo_vp#v$*5C0BUzN4%6sfjVWsb0ct3Co:u:*PzG0GpJ)Pqzb23^0P!TjbOuDNTTs4E9W^W0fI3qCT#,:*%;&$kPerc,YShPmOG)!AWR0GH0Nf6g$h0=/FYkf#^7FGp`,zn%m3SSXUv@Z1*KaeeACnCY&*owrGt02H.30:Z-nmFgO4M:*8p6OhyvWUT#*I$85nFj;NFWW=dwZmdWLb3<E$gqJ.>ltlC`A0mv1DxG?DaoNnVtdo6ikj@IzuKZFl6yMGFC,yd1t2VCrXAi5kk,qjo^0XpN$5^%>*!,nE@MQ%=.%FB5_M`VNt4IuQ$mk>f`HMSm*rci8j$fM8R=N6pnNcr+kjRiv;;=cTgp/9mh*=%;Lnt/U8/B-xx^Q#BT*<S@UYU`v)=qvB=9l>dS7iq@(@G+ux1,%Y*VOZk_K@G,fpIl7iv^xB-Ta22(,,jKBtxgI^Z&7*zsL3pwYj/dI1@d`SO?Z%L11!C+AiI$4*a#7ZvACU#ij-3u!7&l-<#sJ5VOjnGnjWoM*d>CGE=cRf-NP,Ge0p.&s^ZAtjT!MTAD=3vA,c8emOXW1btvz;HD,p*XPywj;Gcq9-l-DgZ36/Q/1.$*_s*=@qF1^R0X$AB8,oeX-m46qsI#+l&%+U8INSMP3%s,Zg9h+hZSRV2,1P#U=)RU=R&$PlRSBmutOf;%btX*gLkN_Fx^T&Nh!,35TRwJXkQQ.Th0u38a-&z7Q(>K0Z)s6iH;JA.M#ueT^lDdi>bE*#FzjoM@OVyaq1RaFn(:BmB6@#3$Yd)hw&^mjVU$Ceheg2`NL%@!>3v!K-6sYHUo`lYD#B54W?<Sz$hDde@Je<fW??lfz5*$g+mhRk7$W8xCq3Tq>k3u=5XgGueBxKlB,tDbPSz_>ktjm-$YhOzA6(!XdohSheVO-!bDIZYs>^=VMS=cw?js2+4?-0?`Xt`(.SbT!=;`_5JFq,rKah5=gZcRez;=wQ6K(_slT!6ssfd9f=,<MgzA$H1xC:nk;ja^$*N3:O64FtdW@qoqdA?8BGp2Q5s$)^dTJr2B>A6:3Y*9A*7>%%Sk25N@r`d#8cvZ`<q;5anaNZ%/J_iFfbRur.#%W,v7$H@>.-$@p.Hc<aj@uJC/Z(l/26YX!NZ-)Z%UTk-TUH@dqf0rS=Ak$7$G9Tq8a2HTw!cz,w1K/sf%j0Y5C_V/k,Fs9o4!X@Kxzj5`MCcNlcikf6UQx8/=l^OV2_TY)kb*!gal#E`DMx-Q8$U5/(6ZzK7a.DtYnZ-+dfcj>sgc;I%*+X,%eX0h6.v!>tB%>7%@dx`M?nyt$DZzBu4!bChvHC(m1/epo^cA2VkI-dvG)fndY48+HTLXXT25e-psxC_39b8F0;:jDi>U*l)-PGb=B:*alvtqp4i7zWPc:kLMHV<=,mDVErk0;4SAJMv<KYP1KKYn%rYWE_FnsHwi`0NmE0-aOO_KvO&l3BBw,dlAXr4lwpLLOc1sSw38(pHhYMm37)PH>UYh2`UH?1(A*m_8r&zsHMj1B_wZ_^Pm)U!wAr;Tw_/XAO53*>I.*pK%j,w94i`5&4-0m*,EMm7T4cCypr@=%KfMKN?#5>>uyoAN4*oc%#u*4h;X,8YR=x<7Z@;nxdfi:9n#WG5/C94mdnO+T26WV8?lEI<;&&8jG6S4gzYGO.$!(=vOE=Y^i$KP`l@cZwFGUy,BB^!ej0",
-"HEB,Lj=Ye8B7bB#Xpxt3VtwbKF.-y^CUJeYQj7fc+;^S42KO=+CaV..C@`D3AYuLR7w$N0tQ`Mws$$t@4-J<ro8hp3:S:YL=#,_#I^d0kw4k&u3`tR@4aOU;WVg^DA!hKJxw.&b%7Ml7fxI(vjt-zKZ*:AXPwfUAJ^x1I>KV6bhl<b21<?nRD6n/H(28*!Xfy#Z/rj$@RO%?rfS=RW6I_8^D?ExXFiw97^k,ZY#H1)ishgHJTV#DaIt(P_5L0,Ltpds)>S3@+g(znFtghLe&&1ok/AE$V*#&qD9HCw`%Ji*6xE7Q:DB9xyh3)r^$%wQeMuM)K5k3s+lD557g0xWVrQ#KGIGwSV*QlkrT;,8@9I.zB3U8P?P>-i8T</bo#.j!;HJu6L8VK(?jXj4Y)$rjmM:x*3hOpO)kQfWNJH.h*mYC%n?00(DN(,i0e&RN;Z!^;VcZoHg?/##&m=jAY0%q_oP<;yuvx;mV30GrJ/NY7Cs#&2m%f6/og0C2U,Sy&Atf!5i.>)@E#j.`B)cikb)Xy-;N(/tAhlG.*ylqg@3r8/HkShF,v&KvmpBW&pvhh=VYcj4+=MR+AM8t1G.dbeT7*#t+X%9RoO9N`3dhnWkNT#Xju>yzJrX:Bc9l*X,4(R`ATnH)TGBhVk76Ws0.K2iml.k*aPNCTKSSMKgw>^itpKS>T*P&c@=<`+aB0(OpS`H3+fr#P<!o2WKSIhW@cQQ.z.KChJb9+W(3p0U#=y#a4c6`($#MueuDoh_F(Ry-CyAK#u_N,7@9TT/cn(XObUxXa,j3L-t_F<zhn-Db(ft%zb1S-z@kQE*iTprT3S:gE-9q#LG)AeT:Jes*I;F-_/4ZGmZgbo#=P^nBf39PDm2Ix7xc2&Ms?!Y0:%!$W1(Uypu0$aIfv*p,oI^WfzbfpB7s1=sZy`?zIeZu1=siqI*ZKj7Cu,>ojEsdz=WnW&-K>bx/a690qx,2UmjKuxWAf!byk!jBBkd1znOe4+t6??4%VNmm*q<@2*MyL30O<x0-h_jr$1/.D?DwQs5p3.q%J<6uu:`w03/msM-f>-^s!dMzntAGi+J2wQRM#%Rvb>wB!7stFay->cyd/zMQ`5@tiifFri%9!2N.Hqd,q!,>H#kCb`:-t.9Yi@xi)#-OI_@qdB7Q2yIhnT0H,M=XL?<uAc$R+M_^+Du?VQCI%TN?(W.C7W+uS(fK%-n*+G<GY+@L:iQm7;LzecZ-?m1swkrcwh7)^,(c+_Yp1!UE.UtwHa$vl+eu79Da4>C%kUffwjm9%u^#7+dj>Y1i5EG9TxYbu90ZkdB>Rv#kw5Z!)6)J077Ig?TECFm+5)>c`jcQ2n0Y6N(fhiY$;k%$X#F%o1bIa?+$+P)Jd@P8D(TyTJ_H#UAcu9xpT<_4u>/=b#hwu)!itS)?,$W&4`c%x/L-9SggqMLmHe//H#DyT=hY@CdA6ig/vW0`-IXBeC&/m?$tM@_!*6(x!zb9vbMh.Ga5n/Rg@PHIOCj#LvL;qi#=ZuYxUCYMj6w@zV@$cc/_d8N2.sc(2a!(S!4Ey?AlorDO2I3vyVR2G^6z*<y)mIE$-Bz;xieQDCQPj-#E?xn^-(z+FtYBQCYC;P+n`8y&o41j?f>39q)b*u#eqaK&%X*=5,OlGp=cPJGc2A`H,e*:T/5p)5W)WdNhT2-84!QwBL-l`2Vcml0adS&Gbi=P$(/LbURJP(5QNLW3Ui?g`FF%^Yj&d<o^:bMNN#JzsGJHdGWj,k,IIywr5(JVNN==a?BhD,`4*!Uvh0$C55A!e5ri*Tk;@35BtMxWkb6/`&3)3T8K,75hWbHJn8_=f.9GprE..^/mXuDnb9zyK?,f:bHqfhRd&939VEf::yj&7e`PPc6<)2^MfNJau7@3o#%F%o1O2I&r4Vuia@EBzYl#in+1a3A.Yv436)?(!EiP7tzLqmo/dakxXxKw)EpGlS#IOy!E2GZ^:5O$Rm7;`OOj2`LyDV>b:UdBGd(yxLm;(*l>IU.1BsjmKJ`v226+Nv?P`sjV9KhyF0IgS8o(Dx^U0W:;s7T-B_H+wG>+/L9CRwianrV*r%9#>Wd%ez;pT*/l+iqI9!!`ge)wzpRQSx`aVb4:_%(4a,Ow)DT^f=Mlt#$U^tx*CdVDl$iX6PjJkRkqAx)+iDW7.^MX#HVzaT+F%^F#vWBLdXmM7y1L&!3@XFlrY8$CMUfz!!T.WsbU>K1(ZZ=XUulV+omQSnH8FZ<oT.SH-f/Bt4cZS>$WgY4_8ps`1en0A?3Alkl<q,#k^+CT-z_gdGVlRDT.0<LkJP:Cb+/;AxO#<oZ$Tp?kM0*MgHv1CXSr%iC`yY33w/+ZckQCca1P/d`>,ue=Fhgg=N5DJk>r#s!TH7DbUZ6#8s&B`*zvasj/@^H;PtzfBu;c=iAQ+x-B;D@x4ybdWM_/;j1f>5gmgg/5XFGSO$E9j+m6mc)#+Y:FA>()$i8b/r1In!jlbcvv@Ws;6+YA-ujHG*BQDGapIoJs(kpm7(E1m0@pu%mbeZDF+%SzQGqhH/Z>B#Q5X5c%OJs=;B&/fO2BAfld*lL@/.8c2+:sWAQ-Sc(,vUzcoWc7Ms7(_IA8Fa.i#SU_qOfBQZ/yt!zGfvybD&OVsPDRq(i;B+k(#&%*9NDbtuG.L$Tk6h=qBoerdjYFprZqK8HR0gtO`6g/+b+_Rr7zJv/Vk7%FE@AD9+^T6*B47IwB&%df?Iti>PWDx#)q?0@R<A0&;/71KF`P((*%iP2$>HvP=ONrO=rhU>u5Qn3Fb:yas`rc3>@`WIJ*3Y/hVM-uWSO$9k)-!CdWuZYINcywOB9fm^SL>R;%>CkPQTc?@,bx7kZDKd*QUx.A$3.#CxLq`$#`)0YG*y_A0oT#NumlMGig5XY0EnSA!?&#enUW,!f)1:`**;^mY5huO3vWqyUw1FuRbqm5DXA`uOl8`W)5Dr^>EWLJd`z+!lIuP@#FghOH6gQ)X,`o*dYz?2)1Bk4I#$0@DvnGg0zO.M`6nvm=9njwZ!L!r3jQ!!awVgj:Hsz$$d>f5B>sSCo;Loj8qxJ5iee(u9-Q_h$.f@9frW:KIds-A4z_@B4$VIwe0sz@miU@i`nLlv03M4XvGxU-=O.-6qB@R5=nKPGL19B>p&v8`o%o/pt=S2CW9jxY0_@QPN-lMXWdTi:a.MGov@p/AhcT7*tU.B;vl+%m&87iQkZ40FHqfYwuUTJ#p=m>CZIzqzqw73q8=u0uJ<3-*Vs.aUpdyXmFEFahvgRGilpG>7#vRDOhuFs/#^&/_YIFmU/!TG,?1V6c?0u2am*LODPZy#_U&92jlP*^3_#%-^8!LW^T/izBUS72Wdp)J/ays4._NPzgtKKiuFa6+7hU(wPzwKTITU7FST29(e8xPA+A#ByHtJZ<JI*6yT/O>,L+suyv>w#eb!A@.D&SfM,1(VJrtYWLJ&pR4WotaAV)f$8yM%t-galr9sPdD$HSTP<!n)Ahn`,BAB9W=IumC,7JpfTb5&,7BBEW6pW$>y_9-PcwtML63vwKQ7Y03agEX$q<X-Do<HV)?Sb-pER6o@R/t_L3YVES$1Z.v7#?=eSbwGLcD_l0@BGJAyu^RJ;F;z@IF6`jkr8Z@)P.W<ciW_<nDu7S4o(@ktv)!R8rnSH,yuBVL4Bz_UD?=dP%f:9k/4S9(tKtXS)bQirt#Du%>8W+cIT=-mlr/pHRonn;*2<wy;.+?R_#+j^IN3%Or-llfNyP7uTTSEjf(VuO.pcTq`ZD-peD-vEr#%u@(TYqPL>=+x*z&U2fzoN,aGeHg(NcpEMBcZ29w:h%=0Pe`HH&X7J%59Z7N<GID69#x>HKv.q,%xyG5meM%&2#6_lC!(;lG!h=;4_q99Gto&).oI&KNFx+T;ei6b1l^)QcjT00xQDE@ghQWKWM+CxL0gvyWGBKo,Tbtfi@D=yHxE+fTh#P%E&N!H90=!P0ZX#)f5gs7O*fvi`C$LH#uR<O1s<YJ:hTp`LPLmYo#usl+L#K`W2H:xnDDLVmnau6mJ=-HHjIY$/1*zx_UZls.kyFo4g,#Zlca(i*7oyo!,)$2u2OKV^k,Cmzui1&!jlDR?I-PV<?;QZK_ug/s.pWGk)w&q5zK_vUS+qW-9HbHY)hfQEUU&KG*?txhG,<eY_&*m$)9@oIMI$FUK)b<2>eWuh3(a8rbPFo&21,4OkBHZ2X*Gt/hZHgO*dBJ+.!@g?brv5&V(n/1lf`Tl@w2arE2t=)h+93n(l(Z)Y=$-;n.nwRzB2OaKQ7wFwciJ@9-H^5BH*#vqvp(Jvw@Ial!^J,VA/r`6z0Vw@y-o5wFj8RA4!SiY=tVJUp!W14h>2KljUGfcg3AjxS*B!:pH(;FrPU)g/(HEHy2O9k%%uno3I.LYdrP*O%IYh)<qx8b*_yA3)r89Qyy9eooL!2D)Q%6K>I<Fn;+N8nAOKqLTWrLJvGoobdZ`r<;w.vWgi8TpaLz6gfKa!U,g90=fAuyGviohu(;/_d?5g>DEYsv8bq=4g^NPzi@wZM$p;eWsaqk,.hH$I2`zaB08UZ3QcI:z0KOA,5jfddkNn8PUow027`_vn1U#$gR*jjb=37%mADWSKG8v!Y@x5Kx:<FdR!IyLbTWWxex7dPEVH`Lm2W-NZR2GX:=Lcyk#i-S7(XoqS$<_twfZ>jXossd#eE69q#qQ+/kI2koWcq@tY`G!+8e7,APVdxgAucH47&C-:Tsd<ZY)uJ;S,=Qr62?eo0+_Z;-*>@4*fg=>zDAeQSK@ZX%;nJ#pV5lj0j-ZOobEhwho/%>C66G^XoGsSM$oI:6w.u?/qEL;Vwf)K9MLdhjp>UFxNYsaFnlV(vXpZr;rOCDK;pVAM`#X)kkYiVkCUd7#3&R$)d,x(g,U$S;ljlW1@RlA8q_+s#W`X!W^YY8q%j$e:`SWV^,/wLJ_X!C,p`>UZ=*ad<G#1pu>O5_<I8!3b=/OVF/R9vpHP`l).uL3^Gi;NzKi_?z,!$nc$*g6I<^L?(U:!O#9FMtM4R%t04O-7z&fm**?l9,Gz*ezWXIQDj0aZWOhMkaJTLzB^FEvUx&;)eCI17aY%4p%SwHiUSf9C?$6QRDpeT;OoQ62uE80-)*V;i?_hj7#mdMy*/2(ymjTc.EyuP>u3^K04HvLIcPkiplMf=(D=!%,9QT0A4Bu$0d6Nh078(WI22PTT<PslQNnkhbZ=q&+6&z6yd%pBc+^<%e2x?A63YNJ`8W$VAx?x:zybe,%Xo3QvGb_RV0*ZNooA^nKIUfUsAd2uBcn,8=,4uA9iBDnT,T<6)e0eaHTtn>Z+%jzYV!jZX1&A.B-wEw!fEeZ?dw3b$hh/s*D%jxrb`GMN<<@TvoTSONYM&wfF:XKrEF6j0WU<NuB._SG7ud>*yhpU44Dn6mkSUs@oUsq,l^BcHduwrBt^Vd^3#LuxB?l3.^AorQWj2xtuSZ7F,w;5w;h&VkkL;$oZbFyZF^CcBxS8z)h1w:lC_!,Y(O.s@U>vN_o`yM3@16rsinH:8),bG(4:`1x:lLdyi;M8FN*A7dv(&RVif*AqGnV:7hSI9gM,9hg(UMX!@UD4LcL=x$9JhfDomj$`Xct#^C^5yOE?uqC!YvY*9m>tEQ=PUjc-.@vh?0bML5?_e.aH-*yEBEYVi+`#TQ<cZ60).8y,fhV`)pL$xA&nXT?ZNX?p,6md)pCP9b?NKNW4,u&pk+mKgX5B&6_?`J60/XAe/F^0/#MdpBZ(;07B%sn`L-6l,&=SNKnV7C0k9`$E&9u9T?@Jyk%F%fm(T_VqjE6mSuRV47x@s;p,k.Oz;lt!q#/&J1WLs.kD%wVluv%s+`^r+^vR3K&6byCJFlgRs+!;up`Z8?++p5i$vl@:cfNEM`kZ2f$`hb$4&&&rmv?xt0NMvzze/w_.RSMH2zU$^#>&09YO7`&%yV1*/a)Fx;f6.#r&^9F!%Gl)G==!<O^kK+yaN(67z=%eMVHeqk;fY%AMpz:XwA=rWj;M+VVe3ckCV8pBZlQXcs!(krY?;$r):8&9GH=<#8WRKs*lG6%@q3@Dfd3LocyyRrA(3EI3R?625FWuxb5p==VOu9X0du;JtDdw+acMxZ$kGki7_S&S5s-J2Uf2C;Frq1S?F!,vN0r8WO7D4hRa#n*kOQVo,jS^35s_0rq4;7EPL1D@OZivj/X>,o!J;eL@,Egrqh$@MUgJ9?wnkk;0l+.unmd))=Ovxa+mVDzvYHk9wR,k%<4^!^eZdtVMskbC_a;((D=5O5-T>T,KX4BBiO8J_g0qDml_WBO@pb45p.X<_9SujUrgnoBH;7KEyjSe&_L>=QuJT0XyMcwoNVPY7OL#6O8Hi^SywT7H*sbe)H*-I=?E9<PB/fz./8_5zQoBlfiRpt<@HNiu(!;+#(^U1PBt2eLRYWEWc^gfsFk2&yRtZs<0h&i7;gb$M8U1+xUCl7bWRQP$0Y<?it#@!JjD,&14=ViuWR;N,p)quhOtptmKPtjn,6Vg%@U>/evJz)Zu4yN$>Yi6M#ZT*3WOZ.#c$EfjRt.?/DT&Qw/AR0Z&32Avri&HDf_2QDNqU55hU2d)*5Ic?AV_+0%oaeHUJZMcU18?=E+UiX=L4(t*Say)r3^@OwbMo!<#DN?@x:k/`/bPTt%((@n*!hY=9l_71y<V*Ay/un7^6<6U!nm$-s_mijVvB1FZf8D`f,MY=TWsuBc*-b524Tqq-)qiYdwi_q--@.>zJ%w/X4mXt7(dNcizTG#$m;hW,?B1>c3w<Qk?NW0@rd,gmYkd_7^aHXQ?8:nh.R>hWx$!(ZgCuol&rE*I(>SwvUDl.My6)-hk#hXZoUW*55B`v@kWTy,L_J%8-KrzURHFK3e(+HgAE2=vDDI85Xr/3%6q7D6f+;wQXRE@t)Nuj(#$Q3C28qbn?xF23g)%74PBAuZ_Vwy-@_Nr@DbZ)aMYSyl1oY`#y0orGN/k;_0YXHhCPAG@`.<ee>LF#DD,B?3)>*X5RP48az9X..j1P1qg-$$=BerraBxlkO*a-L*%-?fH2uAj/&u47y`wd1eMfgH??f.^Q:xA4F7Sx*3+NutF^L`30;nkXzt(%f/0:z?UvB9xuCr4z%Q>dcIvtfXyju#cwfizap)_zN<G8r96O2?-vktzU`^Yz2C%Hx%P&@1^k3tv7y>Fx=uk.4?<+B0,*adF)I=O@5!x+TF_E*:hJIW0NGB:y8aKh@q>>`_v<tX/j=/xTiE>yqPwt2Q$SY!7sBZdDP+unjunR:p8@dX)-9a%qi/qxGsyoGPuKAT#EWuHb?7D(=M&<i?s_o87k$JK4dOCHlf$8P*xnQ?(8k<d1kOZ%sV;hg5/jgb07/.D+c)eh#r.Vu.+m*@fcUYm04,anm&E&45P*Ff%Qy=s7kxz/RrzuVQs@3@&$+(e>15oadU4AB6=zeW7wvf7UqJV!lx<DGDTbUS5964Yn=3+,,BSO=hR(8$PG>eI9lVR/$5teVU7u.:s0;pmmlKWMo4=T@tjd/hzb(egO!96c&b<L,Ab8Y8avB6/V98,Wrf)S_2q,LA=;c9r-#4I&ZFTRyi52+umU4lf9RDTxpl4lCUn^,fMAF#%H$bn2Vk8Bk-UuSN#<P/NE=gWi7sSp:C5TzCRe)5T72kxuSh,!yCvF^Y?Q#H%FvN$s&>IkF9+ouidP`!B6I5x9<jf=FB?RgN(BASuTAuiYY3spl@O8F.SR9cRu*$c=o)t)s@QC9Vga-QfcX.S+1q(`zFvH^`ej_eF7&Jvi._S!Go)vP/.d&,TG4x2Sm1y-Ck=k^a:BQQ/5M$QrzA_Icms!BJTA078_oK0Wk;qbu#;(o0ANT&-dP<8n0yH?WU!yaX,(JO2;8miB!7eu;%b@p4EV_5<<%/p#!gIf)?0d!?GSTM,pd*4CoKjk7gpZ;>ZOX.Pq=+@q2h,Sr7qPl-%g&Z;,R/>`b.SS`egftb1nj4^Hid#j:#TaC_+#B)k<_iH9&4dFs#)!.>S<Z9_8bdVfKId0t5EEF-ZA<7;WL`T/UlrX4T9M-@Y<+k)h)XvhuZBHUwmTUL=pAWgfP:X9+TDn#7<5>t&(wwXktzN$*jmc&Hq.V+c>9UDa4PbjygU)WWsz(f8zx_?BuSMqmB,>/y86,#eJGRY&Hv&80bvz9&>iyY.%-NbU3sGB6(;ahAne!v@C7Lvd:d0HfQTqLWF%$W0&#hxcoOY-L?9.X#N&d!_h2=TPqisd3,(K,oZ9B5lO^_)W/st8ks!h=d;6AZ$iiiM=VtlK`%EK%Bs@MVOC64p_YyrX4lUeaI@WN2HGx.,,29ojHn8=a_30K3MDlSaNo*VJMpTh5rk5(kcq)$l_x,?x^rQmZFQISl;%UMC95XK-Lu5^>19_2fjMPE.?<KJJ0`-u0dX``/!b5eRwv5V6!weKS)lMgkEm-D*?CzcHnitS#Q.2(xC@AOmYgWvUAnY@g1<kpB2Db6_ioPKDnS)w$SWMeULM3=->7.hH,!&cw>*HDO,ZX^aj1riZs:Xt6ofvH,Y_;cTrib_9QOyPtL/ElRANaYzfo@^fh3$yurvkt7$wk9wl:+mII)1aB%%OB/75WZpGhqx(INO;n/BTgd.jrMy2EInM!jB*6SjPWk4!`^S<!T!;P0`kp)IYo+Luo7_rTxL^j9wK1BO;O7089I,)s5b9e?&Rqo08eus2)-)jO(Mw*Tw7K9,,ow?273qrB^se?xp;*uMP,6Ti11r4GT7f9:WV$ys*X(/J-q<Q2lDiHr#=N6Ed@IOfI5zM1Z=x#6?vuV*%KAnh^k#s$5d7a+Vf8?vl,,1(UE/2(BQXl-s<MSKOOS-deo6;bpFei626-z#tl=Zs;$`=89-e)lA%=7Jjjm(*AnDISI&#ilcojt&1NxdmY&#I!6s*8uShXD^-dRuAeKTU:F-Qi8,c:b<d>C(v^&g,nWUO,7?`^%blM5694,+,%ragr.zYw+Miw;Sr&)7iXZ#/6KJ%Tpf7mcA7sli;8bpdEs/&s*1F&1ri(c`.(E*Rcuj1q5-G=)*:0-XAfjAYGeBf51B5G.vj`V.3NA^j=k-90Q=I>t(bP-(Db!)g@.TIgl+pNZ5yVD`;GEMV80)+)Ih$%Auh(0/zMs;HBfR^Qg/_Bzn_&7=L8dm/oOZ21hC=dJ1G-@tMZv^b2eLQBDdziN$Zg64&oYv%tqntg6VAk3.V:9Y1GND(qwmY&+dPKtVX#,Kt%c,hr3?+aD&#UzH2O&(Q`V2m(43+mYS4q4o2h-qzX%(CIz0yK9g!hmqsRh&Y&2E#jSTcwbLgJ5mZi48Kv2!kv?tdj_j@eoxX(SxjSOn2`.Bn?GTiiDfWl(``X!/gRR;nC^`cBR#Y_7`*Yz9oYddN4sS3r1iGDxaUquFbP#C;)B$uSFlq*61Vg.CH2mV9B)<dS6-%uPB-L#27iMRvkz*1wG1!B(U+.hR?sU5O2#O)I+7u>Jhn7Hjqr=r`<(+H0RePtCE.VCBNj_=8Sr;fOluS6TjZbxxoI%LVi.#UZ0bfCBUGyax>>j=Z(.U^Uf?5.lZXC2KNK>4d+^!sF2vkUJ4<6B/9NNT4rxF/<d,t/Ju`D$gO^C:/B94ESfrXK(rc9PX8sicMC(&EnAgh_+gIf3uYud,T`^uc/*6a9!G,IeRFp_Ee%eNS0?=t+yoI65Kxu$ZejL0`7_swPDzuZ&7<nwa&eg#AlXaiCN/ria/y9<X/hA=RvUSx%K4+6cl8feI2rmlE.67;tDyUp%Sre.eS4!zQ2h48eD6g=trt^3UE?10g+3.oZP79yf*VrI@GA4?RR7U%^hwpdUg@b8&S#(t68wI?OLUUa6M8$j?7nEXz4R9W8b,XjL_*1ux`S76uT-k*ha-2V%OtT$TB^g)%3!W@4=Lr,i@y+H6UYAYYSbO/4Z?Xp0$/Re4.`Iw/f5%lM`WTMiSB7b9ExZL`F6DV^dMReaZ:pbtjPb%!#eUE;dy6>DgI2AVvinBmvjS$nB1C5!4Ap>!fpzD0L$N!0eX0r)x<_Nvh3r9&e+9J+`S^hO2ejtacLtE3sM#uC%te#3ihMhv;:j(MhB/-E6TX$!Nbq&Oq9iJ@4X<pk1cg:!@`GTi!`3mBS?cW+fA`&x-hFn4m/=tHvWF.b9GPR%B0CT1a@gU290hfnX1nw7nDgntzcd#if1ws#@Rc)H-2B`0dnS*>(8Hxb6deRM(xhRqog`Uv,?g>_jSt_`UH#4RacWMO)?14Iu:p%w$h^Mj?-Xbh/_1>xXyzOqHTslBQHCMk2/>=<9uh5H#XfhH4jz&Ro8Kj-7^)w-bVEVa<s#36:86^,,2hU_65oM^c_<m08xwL^9)&f1Yv@/,;7/SeQ)Sga^0Zb`)cCdL^!dU5yU07-AMW<t@^dkez#g+rQy,Pisq`A.;t0ZdZLgvrwTPObI6)7=:q_h@N$*>DXdL!3/VQk3RaN#VCmuz`>lU7@N<idixsm7A/MS/_.tKF718LAzgByvUXB@EV8?1*$4piX!f+zfiDa/q7#t^^+heHt8xhRTiQhr6SIMs9uM*t95k_8XMeVD(FBX8,<`FE0g:%Nmzlvqe9#/q@8+oBEko???Sj<sJQKSMm&R1zzx_sdM:LGhD@)k%/ZZ`fo:B!-3sc1bgcuLf_k,E`$!#0ouP=N4^o-52aam&L;KpI;DIOSTH0E-qnUs15y0?_i82E(=FT<EK:mptn53p^hxK#!O&$3leFc_EX;6o?o?BKG(*aKb#r)zCSFnyTC#.;N^rSx!HKBRd2dBbR5Veq?!Wsn,krklYHA)R3QL0b:fEl9&qlKoTVXN(QI_^q&ONFjPw>>)4ntC1PlSimj@KF4xZsZ$PTm:zm7dbH-g;>GWC@wi>HWt&GAt%jm,G7F+A$f>)/E2lgjw&dbKdfq(^^XLg14HWFK4H.@?udO-8=nRm<bv3gE0dJao%N1yy0s4ZC,J>x-lM#:*7wyhe2eu?B_v3jgnbCPjKT&k7$SvH0;Y`PTb<Q@pNnj3=HH1KN0wP_oE?U*;6`oN*Wh+m$m6oEPsiFZ_uLS*q%2l&Dq#Z;f.s`5pisXqM+>KrE8##VY/Lq2,3P)>sOd;D-(Wb$bXp-HOh.$MWd-ez?z9XgHMn%(N_F>hTLJjj-0dT#ajRN8CXE7@<Mph3eZxeU90)a6B#t@/!f?0xi-R_lwl+3$)5P<^rC0Ba3mE5r9V8#F3SPfR-8Pv1Vr3(hx_,kuhadbSqa>#WG0FG`fWvQ&Uy&4XUJzpCmqCFiGK$QhRYk^.qbj9!6ejhKT2Hl`M7.Dn_JM608Gvx4B*dEbY&:@KiZ60vEZ:@CvWKj-$T,?bs+MxY%pJBekbUGf%&=9)h136y0?YW;XDK9S>DbqW-G,U8ARBtvN:?/S5GHB2B.usaq!HIGfGxkeM><^2Gpt>?k3,l#v:iZJ&,fV.1BQ9*W4vu5Vdsu2_L!&to?gbYs/hlVw/*?NxAwc;L:p$9o=e@<7l:?gNg6?PGH1h<b)VlOf91vB+L!#;cd:ol92gJ2KHUx12DG0rGCNDYq0Xjy0&sG7,Zj?&ovrFW@gsaNz4UYYvEu<(b2Q3Q++Pc$Ke#JoHQu$k5belt/>5hqErh:@be_!dVI-yYk3hgfg6tav9PyIDTcuNQ<>.fWS,.ktzcG:)YY%xVrP6jL$Kw0!%:=zg9cc!Qb4GsExgU*z%iw:)<SHTz;9hm9n7$EmWM.oCQZDa?/IHIDA)#7FcuM`hy#l(tP0#?UuZ0RiYZ2cDpesVy9p(hRip1xtA2e^+AcFS0U?KH<y#B5ilu_jmY<9DR4tWQuNzd&TX:b^ZDa(Tg@-_#U`RJ3>iaLL:&b/_$FWwk?q9L?ncIYKj%!!n5lBTsFvr#lZiWE(aKycvH)ig&miLKw#I7<Y/Kg+R,*yiIT%&yg+,_$onPp$rS;4y<CE<%-52)c4f(T-+9$$&g:R<%MK6`o9HFe!3)N1aom<s^2L%Qd>^t@7Ih5;Y5aylg1YeCoqVr,e0T)izPYH@t6P=@pK!9C7n-FD,htKRovUy1R)",
-"Tqkj!p%!<bJ+wkG0zg+EcQW%Nuy0q2WUBs`IP32g%h!56GGyX%a2WR2k1uMK9hmfe$`ihgX#s9nOd#`LQ?x/n$V<79>?_KXhj=,&v7_?=CwWc%gxHzE1v;fkx1+,KRX?I^/ixFqH$WI6LXbswA6ZFvC^qf>fyp8BDnPX3vHia*2>o/<.HyhuwlY+:46-H3M-t70cs69UUjhxXKXlm_njIpQ4Lsm23eg^5XC*>0=bc%f?XXQJEOwlst8HrE7u38rV2*pODn3y3/V6+?%c@ejA$gLmrAU>1AFE$IffKf-4zaJ&.FXc<Os9P=M)gw:;i#YTA*R<+3E5TmtzEy88!_$4P6gi4DR:5Sv>L6TG1U1ENcJlcHo9K*!pB8$bn*)qU#:Zb/j8JZh?x.rY266wjo)8.hRZ_Y^p&%bpc<GRU4Cnwj/!BA&P.9SIrpoejj$374FgUu0O*(wH^f,V!*%LgP<QY!8u%j)D3;R91RUM1U_0_VP/:Javc5tCH!yp^:(X2h7Nml;LFqT)Y+F9;#r9IN1oHbt5YzhS;y*Hrv%TmaZ%ld2eS0*7A,I)aLAVTYw$f4H#slhdZxJvWwl#EOtzoj,akejf+D`qEy$7:wC$DN0!,zxuR.E5iIa4VL_6V_%BL4pDb3?#h.U#,=?TWyfKN4@p>Z(l(RiJK2nLChxoG3)pow:Wcmj#m/VT8PYD4UX6V7Vq&7rqZft-a&7wQm_(>gw0wfK0Rqp)gz5xHM26JT>Ev6Uy&!J4uB1t(6Sb(9JT,yMBPQepgfBOUaj_MBJoO7=+;o)e:S/qGy<v1Zn0E2IG.LTO88DpwEKfhr7VUQ>e^,B<$oOP(p6WF7rfJ8_epf7dCFU:-nKjQ5/d(5jx%oQt>?-m@m$WaM,^2>v0wVvrRFK-@pLkNIgFXuFMC7dMUNOT#GLR<hM9d,v*.g5U4JdZw>0+&j`v@qQ4gm)v4m(Q2#J#D_q:KU;%ZxN`/m2QTH^2-Q;M;cE:QZTsN<D0V)yMZ_:/_1kiXE7)Fh^IXUP(=.Ug(8<v`K7aCj_2NO_6TBI5FqD/MkMncf=Sy:&lG4iB>ar`$GYy9K/qALDendp&Q:p!UOgqbPxQ+jVeW5ILig6R=&jiEXV$uC$2sCu_K.@-9jlH4i3=Wx/Ydj@T*mCsHPwCmlbYd#mQpKZl;`_fENQcVSxHq93ucGBLr_2dXq,KM^g:go^$lfci.KkY`k:hojd$LXw/Ht(<iy>CkBW-W7qFGG?/MH5954=pu.vLgLXP>M7t<)r*/JG#jzt>o2_E@L%(k#PkNIit=JtLlfn@Y_g_G+kf5KRbMeBh5JAtTTSOhtvJ9HEK>ul,IwA7kBo?a^7Q>D;t@SsO4Zb(;eE)7#Uyz>,9`dn(Dx6gZig.d?Vuv>RaPutlFgY&Ye@/`x1^.4TX?Op$:hKDM9U!L4tl6oLBh0VUZ%ZgZqiMtyIgCAKHtpkh-hSBN/,bWYE,,DHr.ygK4!mP;+x9;((YkBQHJ(`zjI.T5C/ip$>qYf)DdB)awR6w)-FTdD!#qqyvG#6?#nh5R=bH4/wmN*MgWe_9Z(KVl:`,wbQo-T42>21^/r@/YmPH04iwO2%g@GBu&bmZ*@Q%BZk16-ZUyOq/n?g@^Gk@)9J=;rj`T$!x@/Q2@ZDJ2g?,fLYKyeJs?8_1r4eed=yDoc!dX#<U.8OxkP<Z+Bur::;Y*qcC&du7lqD*AwP,wY2zkd;@v88<G_3ubpM;7Q,/bh?T)z67VddYsGKz,2z`q=T<Ts2ql4s.>k$I3Th+pW2&iUU)*q>p(tB%8y/2ek?)ih/j$dF6VA,.-:5OvG>-5(I&Na2cTYd%#/nFuOscyJP&r!@aqMZupq7.g&aWBr`B5bBWSp;Sf.!AADb1thyqX+*QEun<+xgJW)W9)g/pqbaJ5?f$?O2->7LMIzq$KJ$?<lZe?v<e@v;qhEA`cCHR&U%GhTcc8E^(+-MAa=VHUBk+<WvPbCU_bSx;pY@_&cSOwx!g5HhHs>`Yj^8CPHmwvia@S>&o61;hj&U<u^<j/m.!$jVk4z_Fn3b.h422*Uuq.LWiv?$4=?qVtdG_a57eKY;.:E0adqPwn?Sp>c;Q^4KZOFB:XS9KKIP%7VtY5daCl=a)fdIhhpqQN$^tXqK1Z0N>/F$MMzA(eskzlX!P&5-K7$QrGv.qD_bZGSI)EOkL/xI__/(lK4ZR^*JHLl5@QWLGmbg_,xtwpGk#`jBI%M@x>VUPI>=`qE-4+5f53Tij,r!XUpT6E<UeO*M4Pa?xF->t.9bnxdg1ol^a;`Azha>yA5V&)dMf5$jqwpc)*OYX//`%q#1<6HG,!87H!*^+x-6oI6h/PGi^(LhnzAA$;Qt+f+ej;O;=yJG,LaQGt/d2sPVnG2>DmBy7%6(FsxgQRX>*frOXvl6lMd-vUFtpL.wO2AvOFc*S#>(COvzuLF$vMl*NXPCpSkHuP$/ZDXChrE6df%3iqM9GrsTvOxyn(i0bP`3#;q<8JZRa8%SdsFR$nIKwJMMTCPGNqs_,`a-a9e/(gXxGW6a;4Ebrx+O70Qo$9ZT2Q6)jeFstEfxP%MHx%taJ4>*=4Ad1?SFcB.@r5rcaZ-+Jz%jWn!ij.!hRiVMxL&Z$e$+69Vi!W^E=2v-V(8j*3hRAOWJpM)hl7s#R>++=YATIFvjM/>ls_+RZU@R3&PFuek$`QF39`>ByPeek<t$6@ie3DzhOndN)o,daee<6(zR.2KQ_1LU4xi&XW?ybgwF&LQoK`(ITvrP)&pHbc*Eg?M,)m(H5T7,<-KXT5)%2Xa07I/tUGQtSzc`NA1x1Ry18+NPbPPvLteiF@)$2xeh0bwve_3nA34oaNtxGM2n_%i`i:!6n<`,w55h:x*l/3Xvu6Oc-IJN1A=U)ng+Uc+z/iLDJ4I/5Gkb$Z3RnCPF)M(N=MTHw9spn-A*$zoMYV=ncZs;v9AOvkq9e)/1lHF`gOqV__JTEM)jlG_v0G=V>x9EvnPxQt*u+WVr7GcM$RxBjl^wGgXv#B&eDF9f8>8EkHdIVfAY>D&n*k=lMnORjm)^hGi2R4ic_G!YXhz&3MkLC.M:7?TqUsM-CfUXF_.6pl:N<y6#i8,8HJDQxb>$dc0qAjc,CxkbO02Nin?/v6p1A.YRz6Q^zTS+Ej08&dPSt2!C3UE.lLo(3NpZ;Ecj.UoZ+ZuM/nhsEAEe&y3LFhq%sdUp@K#h3ywcTAAk*qF;D2G?rEHJZs0rPh+x$huDg#Wew*HOM+tu&sH^GX1UK;DwGm+y-B0w/=of/^R:%Wa7#i>mz1>klatbh3rV7X.E<gJNApe@W^R/X@g>=omc$M7<n@D4#+Gnpwv;i5c^:LZf_PyNv(M_JQVoDO>mWIo!=7((Fj0PmW3U5KIL>$aju`4VZQNZVR9SD($(QAW4gKerNBebA6C(*WsYa#ep*oa:&3J7QcybKg<s@+zmv4);5Sq$gcWz$ww_RG03#)CWM6+KGLFH+:cmPJlqjw-e,j?aR/%9y2e-Oz##4iY&9n:7YB=W-dsZadY$fix`3U5ssYkd<k@NiZwqqXJF`F&dg>DhoEbN@l*:pbprM%H@gCv08`Pr8h?Q(><E3y%<EM(*Olsp`Rgm$gy=cd/A7fx%zha26cr!+gx`v/J0:@*FAhzqzchb?_nW6lRuF!>?b!35B;&de+ZwhI*+M+BIVRKM6V+Hi5N^d)rPKzIS>/hZ=_mWnSzQ_i/f0(oKTh+_3Y8qg+=1A*O/(AaKL?K7ivZxl.I5bu!z<.I`eDj$whSxhjx+-X<)ENIX,vr3r2O3u0R@EkbBbLFHO.AwXxcaKJ%`=n%tPXipN<eREhUS)7o@LT,$d;b7X@efuy-X+*#xb0moHUo0y-4K+Z)/`=^FvuPTnWcy^h)dHL>WbX`d-wi2;7?m$6J`gt^dZ:Z*ph1u%M_Y,n:/CzNXgz+ry-y8BgR,4^TI_!o=Vd5RjQSz7HlP%lfeC9_p5n*YS`ilUAy*EhE/GI%P@sjKpbO8HybZ!+_>68ykUraSe1G79a77jBeQ.TPW2O$LPwYU;&v$li*+3Bg8=dR59fa$TL!Av_>E8x=rOZX$pQQP,hrmCZCSK7)WjBN$_S,N.+3l8t8hqJvpqeoPlCOlkH0j_!6KnBeC`^@.q>3WE&lFDJi!_sl31fdlku0.`(ps(vXBjz<325(+?oZ8vCG$drRMB#sXz3I;q;Ma>=awq#_8tZ4b.ucr!CPE+&YS*sK?O)PzXc3f,gAs/89b!!OPGjx-Ma<UiDnk4m&<sV9%KP=>t7_ZL/+&JdP<fueGH)S@Iy.!!B<UhDRx8)#@5DKgcRMIellr+y+w!RFSouBH6=#cL2(>kJgtv7t^w9zNZqkbz+X<;;dy9(:rGEUkWWEFr>XqqPTm0R_h3yx?PXFRQiSetdRcYXpL*S@Maryvr&mx18E%PhmTXLGmTZV(5%/CjvjR<o!E;U0&b@Ko-yprY=0zWK0F4X%=L%`fmyhl%zztoW%;@:BziqOGRfT4td+in<KG:X#e>@q8tP$@:iE5Vzpp?WLI&$UAsgTtN%^xBJWw,>Mi6i__^s>&aj5)awOUIv7zc)HHoZmzhX?rNgdbZ^62_JotiKnC30COmxgI/cK7WH.Q%BKS%^-pLDW7f^qE+EjeE,92YHOi*zmTmGsKaFO>HKH7DTzXAeS1Cx/aT+zmBvg$Zdk=d+$8V!C<yHSqr.l`4ai$$7jdpieocwxy!.N5gAr<pzaYolj;=0A:%I-.ky!M_/wnsE1^?Uhoj9Mg#TPT_e+Oi#C;fx8#2^2_tG_>AZH@qYC1?4=1,O1/lXCm>A)k)9H((xHd&)v#a-$Q)g%HX(4FW_E&2nE11ncp@IUKCD%dSCh#/Qj0GF6(fD+R(h`EyE9//q6Un$%%X:_2EL6c5$P1t@a=%qQO2,r+VtCQ=_Z;DQ@N`w=LF+`=s2/1KPdJh_9)d0tz-C@?>7pHGLiRPadXWGSYPC:U#G4Ytc^%TO9bU_ov8YDq!D^55XEXfc86$4aM,lQa(pkMdl580<XBV3.CrVTUyavngVpsN,Wyt:z<:>en%@CJGUQ%a7JuItYD0=UgAiD(Up7dHcGYB=DAt(PUH#tU*8r.MllJzW8(bAK1@kwd&XAG+qqX*_OHgM9%G:W@s!Nl_W`&Cr=xc?69Ac^p=n+L(ZcR^/?O2&S$4?nypg%;x3B.HtQ15kWg-I^xGF<yh?XLDLKUZo9UTJukpCDuVtY>DT;:a3#9e&+E+P?_ByU2+^c$ag0bf;oIb@fRxI&63SI-`*4nTiS)aRgTFXkOr5#D90ztID<%?Z,1pOS@dMN+f!WM654VO/F$.QKc<f!$5/y6y,1xBCLq)9)-_Wh/doBfdq`k51*B-*=rSmT+%X`*tQZ<@!%1RF+Fi;oJ6nfFipMKB77MJMEQL^`f,9-QX.:kUh2*0ko#*^w!UbldJ5-O>MIHru7ev1_ouR*P4O5Q1X^ND!o&cp_7o83N/>J,A!3-!5!TZ`67NaB@jnjN8=e*JPWvO7yq<zydnpd@1Z,/9zBDKGSVN@d1i2*myyKy>YCzoEio2/%Y34Be`%`*:dE(oMW%#^#XDJ%,wzTIw5(s_27-t*3RhvLwhTSH#AN;6YUZ^vtU)^gY%(Lr^SMLQ1e#(KCpi^?YN5XsoqU;:!WWHomtR.4Y3c<w.zKV3x1uuG^7D;D&9d.hPtcC(2_T>C7)I#B(j#kBns3lf8^!(6$-5qftelA;iuw4qYIQ#Rh>6ui;21?gnrN87FSPdex$XOXcTyl(sjv1=U)..RnA(c?&yrr*1uY<gr1VktH<Pp!uo9#ju?jAvW7AmV`5)HW3LzHyyXJ$TcNf<+)>O(#:C>/!v`T$YGK9!WnzH>N_ZMKjXc0u;fkJ/f`k)p@UYH)(Eb=^<Aq&`JrbHSp!cJ!+FzF1EGetF%hUh4Zahb<e4/ds!my0=vW`JUTq%_pYoYm&<cVxjz*HSpKi8fvYLe$@WhfsE*,GAchP_kTY6IgI+@=;2BPkD<8?35@$(ZI$@aP)/Mo0)598NkBzsfnKqte5z2`88_Zg4)d-,*4BW.UTbqzn7nVcnhR,k/BEjt@O+V6QecaiM.EQf.oBcEWfW5:O1AL9Yv4Q69Vi9Zz3h@/8/^aRhlmtjF#^2CAE)7&a*:RNG<J7%-nSem(nQeZMBIget_M`^4vO$XLoESpbV-X*/:6?SZVzwe=zo%JVw_Xmeyw8l8bA>*aQ9MczLf,hU1N4bp86KsYuzc-^elKa_xbTFV/xoo_Id>NOh&Qe<5K(`w.MycyvMDYL%)zlSs(6>T5sSJHJYNiI3U9NgKm=zKApFQ$,0GG!l2u)bW<HM_iq(,z;@m_yz<3d?6WnOX<3O+<=,=q-:g$FNb9C9*aG7q*Ck+^BQ1)-$4;knz2vL_?n^r5>5`ti_d%zsKh^UL3Dr/&pJry6&v;:,=Zymq)=1ReY6Tb,CKM,w&(@yFf2a!49(/eMg`iO6@z`*37(.ApK&)7;<Zi$Y@qN@M?t5#.a)QhQaQmD?QC@9iI`#i2ZCp0,=S3X%QHLU@Zko9!l6D^+jSfL_INo4HUJXmG5vH6tDJ5_>STq.UbI&dIWKTKnatj9Beej-)>Os.(=FpSa7K.ow<`BHf7Q4.pUaG#8(OO/(1(2or/Np7GahxstQHX:=/D,.KA=XksWH*G_NG2aWb3afId@JEwOrRh&$#mcny$*G;D8,T*1E&Cfvea;<TMNZ1rDSoB0I:7c#Lji`tDZ5(s)gC?s?O2&*q!HX64p%Wy$h`m*z#)p=e*J!itsdx_V&;d$vYt!MR6j,cnYw%yJ`c)3iv-D5-lKi?VIF3ZPCMT`-h27snzX:f2YrT#TR.Jje`OUp65qFR1`m9^zW)<!<gH.RX#%6I4uGTqad:t3B&I.=>AmXF^ZJjMeYJiI=W&``@JHu/L+OcMSXNL3?k&l0h9NObLkiW3&-Hbn&qGpgcwGK7ecGBkL#I6/`0r*r%iSpc+x#X4cHFY5%HL4ByAWUubP,VS51NU=Ld8`*QjfX5J$kZ&K*lt72QbT6S1l1gT*vCgdL6YzW`l>+SdB<4TRcp5^utoV=@OS<P$T,hkIvFEnDxD(HRE0Ig_DTMb177CzpRk`6LDH5o7b&,mG.0-rR=Q*r4S=Bl1FZ6^et,$Ah@ovJ@m@X>Pm0q=mj&h))D:a:A&t5_zb6l()Y6#&tG4r^JQezWBeFlhnK&F0PE6ez+R2_w0tSF$eXLHg5nc6WCgxs^Y&E.n7!hXKRvR&dtiMBqhkyF6aBG8WQ5.)-zr,=`-8AoTvIC,mAmSnCYV+*&c^y-!EOC25I<TFU/e5,V>,kGf5R@9(4OKP*q:n)KbRSZ4PGYbD.OLx&!GuGT.M&YV:b(*4jp*V.j8n#(#O/a`!s:b&,Vort*A_b>K5^iIEFiR>pq%4u#ModO5M9-wTI1Afv$O43yFB$v#Z.V1K/zkqFhoDprBTN^sphs46kw@,.sRST/s<!KbN&&`Yd#swL$M>(@TO-2_ri5+q?<zayy7uZgCgz:!v2LbgPCq1yy,WV5k!ku:fGw1MT5Vsin@Zv5)kQiB6aKVrj7W$-fhMe%#kjT>H6#w;u#te%,oTE<B$GcaU,pU@@dYU@.@5z_(GTP287)$!LN5/^$)8RB->Q**Z`Pb9A/tRj^@y2kg#ru(=BjjikZDamkT*E4+kHck8LMoSSt@SMF@ktzDB<f:^32V>:n@:V6<j)aViA+Isa`q&z3)rQMz=dfn^0ws,_fU<7**T-9IoWP+v#lrzv.)p`3nG+2O-I?o(!))*ZIx0pVSWb@n0$yCY4IbVKqQfW;HxC)4</aYdg4>E7%qe/3pz*2RfWb%uyo>;8oFHzru,JO/-ySMkkc5/E32IV(^LmnYi*^Opy6sKD9)CjB&6GHUmR_4V77?a9I>DMf^x.O),vf%^Bi-;I>@la5?$XgO9qh_Xo>wm/c_ZbeqqjlofH4#wy5a>$3G$s+Z6iVwo9-R%%:3%#<Nn=sx2H/M-AS3p&n=Q5k1X@E#.-VQ20=zdEBK&xnp&M_!/d2s(bj>1Q5X#WrmthNZ`UNzBOCo$>m=g0Nw)kYKKS-i_XM;i*bUN,v5(n3Ab.Vh*:DD-gar0&UH3gp$0-6+k&x)>m3?bCT>otcyI4Wa8#!/o!/p<x1yoG%pvU:XXJ?d./c(_/`UwA>T/-%qoJv$BE*@dvF^ZNU)Em&4@KhVfOV@/bFHAc/FVyQD1FP_^ehjrmAnF9XcZgoSBSAu,Mobsd1:g#d#a(S?o(LyKmcLXz@y*4Y.PYK.@:R$__p06suCtmqiJRY)ZY-.e0Wmgd,Vm@qB::X9ef&AulApj-^wH/i08f@*Rbzb;07E%reWEaL=56yz=pL#W.5,3?@wygJ7a+EaV^6%b,9y_ogPLv<N:o1/+4:$aS?nLAB2jvw_:2y`LBf&!fl.M*,jX&U=-1g8*?4+!FHK:UywJ7#nir*HOILQqjdPWJ2O;Lq#uSryuh8g:EaGF=ymwTvPuZvfSmsf,DUNl)O:qn0$i/LF6tsjqp%:_3pwi=!Oj!VL*b&z(0(Y9%-SjWqfZ;SlR>0F+vjKlS21rx;iGRT0,:B.:SrkPAVqvi#S_ZA$!Bp$@W3I9jCPA$Ysd4C>I_t!^yh*@1QHGp/K-g@6*bx+5BJ..W!flmf<cjRJ3Bm/AGULNE3UYcZ+$2zI@cd<RL:_%L`l:0jPI7SV_ewWG2-!)c1OZLNI&<794*(xS%5AQnxLv$i.hqf;z@jb+4JAJiEXlGyo%O+c<%OoK2nBkRvK%KA8QGQ>Amx*8iMH,/FagIJIBEyb+*I2#F`/OQa,JO<vRZ>!!jMNz15t&hsgx8Slzy6ZKSCSS<NYzh$WWjDfY@M2&Dd&Z.rLK63&$7Sz@4Z%C29^tN)^##b+keA1I8k0k:?ZgMG,t2xE`B+fC<Y_?BnezNUQ@5ER&=:6jQwTjK_aZhS=:4^Z^o!8/b`LA%)xaoa;NSlju8)5UIoaK?b2dkoaF#2@VVE>zv6L=Cx(>(;t=5jbM*W#1v+$_SL)ppjdFj7(sPm`,%P.wSF&jS!ZpjEr1in/;I?RH;t@1#GAmT;sga=sxjhHN+>kMS/4yZzFJ6Ps7aQ/7F8LB0<$caxEeO`?w/%oYJj;L?fF.YV+Teqs)1@/Ec@Ey4Sv-J1W)Fgc6(zJwG,.!^ot`(@:i`%5e#o9n^bkd/Ebch>>G%8K!M@/KRA47ur3fVs;otIH_ZcKMJ,^!kJ*bp7@Quq$Qz!X;`S77-_t)#aAQ-,OoEFQ3)5EJT7C5!e^n$SMj9SDs.r9Jv$mPxAf-^2u5f>qc#0EB8G8_d-6=SjT=2u6#*$pidn:fy;1hmtis^@#SJqVy,x.GAb+vR#T_o=-Ww!ax<.O-2Rccu.qiBa1sD>i&x@TADb=?UU7@$MT=!LL(j2y.JXM>h0?BL7uMvJ(e4miwd&4Ht,)6^/<L6jJM+v.vQLP0l`4W@=(ri@KUzn6>&t>CPae,L<%zgn7/_(l/?/$9t#GSOQX$gX>QAJKLPziGo*C71CMLxyU2k^0xy==7mV_whv&0b@&fexgF=ej!LjyT<sG!</>ka:1`g@KN7hdS@z=%L.HIfB/,H*u#jWs*/dbs-1nEsT#BL)==dYcX9Lo<-UG?hL$S(xoz);ig<meh$.QRck2Ehg9Prp1ySRT.BS>aF&O-%^Ocj:h`EtK98zK9O=ZA870oN5T#Y.,hEq<y%SIcyC8S4f5WI`:3:Aoo.5i(Z.+^`p3UF?,V5v*rM9U>dOZIqFS/H)>F9nu;&rY/?.#grF.H?rjc(.eQz%abz2/Ia#V,(kJifV2z2>@@##Kt$167-V>Ea;AoIr^Y&RRKG05^R^#hSVgQHmZm0B4jGhCdGbA;7,o;XcpcI=QLzk&qO%>&:rn5>L:1<-ai(G1ORA!BlQ<D=BWAI0)X$`!#e;#/LiAE_we>3#Fvv82<Z5cibJ7If0PLDcR3iT3!^V6xJ#8w6/oggrD%3)6I_z7ke#!JFS<xYUKpZfNHObH-jssVf(7MCIHuP86R5wX&q$y;_7?i9xOI:O!-kf4nD9hCkGR5`z,5a1,*zG8rk:j1TYbS=B!PL6O,(UlI@HV)Q.jwmDHp$.*_yN!RI55Txg<0x+OmUOFzY/;KPYD9&O.i4TcOKY#4(Q%.@s_K=WuoZjbuOOHoy:5B$D+mAj-SH!/Qzhb%v<,vbM&<au(J&SuJ>W/^ksYHyWuQQM&S0RowW0_*$K=?Ba<Op_xG#!HPdR2OoeCP6?d7L`9@ZE^&`q8z,qo*fev+PzwCz>yC9pS8xxUiptX3eXA2eYAk,FO<CT;Odz*JIJzdvM_zP_YC4+zKq!?=P`>SR,^dFZQ@8mV*j_?!OdxT`zm60,v>IWzRu-jvVW*v8Un7lik#ezYzLO(B-nBAJOvz^x@=Xn^7rlXA2!g(4frq&)qIEj%;eKpYutoGWC+Lt!tEk5iziHrCnz@2Cg76XTE52mZ%aZfw5K:G^!vd)s/EJb@o5f@s4f,jgGLE3_<U75UqO9I#KW@DPw=%hB!N:px_PTMl.!QJ:o=MSk0X50@l5kqlbG##OreD;gvy`54<5h6mkyPJEG.s>tG-Me=sa%8wv7-=x$!Iy<j5!biHgY+%D8-$ZpGES>$L3j-R/`lk=FE?XM!q8@DPGRgFyl!V46:?%t6>Q/?RDsM/Tw*Z_K,lqdN(ypY(40F&z8wAKQ$a+uB4Vi+vFskPS@O5?>-%/G;ct^/7Y-<y4k!Y%Ya8a_xg?MErK+Jo-m4)(7apHObLkN%xaJv@mNM;LM>AFWoF?H#V%)T-%k$4a0&ynw_-)R?KDFmxewBEwP9G*LjVb,h=^HQFH_?-A2J#>3rt?TZj4#LY^!ZVr4gOeW0`@#)8:)@=.ltjG1hmbN%YWixv%M*4h:8x=?dSSP?DGWQB>9nidggZ.8he.j>NasBf;#!j<_48`0<<(&>UvolB4oB7hkIyzqR0OvG?t+qrEzBH%*rT#Nz`p+St4VXYGQi%K(<19CtL`g8ea*#bg!5IdL_CH.9Q.Y8k?1>23N-oAd:S?2kT)`UPSgK5GHSTE-^P;p7@-aw_hElGx:dTV/sg4^zqSN:ysBQESdN23Jg^B`s(Jt4vq^5ScyO^vuwd?JZU9UUc.:#,Y2O&Ab^yhLi!V=<niL0QZ+A_>$2DLWiEu9v,SC%-+U@zv3a?aF5vt%A*WpMu5bE)hQNh;1NL02+3D?4*Y^_(ap@t<^5GoL5n^<Y+>u1i6Lhs-u1Ev)Ok:@W@Ro3&_tm@lKE>Y%_70r*l`H(^2*d65Q&6,n<QM,smP:0Y9)w,Ns6RxiiYfK/0BQ=yk.Ak$z%r1Zc=ME0qM387W_$s9Sb`Qk`oNg96RkeHQJx05%+;E13j1m3=3>nvePR-d+pK#$FP+)IYKIz-Z!9ijd@%VUu=;)4p70KM5E,<2<3cgg*s_qF_u%0Fn*ibH^jnheUn?>Vxl*Pb1rX@$yfkm`o4qxvHefb5,^%o;m#rYsFQDZs`eT<_4$J:i53`=d_w8iK_H7s&_q8Rc$7XB#-i:X.oLpNcm9=hQAzpyf;qV.O(kHfHtzQrwYq4CvglUz>l?,6e7,wpQ9yrF2_GF:Vn+vXr>KqzrKW%OjcVq-`Gl(qBc1GPA4sJfx<1RXzP&y%0z7:QWT>zaYr.s6W5ZoBz<pQZqH#s/o`Nnu=</h;cW<MoLFKDP6m,+dk<elx_-HjAxw.^5Ad.szbl&l@cBBALj1YZs(V^kD@^(vXCQ=)t,ay=7ne.Z@WJ!C4l.^+4iDF7S+>xWsQ8:bu8+O$34%VVwO)Jo;1?zx1^NC+<$9Hus>$7WiI2vzcO=Eo-t,o<gsPM<Tp4wS^`(/_Xbmdik-15&a`=z=$Zn=ALF?j/?-Fv*lt0+m>Gc_oPg=Hhut!3?8Tf9_@ftnPdDix/o.Taci&@pUncU3r3Oer8Nhq>Z2luS`rkNN?rv)h<jAOGOB@5(2evK$#Z@Y1Q?n",
-"M;:*e7M,0wUtvpLsqS->^WngF3O.^@a9?<wkVxVEd4C$$n)d44-ni*4N`5H(9DJeF2OErE0!iV#u2`WQK0B;-.$#,fZnv2VRx;B1MH2>@Ezfh*0#Z6cVq4Wzyu4NI?@:BG?o$pV*(z_twcMCkU<Tx5esO0kj_zJx?$oQnTY+%/Z_3f<oQcg=ha,;Kn7avkRq#1hsrId,/&Jh33)/1T6.S^3zRji/(AUMy:Y;W67o1c?qtpf8)XA:`0A`!^r_FzLQX#QMk*v`9GFB,@2R0(G0+Ada;ARDfyF`Qlm/d)dCpS=DFn5JZ+1%NC6M,a7`8UU4^0u6bl5!N!IWQ?-K/Y`AFzMlSj4PiG:^XJjss2;KFNDqU%&%1st3-ULyv`be)E+Xtpv_wAQVV9p,av1bUbe.BBh018J5_QiAgpQtn?!C>vxc^.=4rfi:-+jZ`1jnhMoh>Va_QW^hGAfx-m^dXmGh`P:cELdOsk4+pSeWDOdRM%5#mpetf2`c@>7Q0Ry<tSlLhm^u<FmZx:$skaL#3=FJB_Ha<Nz*w3z>%!6+=fhSrR1,jIO_j)TNzH5Tzwf@6Vp2!s=PC:>y!f--x_MaM?qa7$HzV+$vL9+fn@&$`f&B57!Sf+>eYAYE!qJh5+I5$Zmc3EAn9wDytZ=.lM%!eb2wcLhB`:KBr1Ep*I&3<./nLKcDZ8R%wC6m^rn.-XC3Jk!L&q#th=G<YIPd+lBEkX$G-0P2v/5o1li$edT9+pYb=E0O6,zkQyR%6^g^;^tLD<GJFd3J2NnMcnu;fyXI`VBqiuEgii;4o9^)H!IrqE`#3<3=D3`5cl%-8RP>0yVa2e,BoK_))1ZqJEPzwUr$Cd5Hp&6#SR_-i1CDo@IJ_TS2C@Z=)M*-yUP/,MuU^ApED8QI425iuhQiYo.V=mdFxsH9_7V2A^(&@?IV-P8w><+lMPSca=#ls5,<4T3v6:f;trwR:z;@acbD18subx(UaGSrzQITWU(=%qw>xhU+Q4qurijq9>T-TQBJ$V(GJFw6UV`&=`HmKv_YVgi6HMy@5-h&DhfUc3$%rbNa@U1y9wm4V1,)#_P9w$KSJ!9,#&,suU4`#kMv-k>N7.-_Wyr/C5drnV5CTb%J^=E.lKu7b^U5fl6#F^U;7T.*ysmYMqW0attn4F4CUG)W-m63Ey8!E02aD_)HzR/m>RzEF1hP&ZUuszK/2-lxPJ3WyOdQ(`)f%>zGYY:xTc;>_Jz0qTvK+=3=av#ZhH#+VXM3q-GWY@A*0r=am)c_CFdL3fS<u%9IxKT%x+,b?LMBU@(i+K<ujIB&M3FprCm%IalDg:#$!Bm-h;&2W.8;#USWkkb*2,,R&.hRV%#VpsXk-jV5uLpCo)N/)%lO^xx*eV&F+b=BacNZ)m*=JpCqU3mc;F/8eN$S=DOSVN`pFbKffdY&koW8n(Ul&uA<n:&=ujOoURzF@+U+@KWfTYIu^BRIWvuLx?`Gxz,U5av:?6_;oOYaAzt)SfgBH-/Zo&gp_sfh&X5OQq@vwL<Dc6HOoczC=1zJE`ss5F??N<>kx1)tU8z7yD-(dJy)FStd0zQM*2o+2`h-I+_5;Ta_Xe-Tz@4bqY7pWPLKKrhRQ;-9lS^xkpGMk8Qde.wlPY%6IfNqn!vM1MFa()Dss-Ps&W3bKHNMHMKMerx2PK`_i4XtH?1BIUdsGXq_F<RIrB*ok+?Ob*lOZuk/HlzTwMGa*=Q3IFRST&ncUk_4))(%=&yJJ#M4XPexGMENvIecdisk^C#$_kq&D-*VdGEQ.r>/YZvF&w,D`ZkSG8a&GZqAtXR-,4jXKayT<Oam8210?:7iM;N/q(135tEgL_5>C4-_Q<*qi@%.qKM#%$T94VF7J2^,eMNkCEBFZ1`R%Gq`>dHep:hkuVmYhIc9*a=*:HoFzj2nU,mCJdqf)+vf:A^QDJuhy7QK9TXDo#x)9_2o?&H!@=?5g&v&Ov8D8z%*hcO#Oz3UEX)Vw!pL<J$bCqaQDjE1iCn*(I>e=Iyc(2al1Np1n!Xye?nQ26PiJiCY.!9*-S`q7)W67-&+>_/O&&!Eta-7xiWILG,b.4UGXtzdXB4;6S1ncY)EBtnQRKvciQ1y7sgi:md=)Qvb#mg$#EG1GhP,#tgOV)yrzTZ0<+<QD!@vAh(&5#d?x7wUy);jZ)p6x4i<&NcYCv%!XDYblTzHc3ZH0+iUvwHW`O^AGoeJpfvSa(87!u:$4/c`7v5<iS`ZsRwx(sokFFrtU_rTHm?`4B/mYc?,e;h6=OFT8msZ1_G=tHe8cUvU#/=Cue;Ipqp)s5%Nd>e(O*2#$@P?MlB-&B.$hq:O+HLx?4TdK`0u9PHTQBa>&;7otrQTzSO`K-FrB.0),c0KJkwzgY>U#9OlS#HBhn?%jN$rZh#JQp=%$iILYjrh(nyz3rhhYlBkVOZTIK8gUO**+W,<&tGF`6R(UBFSuH&rzL7owv&@m=dvJPamL.w+&1OT2T)YH%UC;VLMT3;$f#Xai52Wmp!RW&20@-szhNG5eYQA:%(t.bdB.`IT,!73v=kx/M^^06R5+K,/Ib1UWosEBq^Y2#^hq;$t7jLX!0V3wRlAOxI=rrIl%WfS*Tsht(dO.OKJ2l5N;y$^;`Ht@q>Jzo1bz%+P1s.D_L79MSK,bmDC7I^PbN=H(EFSN*#mztS.r!JK!l7,kU3mTaB(5ke.cg;glWWxQUyF-NmC;WVJ4q:WlWCW.ZggzflmB9>zZ9czOf9?roze=jc;_:od(ssVeL/_@oiL`xq1omev$#v;aVj!;`FR-.)8$MuBkH^nN$!THfRo_!&PBU&z*^G(IYX3,x<U/)Y*f;xS%?Zpr?oD4!v6t&Dtf/4!5.QTZGhd^5ggBVPycur/e.4`;+)(N:-/+R?nU?0!6=Xrmz!(dj&UDn@(QlRXJ#tf>n*f@*=VJZf>zpqUj;jFjPyGO;&NuIN;fQ<UK1M^el&-d&P)Zsqv6q!xkDd3%V#X3o&MMTDm:q8`=sm!mMOAf%dt$ymT_..?s!M6.qOKP>dvMAJgC9%RL:OTd/oW*Esrx*Lv7R<M:3ZyIX99b1/w`^/ZA&F+R)f)!LRG=g*qxf=sl=slEB;6IE&`p9kX#3el>6<&XT&NqdR>!SJK5WwunVu$#6p2p.0Pw)wFUn?YN#y#k<WPViPu4YhPqqQKnrk/D,ew?K::=FU1=+zZwrVHXaulG=w:Cy;yu0ooyu%42P:?3!,i$9kJ:<(LE8.E5NMvGHcw%M:X`.<Af5qSsMslf=1W*8/W(hF6Ivb?,mSP(:<LK5mINhkdAg)K!RlBDw`0W(eoZLZiI%`aQ/g8cEnnI49G%=L42mRmw9.Tb7mrp?$<h.COA`qX!^I!a^mBrmfm:6<1i#E6BI,p0j4PHV!-%X%ho>S+(4qnH?g/xpSsDX;K;Dt@LD&?;SVB%`V/AM$(H5#rWPlZd9u+W*<DwNMoxg.CmAmX021>@GG>Pn$_Q2y@/k(cV$s_#1jt?i8J4Q%1=A>Qcrt0eoB>HgEqL>=XBAkYq.;bZ!7Y!yDT;(u@<<28T9!G8sBs1G%a+_$3X;huY6R`l:yq9lF__y0tM*vb!z$zEJnVGG72i3(lgcenN+7Ztl.S4L)5dUANh`&;R0EvSQ@/p<PWKPL(&RimctJF/nF(kyS.-!XzwVY5l?6*gMN%_a>jL/9&#8enD#Q90KejPL`sb;OrX8#d%3j!FK56TBJ!I%+%e2.Slk^Bpz?5V4i3azu2`lGh7Bm$Vd9%GC6p/AP,w%xAl)MmO5nyu@5jnQ&Nd!FP#5t6EaBEHXfr@n-Qy&Uc_U,W!UGT(U,fy$z_<V1PwXNF>G8($^&XJVMsI:JF2EwZZ)rhMgf8l,.W3*`4?TcUdtBa(vxUZFKsvt(8qeKGG0,8a;3UF.M3`LkbD3yiT,Gi6k0TklorY&ylV<,tn^3(;o=-WD,B_Zp+S$FITgTEUx1hV((G4<fsnwCEmlWuzeVeYC^156@Npi4jAR2-H0i,TMOJrI(@IP1L5!KI:MM_2O*X!Hv9p.iLS1#fIPp1*%SA#*4HVhrBt%c9Kg$>#8C@jJ60Mw=.hbG4e/(%P+3K%mus)goeWik8S+TRn2ZZ_@Dtz?y@pK%#jBJSC.Ifh*^Q$oUie*kq)/ewtbY;$d^MJ&Y@ScT4g11?IS(&$?+`o>?G<#H,%AGE!F$(3/g`i+Ta!n:2A;V$n*9Ob;$k_.d<%0D=%3NK+@UpJd=7ybD$Z^@f:0w5e/l.-@#Hwj=4QY!jgUOQkVwy3CHtAfSrWMC`;Z!6W.vMg$ueTUiEg`HQ@dgp:v<M#=hce%OhE`NzS9x*D8oGeRx-e!Y>z=9NUqyOhDvY<v>/rE5!n!j_*CXj>l83q6HEi)$Lm7FD%ePo,1p9?5G&Ip)!_cO7TuR@46(GvhF8+R+a+0?,z6#mny9V2d@6Z^`L_DJI4w-i7Fsp62N6L,pVdX4k7X!Z`J)nWdq<!&+9.>*bqQH!h5q<TnYaOmBEF5zQj+$zaXUs2b4cd5x2n8<e_dPgX#4-Vc!D44D&+&wFFb!GteVdTufu+PG-D+4zR7KyH(`aV=`,jjT*Gaa,mzyZKE%Xf_LBW0kWbVKf,YU1T5&;2m6==:okcf9,3AY.7vQZ,2n_rm6CbZ_7Q`N0WaW-EXVDVp&)!KMjZ$_o)ET9&!i5;.`:qFG&*$.m-lTN_y)doRbQ05%@db;MXf4S6B&0B7e(Yjj-DTt#I;EBeG0#;x(2X.!3axf1%FwYqOf$W(gmPld3Uk:U41k.lnY0;>*wl;?pn/*7lM9WpGAy@2M6x-j5rleTd&VTLke8xuYQ<r)8>?WY>(o2u69AlU&-E.YyV5nRV)?Xv!,pXOI^Hv?@*xa/t)!uIEyMqu*JF!OQ4(;;RcM/oqgu3hf0$><dc;DV?<D?Qok4f8aRuA/5P3#yh,RN>Nc;EgUd&wi*Ta$u@*92REHsmj=iU3$piahl_ANhg$O/&kvV_RxId3tlVWkyKw#K>AZ^p4GlepiEsTxOTu,Y30y%.rhXxNaZ_Kwg7&iz@A&dM=-2MQ.zLn7`395xzInOKhaEgk83I21FlE0mDwZp?nB@ye3O1%xbnOO6+D@pv@zEL7i6p:?<Eo^Dr@O=txq`!7yqq=x#2J_/P:&n#AS_!ntWHZZEd+i!Vzv#x6W!`R+LRh@cSle0pLsBhYEG-vtRxB>.qds^PKbrq40:,l&l);84(!<-,gx$p<98#6KrARZh),g+6:kw=hABZBe(BT1Acirv3>;L2<<-Io:DZ4I^wt1flk^JK&KG(vwgI1yPbpbu^#NZ#s)f4;%<2f/z?2M!&+RGtH?+BnyGjN6u4X0f;sjV5b5ajb^fxiW)IKXyEf@x$IXv1+C?UT;LNodpM5yYY8;QnO,!SW74-$2C_,jOQmiCwb1vd&t^FfSeW`-#plx!uNY<Z_m;ARRd(:xj_L+herUH?`5c`h^jI=H3FD-MHTA^K(#Zkk14E?TMR4tL.44TX2c^l-RwCYJ+R`n)U>*a(Hd^wf$^zHsb0_B;`0U>UAQcd7I@O)l6ie1AZ$hx!9eyV=$CPiys/xQFGxkCNeSGaALqeV-^OlN)TS+Y#4kr?E*j>sz)Vop;x7CIqWsG=&Vyu`isLoX.FmDzO=s<<FnMwZA9duma3=C%HfWC$@7ABRPT6hk`4F1-(7TPD7fZ;8dikY53IUGH@cLjVKPS0VC@bnS4=Mt18i970wUPLZ^EP6n@b*gNll3f*4N_UQKt7nMWnG3--^XL3b6w&^7sj+2HN;U,#VWGD?q<ASJ9q4s2bwe$nc8i=Hr%Uqb#rtfOGbyThXt(8r8h9^Wf9IF2E)_-_*U:Y-kvHig`v?^,ue`*9^ipUAbv0+5F^C<C$l^;#R?G-rEZ0&v-g^LI:pWhgPoz0>&j:uOnK3K9k)jG3@S::6sw/GNZzbsRGa!9sn>*/MgSPojg)0D!%2mY`$Y4N-hr9%ixRnQ=o=C3JEVB,,G;s/sh3DSHG;8fdgH5TG5fbKeZvxtI%i,61aWX>Z^TaF9?rrR0m>0/XnhqVmH=WUQyRE,2*RMN`=D#hpG?P)s&i(bhe,D@2UW.9-+GHvc#8_kPA/y?#s(/gp*^co!8>hNvavy#8SLslUsw9,/ndl5164tSglvE8*S@vmLSO8,93dKT3lU*HW_zVjH7!Ngpet@/uj//qg;bZgO@6!_kxhS;J^hj$SFqEVnxgD?vYpsdp>NA#GXQQO_.o9xB5&PTz-0DMv+YZp.EyoXks;2qwHF.khL`M2d;%s7&&5GdZdMe>Z6^ZQ_BN=$(0NLV/ZLp44tD=qjYPX#/?M#m(<.j7P!GvutB%>Q+0EB+fRRz=0v+,1G29&K(3V_p!2hUBbs;.SoYYurCGW.6iPpH_=wDXcqe3*%Fi#,CB=O,STzVPK9<Omv#6n-Zfvb*_st7%v+VpK4QzP7JwlXeUefyo,3%uu3nBPyv!l^n%l;M9=C4KkaWK,xvF,keXowr6Rv:4syoCn#&-,C)Wf-aY*<)aDGM&jDS0%Y:kO_iwe7Gam#wLQsK-GY:7KP2KHu1;h+P`^!7Go_wL2HqeCB3L8p`<?MO77DZ*2(hg95DjancrC9R?J$>NcVTLC#_Nc-/2!5tkgXy#gm;Sz>lv(LaSs?sa9ep<Y2jSM>cUVwX5!3Go8,G7Z*5AC=?XERF_t6^vaR!(9CB><UVRm4(()!)DZ!oJZbcmto,Rl<nS$/.NyEd8Em.p<T3-3/S$tNzIVT2v35Zw_s?#Wv??%uEdY.U@KXfw,HIs7TD.n^^i.sVUcNA2rZ(8F=ml63ZTZ6FRS9l5eM-=rqpX1wM3Pk0!*xyvsR7dTf3oARI1)3!^+iKb/E&hWz&jsnqDLPL;aiUeKEFEfpC+qm=Wr(SbYVWHuIlWIwwf@kL-aYwV>H1und6;f!:8.^!x<8ReC/aC2Ja8Z.EJ&1rlf$WHre0EK7R4/`R-Kr?ot/ulbxw#l3jZLCd#?ROVuoK>z.LsUxnY2-x!I*^qM*skoDc)rts-vPA4eS(!TUu)J!5yF1YQVL7?/QHqSp,supR#Rwn.(3Lr.%:>mT@=_hG,GqscE;Lp,<N?aTXlgDg$^jtCgL2<tnx8x#K>kvvgR-?+>1qVylLE2QF!J0ob_R3r>1Ornt0s@d?3qwXiWRp5p:8pbUd2hj7B6c0>PiZW@j)Tk8idWIlZ,LRFF<A?(>OV!Hea_l1N^Sy?e$hvz=wnx2<_/vv;niGNme4X1?xsKBFQGNX<C/(Tn-,C)&sN&FZjk*AEar(Mu`2s4h8Uez%zM.*6&ar(&c`A.GZ`70W.4NrV:W;>GdSfl$Q76;ZKAGn)q,`Dp%:j4&57rqr#k*+o(b+`-nz3:PP#KuMnAW<E<aY006.k+d3!(Quzso.hs*)>x>->3de^CoCUMzb.gHYeMJ649GhZ$)81u>P26ETtL>>sTLV/YQ9#2&TYLW$d1LqwMXzeYb(n)=Cw9lf0NmTK_VoV3$*B%5J0e9;X0!Hpz!`9^*aI`d6Wtpe2o4@3lEa:`bizR`f5KCwBgVORpKgb$4l98QpE>rq/`$XLhfOq24dxl6$RMM&b!_b=f3+gcQQ3wV?;WkwvPC&gZfQQU5I0j*TU`ClSWW$Ya.OpL0x%B_cYVFNlIr5dj&16lpK`pztGI@Z=QvB&gmF4e=^uWrbFzl,tjGMEH1A@ptkLoTjnk1B;RE-a7MF<$8SjKw6adrno)g%66IpY_G-GhfAa@K!Bf`R,<PW;6Zoilbf1W6WdDTg_=iFSCewrX8W2WO-Z1fGpLP2cG#ZbDd>vYj75f(nSMBo(cTHr36m;>C2si40>yn9fP1Y%k3MPhZTe29hnw1Y#C=dLtpe/*c4%vY6vPeVWiFTfGRS;5s1pwD_%t:!0mDLi./&wKX`APm!>;Bj!oM/8oIa+3P;J/*!pDexfZUq1qh$/VbBA?!$PkNjfP4I(wGu`tH&yBxTed93H13EArcKC^NUy:4;WX46Ss#7@P`bXg&-Q#_Fw`YkL!R0WV-;OY/dlMsRa4>uqfvBhN).ByYUqqdeBu)B^=d8Y6/t0vg;,P.z*lCWlyuo61Pwm5ae=nW/!MC>DPE9#+UzIHKPPC9YQG$FK5r=jS8G6:K$v?N6D*a4?TJ^b%,bF9*vOZ)fvjayM&q<+#y(wu%UZ39w&T$oY59LvP9+zH3.l*B<Gq3>Fhq;m*h#o9+$SgTshMq`U<xvE=flf6,z#GoE+yp9XQ1f!1To0RvTh_rlGi5<(=WUmeC(CjnYb2dtZ/uAo<1K2rz+s_9CIW2).lBog1/?Pq77VU:VAcfY6o`o^H243_-Vqt7_+TC=az>>CyQuQA>f^ivh.C9:IC&AT_x38pcMP4KK@9H($VhP-cxrXPxswIV,zkSb($7IZP9P4`ao>TH?;%=PbRg#O>^Nkab+?;e.;N*EXj>G1#JY5awd,cLe0>`quTII<>_7*k59Iwjz^pr(f8fvu>rsLrM.`%<`Hx<F%XYH/qgHyI`3TmCyht-#k.;z*pEijKt/#GWvMIJ=x66g2e6zt38>dmqr?QD%RT%D+q7TM#=VY>Xw(IWJ(zkHJZ>-T2h4ln&%_p1?b+Cliq?JoxERDkA5ibrMt2Cb=ID$l2@PdPUlk(7q>#Q^efmGFcai0rbPyfUgDjS-DVw2S0u_n(QKwyTQ<B1rw)>%!M^07+H6.Wh5i1B8X9Fxi>,qNnqvpRS_B#@W=Gv&F@I-YlQzX^q*v?A>(hVPGjRu,FGHbFf(OGp;R;qXzyaF82PAkSl*uTndW!j=nb7YjGgr$A8!?,M_jsQbM2oB;CLK=JdT;H3X^Qv@t4Q8KZD3d:S%.>TB9mlvvEhA7,,cnAr$E8z0Um,ls>RAYY#lPTA6_<*Rgv;>$hu<Hbgy@D&!6a.Ulu6b(GzvZ4m$-BSq74vBZ&vTy8giS=E8muFaNF=R#!qI7.Dafe*zf7),S)/?<GT3>EyTbba(%K5z)_oYCP.hICKN%DdPp6KDj0*I>cP&)Mo3a`1PTfVdTW$6-1WB62gDw^ay)E@7,o8b6no2fYY^v?%kfb%LL2#tLI;rfz.k&Fc^X2b2_G1eQ+@fsVu(vS,%Wsshx)3qB;N8crMfBizNk=mNSfz*jsKu_4VB0KhTO8W^qgQ6yD`veQmb;/FD_!n0Q7%<nEUj>Uz9fE9k)^<+22-Zo`*KRSFqHZ*#.+FJICI>%+?Nup1Wk2=;G=s^zgaBj_/3PdxCy4W+)=J!BP:%Tdh#6AkZMwyW%0qK5*;)C%v60+.Y*Xpk$F?jFBMkqjteZR5,I_YrP=Wl+5$Uw_ujI68Nomk6?BsJ/ub=P`PgV-HjD`7x=r4svd7e&wMgp&,Y660d#o(vhWEc4eUT=g%W@ke/:ptjD/VRhxSrT1_-PWMMLrU*/Qq1yHEt27Vwu(o$!t0b<!X/DAxEq&Exf&p/?aEs!m;2JX#Vmo)#<W0.&J%keJHyxdC<ZhclN;aHU.uSswO2mCU5#VUAZ#`?0_j6,&s1bXm3#oV(/N+vNh_fRGs?)c.QZ%lYq%kVN:vrqq+O5I0u`@+j:i9A-jEUc*d90x@u$jzX#qtvXN%>*V;AIny4d+^^(HUg)@!Jb:;6DQek<zNG<nr+V<hMaJz:g=WDJvB,C:P&++Lrqe!w`Da.l;xa2i&Q1@WDx>zAafA9kg.;+F5vIPimqMBc8=1@.<C*y3wc;m,//N*8*L@#;ySLg=28EKx:HjgA5=ZrQIsQimiXvQyXMMj80=Gu@@;4E1AC0cumo3P/kuJ>uKkr4)l?>YCbYW+A%^K?6oD7!**!vw7n(-u?@QSz>M,88>aXeLPXeIoo`e+Kygsc0E8vvk;@BJ0wkTC77?75sj^BLOteYGTH?Eq_/3xD!qoq7cHtr/<7&Qag0Mf>$M#?)Z<Yb7S$kn>9:9yqm7:j%?zTg7t>-QNBNCrQniZ>>&$jx8J/H!.0OOf=KV_F79jbhS=U#Q2^GDp^XVcf;zH+?jeGO<OhDl-%1*nRG6lUz/qM(h;tXzd?BD,S!>opQ;WJf(*Uped#W,v*x)%(zY(3r=xFhsox@/xXm)Mwa&0Sc$^Lg#(Iabm%+10!OW-Ju$5buIlIEl!mb*89ve5=K)k/-pg@,$v38q#m^y+Xy;lEl2w!KCuC2MU%c`5`#Ws$QKx*)aI(Ch-_^Mj3gr4m:9wC<GTuGVc6jS3:DK^@59Ztt4SyZ(j(zKqB.FoNCc+iuvIbD*AF&`#K`&JY*`Qv!oMruxfPYyeE5j9,_Z)G5r3xBwd=bLhfxA%q:ZH((@2WRl9EaH7Pc/=?ZuK*PqA;GU/uw?8gGU97RYk3RV^q#IcV/xAB82JBZ+obgNP>@!rOHzaZMP#O!VMGD&9fT^f,e#(xxkFQCPhlH5RE))yM2TzarHHn.,v%3*v*eXSft<l.IE`<#6lG7+&PF/c;VXf3QUC_b8*x8n^?o@V.KBY_UU>lf%-(96Ey*Yarr(65ftP(-q^zW$ITu5yJoli`Tz):6>LC91afe&.13yF*O,(LqBdI;%WNVn=&v(*V-SuTZ+f#A57cA2yZFt>Kd2G2go5%/>xy#EJC%71r/@pYEOLtR4vPTpZ<W$5e8,=TGJVu#,UI((ti=8yYL$DAj<v;&wt1JYJ+,$Ev%(ViztA0>2F<B/=stKs7bi2u0(9nK4M3E4x(QdzlGwzg?lMPGD7FaiYuoOUn?Tt?2^ac+QCIH-T!ZCYH@Lpu$z6Ptf.8G?KQ,K!xym,lwh#LxEarVu8n5CB1m<d-gh#i#qjhieb+t;ZOJEJnzE7mMJH27_xQ1-:24Yf,?bsA9a!N,K$%sSDaBo!Xgw_gcg1Lieq:llT-o.ur?Op%?KMA16akIq19t$z0pU7w8rk1K+whk&D^Z8ZWw3q3O+qL4EIZoM>XOMdTS&OV?iUQOP08.Jct4lP-%e58@lckEtJDY#%#@ftlQH8;@#l)+LpZjwH/aDd!P^!h,2Xs:y-u;p@Pkz?9:QI6%2u5Zj2aGh=K_Ame%wdWs`hY55b)9yKZ>o_VM4V=H1h3<ym4S,rpbcvayH$1yC6FAixc5qkSQu$yc?74NPveCl;7z2FYK$xKM8$yf2A`c,jP0<^^S0b.A!+rcGWopeL_TvQnT^/Wh`Z1sZ&RE$i@QHL;jeoR09vKDS>!gL#Wip*4cF#qt#XL0-Cl3_M@)4eR#jegm3*)i(-s>hv_EnsNqlifCwILLK5s>$5p<r/za>=!/:(jdg<<^$#Y)`Kz,n#Njha:;eRbG0BhUUz9j80UK`Y!t01w%VSIwoyn+_YK0A).DUP%2/d2.kgY:oyE_cVXp7Y5ffzGKE@bP%giCh&-p,u5b.t=6vH)#9H7yzjbE6l)bJV8`Wuh4<l#g/szLrQUGdm05cl?t0#l.s$@l$4$NU^/o!tF#?U2<WjlTn0Lb,*d@r,QP@5hPjw;5<5T4olvKKQ;+EhTKk1b:p9.OYG1#JU1d836TRjmL85qyw6Z%FbuiY!xT*8o:g)1@_6neL+m9pb2KPGPf`WamD=IPW!r`,&jBxG6pa`NTGPMQ4@SKQOK$;/n(aJ%hoh53yaRQsu5M5a7@,dd3Oj$%_(n)ny3@erb=<2F55Re=p)5s>6=%Kl:#_lHaWkw`AeK6jexIGEV3=mvKy-oVzBzom>-hts=swT^e8O0VO7Mv>!iCe18`pYCc:2q`k(aMOLo_IOES4K<w_)p#^^+ev?#Qr2AZ7<w1O&Vi2b-o)mZLc_YhDs7>$`d%mWyjik70y4S%$E%.X(-u#,+qZxmkk8`2hx(aE5(Vd0Wwds5bCR4O7Iyvt>9cBWWjI*C^$%a@s*__YZ/6ULKe,uUSvMZWzS<G)aaj$7(3C)SEC&y,uF-RJhrG*vpY7H.LkfM1!kDBxTMx;9xl$t13pSDdP5Aa_7-^du2^fgJl*a$f<n+B_uhSU4z?d+u%0U3t@dg=pQ!pdRYguhQVkKnM6;Vg4s1Z@B,nvv+z9-g5p.(t7fK_8*N+8s?icn>n",
-"%a3U#cgxy0-(8SyrZ6kDaN&e=k(n+2z^uL:+G.%Jo*F^hye_LMvCR&f^;H`Jk>dlidjVA<X:;DxJtT9-N^nGx=Z,!9;zj&1:zR2^fhOT4CJXKVTbFnM1zL?&Hp?&dQwVeDhm*y6-74Evdxu*W+C/$Xpstsse!fm:k94FM$xF=@?qCxV7w)WJo@LlXn=`vx8ctpngM1Y;=k+`Po@TxNRPd39.R>Q21%-ijunphndcbL1h(Q^5S7W4h_eNU2(g^o..Y;Wg-5Y?G2NW1I*p!8hb>kF)L_F>/eNW5K=iLe(F!B=A&^uBB9USQ-AsKWB7rldvnK^t$<(Mk+)TYIX%@VDCf;SuOuR3*m)M5$ZapFLq/peR.wYnJmWm$cQZSyd&bS=U@:r6xgzOfvR*c)Gf(=X@44W7GX`R$;$Dajd&HycZjHjQNrBM#0zH>Onv-utmHFr%4$?7<rxMDjCc&zMC/igx_7:g`R+n:a(,tZoM=nPGEhH=z?ekc(kV(4$d6WCXndn4=.2S-pM#fnqfxW(M`vJ-,:GM^&5n5fLeQbaGt<KcgNPqJq(z.F^hg&z6?dB<(7Kbx<@43U1,7;(77$(9>,I1N;XK-WoGmyRCFSStzW4Qminq*Cd5lp!ml$+_G:1d6tKYk&j<Bk1j@(%N1c5N&bB8oF>nvXOK8^<+S&nxLweAYVxC.YO.Yy#iA+;2aHRo07&Lf05o3lnJVN,I`md@KQqcw&2(Ot`i1fK-2EH7FS?sfy88zp-2`@j59dEf+3(,1;IW/$-1)$BSsXt6MS/q*73_/@nA)APEFI@Axc(5k76x)B.`09v,IfhF#`!*>YYW(Gjo6H4201VbyNQiq%2ztsCA3E_UUT$!JsE*I?Y23zvC31-A,,RPR8ELS!;wgA(E&w*ueCiJLJcu74Hi<<*3?o9s1W`N#p&Qag)ixTyqtx-d_&2v.(17JYonRe2,Bx.xpee8k)vDeo^u4d5?R@*fleXzE98_tiuDl0fLR5dSDqt?a:6+l92wExM))_sm=_`N&IV4S)%1uGY_cfbrB!2>)MrtrZ5Z-B/6oCGGe&?(nr>$+YiY%m?zVcK$z)8190g(*v,@VVXr/s?=12u9>vqAz`NR-;<Fa?:XwE0$_ad<!5qK9Zsq^i,RP;5lW;HxVfta;iN9Ltta$vbQv,3/_?>Uk4dRPbMKpfcQ<o)uM.w^g8GHpnMv`3BbQ4CYTtf5Cy4ZS3YoD)31D/Zf8`;3Ed,SGFKg/+Bf*XYND^St;lUf4_tcWQ@xmBTmRww`C/qUFnkcJjdvo4zF7w)3!M&E+`QPfah2(:Kxuyw!PwK>Z?-.pBrba_?V(NFhHcPY75h4Lc4wEIh:H=.SXt=oxWO3=ohN>eo%tTW_89O_.*wnzgCEMwkLkrPdvA2:V(rK$7C`IOoG)PsFdSY=XUb$`l09DeFQg:=G/eS)g)=9`?G<qAz9M=re?Gj)?D=LivY8/jy1>hu;dk^y9JbZm?%ua,OmA-q<9Wu=Ca9J5tY:7>&T6^7c4NfXj&m,?9HcYQ*?9:Ax)UL?3?s^>t`4:x_,&NVnUbq0Bvmg/;yRdLI<57XOxG6k>>;$Sfgn:!<uM+yaKta_%;vOBg984AXOzN2TetE.nea.IPzNr31Tvo!gIj=_0_xkP+ZusZiVa&dsw(yM_4fF#O:(cO_zR?d%?@ynns$Cp_2ypmYh^#1P<TfVIcy.f!=!<KWg#M7HLy_0v?%QSaV(&_kWS%nWwJXbhHr^Bb%X:ML<)Ri?=aiFt^Jt#S2os%/HseDnMymO4>ugB0fKxZ)%RN1?V/@`foMi?r4xmG^)%5Ovksx_)ws#oV;=DJF:pma5igxC8sf)e)eWJ^hnL>!3cMOXK90rhKz+WW.JkE4Oo)!JjgQ3PS,69J63s!kM;YasWM,?%>6A2:)0zj.Rp56,M.7&v_:Oz9+&J5$#H9t=S?opbH`JL(55R2a;.:B*gu@`$k7h=jeJNmhkGNb)w**4SycrFIGx?t/cV$kFk%9I.2$iS6VZf/Xio!@y_9V3EaanY^HL)Cd3uDUvpb/rw@e0Pu1$eTOA<hGruua1A5@XZ-1L-m_(SHSQyc`_J#VbfFntMm&2>-!$_w8,HCNSY/<JULL<C1OPUw0,;PK!j`d*VxkWZ)^mF,9;1@dv#>K`iWW)#0F7`BCx:SR6l4aCO,$czgT/_eX7n!;xD><+-.&z4:I?Y1=nxgjdx$!a7vX+-<h.Tq04=#+,59z9,vqeg>qAe9r#I2K7ntbKDXek6-5FPz1<,I)CQ,z+s;N?zMrGa&NxzEXU1/?Ejgn/l=oPY;/JpLr9T&LXSt8NRJRIy(CKy_U;MsxdvhHiY>yaBccSc?IRA)e/<xaC)V%QMVqP1<PV`FmD/Eq?nKUF6*TaB,s-QK=17J2h.(g)nAGsRh-HG&4)yT7Hkh$S`+jP&>xYbdO4^@hMKHO_G/FR1n+=KdiH$t2At)i2FOtts_8sRYFl-!sz-#$XdPHUt8Fbv)^4ItdChYT)cD=g3>y$+W;boCFy#YQn4alhb-WU@XE$@:1$xA#.@MNjCrHV5%>bv:yeJv8-h89eFRJK9;/edc_&q<kBFfg<=fv7Ur7A:dW*6$Kw4.UJw>221MTR#Z@8SQt!2-XDnZ0pj:sli,7bnJ<C88!%O*A1xTc.FpNe;2unV6pynv%D@Zz#7>X3o/<<n4xQ/R(uO.>,K&T$I_rE^G_wn-P.l+E5uoo=N0vM2<wx3(^m?hwN`_zT(v<2&9Z%?oy2u&8?>1%u:cMN3-:9x4@-)%v0=P1<?*UWeUo/L$?JDyR3.3QDw?3#.;HtfioYRNY=Xi/qX1=bhAuU;XY=7@#42BL&B,0>f2XzG(q+4g8#SR<%MZjBP=Ofb$Dm*MydPh7wyiJapPMI/u#iQYWcXM4_Km-v%6TzC%mXQQw%U)=VqYb^d^dZMgz3#`!S+EgPeIDT07LE!v_3XZ<<>84IvxCSZ;Gx)bjO86%ut$Vq.QXh(@dUGR:5R(#2PrZ^yLx0roZ01=kgv9ocen1WH9k&s.sD`bwQ1Fjg_4DX.!Zr`,+6B9Mj&C#KlT9%mfMw-mRdY/Z84,LKr@,SUar=8%x*3a_tSmf5`ui9;w,`g4TqB8,fs72gzj&qVX!&;)a7j%WWl)oaSo&XpLEL?5E?s``.S&ls)o#DFDFrFW9bH;h-W^Kf(L%8s*TtceZ4)p=R_^hmX2_tbakM^z;g(<PtBD`>S&DrrT@P6W4q;eVegc`C*hXV@sHX4eNGfDj6ck1&7czZ>mf-Y)#I@9G(&Q?hG=rc`b8NWeP8d3-KcinHevcMB-0MW*32IT/B<0T(zj&x&w$:&ZEdgh<c^kk$>&(!6vnSnFKv(nlBi&?FTlZr*xjBpL>gFNO62r=fNY+4:UU#(ZW&Boj)(eSzvJ7=d^g@5Wk%;-$Jci3&xTS;5P<,Z)9^21cld1Nd+,_6mWkr#jX=@?bDZN*@dT*.G(eJXi?Z7u%lbm=;i#!5%i60?kesEL:Q2*nPSaM)8+%??_;a4@emBSfKsJ_#jM/?<1oN!-:>LI$ggzHfs7z:RrzU5>)dP+>1m*G.q-XZUgMtuU6g<fgcdH=cs09i$v)_CY,_hu?lL$$2+.<7,Z&PuUB6eL/g2#dV98&7I30:BCFWitbvaPAyl&:``A42ICh.bzPzxeEpnYUZQqR:>X4!AYo*X@dd4bOrGo`+C!2(nbM45eYZ_+G2=48)4fln8Zpv-Be0vX<X7sMWKbTXy&0)4*S0P!;?O7y+CC<JQUCtX7D94<lN0U-qfUGlo=o,icCs&@qkv(R,C#6kpVh?/u2_)L/Y2*)aK0Y_QjoXTJGdJMz.$::/`;^!PZbAD4F!`8d%rmwY6$*_S9kOh!n>7GfdMv:b9G2cFCq+DTc#JCr1-IjYidEnPJjlRQY*Je5x?15uL`vEm`U-6r#`kh9H+p$rD..G>K3+mQ5ajvwzz2TBFes.O_F0w-f(w-OIM09ht_T0tqb=J:J/txXuB,5M8,vrl.M1TMFsV:;;pH9fb$hJLme!pp91790PzRpnZE<)305w(!_e7B2:Or-p%ErUk8;6/Y0x@2=EW+7CO-c-TD=RdP?^sZBw&R2)2)7CG5tN9q-EL)VEdD;kxL!E3a&fwmGW<z=fEF.&?6;$Ha#h#cO5f^LSS9Rx5<-Oo)qjiAD`?w#$(vR;qrV^jnW!ubCd:l<8C:)-CrjvfifI,Nnc?be0%q$I!CiDyg>5jX@M`$Cp=hyKmBD_)C05d,o2DSA9WtB#mQMB&4LuLOw5Il_oL_!?KkpmX1@cdGlhB7MTKwYD?AWPYE-La`7qOL`O/WBLaAIk%p@bR.5P2@;gWx3PE-=Z*P_38hz$?@W-0<d(Ar3qzm3R-h?t0T>loaRNFBLi4SpfV*U_Oi^vP1mLe(.&JL^326ulm!hh^LkKd#T<kCa0TuW`H;B%pIR%=U15*Dzb6F:7B8:_M5f.qCi9)djGPXdrq*UV>iuz`1p_R00sKjIi$#?.2+nzeTq+xZaEK_mt(NR>L;c;bpiTGBwL(*>t5lly&t*%hAS;gYg<pP!bo1j9iF;=o=grMXh;KFA-iI=gvoe8Dn<^FO5;%I(@,.84ZlZyof?0Y$bg`vd_HkQIUgvq9c.vXL2=Y?;U<09SM2m+)qk%LPl3k*dl<N(wiRADzkc<HQTWi,-nt*Lb0,sfLj@LrFP/U*fih8e=@PDdYxwI^NS6el4Y-t7jTWuBPE(76i$#w%l%)LS>K0fkbU+L3cUQ13,4IP5Bczv/b3qw_C38qDn5i74--!Ls;W$iC3LqPQRs(Ms55Y(34>6L^yKEM`&C+pT%)3?hTD/Bi3cU$tm>=^xVU:ePv,?gF-0j.6q,zwe=S?N16WS8A8wIJs3Ss:)Gr0c^^Kom+9SW_0B7I5a#NwSSk%fC@PDY(INkl%-Zk(>e^7w:XG0;61wU>0JO1TM=)1=!KJeMlp,cgi<M9EoNLD6B9XKH^;Lt/md)%Xx)H<@v:.LPqPJ3v$LIN9F;i<JZTwK&JH5`yB80LcMrdj`2tx&&EHHeH3ste)#I=*p$EjW06cm*i+xNS=(8qPmOQ1-M.Gl7yJ2lZw-T7^%>(j3UzQ<<5QQM.6rHZLY>brky#?o2-Pl/$>EACHrDRU7?%PN^nRx5%6I1.#:`mKcMFJO%M/BSsRoRgaiKLc!@&+I>)0C`K_2$M_2zZa),1TjnEC=yq:0<t/BaSe+3fizql?<`5N5IWYqEk@Y?VMdytP$%r6a8_KOO,4`Y)XA&CN5?I2l^<A(?8Z6<Q@g3ad5nMWS/5Omw!23woK5OJg8b&ip.J`t!RJN,GTuA<jd`dZ20D9E4;Q+6rJrpjBRO$6g2M$GVG_2j=&$$BDbbjVF6uj%2-eG0jKGrGbK/PKoBT%C/e.uzOg<!f4cKYZJEq=0ia4obadQs?`S<8KWfw/lStuHj0`KOn8Bxdei1l/MemI8c+qi!Kux@l!$ql03/Vp;CB7i&51,bkz<n91?mM(*R_KW?k%9;Z&NgL7W2CdoaY#A?sC)o>Nz0ac7`Bi%AxEf$o$Jo1l=6mTYOQ7DfHxzn:3g>%&OAr3e:RGK4$_x7Y4<9AcAFa?wT$Vzr;?wx0GKAs&u#L*=aSInHIi(YjflXwgp0&jQG!.%x*#A#J$0vV:mnVGCz3>&GS;?6eIZh+W.W**b>z%F@)AZeVG5r=8mSq2nC(DsL$ynKxTOw*.<NK_GWGS_Mdf,?yDW1KnfJ=q1h/Uf/i<5W*WrK&^i#`H+6.1Yl3`<b2dHTXA+ZSOxI,:sb7-cv0^AJ*,BfWD9@M(`=<T/2%?F-5+XnsTj&vEL/__X^Oh/t6mnG.O^txlPR&Xr$79((`wNJ_Y@>ON3*T^%DI>/PA*wtLiWNPjA8q3@PQHGl80nKEQ5CH(y*+yyNtSS)@)Q65H6/ayy$K#$P7^cp7y/%kf^A!dF6q-q..#>a`&UP)hG$(TARpSr=ENVKwL+jcZ(MJ0uFA@d8YG+D^<GTAOItOvoOyRdN>*^O93!a=DBc;si2Zh,5.:GuPsnNT$H)^fji5NjLVR(l+Vg4o^2B434b^a=!-h,xect`6;lpP+1Umdc-gb2u?sqtgq:n:LI$MQRoLQoE_AIb#NhSEIw6;vv?!YYMp:MHTRm6kaPu;u>3?lvqINqIFB7>v)kK=RfGE^=/+bga,8L_+70xivPPEVF&qhq?WINiM31>@=Y./l_`FGVU%(<fS9Y=nWH3Z5FibYkhkI)3B:@?9mdnQa<l>w)<8wg_)>zSy?<%5RiKQn)qT&:t39<;VLO`9>3n8E(t*aJrMLf%Z=+;rHE0U,BUYB-Q9sn@UY^kn2=Go2LQV4:G5flc8jrAX(8q(O)XWDpB^N^V<DP!M>f$(YkEl5xnh^YT;),ocGB>=qR.:p6HXyqdxF0vr`M)SV2lvST1)?soQ5wvbJvjTbE%5*)xDgUULnd0sx@xCC0*3R7VP_pU,f7gES`f=qvid43=)gjd5Nd=nk$Xi`XNyw>A21+lSKHBrE<WL95j7UY70eaJD_NR8bKw457SMjS+^9v(Q_.l>pUATt^TQD1Hu>V31om/)A#&5YiA7@Mz6>r4A&$$=n#QCiE#HgD@I&Wzc3=1r_8?l,r_kV;@1<nJ4ex(_iSTB3xU>M9>L(?k#K7uUlc&7_d7&!E?s;DF1a0=/K01QlB&1vHFNZedyOqSbEaeppHT62)SuSVS3QL,-1&rxY)>?TymzSSN3W69ZMyH`tHyrypu5g=LM)1Z6`p!I6:?RsVkAVRvc3@7.s6Q1Nv!5Q4T_9zVH-7gam:*P!Ef`$jqxj,8/#SoCxdB6^mjb.dhR/HMHRQOIcsg_rq6*B<i!c3%C5K2,lO3juvu(4*2>hEnAQ/1RR**#q,PKO7X4T#*mg..snU-353WaWohS.5H0&JaOPTwRF-<m)VRS*C30,<naV+.e;!a94uPmxz&7CxNIo%kH/MhPfn5fP@mWq_II!)`-4FVgrMEVtO)LOT(?%RC(Ud=$=o!bH<+EB(-aX$JQaznI&JbRJ`+<jSv%1TrCCVepUBCt20dUB.2RNm?@;xOd>`^+0Y9drHwZe@DzPVEBIps3=$&T<*7KMjMVzJ5<D9yVe0tY=gd<(KqEe:OHrcTqvlS(LJ-B=,Uvp%v?U6nK`O$*?3`TwwUDeevW%Y&Q8lHP_G^3G2?0SH<!XzU(:j,`CL4LhL&Hc7DFX:Uu;e6WwI>fZN;Y+Jn#$b$$+_sOE`9PmPmA@f>bGfYf2wYY()4BPF7M8xpU8M,<EClPU>$P9p)<X,UntC3d5V=EUOvK9&CNnsFVI#KP(a!W(!&KYPozP7WXGuRZ;yVoCOSXN-`;W-By*vs%dVHq6$H./gDKkCTa7-k;_Hd%l<@9=-YFUHF)/>i-@M^1Yj05u@n,:H^U<*Jn&F-OZe`8+9Og((7$fa8D0@7u!`dvh*,x:U7sUt_M.N>;R44%hd<X(FZgv:n%(kE<=nYu4ki2tM`yoZoJroa>PTC5<?YwSkQm.w$e<.Yg60a2B3T^feHOi?#X$(dO<s><d25kpha,p2VjPZpa2>yAc?m)EOPYAu26sYZM1f>PtK<MB_Sz@0H^5k?`8:rY>e`W&kTFvx@)?Glfv)jPNZ^UR>`,UVYfz//HS=h:8lcv4Aw;5W<#tcSIelSLJPthZDJpRjC1Doi&-S>;P,t!`b`pgH&xYMS=lPm,g+fhTybSAO_c9`S`#`$VZ:iE25k:4adg7THeEBWSmeKW)kI#jH1kyK,j&O24)9K.0y5<_6l6b+@/Di;TK^Z7YR/ZIm&^p4/gx6NLt-;Rk3@)Z%RZ#-3tPiH(<6`RDs.>f-:g6L;3XPEZhWcGPDMWu4=Jw+YMFtlVD8Opz$yA%IXQWndb(3(Cx=C#rWHClD+/cUAWs_tfW?Nc!(1=`/Dv9rUMLO5Bp4.tk9NM%LQH,SOBy?BmBSW`x+jH+;HyK`nIcx-7?&y3R;=$)wNB!;$(2;oGo@%B-jKAf2PQhkG81INMaq&E+MnS&rlC0m;m;,%lpf?aB$nNm>SLnTBN2uY3jD#jD9ttF1_:qZG&fJ_%!g1GC2An#rEgFVt2=5xFcA%.^87aZ1($B5v#l!<`U-M5<f)WW1m.kUzsXeSWjTC^d1gSgCgHv/.-OdRMygD,.O-WoD.PF!MWs=cUtPvwUX1z3pnQ4cmxFmxEPhn,(W*EM&!zY)ICX`=UD>Ta%g=.G%-(lvZ#Eb60k>2Li.HLFP5D6247@F54>ukBx?cPQi(dD_%z5.bq@w9(MecAs#>7qW6KrO7FlJt!8L=:sy&aY-xaj5<8PEVeH6Gy(oHJZuX@s!y&pkMhFnl^Xr`d6F!7%67(Ae4DnN/)a(2TW>V$2i#)VMj7k9bAB#PQ6=lPt?6BFSTVJo=S8c@E=giSMG?bn9R0#Q^/yaf**h<oAJG3d4*l9$4QYdsTuqesF9Vf4uu1ffpKID?q^RzIGoULyn/i#QDq7trzKCp:@3lTg3ar7he$eA8%i_B60n?SXUV25zXZc4$(HgB6ucs)MtPzZN)&ko+P$xnct>LPauT@Z!h7NEH_me=b>kpIp7)Xx5QM2ae<zIuW)eEQCF^8(WlgWG@>LR/F9fTzs;dmGp0aVcIej%ncByWM@>E;l5SeTfR(4!0!lkEL-+N8j73c?SJm-1MRHK&&D;Cc>7EbM2_gfMY!3*G%Bu?Nd>SnPDdBou4U5nj@(Q41BThTY0jV`yU^-^AOlYoNoT:NWW6q`O6d>96@oH0Y9Lc:Zx.=72.b1g9dL>6cL,IRO<qQ,L,T99l*N<Z<s3`j;@lY*_*`TLkOe!2009?7VrdcaBM/7G4w$OBMnQ<b1lR4^P&W.ni(#(7AS`?E&P-Qf9l,3=b+l4S$pu&OU_<iSEpb/5aN+oISM50fm>9WSLyPLV#cXHfPf.(_Aw1<V9$s?(,<XiA9RWCH&4tEe/QH7hUpgS_k`Ipl&HiT#U7lV_0SaN6+sO?fn^xT%5:FG8rva6:owo_E<clNCgU<n,dT6RLDCw_T!AVVAw>oxoek&C0776=lYR`A?59jk+IKBo5QUe1Z1GzrpiohztYr$<R_JVO=-9JcQ9C,0*9yva7^hF$ql=B.Q-NJN$)m_z(%TfJJ)psuwjde=p05;`!Sp?Z?96vLL1J4`=qehjP6q1,1+e)r%)!C/:b(l7-6mYT32o8OM,Nr<-Fy!l1(aTv7iY1yqf%REt(QE-)gN-g9;:Mw--c/F88tJ=`IB&=P?Wt5-or1nU)xdkWIqI/zg,v67+g**TpPGBl!ieMJqjwWTzSm+8p5D#seY4`tlORPwu%Sf>0OTX*BSgUog(1%UDp>+T#t$6Zy`%eD#=k+1I!O4N3M#_5rMb#AgYYOapV5SPyZ#8XHKFS1f:CG%i&=c>)PG2D+Fz-4G_oWsW/uxG^$VrmQ&h(!rn70a3Sz@V$!3A0y(PE+8=#jf4;xfdRA!U8ej&tQ=4-cKlLpCJ^n)fD@/qFn&3r)Yd-K6fq_gI,BhRw%5Z8i0oVA<>;Jk%9uK`F>oxye0Q3F:UeZ-CUYk15!On^Vt_oyx1rnlT#NdsqsOG0M*K;k%,=JikT8KjA@Ep%8$$5H+63055U-)s=@)oyATQdduvTF?LMNWXH4)/Bd%aUT.*)T<a,lpaSGRmiD)&:H$+2ZuC&g0RD_*0bm=4_pVHS!SSo/YLdv?#4CKuzF88$3<l6Y.xTy*G1I;@g`HTT._DfqN7:veEiCk78XpSa*,CeE2Xmq_%.isAN=w1`>>bHre;^V2282W_aPnH-CX@y$<X#.80*X44U$$D>lBc1Z0eT^P$ub?_kM#a%%sktCDUiVvViYMbXKZaG=*E?zG<Cw&_dsCPM!MB<a(rcN-5lbL()qwW,7IqL,Bj+j?KSsU>fYBd7M/ibF)jaE4U$uc7qP^.rpe,0wO9<W#j.;1uSfQi-4g%3Kwp5sv7!thI<D`UL,C?DbG,/,M9c>.J*^j),.OLXkK^&O_lZmw4gR!Y6S2x?_s:gjbsWxQmjIcEw+ZIhSK-X>p5`=qDPWR0#5zxiQGd/714QxV,u3b>MYjs9nnSjsUl7v9=^`@iM,@c$d5h0,@*H@4jvM%HW;74H$$YY*gBbZ!Lx?FLbZ_0HFi=og+2ufcM<%!K;S7/m;Y=jj!NlzLP%VgqID93oGR!4mBKM)t:Ck-e0hR?YRo*R6QUL59Hdt<ZwP7:He/SijooySDJjwRXP*9K2Wdju+;1v4<!&(:fNYi.bZktJ!:J6phZ$QA&LewjD/dK8o;XwJ+FP>5k+(MyPO)_LrO0p7r5)tsw8V*wEbFFgCRPonaGT*-<UUJpaNY!ZZ8z$E8QEC3%.HXfYA58Sx+Cvo5CtqDdovSzt+:WaFI5uIUk5?(8F>N?Gon?;700?wCVh:Kg;nU+e$EB:=.x/^(?kTDq,z6vvW*Ct-v:jVNuXDO,fS?bchDH;XvH@RKXHXj0QCEGaaS83jORn*vFM#rucNsvqrO21wO5L^G;hHzXCqRMYtkW#t>,HqIfWoQ?^1Xu6>.bnD4ZVTI=<Ce3z>9RXCR267yuHi1Fhf+s*<*fD@xhylKE=Ccea9I_J?dv&Zxc->WN)uWRnV:vs:$2sHTp7;@2o;_pFuoobkupZsb76%4#8HRI8s8(_1X<&0nCl@FwW*Qo06G=^=,P82IVu/03z`+Z8eR*h9I_>^5sB*N9xv-dTN#^BRZi9PSy8z(6rr-q6D>Oy+kAlVd?>1,TvOy<sE7LR.fyxr4NB&;-.@#,QVRXZ<;25eaA$X=fxUB_eLc=O#Ua?R,.%o!r:nm%8/20cg^=p+QC1Km&+RwveyzK1_-N6/(-fSqxy;LaqPx^$ILL.igWB1lVRn6Em+ft64)BvH;_,5#<g5&)RS=t?-uiK7M??Tr%nr*3ahYY`Dri?G2&bo!XRj=`q(UxcG5RwvqMRw(dSDWe7G`v!1TM2,(@#x#2I@3t)G-6HFUVYh`N4#<*mLDnrttQPw%jWkGkgZSC8jfu,^1LP(.-AIBKE!9l8;Kq`o@OB?p5-CRtxWUY8)-UaD=9pa8fLb:<c^@TeV9)Fl6j_it:xggvqN3ODNdqAKm.)NSD`^KnzeYPnTn_sxBQwJdNH$>WF?t(VohkJa_>+FunV)J`#M_7-=qoAt:.=u)URlFK*.wYaNk?o/fz5MQhGs21a&#UOJ!y_!1eOzi30/j(ooh>EyajoHGXUZYF&P5J</WY-3x?,ks=5)A,=uM>-@j&d.20&jXE+rw06jp2!*H>?zKfGIkWxlz2I#J$aQaPmf>DmP`=tFKRRv*qvf7eM7bd9MBt>2_9PDPN0s%m%+%DNxii+U:2mb/w5LboXPqS1PV2Vdm:DPafOiG&kZHZ*<=_*x4,ok$-lCC<U-&j,I52W9@YsTrQ-W`z<#1wDzzfvc886tjW@NPqY^e/g0I1q<O,!!D@oStB`wD/.@6phVYC4mmy_l,!nc8y(jbz+XJ=@,y.O(o:Nvllc!JW5Eil_:w;r0F8krzc/kWvBI?GIX6K(Cw!oJ;BN^:n,N=BK3u!I6Q8L.qDViT_NhY=M`TDOdM5>#gY3=2q*x4e!E75pxL$nB<s`*X3OTfi5W(&M+)O5#OC/pMf#?wHjyJ-Lb2n%TWyU#^38F3%o3;,y.@y>4P*Y4fg#T$C8Vh9PA`VgCV*yqTt5i7sx2Lq/F,NO28rDn4MK=:5lRH&a.^et/V6U#fAiRumh-50G4D_F/l1ogSq2Ul7!fZ#Q8?.q`RiE1q,9$%hvK1(IM7y<CZiGBTztiuaPSIFyXpXH#a!q?MqEYM6i7X-9w*/<%f0-l4G:bQxv^d1`aZKBtW`ZW?wcmg;<eF`O+Bjtc6SyG8WqG%x3zJu&VNZ2X%NUb+0-Pz)>vOe@^r)zRi!<T_LoZ?j;,^#X,L4!5V#W6!zrK+ckov<>VU3X!&&d:G4kGNo.n=rN^TLnuzwQOJT-2Hj5BW^PdHL=KD`d<2giWV.n;NI(NM_jp",
-"fJRk5>RjG8q)wlQ),W`nmFVGe1_9SBk/.@?DYbD@GxAz9VNu/ed3.9zMjl:W/A@N2_!Nl*w2:u&Vn,zXndN%!NZlczW#WQLb^je-&m&#wYvY9CHbk2#o)F.b9sx!)bL*%U)hE7E**hf)gYm^yVz3r*NSU9YVsr82UmTEfUIQm4eB-%OchIwpXpBXSjMhDRAiMuB2@W+kwLJZ^D$H@$./B$__QUhBAlxYNor59PwgFGH5F(3<pa2sMH_PcvV7u&MN8/4#6*WlSh`SRWL`4%@f*Ngp=ZuY@$>S:MAX8X8V*Aq)U9hympP/@,aZvOa-15K_u_*kE-lzQ/cumZ;S@.CReP&7:Hq^>kli(^<AEv2WHo;M1G-X)7Iu%p6&1S@,4Q9T/v_.vS96@wAdPnW%5)4+Fs_U6ul5i5Gj3OUH%HjtGt;*vx0n7Z7?c1WREz=Q%ZIEJ()dtie5@-u!tkwAb0l.>p;!`^aeak4Op4r>lIA?U/U6A80TT^gHLjsE@N(4O`0t6+D(,PdI&WPV^nr7RPdMKOu<GE65-ws)<%GK_fM,&Ak,u`DpCivphvj=YwTbI6^t1qPH9fLbDidjq%Kq_w9gJXN^Ifk>X9A+DTj.Hre(;wCfpOZ_j)ekRvqoIp:>?K+zt9RNNj2^%kk0+iV/IYEo$l)In,*rR`lXypJ8$>z_#j%?5*/8xvUX&lF;(9c<HVABF5eC8sqTc=0!JX)<cyA1`70RaO&@UDP4%OZW2+AgJ+(^L:k7=(=G@_L-.%D56RJf=UhB3^80%cyg8S3-d6zFKceN-!Lr-W+;(mnGFWo52#ge>mOq;CiQU6__lSrQ-WA%`?p`b1VN>RLJg5M16/ZyVy6/q5G`=ssP#Lr=o;jtRg^s5oC`C36faT,JSA4H!8^;4qN@*N#Q/pS9EOnp:xIU%.kny/`Fk0s<Wq@D8J+euCako,%z)9jQ=nuu*iW<HPD5Q`=SMIDmBa`)&_v$jsPxD6x`Ife*j^hHEGErR@p,f4E5IBb(B/6E8bNRnU@-jo-7G=8M6_FT3QsB_ahOb6sM+YFy/Jk:L!eFc1rP#p*ycC6wC=doWSp!CqJ=,!lm(tL)p?.Agbp4)BlR<pRB/D`gyiu5Ex=qcCSfk;xS9mW%ac7:+Pp&kzRF4*$>w.TyCy4D/C=j9C4l6/iBF-3)Xr<W5*5lD`F,(CK.N3Y4LoAz183w#94wPz5X!V&NlBrv,:AwwQCzAcThhe;GroFe@tMU.vYFglmHywnJO124BVAwrt%RF%kZ+@LZ_>ccld-&^C?e%y(a,Z6Ho!0q7zi`!I*8ve>gW?8zE/oe$P:rJa;^Ig5A0obhz?Lelm+xI!_oW@IW,l2FqKtN5Er697s-7Z)3cv6?ph2F<`$Ceebv_Ct.2D,mV)*grYcQHKo&%F4t:0S3KnCdO-st+^,Lbbx2%!x0U?N+&o$1=3Q/*+Yv/^AXwhHARIqVPvh)DA!#D2+6i,6!^Z/NUyirEDI5`s70^@INi(2Pq#69zwu`)DjwC_em@lVQE;rZN+#;+<kLxa?MaGgpjrA8w@L+9mF^AaI?EX;4w^gA++?j-g$6,4Y<E#)g%mGh>RfOg,kOCE-W)Hy.7266^pO)HTtlseKOjZpWJj,X28+pzg;w:OCX:Q,R@.%P>q>NhusOg%,q@/p4WBzoPCiVz?v4pdwFwS5F?Dtql,+0TdDU5W7PYjkHNiG_27V`/wcbrSaP*M3g.@3pog9T!R<X5srVlR!+N)Q2IrR-JdhXoNr^&uC#;?r*I#R.3r4Ael%=<N=(2HHbxy%HgWmM@NFO:39Ameb@j(`zEz)44FT$m>z.q%$bU)+k%RIa#fU^1lot9V,EjG@J)!W$0r@<*B_g>lq9R1NE89^xeL)IaYi0<C5T2q;vJB&&>nS>et,zN3i#im9oF!u$4dxXWKXhh$+Iy`H0Z<7M45#!rg7!b4K#<?pOW7$d;RYd%*>V4mkyRD)60yVs9^1H^1A>p_d4&ldW*O9=kQ2pGpBE:ZlQ;YI-wIxR:^$LcZ>Fil5:G%/K.$D4o.fcClFnjHK@$wHC6D9u5FGD+qGo^G8&g8U08=d,U*hL7W^6Q.P)cDW)_9M%e!+4,A1qAzvKn19P.i17ubf!Vp4&fCg&3A!Hci/,N:`s)icMbBL_0!whTzBE:KGWYO-l5Kv!i!O_!@wap.$U7y;DGB+L7@t<1PTe;SQC%_>RsMA1>5<,oWa^L:-;Z65S+u`pD@-OvGa,/QG;M+k&WwucmB&f!hF,a%/1saDsi81Hl+T?E!Iwr1V8HkoQ/c4H^G_KBZn8g^nxwGNe)C.g,JhK00>,eCqWv8DTsq/<6`cxyI,I8rAOAy(?(Z^.(qnqNZpc1&B3<Ir0z;%5u`X0CnZwJK+4nCssn5NHg4ijPISj(/0BR4qI%@M2ONrt:ZIAPs/^4O&4aagp__WId8?1yjw9)U1/EOEOgrP2l<njcA$2O)9AmLu^6V`u7lgfcy8Zx0PM5Mh&nzZu%z>btg@`B$_ug:Oi0vHtRG_S,>PAl5zy!TR7iQo^Tk=)`?!H!F3F4*7+<4u5E/t!h6t=z,E<*;hhh4he`@?P/_7t9JbVC8r/ik0yB?V@`7p9FA6ax5v-MOBPLgV_>Xx+1A#.y_Zq2`AAKhQlIrO0Ng5i87NScI)wO?6(p@&yy2Ew-5zU5.z.&r#i$:jyIadP3>A^abFub26v=W1h>Yfx#a82y=LX1p<4S6ohWNe0zQ>I.WnnHo1+=jompt3M@h%P$YuJIPO5UgyIBeH*ajxv+gkR<^nR$oD6<Wl.bwo!Y!uTjUMxOr$Dnl#7+z)uqOs.1p#5(;>x.W57G9.a4a(;o5(_/8>*sG&lEtVy6Sv3*;,K7*wXhO8KpdtAN5cL?/_#Yf.gY@yB:ett=!xDvL!l)bnth0TfLAWOsdFZ`g2o>A6T9>Dxx)2xq!VEi@2G$7.U;R.&wOh;xArhMXw0FB?>%Xo?ykzh<^FMq@U(FBsGgMj#YNgN&B=uO4v.yW,Z?i5*St#l$5EJ>N2cN(/Ama2qMR</gSADf0$6KMQzrwM54m;JY;A<DeH$uqt1rtjG=_TQ,g#uLIxF3pP2CJ;(F+3+%-sI6jewB4^3WXtbKg71.mm`N_jSdmZbwMzqjk*NzFIfq,is<`jpoCTSV/v58dGZwq$v<U0_RBQbOuyT#fcTOYRx,oXF`;.1i=p$p^uSmB0W4r-1U^6.VZK-sZY<BE9B>Ej2A!JyCDtMN;V$nM,5r$b+oRe3gm`c3DsKN&!p6dotJ+_!TJMU9I_*cuv-:$,;Btw8MHunQ%1<w,!JRn`sUdoRP7OJ/I(xku5vksoNoRUMV1Ja3R/>*8@_QK-bb5>1TD6M?wr-$_A#y^*U?U9C1^2Bvh;>!cgB3Ww.y4c5URkFwMP*<=(uzSelv?p9!YB>Mfe_Kn-^@mr,m^KzH-,GoL74Fnu8/xZQyPKw<Mks6+<K-aBYY8tz;z,FetD^Z(rT8fklt$><A;ccP)7deWgSc7QSo>U%PYkboxMIT%ng28@#!MHW.vT`>;EA=?&IEWYxcQ6LM<lok`Wik(acRwmL7!h(Jx$L5;4ib$A+0.;ZX=,Z0G;(vq`=?j5+_Ffbh>>q,>bq2-jo0WSQxr!dIm4_fz1u)wIc_nsbiDv+%U_hL@LcGkBxD#-8&iJ%bi9@xlPRQ#g?GAt&g61YZ9RM.<kL#yVK-H,Syk5pP_4W#Ay@_,n_P59)cn6D0n9OuAjW_>PGb<4-4p**&Ce4d.f<>%^#Rhtd?wsfld3Z/TW)yZttdBW^iuOsW4!o:QFSOzT@C1C,BQSk%(rA0r*ml#Br>`dSWZ:B@,Femmeyq2e4/Bc7V/g^2Rxf=m,+7(.MG%eh`ZX,=xYr!U=rfb3PUpyfrlF58D3%v,3PE&XBl`.Aa#Yi6h`ud=^=;xN)hEyL1d%7PIa,*-*^P:-2gpS74#&*6UW*ZnN4cz0o-rC21d6i(4Iso8dK$dD#+N!ug#@;tk_!ztW>.,q&V<JfirBN+HVr=_WQEE!0z(!=%ot2WNE5bda<&hS@8Hk6I^raU2l>@MYi=SZx0^9?tirirMn&47TI,vRn+-w!qPLB0zL6-=ctWIH#QiiS%#*y4%&+gf2C9@5guYHYnx%&w2pCLR(,J5J%#_<oip#lzE;od.v6z3tYnui>q.7HuX@^B=gQ2H*/pH#Uwf)+uH7qOtmrRT?>0Hu:,d&W>Kw#Asdhe<jWBK@z-Q0gLSomoJMFxmp3D!kuL!67Fu7;+f=4P_xT^`ef*t1$ZBiUoF4dS@wo!3ivRpvXB*dMzU8t&wyHyGjTN!>e0J%@w$NPJrwlV%>^EhE&BXS@tRIC%AumLhpSBGs)ncHi#33oxRs?kbjgmoSNwLh=&Cq-(@G/BG5hoNs&;P57u%Oesqn5HxsftM3=A/P@/niQhyjn5t5.dW-?jD$M:O3>I9xgngfs3#UL5igb#sd`=>`U?Tgc.2*Di:Cn2jF_eG2AdrDAy/`L@Sf;y,LNYcBy>k6wL_WCIWen`:@`yXBTsYCedjNENOxT7143L!?G><>$Bj!5REppof(rux-=r=(0>LD0M!1uu1z^<M1cs#T(/YirhdGgb^H-(7d4s1SE6rr-o9XIyJuA2*UI<9!CB4oqr(9#3I6p/7nzhw8k4,u<Rr-nCFct=!wEZfH;AR1,/)&$R1GX<)CAA$G=Q<k#L@uAltCPKi,9)/@_eY**jZj3^J?pJ/p_=KeXP.JyHC`?h!1EC5H+YiShA5,e7Z2nA:TuEd?(9$1r@;w4s@@MYsdBK8W.NeE_V5j(F`/Zbwe6V*HcCx5f=k_9THECfg/PW4;wzvBz5Nn<`wqqnk63nom:G@*ET#jeg*G3*lGejbzXrA.m`XDs)WZiyCy5-`Gu$v`)/XlV#DX(e`2bjSlr=q,=_8<6.^12@E`_hyPtI9^m/)Eq2l`olG+)2jwjUO3ALEu3nrM<2TBMQdbb5qzZ>92UX>g,4wyebkNp#h2qXE7LFHg^aCGn6K?S2kkkZApf?OsMNSR94m=4bAsgM7N.*R/CPfW/%x%^c6P7Sc8`i*w%d2,,jx9!pm$lo!,^tmxAPXgD1fka7@u*.$;A$Y81Yn!v<Ca45FOb/KCRU6RdPNEGa?dB&+NOAoFBJaP:%()?E8LxoAe.l5p1dy@-bd&k:.%HbQ!k+M-9WgoV<hK1*t>mIAxlyq>pE5=Zb/>sS%5vHKt,ACaK<nyg%qcSg^iJh`RFOa*J)ZQoq%Ey7`>O=G)mc9-zMI&*lK&EmiIR&_W7R.Eh.)QqfAhC8`K^z&gkaaV9O6AkJ;#?uZ5!NG`5`,Q1?/3>39BEtnkjGwoW?GUt%@ViyMUotGfef/no;YqPnw5,5DVQA+&rjh/&q%6@KXMNt3T^BXJIb6Ncib3SpTTn)=m#<c2IZ,zx.A/?@lM$5?B_wt4`sP=bHTdiH.Zm^HhT$eY6ndmetK(rL=vV%-)x17(zDQ@eEYbK3n%:y..`8+IN93R-n,2Eg9(ep1U(&(8uD9@;vs^@2V<zJw?LPPl8zJS4s%EiBsw6P#@Bqi2<tr%=1jdzC&QvUPz83&J4!W&DekYgykl*hLOx(*HFGJ,*v5xW^blA?xhKmAEdsi-?28mY=q4*CXy0pIeb&dz?j1Lvm`1N0sRdwznY^9,%dh**$klL+YiLG=CS*SAD6Gt3)XXJU=;VyRc#!honz$G2G=2bZ*W6QY(vECSP,X!14vtWtW**i(cSW@&=98LtASjan.QaVx;9L=CFYG0bD-V/Et5V*tn`I:;H>XQ(VzDx1iy6bVb)>TvknQa4j+(Z$vD<1?dRMFspLrz)??W/-#XBEm*2+GE1XZa</5kP*-U-N&E6/WCqq-vVOg^YX3s+Eb5@L!1ZaWOh`51:.6#A,`i!sN0jez1nGPc4g!S#;N9j72JMli,rGmu$_M20R<Tyzwk*h?_+sppvJ0HpQ5AM_#7-4-M+CG62j2r!DfA0#izMC4<sXsVPL>it7d^9KSt>TUh7TMF#-dZIAnc`b-RZyr+Y5ADeg%gV_3xJRt;A&.rm8Qy`P>p*L0pmc2(T8e^IaWQVF_p6TpP26aXta(`;AGqrv#$p,hfl/)^s+tCbqHw>L6db=Hifs+?P_g:kz;YFb.NGnAXoQs=YJ;N?U/*mrK1+81>_T;>vlibudAznu;Sm;qq#fhlS:;*j>@O.;B(G%BX(D/i.^X3U:lwAV*:HcsFp_mb(DLCN>A$pLP6d$U2nV29L<)IZ#-5wFuLxMb%Kndl/5ynaKsaVcqS><8ZQ*8m<I`$uzXo2+&FhckCiO6$5`Yw;/4Ttr,1wyNGJzKYa9o+iD%a.$NX$F4ayDD;Jb9_TRwFx8`&3,QfVeqo#`<ZlaccD3R>.Vvamz?68hq$yr/_pB;N(fMqPM3XCa3Ybj=?%o0b7yRExCj80M#(fsIh94b%$r`&/RzFT^7Z.W7-Uk+iLl/?sf%<6Q91:Cj(39NyO2eU_VSIC;Dg)&-`D9I6HF@<Ev-wLkv6M*28.To`LjT==k(ATdRZrb@T5M7dlacCD!T_BhYDW?Y?NHQUKVB9$D*OSlEtD+UxA`5Q>`YeJfo8<r=,ztP-818f;23ziHq6pfRjfX1#k2e7WL#z&dzgq-kIk^UKKBwq#kP?M0_HK4%<`O1D0_tvRmt+ARC,`,V*I/-/BP1uww3wT4tx>C%LZ<Y;f1K>;9X=>PHQ%BOQxKm0#6_5AIFw_-kDR>N4_K1b%1dCRLy<Q%83`MXxobnT@btb`rX;Lq3Te*CO.d68Tn*`<akF,u9@qTxUcl_TpJxy&yv8Rq$GOwY*JH6vgWaclW*g//NelT`TfSW.l,Ll!x#N+2w(=RqHsi/<-HYz*Bz-Pa84kgQ.FiJs@a=V<gr<zL_9%?j6l.J!Xt7,g*1&0A(GfeG&5^mM!P@ugYO7(>wP!qc7.(xH>*6WEkUM6&he(h^>?MI2M44j*K4u_hw;_>oJ,vA;jR`,GlzSfR859FkMkkuYix5%&lc$m3P$VS4p7,Df:WGlnYlXW/8f^Cr@qD^!)A?q3w8Veo7)zADYVjq%SGhbr2Afbw7mSHtUg=8$J=@A;>P>1WgBMllAq.)*E*gAE22^ncIzg41B65)nHv21W3Y3x9IDqmPCAm<0$>KY/2>4aK8aJFC6Kg&%:04p-65Ob*r-J1hs^yNwvKE4*tRHY-PBNWX46U.)$;lTv09ASg%VvN1M*AK7U@*9FoLGzk5Il-8)o7*qJ=*mwnO3naUD+U_R`zBG@eP5A6y2/wh+8d>NC`Y&%E-%`RbR5)%bgHCVTonibYv@9NBUj6*.Cn.6&eOSQY^05k:%ZncT8yU6Eb%s=dodrkv%`@aFXQ*90lc7=P!3r56HfcdU%(i(ktuE^Dii)ziVFl5--89s*O&8j`O%;g-<J#s:=l(Pl$A)X<sG)>n3_OyV(;h(b/)TRNqsO1hN,aQ6y6D:+&+l?fuP`8UBry%?^7s,Om:2me)cT8=k0G%fbEgKVrtkpXt2rjNk&q.7Q`OQZ3&wX9hT#AXLD2IV!,9KhRpiEyR^/!.X`pLJe2LtRym.`2@ZWPzxpvICdT@E9%>b2-^5)</ZkT9fQS+fncs/,ZSMr//lav2dKScXX_f*WV._=gDsS0CgJ`!uAWf8I)JpOgySphLrH>yQJrIao!r5r6.8z=vA=ajIOgsw,In?OOW/MR8cBq+YlcYv,m3Q6B)UCQaLTmy1rR&e+h%<KtCT&Ot#o,ag4cKs>s@2>E:!+3jrH3$t3IZM=8y5&w:332:2#BHPeiqB_qWD%>ygBkM3^`LS)C%Of!U=*m:HtjJOS-49v=?Wn>Dw4UWUQR8$kuds0irpk&/:tx9_<K;w+SqQNM<5sHGt_WtjP-j4d_-b!C+c)g^xwQ9IKRQrOKTEWobC@WsV,)mD/ZFdOPalshhL-;Yda%9CUt(Q0XvgV>+LKcL&9A=gJ(KdD`_9nbX_4xypg/0a7QzCTjK,MHhBcQ*WV&SENUfFbOB3Nr_NSssr^UGrCPYLThK9We0-UU^ZXw/)>`YV)ty<^9Lg)BY!pl6-uFR?*%>nHQGpHxEk?R$tm.W<6r;za3iSUyuwq;n^r53VD:ucmMAI1,Fth!M;t3$>qfz)-b75W=Z9efzj?_I-bOQ-0cf28e(2-$0*@h.^-e%?Di-Ed/6qck)I!7r`1t5Iiv`l8)(s-5cK=h3v^X>Zvr=ub-E?MA@l,&hH<*Lwi2<%cn8R_ICD@B?4#k$lR>Koy7t-FyBOpXDd.en%zP;k!qI+M%0j8(u+<#iq0E-Lg63!hvHmnkAW59)qo>>wQw>b(s=HjaUYcr+4CY8X=zsFVaz/4;7,$N!3sDMcJS5wKS!p78eZy!o4YW21PmE>Mlt&i.&Y6oq-Jm,zBtJgajr?wj^Rq?v^pjX6@p+x$D0%%EnIn)<RxWQNql*PzUf8Beo_yiSS#S5VlIwMQOnV)GiHO.?K?IJ@km8qa_IRcXd0$0mbpQ;XlE^U4CdS0&!<td_TY>/a/8HPQWc59dyYBECey;d?UB;(R3Bjv8fn,+l%a)HMvzUzICll8DOpa*>$9EKR3BJJ#9j(:qSm;m(vpu>K&>@1lh&c8UVGUfmFjD7ZvlZ1pwocC`Oftz9VtsIPrW2&>m_2c;)&!%w!bfkVJ_*-S=xn.2D<Y#^-+_QsbbU_(P)tz/6J-GwTl;(Y(_Zw,8^M#cE^GrGQb@r(2hOw7ujXUfVZg@Z&ywrstVykgE1Kxo/mMN,VQQ/-f3QO!@`xFPONDMFA*sG33fArG.T(sOO4NWeF!E5T/3<+I_=19Uf=y*m3j#GN`Be`C3IEDb:L2$URi+pvHNJ.mLwE@VJXYBuuc^GRRxCbknQ+PVwFpX3qhzc&2wDOSEFL7qBg3-@P4X@ckZvy$cx/TGf2BP$x@;-dnKrsSbSZfP;W&E,_ARUu8dNOSp+ox8gCGB6&ZL5DGW)H>aJ/(35AofqJsf,>_pW7G6+2d/!(&bry1gdBgwi22qsKHEu^1m??$O7*Ynd`TTf1Ajtea47#mDexNCLQH@bOI4go(z>laO_8TNmvM`ff<Eo_KBK$?oNR^Ag16,@gtskw#H%3vU_jML>CFept*C=&X>dd2s=()TqQl?LLOV.dOeh9;j-w:Jx*F$yJfrWX2)C)pV_8Qq,M6=6>`OfN_8-tZpI<Pn<L_!`y>2x54_A*d&vASW*WpXBOwx<@fuw0r$R+H1`:;sXrM#iNm,oDvVfvjVT_d/3mTT/c,9ew7cyFyQF>YFm2X*S`25;bG=-P,)&=`+_`h^iSe&8s<e>L*vN;ph(1!Ne6m6t8,DQ/gIR5Ko?AN62>68W;G<RkSMUiylPUlkBY+Q3rnIzB1;PAy?Yn;Xl;,R<e:xhr)wJQ)%6@fPV#zbCO+,pWoSoa6VWqIDL(iGP+aDsbSbsB0E.-X*x8-0gL*v0*g,K?M>726WzdsMP&y$2=9M&!Ks#4I$Ib<j*+VAkm*v4Dl&W+aToy,F-E@9ZZ8x;KcnI!BfRNs5Of5k5I%9O-SmN`fxU(Iox2YzbC092xxSEiPj3j:ZPo`SW-Isnw8CW<$qk_pd%qM88a)w8`P<:lrC4pYry+`q2nEzD^K$ZDK*crVi30Ns+!.obspg6$6LJ@H^c%3q<0XW^IY9dg+ZmIq!-NAM/2uV`XtZ!z&<3x^`NC,0GRDY@>Dj?mU2lByIV90nBTTIVHkGNv1N@?4BkJ)gFpr2=4r.P)?7>P4gX7cbt2$f@!>eo5nFeJ_+YdVy50+mOHoaA&gqgqXw#/x$8Nj;(z.6d2;jEt/2b7IR1Uv36=/NPU>,DFP4g<H2$f>YqUxY09rQp4);GCO4W7n01?w)`>acToU1Pi>tdr-2eEPJ3Z)2mt5iu2ikFd<ab;!No/9!ii1NN5yOi._FR-LDr;!pk;K-dj+@/VAk-<,,TN95?:wi9!ofShNgosHZf=x8WQ>iMMqI8N>@>q`2x%5P,n)-YH--1VkQU)p:DjEMWhQTf(EAPeH>%a_MW4Z,,5wGOb22/g4()InVP:<Yod%Q4@.&hE!C+$C@sbFP#60ju7acM;S+taFmZ(FB1d5bjQkw%=c9^>1`7!cZZ3w/9kRi&%z7,j7DEC;zENtxTpVoD-`,xT@4S!LsTAZlN3vSX*QdxW@bJDWT,qGyG!8K4vO1I_V,Mm5g4^:vtUsI=zb>jEqeB:XXF_3ztOV%?s5SBz3KE3Dkj`DB#neEfA6_;-EqVDR55KB_;J3OPfvpLxiu(MEb@jPr.&r_l3_4_CBYvZxqK2)u&;^)@+)NA.5@nl9o*4eJTO;(qb:vi7n`BU$;zDSuo?iGUF;h?(5X7.M&XI!J&*DI%dpFj+%CDZ`ln;wpU<9d(2LD/8hQ.L_6>`F4)SBTb8_h5Kb7p_gB1X=9QIW7=Dq*XGWqD*dQwFG^vYy<&U8VRE160!a-+H7)qY:JVg+T7SFxHz*()yr_R++k$u/,:C!fT<MV&sS4l;8zDZn=9-#c*7XMZTO--cb>U,`$96bp(8HYy-j6sQaju0HB(q<Vt,sf/F=<kIKtx^XoHCO4#iV9R9Wx89,LyOaID-X;17aV!&OMPW,9AgExDx=,;6)j^#JtNQq!1vl5`upR5_AqSPqR/_1Fi3smn@$n(XSp2dJmB/NO)h9+cc)%s/;wtS&k.9v=zl4;>DhO$PXHT,jf#8!/BLza6jX.hb5MB*Z*=#wT,h^X_YRM`T$6^>,u.#oAD9SwqN?t7?hEUvn,4,,:n!Uq5V^-KK*.Yg(Q1EXp5`Iwg2yAbS#oiEm*vm/_8V&mE2#!w9QaFkV+/Pd*Nb,ib00_GaX,nAhh!d.qgfhcVZ7mlvd%cZb3_8B24/Lo3ZD74XME$B#eb<Lrh^JrEP7EbyEqHJnZ29?N8eV2bBi/#B@1E*W7ATb,45.X4k10FRE`#311CvJqP+iHRS$GW%6x$)NhU$Rl9FX/*&wUg?:OUy?UyLYvFUdJavMV$-,walQLMoYxwerHqR&yz`l)d%zjk*7w,_LUuw5g-?Ev8OCrVY22XTZA1@q!;!yqKcUA)?v^@BE)uGh+H!K4:sAkzK9cYS0P3Fur8LkqgYSD%mUsaXCsex4lSF*qpe9_d%=!-;2Z<y2rMy=<4y#h7)@Ps-70205/7-8^9^`b!YPD9x$9o>?DKDhc8Lv:,S$b*t^r.y<#ahpU*cNK3&hp<o#Zsn/u9<TMJe(.j/m?G+!no3pWCGo,Z9&?g@Z%rrsQDJ5R7u+6fp1!uIj2t2rN8#f<nL@k7nc?h0)9FEe3urs^%2N+l<RR.a$,JdH(fZ?ZnMc#Ac8Usw#uP)eB3EkYBf+IBYd>.X3NsXatjQy7)!6yFcOZ@^re:8TCL;qR<v&)8<v.qxv0VzWvl7EWTHW@eYgs-#LrOf80$cVaz7<4V`bfy.6lbW?cbXrjI%-pmtw+xx_%-wKdl=C=XV#,$uKE#/F-)cHqX>;*hjaGDyAK58=a;.zzyaYy)b#)pljF,px-hx-NpuCadZZN%uAHCvyD^N1c<M1G3u*wk?!lKd#v(.*05:6Y%kivnFSH&vIuc,BdS)^LguMW2l;Bn,ENuZX/0R)Q?5.tFc@?rep5pfwNMp6m9.+%&g^vnD0u(xz^q&3I!Mu;ajIC>wTrlS_zy;C@3J!0BG9ssDs,wz(ec;u<DYr#XXzVA5sh$OTa!Cp/MOZYdu5Hb+-=1/@z$sZS^<2zEp=vHU<4QmGnRqb7`:0_hrf9*h7:s<KQ7g=cr.9zT=LF2y4no9f/UhALuxRqNLO$(E#oPhX@ad_Emrnt_B?:>Zvy1&jI.X5l8!`bq)!(sOgPdjFF.0g!5+opyHPsv+Xii`:)h9NsGg);&9/B$=^hNIO>&q2w%kNYp>HAK5bc$t%dA4z!QVbXqWZ4k7&OuQrzsq7X3>.WG00jkq`)yyGNC33650rzlO:uESjiUQ0H$A(7<NQHg1qoiIPg/#?dr*CBS#a6IH/Cj*i..9&^fF9k",
-"$&o,.6rK7P2$)FV+DTAgwn,`xq>#bXk0%?P`=y>6nK<Rahj1_2cE$cX_$aUlCI.QisYNk#2D`nolCi5KfSppN$lS,CzEww9Ykr7CGx3^opMWf>EU(so%<<nOKBJv%N(LyA,+%GBQ$7;D3Yb`R8=njFj;i%!VLfw&$YH`/w:-ip^n@qI$8d^A-id5f>:!TpG1&p<qw+`FUIv5peSRHKMmPUJ>xel(K/F^f95Mf(H@pp_!(`(0x&Qo,yG2Y3447%v9R;>V&U=;(&cNW1$ZV#YeVm<;TW.I(w7ZA<GLUTNcyp+&3daXF%Kh3_>(W.W9F;2&rqVapD>?Bp;Gq8Fk^Vn1/Q_HEjtYy5vVffng6ww#i.o^e%yAS)ib%(s!x?nz-y*K0W,8pKR!pU?6$&hDQY%@sggaXTd6RRtqOyyAPzfQ+m<Vv*sM<L=!B%h<K_>iJmGKIUy7$LlYqy8Mm*>HWW>*y*9aE24ClKgp5CNj;+vmf9Lk)zImkfP)wGQ#onH&$*HCTC8Dy)Yz+,7$S>+.-0%Cb!P=/9a/<VSRDUl/d=^,Eyd3&=K,pp?tXf4Au)>Gf?aIenwo7DIdkV#&N&&/Tui7FhxS8Li5NeF+u:%2l?s3!OuOdtQ,2d%0o4,9p3y4f5jP;)pbdC_3tA+:Jrz>-9LViq<C^0,^13hJ2.$jn??*j8a!>u;neg1e0Q%7ccezr!JP8frtQH=&xk6g$A_NnB3FqtgbwIztpR!yk*E8HS^3;zk;+A;L;AzAJ7WeRgw/Ri:V`v(cexHxM;_G3>o/T?y6lVfH^xgKHO2n*?#!ymW#X/bKZ4<:Hsbyq4B7h_N<qE+A<p70++V+,!sxgMtV9fvsoO^lWTI*(C+&spxN)iBo(>OCFCAIV<xxH$aPp1jNU1WMY>&uvgI$->v2>>;oYu5o#m=y!P$$gk#I@D1TjbaRQ:4-@1N/Eo<A#fT#;<`k3ypg6nW9iXFscG,1wRnuUu8J5x*qovQukX1j-kU68R#^OF$yaAnQ;j-NSIljKJW2GDx8bkblM:jl!*vOtC>?SVQ7uAF2hio2C9HMEV5A`c^;0m^.!!YYy)t)y/ta5h_VJKHwG<b9md8/cC0)#,rES!(`q/I9>pD,LQZ=t6zw6RTET:)K3Km1(U,?%;N+?Sf>8A!d?OiPv/e750SXFk_<eRM/(QLPwt9erl,A6&%JoN`:FE/55dNCVy,?3op>H=+s%Y-@i$iuN0jz&x<E#Mynkcf3Cq?b@&oOR7xR@;aC/>9duA*R&27qxY)AVC!HHPuhkX1OcM,wd<7koS1%)hX3#mYH)rgfWh5XP3@Y8kAhL<F4hnc>HJooW5F1ugeU%,D09:w%YEbg$uYr1+#_x_W1ztH=y5Jc-,/+88&Lk:K/>u84u>aqr+QBv7(7n%RPC<%P7SElA&dU8$WXrN=hjgz#oj<r.,/jq.vskaCbm9*DmWpm^4RJI*RwN-SC;-hM^ZL/N)(7Y1.,97HDqAq_kxAG)FE,4M`&X*qA?LK;D_r&PGJSpD@=W.^XafZaT`A3wvkU.XWB!hr_G3BajpN7cD!2P7=lk:S+/KHrXXhS7W#QWEu(@1$XVbKs+pp>0pU0e+IEnJl2$zOF9p0w-&Kgd.Yc4.o,uy%.J1<Kvp%I7eCLZU-_u4uEJZ$.uk:SJ,u!ZBy+:!I/8+JnX0_.DUL&jy^^ntmDp@Wq,=m<TV.$ynzQ&Ft!gr(A1;+InRI_i,7:Q)I2lchKv0^OUG?TDux&1`Fnai<bLl:PAZ;,/Rm,fM(h:b>ue8fnVthG.O!2e@VP0pCHgj%o).3Tp!R^8RBedS?$BuE<#nGG+!t7np*xN73tLR0+&WKl3tXE/Iddr9_&(^;95=FmIvL_bXJR6v5+V/Imp6!C@VR3&%-yD16z?xj0fS<y4AglJGN.aC5%?OEZ3De!GJ@z%nLGyZ=>c`<vf=M*frNogk4?.totUw+X3R>9a+hCSx9el?DxvH(/8xZ$G+gGt%ZUj,ET5B0HAA)H,yFSu%HZhD$?.z:#-bzL$!huYNJz=<I1d3cD69k.2B!tS%sU<evBDVo?udKmF+eo.f!y+rry8qY8h7OuZy>i>c^S?p4c-vWEHB7,6/T+rf&.o^W,w_*Ybxap@lo<cUjImhT,KEF$-9re;,b^(ncMDjhUY/4-g$d_x<iGv.0Xgk(?a-+PlR`LFOpT68ZA?b/mV)Z)gp+CnMMrgQ0uA:-u=z+o5=,1TQ&BCMTvRpVQ?Qz^m5KASS_gvhTV.N47e)GP@1naE@pd5$r_Us4Xz3wWHpO8$YW;p9?1MN6=ov28.o6zNZRSf6)$<>o7FYtzN8_+B`vH(RiIL*$LN.v>QwS9/84*yt6f?s?,_hxR$f7&(?mqJZ=gEw2>NHq27iPogz,%=-L4IZ@h#03%-)D2>s7DqOK.8n#D^^((YnA9Q#!.ZKhix`M#^$6TmC#Ygj)RT/pBNTQI6))CJdUr)->ITO*Q_sfhOj;-_*;4y4&34Mc_>i)PU$O!dGpiR=o5cZQ4Zn5D!+pCCjT5%9V0-t;M)f05(,yGFh:l.K)Q(ZC2ot,0XYd11c#@a2#X$_*Dlln<jbE!uHI6j4pP<K>AIJ%#XS6$wSqtv(<D@+<0>9J>&,ZW?%@b`WLgFw*=U#$R<kpo$uM9-!3S-?gflx#bq39s7rnlorYf5rP-zhx:%QP)YDg0nI^C$%@W`e2e1^3b7ulmf#y;@Xb+N/oC<n3$3%ROERo$2P9U?xr<Nx$;l%d9qh@!E(BvUA?0;X;r9$gpJ69ekPyU*J<=e-XNV^#n-dIcs<L*96mo(`^S&jdWQM_ZouBybH76P+5#z!$&Gsl^uUAT(edeK4^:2song-R7;PLV)!cA>+aQ-B<Y4Ji1uTcp*oYKYt!S%ON?I7B--v_c)w$&+Yq#scMmWV&3wWeA%0;kP5NjJEE_gtW;haDt1Nfhb>rN>3=@$LlVM;o2FZ`<*7/57A1$RYdi&<IzR>EyuxVP1xr.Lz=KiYxV4JS`ip52Wv?&,5vuU@iYYm^X7zfjSd3ydT(m?BsxafPI5J0betBFhyrXR&xzYNA!Be!Z=0@%ahAg&pDK;#NDX/CMAs)XvWwN4kd7l/Tf/,wZhWcH),dXw`%#OAEv<#LTO$+y;SY3C)@<MHM1zZz!?D7acCHSYI7k1NO=wujIRR3U_^lz=/`^=$jY>5vXQNtI&:Zp#eB5vA4=P;57U^I8dfwMZlh,%2niX3qMrA6Lg6rckHwA_i9i6&AJAt&WTlMV%@^^tm93p0GnSHzdE(X-GvhwxSW?L,Sh$bm_P/F>JX>RhvXB/!d?D#^Po8y+=@!8OpU9x<80.8Cd6S%r>9EPKg5<@MnobNMCx/iV*9UO-v!cFVO^XZg`2_)$G5m7=SWfC&k_(ltcfnDEG)*e=f?^t9:E:wMuZ7QOY:7o_I>3AYlj6dJ4DO%Gj_&307Ed<eX4NT8/f:x,I-0=tW#jn`qR8#n)9zP$)QE+k4ul@tVaeqHC;8!t:&,Q.Bvbn5e5aMh9#414eyR7<o,u;@B=`,wUl:*@xz;d*;2&r<+&*gsK@Lt2YUxnoT%XvkqU(z^UlI?MzQ$/Q%CTELU2gT>Bk9aOdAikoY@/r@.7Qli(_PBoEKj3lhO#TzTgY`C>N?(>kR9v6mFn32//?u^nM9uanaCqt$=1u-yErDbK.Bb<hGcIdKY8i4gWblsGAY>MTjNvlxn>oMBVuqPvqB$)S<^@14RlBBc#akPlYvZ0I4LItkUBP2L7v-@8i,gI7v;gZ5U)WB0Q*f71t`2expE`XfF8=KAnO_bOh7&XRAVcxx2182V%Az/mi70/F`83<$:QwM53rhTwh_d_n:t@Vdz-oTGeeP?Ia5+2$YC+E0e3,iG)8b0Fu*<>ZAq,k8?x_hYGZbjUnb%%TPFo.iNdg:DL!Zrt=p0Gw`?3)89`iDM5Go4FC=)aTf,i-Q.GDZmx5HC!3?,Kd-0U%cz,vFZ7t0Ld8bLxiG5&Z!7dnZ2J0bL2oS;>+.WWG??N2aEXwTIY6@)vjP<DfRw1YOTVLERYM!e<d4iOBK>I$JB@Bup/CLaT@o&Eg#7AF2#:0E!E9zdx%yb6)#Ka0JCeOK9$B_lAea@_GCT(Dv(ol##X!U&Vf.k=B5)yr_Ylvtbc<``nEZXvDuNSfLirUe+5VA*d8qKWAhWFI,(GbEq$I(;7OznZp@/P.n?dC2kN1<Y^&ExO`FgYZFI!n9.DH,8rGngMY/8?.<jtXz_yt6$+vOy&^@>:oNs6EO/tFC@3UxrsZ/PeeKni(On>Kc0,p@oT7M?ewSkP9y3CtD5op-TB^_SYuj:c)E;uQbmbBIckY;z=4F<5!/^_Ek8TAa3+5*<Ycx`P3gk%m,K)hN663R@FeVYPi-@fl-qIUXI@<A<-r%gY1iXr8Y&#w-PyJxgKjvZ#:K47MYpZw@OrMp6;WV>y>$OuU@?r;8H=#CZSO.vfaIqK**YagTk$lQlg?sl?V!e><Re-65?.=3<P+xA_(4>B/*HfefH&ng%F7_4$VdYY>Wwqt<.KJw5:iF3BO@JKx#W5-t#XjvW:Pu)MMzVx3tdBch$k=;Thd/0K9n27l<xUpFt=ngV@<+lAr>KyQMb+c0pgKqd7K9t/^5R8sW8Nv(PhFonAf0*drV,8ymefZ.C>@U>p_!M=K_*N,:;cKAd3Cc5)wg)6nLUOj9&sdId>to4=fd9CHtNZX%n$CL3*/Gli)^2yarcvV+oRNmgp`21U3XNquT-3oi7bYh2tYqxWzJY=u%/af-q4(=vL>88_.RXvKQtzhTG,M1>*O7h9AV;u/ua*V3P`-G9$bG<jvlV)*hJcr5tzfQ?wbc_Utne`*uqFFb7EJ))zX`*NYwK8?1YFTFH@IGc#=Aoyx.ux1+=rL,XQ05wC!oin;rX-M5;YKk(ubZnR,h&X3#YU-zs6MEbz5xL(%FNbRhLE99jX-76w=(1y.440O9Hv4zP-wt3g65lkmURtuno=HbYz*-7ALaE>7,?+*R0zS$X3_kIA!5I)h`W)`6#;=NU^(eK6!X!VBHGpI+%=Nn$67^#0vsN^_J;O&NXiL,->),#7NnT?q:^QvdEra*:)c9vRK3w?X/Po?ll/X4fru?dD=cY8(iQUHTh!XM!C&AiN34Y9MGc-,M(J&R)h1Tzkqp4)=G;AP4q6a_C@dLzD>!AYF`jA?ZZ;)UsS,tI!m:#^>vs-s(^XU10^:0hULI#!L_hfsMb^9Q=-?!UnsJHfP(U;R*5j=K+kfkCR,+,_OLi.*&-e^op#h9TUN*)n&_u,2*@Y.**EG#>Mn>!I:PxvY-OUhMD<0KQHZy^ApipFqcF6a88oV;8cZwe30Q=*y<+>sbwAcI<5L^bU`^G4>%c126of!X%K83)UeykHBNL&2P7fb,Vb#cg8&LfId9CsQ3Yb)5H,%bFCE/D@ln*e=bJY#U%qQQ9.I!-!ZrAIpT/K+)@$o9wH?zrwfzDX5QkIA&gyLEG=7%48Q3O:KRa%IY_EgR<HzmyIbM=_.Nm/#,LzU&,Rx&S#Vt#=Rax7MQ`5-%03n1GD/-_GiR8Dlny><&#y:l/,$,y<Z*1rHG/X#4A1=3!qrxFn=X!<+3X.LAu$;9o%aZA7x0(tW.94rZ#Di8+)syz1O3#V!)L$(rp`e0llf`8+&OLaos/L&iDe<(Kc1OgnV@HU7Qj_noI<(G<4kf,YgrSbIVMQ`y.FTvV1X8<O_Kd%+vfP&`d>Tl1Vf7UN>hmra+didinzQ*F7r%4_I4ayrM^j`C:RYep_q*jT)xmumiIk2E^jKYLCf%zCRgp^2C*wQ_MVD@PfMM5vDDF/s4<3^qsGDOs%ypd?W%ZtS0lCfc(+4mw^/vFKry:l5U&./<bQ3u_-YymEh@SHLKO%ka!c;_h_fZXKU%l3Zy<J8>ut8=c6;?(ylLOEt3w76cw5i^eiZ>&q5_eFY>!9@Z8TPyIIAOCpB>&Kr.VL1:G@`?.Z*LS4B1N6EWlC&`=)oyA2ahgM77XiJskGk=Z4ZXj+tO(Zk6Fdej05iDrsQ>Fqu^JV/cK@WOMxOY<`9BJy;1In)I+@2(y$vnp7j73?ngj.hyA=sRcX^aEPzmLgGosC+-Dn<tz$P2%Auz9lO2@8*d2vjix2i48x9Zq1#zI,DUCOD.l$yNe_c(4Oh%^l?_o#v_+P4Ggz6%bxy?j^Pvb#F9eJ_X-4)C<rKmakub??i6ZetyY$82iWB=gj3k_I37E4xBm$>^fBo(.o@BL^?f(qiCVt9#91DW13nCS8RcQbpn3@AaisTpe;x0?&+Yxq&,vPjDU30wIU8+_DaH/<WVQz&auEO13x!Vr-aLhsIk@4ZwLUn>DVMtdrLQoHQXgocBZr*eX#Zoovo/S8#_wfF^?z0=1hjHN^=(^udYpKg`in8w)O0+_C<a(AwhMUXP=5$_Z_$O@$P/?(.cF7=o@Q+IpV/X+::JzDo-w5g?dBEFQ_TtBW9hP/!Mk-x70C!BlbEOUG2NX0-u`-I0E&8B1HXd$`dSThw;HdR+2j)w`.)<R(xm2x.(4CUj>Y8sppY.Nu;4&CdL(1A2kIps5kbQsFu#%7&f29yGK/S*bJcL@b5<^#=+&6<B?moDpVfM^;Tz@!Oo+Dp9iC,7G2yPF>/&(CDleSqEa:LdZHZH@7aHa#g$)0`)w<vL;yCgJ1Uj87pb2NAr5!o!VkCZFp<DGN?4(5p_v98HmoqwIB:$;Tww/$Us)?@WMyTdy,XidJQErL1b&:^cUiP%GZPT8*HD,d*o$#$dxTww=Pv0$M$<$oWo<%6Hc3EtLeCGo?f^*7z<>wLAl#^XJ<UXVR!lo4ba@^`Rw#<C9SNd=tE%-OuW7QbG0sFzT&7/EVDdXKAUm?.I;8QaN#t_dqrVre1D4Cdfxbe62GN&<&!OXuOu5)jVGfo9tk:+j8,wu2R$HD@brH,TqotE^`cS:qE:=4Akx6gv^<@);Iz%E<vzKA61ZPU%>yCd?5o9<4&!Vo`m:5E0T&<Onxl?xFA+KDsge.6hrSlBxcyW.B:Ow:TIB$=1fGd)AxIAkd(Vf3`tDpQEfIm<O*1OVZ-vV!K56g0rHW)AxFAbZPWGppWJ*l*LQBCGU0mQvub;AYxv4RgA6pF3SkZa*0ox?Z6w4F%,l27WIIRyl0##HWpTrMkFr*e54O&G0fxR_xMiHKx!?0g)Gf^yOKbRy$+@0IF1bFc!d2pa7M2@N=UQkt0kJ.S3F0MX8-u(/h&aZhKm**x<47Hjl-chnNwWBHJHx_dG)`cPHGU.EoY7sx0BZakx7350*Q-VSL(Vt^TDp-Ik1lpU&nORIvdjOYG_3%w,PPTckyJAY6r_>FY)8$VnM_T>z4y0l1Vh#z!q$_ah-Ux^CdHb^zh;^UF`NZ%,zn&&Q.NOwwPvpp$u=DH;Mh1l%>N?xzDL-@J/NgKJ2->#QQyrv$-EozIr%2jLna%zzEADRlPvM(luX:4gqKFb5.zrmz.FCgGtVUKE@e.mp^/SixN8njX-)CDteL*As%:N--lcopy=d=;EWF=r<5AoLDyH1Y9,K4EVR49rY.4Ewlw:3QS<:i0ZlkMKXZiPh6nZ?3#pwODpMl0!q$@`Sv^s++j&E6&+tyh4(R<F8/;Mw,hxKYxq-Kp?SFwK/zfN-db,W#xG0U3z^ri^<t#pabiXry)Gs>OC0hOIQ)g;Y$EF.,BE+;>.g5PRq%tm&CIS&sTDhfV.%rE@KXhVLA9e9Qycq6AtyWTtH:?f)0#.wobmzoA824T$^l6@9qUEiL.i7D5PK8p.GgFcj!42n_O9`cj%W!uE6No7gJ<$E(9h9`@YN62&<kkvbhxD_=t-A-9=M`mgr.MPBWOda<D/LG7+HS!!V?MxdN>*:DEGjL!(G7nozk!ZhOq*^!)@^;+PIwH^.74tG?7TUq!GayI@#eUqQU)1L@1aKHfBMm=Xc?Uu#sU,t09-AH+me8p?5an3nJq(8cJeYLSDN@^MH!/cT<Kgbvm=8LY`-L_1W$5X64hV<Y(ZjQ&=UmU$rrUEZ@Wb!><H_xKKvkaM2WOP.v$s=^?b*D7yuEIUfR8/MLM1l)6=GQ9`s5X>jeKs`YAI&EJ0SS-9H(EyD+tDUoQ`6>xR+4Q14?NMZsulmUDxx%igSS.K!*QbY$;-ThxP,fQBnFC;Fu4Gvg?3k,4YCy6pm3v!/+$$QZjz1Q8q<0hlxZb%SYR^?Cryq1LjZ3WwVx0:1@^?oXdC-138d69VwXZhra^o?.!ci)I/kz51H.xDHlZtZO.7WnwXEXxZSzB`B#7tLw`r:y-QO2+wUg*hArVNq<w:0nB(%M:ZqjH:-g0oySoXe6;F4,<.YF49qY!+oUD@Ak^=jG1T6<%#o>VyguKImi(`oeRFZKzMD%XN$+;Q(@)jh1)4n2H@BMyj=T6$kxx15$$iJzp/.iIe:RRK7RS/l711A@sHupy8;DmcI*Z@&ks>B..cezH^.8GG5eUIybcqR(gP!Ry6LknrL<t0c<W<TrojawS>>0afkD$:IK-/PXKhZ/ISmM2&C%21IBKvV5%RT^z?mWq9+@GU0o&PRpzT.TjZdC5PWK0Tds%bx/JVKcamv?!`$%.n^:Qju.^xQr!OB3Kn,u!GDEmjCSw%sgk6ssn`F=gWM##@,vdr#nV>OsE&l.BDfx-IhysEvd(4=g8(NKP8M8MDv%ZI<Lr1&2nE&gt$p!_rn7ei2c0Xw<j<)2*^#E@G*(Io;W1$u(B.0Efl:>4>VBah%hLnk-<eTpkEgoAy?aA7yd=4A1>iojq`Q_)bu7=k;tE64C@H,-8K7i_eBbtgRt^eSa?*@0EfY-ey:okb4L;7,f+sN;F$C=aEuF@er77Ik?VfvCcHO`PW,.d%x0J>D$aODexW;FpPqYnebO(!u5nD+ai(Dyl2cBh^5lKFFWG0hM@%Sj1@>K^yzN*1<2Xbw+!zO9e>0QEaM>*tD!9GXglnD_E9STu*<NnO-P`IPv($N@PPLk249.>IebJ6^;DcEn/-+Ir@g@GUl2bC@8$IYY_Y`a=B5CRPa,HALJVnJM4g-;*RTv#*;zmg:qe;<DCsugicopseTpXA5XNf`7kRJv^StEl6eq:VmdG$5,Vag-UO*);#P!iQ)drlxUVKr@$=PmO>1hq!q4ut`(Nk9&N=>;I1ayQrzfj6a8>)Y.75hQ_@rd*^>`nVh@O-iX2FT_R`w/Lb606zHq^Qm2U%r8K/;p.KEWpMGXOqk>J%cFn^o5oJk93x:z9KH/kRnwaG--:5BJ`%r`3p4vZO_lTP*!2Si&MY1lpVk%vF?DXC8=lNGh5jC)HvYs5a#b>4y*_UcGhzFy#y#SLZG<Sl^7Y<%yZL/h3La-H<tkycBsN:w`tIL^#a9w-rzx/G`ojf%A*4B3WF1jn*hzBOpAq)Ah$/+)=/e*uD9w0GCGdd5K4/iFiXDTwbcMq-51=_*QyZi@P3BJ:tqCx`E*;JcRz$Qu-%4&W/hE!ZcLy$/$WPn`.G38?,v0d?2D3aYs/hs24epm#f9-&9@(QqrEq*@mZ7i;%t$0#d=q9;7shHemb8$zptXb&o`)?EjV(&53Wb.%O;eIE@xEtf!)!DqC6azEtMiL6*wH2kT:3GV9qk:0-oQ`6T/=Y!EEPB49JL1Hxh$DH8spo4T6r;K<Gf>gt_gzyzTfQl+Z^ry#qPiyg6Pb%iI/Q>6)#JLUX@E4eBtCm)D&(F-2X@G.P!wWdhl3hSr;B0pA7IDjvI8Obbvpncp/?0D>B.2#(9b2GCZsZH02;jwj,>-bcx/t6V2sz+3!zzY(HF`ra?C@&w6Ja3g$466oh))l-w4_=NIHfMVMZ3n;Oz3VEPly+8iqmU4pL5aO/PAe:l1!.`$e*Jz7!YV;W8;9+rfbl)_YdtPXl!!HixLrjCh8E4;#b4^h,?K!PzVIPDy-klhbVCt/PHetndn6<;OMiSQyhbxjj3w1pQs9Mu2YOJ!oJQI!xYv?*:??BN5?6curdHkF>1Jm/7<P&nsEtu2J5rcFUnC!x^wiB@H<=+0g9?`Q2zNAQH+_%z>.eTz/.HksNzcD<4#Fl@;n5YVkN,+btVRk#?i<qtf:;OBEwv4np_s@s3<YJAcVRFa(QWjo7gMAZMX<8a2p&Qz.BFh8<f@KH7M!Ll4-IekQ6YUH/;dXqju^Wp0Y9Qw@.NhdDGwpw4XbAs2JC3;3CZ^^UtJ7SH4-.iUmFVZbY>r6hnfZhMhgq8.UW@hKMK>GVg@sqiC>X#UPt^fPFW)V>.p`mb;)oZWM+0Zxw^p9n!x5pc/R3@WpLM<v/V?WwOs-VA9FAAM/:lrp>AN$R^@v7j5Lz>DC^qC;5;-xzRtt@V#,lbyvcIrJH#Fb<HVod1vk#Mw+J*D,J?`2)zOODFCm-ealI?X1FiMMW*9w(IZ#P4RLlU_`DiR8_e!DF9$O?&i@xWNiW>8kNhAiU:Ih</HusRn)3IC_:I(UBTnJ98:9&f5GVvyHTxWGkMWB!H9fSou6eJLkpJW07MP)ezWB8lw;$Rz?G-n`+,J$5iLZaK=$&Z6dQXEF-.u5bLATXPAnA%VKkyyN.jpn.RhS+k8*SZD##kZ!T7aC)7>DB^4+IK7gutGZ.H)tp?O^Dh(uA>cAk>^,<Yj(LPc>?eDY05kP(MR8(&<*k54c)KWagm//o2h^38!`W1I=375v(4rHR`EM>Ezsp5hB-B5Ie_jwT08>`jXL:^%YPgzGvOisag:CfK+#8p=lPc<*LEM2N@l<fq29-Kqw;+S)0Ap;4M9&,^$uNLg3!;k@6/k7WIMkt01XaKKD!a<*zq_4!;$t@Y?`i)((k<U2_sbELqPEQjJq#YEo0z8CmDjKb%rX+Ac)k?rKSZ6N(,6OJT(yCpKjKxCkbTU(@A+5$25I5f`H`sry5ahOMjKSN@qtv@krzbc%CZL9E)4%ltGcxU_P8Gr?g+?o=d_6M^5_6JmHjTQ6Lf)Qia3`ss$b^=3KileOmq)9A;y#HiRGkcRIe=_4VI%ng;pefUu&gsu6k7YW/oH4FVgSIe4B_v^QWry!lxIzYTv4%v7k>)w3;-+!PQWzp91<#_!-(uUA8HFx-/=pt0G&0ce+Pqg>_Dg^)U(Zm/p,^V&d@O^uOw8CxDXZzh^*N<=)xPz$2elJKCptCEk7qVbYAaq=LDXK*8-APX85wE!+%tZ*65Poe;%Hyi,rh*BF_nA(OW20mS?CBa!T3C_U?HDM%gkg#/S#G%G!Mu)Fo<@DmQ-Naivi;1Arb^<j(sQ(@acNz70hAvV6l$xxr&&Ih>J=reZ#^%WcnHBuSY_G^rU/9dliM56_+AsDoRGJq<g:cP&_>,6?t,LU=E@ANQJ+t.qqp6!K?cQs@s.+zj*u,NjmilMv(b?.U3,Y,(B7DT1gIchLuz#s+NSXpqPeqh9Nuo-e8pFocDn@t@cYD+Q;hg/fyz1SV8mRQCM0d61PW%;F+UMhz/C7o3iJDH,%c>:iJG@pIEO-Vgr(6IA_+615m.sqRKdu!=bP-v`P4&Es)nbALj9sl)NM9+ky(ZD(G74Y8h?5+spK$;XcngqoGPIC#ycQJ%`SDi6>h/kFp1YX04>SkuWcc9VbU8aTlz9xnIyk+XWFnmDcT3PCmLo6rJ&Y5N4it!!/XdHAhS)pBbm!iW+UP8vJ1Up7*uJ*UVukSwd##rbYtWI24bVc>/oz3.XOf//mRgt_Fj*PV*8NL;.PUP&:&YhS,%1MtVRY;.vC(3#Ew=Vk(kOdiEb#/RQ1)Lv26psFry=LHfocRg^zG0)x_jm.E8&I4i6w>vk/g$>tVoejNbK5D;3vAX=SK(0)hx2kUIzu/6sUbP5nYfgRN8*^t+:u8.^u`jhQkA0@9HLNY9%rV)qI<7C::)=H5.zQ2+Al7O>au0zg).9pQ9(n`kBb7&fM.qm)3i!o9KeBH`=O<sz4Ex8l3soRPg_2UXRLK0+.vSpc+gh6uwI;E37HBY#,:6v@9-7RqZZ9Hj2fK/>>pDXl*L2X`Gd^e=hBqcH`JnW67&YM3!)$ob6jr+:^WsSC2",
-"oIbVouRMh5w>@%3HqdO=f!1-yEiaJv*$g`i+z&Le(xK<PNi=vHpkacX-72dpA*^dQk&J`;%#pgQd7EW,*Q7C%n3pXc$k&_Y&L/QT%WKw-r7,E:2<ASM9m>u0$)$cz2Owqi:HREa*D`Zcj<)-k>sMlG1=/p;V`/o6ArS3mtufKcb%DOQTup3NK-/9dtxR%WWN,B,>pt/vP,Z/yI#pOf(FIMujRwjF/4f%ar=/8MMa++=AdTL<sx?ETWzhx1yWt*ao/nFGABSt3W9R+S+QJe>;s/:?_po8&VMT4s0lsRusRHD)?WO,:`*o@y;kvpkfvyI:y,-Il^Qc6y>TxdI9GT(xJ<+ZGpwilUZ8q&QeFbDsRQG0A<Niati%^4bhk!+->XDC2i,i?ygR0WeqVZ%.lwpwkvxHjHx1jzeIhDU;Cx%=.Xq/B5;D:s;R8@>A_SU0Jt0eiV1Z_w>XU3UyaDWqM)E#Hbc*jwBa^STeKA2V-(_.4*#Ea9OZCVRnHE)*X:*=g.ByO4AvA^7H&$;9eDd@H3BCV$?@`n73Lp3d$R;o3I?G-`)1#6miN%NOG#!6m:B#6Q6/ZZz300stKLpK8LHh1=_@(>nAmH*>*&`m)sa&=Zx1Lb*20oL%HSEPPqiEQWwesXE:EWs-d;uLpp8P^fMTp5#WC<%TEIDLpyr+Z:-A-cn?-TF$`>@?yUIx`zfJ?CZ?6`5%YMGRC&pbmM3$ljm<9`ebX,%UUj*P_3DY5g?C=I1`jj(NHudim2>rK,zTXKCN>k/+x9`%VJ*H+7r!lEZXu0ml9:rw*gU?HM_?7=,RsVZUuYaRI;@R4CebLHcU>q-rk4,=D:ySu8lts24qlm#OX9BsYjn<$dvxY-1u7&Y;xh;QAMN1K4UN.>#,OHWC8QH/!s)y)NymWk4qedILA3uzU/gKWt6P03m.rg0htc=0VmW@D1:a)lT=g^914;1tPtWfs=a#.`A4oGXQH:HSgYe(&bZ!qM/?0Lh/T#r5VF$GB>BkC*cgz7(4la9TXNqXTH?X0y!pHYaQ9+i`q;kuC)0YQ_3lL+r?(nCRmNb=7r08%=cg,jHcY/(UkW<:2:$WkMf4d<o<=$Oav&o(mWh@4)d`O9iqpiO8.00=V<I%kf)Ls*SaBBlP48p+eSU)J;v^*vHBoR,hQDCw@b7%EDJ92rW8qtu^DV,U1Qxz5kW;nCU3=cVNyTa*5Q^i$+p9&qkGXJ9-tcGO.voLq@1kSoAaYt5(>S;4k;fXQ)-3P%4/(u@kNU>h@prwI`w6b>jtzX`KR0cWz;cwD<kiK+Lz9$#qcA_EC5gneO=_WD@&l,X+1h!DgXJin^-(Fx+Gc+`V)T2(Kdjxf>Pveg6.u=jfr+RG+T--!jOB,2N&H/M<7@a_pCV6kOcjnIjk3SPjAC(gPMhmwpWqI,9a638t1r.qp-N^mBQs1Xxq?A.h,$?asU/mbalfT-?;+4NgB!/I,kpy!@fFoZ`9``As&9x,jzQPMb8Y!HRd,/FNz2Dc@)O%DhSf_&6+`<&e/<a2#U+cH!qg`aK=GE=fT`(^XGnTe#2.2=`/o8uPYTd1Ap+`=hj6BlohJlZ(:N9zUo>GlGeUwW96EBGv:fLt/u)/^#f%iJ99?a&&GEC;Y6Dv0iKuJ;GOqS=1!;8-6Tt%pqa?mWPB@Hw`kcOH1j^x2YK%fcb@=@QDO9ys),<@g/8?Hx0eesu.Pn5??(Of<^xhVl^)NfTkatW^+ouG.4hY=jdKGad)HXTMj?*`d#f3x-rc.a:y/HFIUHeB0;RGSxa+-MW>O>sW-/q*0l./S=IeY?wS>Gh_scF-:IQ1m5Dk@8O3twZ9X8UbXf:2%lreKP9rXW*9e5I%mR^cU3u!rs4QaFw5HZeK<keSBRHzxkZ3Fr4uqRp.KK,6LLjZR*Ug,Kup-TE:S)RD$bOI#<^nsDoiR89lkL6+w6a1;K<rVxUttS#y.jQepngz)q/Z&h!$@FXBY1QrAKhgY(C-^6xKwm/N/CT(QTTG**s7w8ftlPW>wq1u`ZNJ,OupC9)lkpa!SDGbI18s5V7yjyK`I$&/NgYWzYP3_Lia%?bUw_5L&B?SdB.no*S/1GDW!q(u*dHy_W>unqGT!R(k-V7YRkeI1g,_sq4IurMh).3)jxWPb(%k3,m$E+36$F$lDZQ:lMVgj2A_gOYoTrSNhA87oo>S0yKK6ErHtk&6e/XMULNE6=5u-0C9B9dqQz=9y7P,IXA`(f^AkH5k.CJysEbK#-K#B5cn9Os.x%#n<1B_WJ-RHE_m=#<)2=F@3G)./Oje9?W>(L#4(;zia3SVk4c*os3-twSwi(g7t,F3U^a0X.13AJDr0-(PLMzuyR`tt:;EAR*c7RY#QxEe8^I1ti``-/4wV#1oM_>&DINPHTF:5Q:_?r#i^L8eIdqO?KDK,M$+zlD,d%S^C^`wx_6?(DfLe^wO5BiiN8py=o32bZlHPtg%M-%Oj-EM(66$wjWqxD*j+//@OqI_)t7b@i1L.&Z,P!KgFn$sJ@*I%m_.T`j>bU?SH5hGsrm*1Gy(8$/zm1D<C@nQpuOWAVm:47gbJlq<nZkQ&5q$e-%Ruotm5-Q3p:Dc1Ao.F>+;gnzCi6X9V7)_Q)a^hT/wpj@5_9a^hW(&^qH8`C=BGrFM?k5y1pXlERkp-ulrAibMw`gbZNU@wwV5!1h^LPxdGMoGM:<VIchZZHIC(=(H0W72WvBu!k6-/?OF>Yh?sI_B;STPz<??Ghgi3tEUm@N=A&avA5C6BZw6VsPwbfe3uVX02ko3%g/5F2@$;MwQbGuaEe@/)68XV^7Bjl;mL`mA23sajyi0W#DybeR0BWO1GmxuHcrTv9H:CFobDPP.nBy-%9.YL&lnTN=XdxuZaYT+%N&s8LmcBs;8sB3hB72k+C06oz_=49WyX((/`Frn&tEd!VhR9I6Xn!-HJNa3_MfrBql1Y`yzS#6Ma9gd77?6EKAQ5sT%+Z3gbZ&IT,7JA.TR%8T*JM29`Q)jjLRU.Zb7N-BOQ(l_TY@h`k;K`oa%<5KE.:Uh7O:G^wRv:2kR>ZDngPrRI$z,xoylA9T1@SR*tR:pmhrV*oG9=Tp7u1R3XL2ftOcoSWg(`)<P6PHapxjO.qz9ISIe1(,8<7)^jeXjoBVTRMEZM4bJ+z^70JdMm<nP1h&Xkv!k*&.D0+mGybNKfSgu.aq`tfrOB)gR%r?J0Y-a_nVUtQ/P@&n3FN>(3h-6v2UVH`>rP$AUF-IH)x,0(>lNb+iKasrdkM<EX&U@,N+s&).r^V:tpr%rQR)Ae(*W86RS)QQ)w1-_4zff9!l+H5F)n:v!`ftb%n<xY%Wf`Dv>RS2rzLqfy94*HqP(&97z_0#(ePrc^<@XMdD+m+F*Tv0H5L2s>5.cIN.$x&uV%zB+Q17t*1jy!a:DQU/b)HN84--ZbH&%G>g)6#<jEOJ1/A*RIFuP1D`2*aHzphxNdgR3K2<enlknL=A<.g!Y=^tgOx.HO9fq;&ORpmeB;9h*<=!+N.`;asDFl&4daH*9ZXL/bq.L(Fl>-07M74W@vzA_Er_c;v@<4QGObjq=&p+W;*X!+dyo7xMtN(OjC9?N3@9@RmDc9-f5ytb8wq2GnER7H095fE))>@P:&WzXw,8K+XtIVGnSnKMG_Of*wMEbdd#QLl9;yX=8?N$0SIdfca=TIy&w1PaV9YN3/D$rW,^LlP>6@K+9ofo-Ms216ZHv(f-tI53k_Lo==w.D&.O:KlWQ:I9Y/4kri?t$qcOJY48=H`Pg7&ogePyrdAhKG3q0R!LVd2Ki?gi_IfCIP!UFSZu6UqNnIl;=D1bYCH_p+d)<$fa1xjz?e&XSa%jtr!)QDrWR8OUbG`&Cdu.-wx!!_&17;Z.<%(dp)YjY3S.ou3q>ANiMH-5I>MvpypKg*KFrRAqSN3#3Quw@dre)_*+q2eR`,J2_e45g)409`;/b3SFr_NydfqDbFzb4W.=qW.f+.9EgozS%Ab#p$rvA?kyDJgCs2G75&9QP-F1dcr$m.n(vW/JoP8s?-1<Qo0yTgisL!mx#BJNz*RXW57CHWL@l(=8^VIef<KV;qkM%!&6GU6wIetkb@#1SINm;CR_8<8+K-^@ZEEd6H.q`d+t4&4szGY_wt;XaXGr+8uAsYtqPwn>fI+1U/E0undhZjqFPBf65y3>.D=gT%o/AUe4vWqe19M4g5F:%-P4R@zHqCf8$u@DgnVT0mm8E#zEc@D/7#9L6UFcB8Zth1p*ZpQCxADC<,U&lbxnt?-gh:(&7n>;F`Ys@<iy^<6WgIQhlC@2Ot_LQD(j/gI*HXyg*eix*mcvj;YVL5jfwsD6@B7X.xw5-bs7J#t7O=_X!>>.je15`S,g1>3d`P_;h9c(fiNtER&Y_o$$,KPi_D@H0U^@#E6v7Y2-W7M?NgD43`8jbH0/okuz=bS;=Dj@6iMUR(EHH;Z^-Ph$jQFu$4;Fv?rE@^fx6:C7bk<$It5ezc0lHC+kg#7tjI=w05pGMkl14_M)H)gbh,>b>=jUoxqE`x.k=5d<+QLzW4vQv^1?R_5_j:45ZYW8:WAQ7D8>,:df=R<%UzZo)Q&!YS,nLj%?h.hePEt<g,Y^3#`nPZHx&30!l?ufS>c)&?zT?uAjwxOql4OD:?j*gmlhvs0$b@#uV@qtAejBqgu9/id@rT&A<?@fVFe,jAb>;(8qkzR>8^^Dt,u,0AdBN?y4u#SXQw,fvI>w&`)6S:-=HD^jgsaOd)dzJa;;B*k8v#!lsCI3g_;x`,wjhQXXP0L8=`*<-Anm*9c5Z2UK`D#+mj@l,NP4:Pup*cveDMcg9kguimj1qYaZ._E_$4Ay`>SkvP+#E5lr>xoX3c(6$Yi#,Ih!3SLXkTt/UF8kIfl?9.B*PY3i/tzP39^8FB=_&W_L(TO>O#+Xwe@J9u^fV1isBeO7(Azmg?3qUKF$LBjbxvOrydEmg05JO4YzV_,Z-R24p,FOW(QOKQs^y?Q3*N.,Kfx)*:.uS(TW-)R?`o4giaqR+yhLYbWxSnKYTDq,T)QpzWDF1N+/R.fI,<1)$z.9$J6g&HN+UB4WARd4<g+rX9wjOh-P#94<;u(gp^EQN+mdd1vW&xt^(Y9RLSAI&0;f79W7-7h7Lkx6LuXHBYYwv*a8`ka;3&3i;KCQ)yj&n(7sVlOjrd9f3>RoS>($nPbcc8^sK,J!(MfO-rof==Xj8o)``42QI8r:WTdlcgZ&0_hr^E<+S0McM=Bu0)F$0H9IRdr;`S)BpR&nZIYR;y*8Kncz:L,*sYDQr/Qmq&nR)4VRxjsQs`F_8.eHnVwh+VMAWvl3Z0fJDr:*TdwJL)3dNWmpW^5ZnrUC+EDZtb&6J>qO79;Us7l?C1vKD#M*91Bf;xTF%I?Mq8XzB.ICi`2F_mZetk&68,DTcFn_Sgluboonp.3mlYyly,f@g=C<o0LXyf*J22XV%&%;:ceE!R/WNZ-s<+`gVDr)c7K_sH3BJuWgPXko!*S9*HoEWqm/?#_Y/2tM*N<FsEd!1LpXGh2,0Q%-0y6s/?!6AyH1W7.9f@aS$atEG^#f1IU);z69YhZilG&=a*a:/yc;n3c,-9T`1MvQ,yxDE*$:#^AS3$B0Aa)&n!$Ct(Zy8MqGlniYw43LgHnTeePK=kO4i5zY<KL$r^XuLY/(ZI)qkwv8$Uu.V%=yz/@<JGh=q:x6t)pwAkJ_#9bPoinYpH,aq;U9AgDt2>2c^UV+`y+A9p*^!M8EMx*QwZFeptc`vYdGbz9wpSQn&&CN%2lwQjR&BH1%nOgKv`4/4FQ/<Qjx2m5Z`bOE%@X33hf17E>an>@?nyXe,iOddVzp8`ekqg!d!!Zp+iwJ<0P.@gH^SBYz_<Nm$Xn^sm2<?18Z7+ss=N=,FtPJ*XoG!0atjSB$N=13xDvG%HcVO%?d-GPmIH=NKbj?4-ugS.?Kl@TpR)VGMQ@0F_Khy-kA/Ye`TBFrOBfbA<A80>ZL4wIHn:dZ&&AJd@M`r:k>S=!%qZZMRLag!13I0lCe9kH0feRIn_>)ZI<81vn(^P<oOfYoIkBklc;!?*eCkfjnq,&py(AISVp26*YcqsM_u(58Tg?$abxW<)*Cy1QL&l-sT#yD7U`JCLbPg;?^U8DQw20;&CG!4O_&teh.i4FFl/F,lRAL@&Ljtg=XQv&H`R;5:,MGRG6$z/yYOhrC9,Ef>5^ONga2b9^nh9<aIV1=nP80nf2GJDiJjKH6XaViPyw,SAm<GWi/-QTV-3V1fJ_:odO.XMURLo^OA#&y@d=Krpy!,db;TVfIo.3+?ur%%-?nke,Rf(s<REytQi$L5/7orH$!`0dV:h6cPulKqX@ygag%(*kVj5Z%xet!Sb(-pBle$lN,dG*8bnSO//rjAOpPr`%wtoK83f9%dUU>pB2qF$$sYXNC@<<l8H2`tKcsQ@JR0Qg5.QqV6;SjT#N7R`>WGh#1YmW*Iz_VU1?nlSN&#^vP^!>`dBexE;OruXUq`C#SB-N$7^6kW4Y*X/t5Z.&:`xUiz`:y_aWz7FC$2FCj7GWaI8Om*+o6@@9eJSxp$=4s8whz4T41!e$<RI,9$b?GTny&I*R^Si5,ux&jU8xOf#-wPd>1_(MLvDwFYY_j.M:HjyDN8ZqsnrW3)9b8kuqOg+gI1:)Sqq2(fcNsSTAfe-SH0=4w%xu4vaV5xH9>`@Dk_@o.jY>u:c+gQF:ruk!fXMghM+<1a47s=YBj8;D#;ZAv6>wY.?vXn?DN%E6f`uFHz7=+:m<vQixdN=+W./8_&UoH&B>8xygl!9K-;=)ctMVCX6)pXd=?Zz_Qdiyn#&5,opGTqI+ZGSKxY@EPx?xd-mvkpvQ1#f2_vaPV.^YHmFb2qJIXtfoRsto&s%>YHkaBoys7&+`-_0eK<seAh)IJQv!Qp6LNQv,9?,U);s5u6Kl%+j3SM%p7gmRkuZu,?(LN@)t_N7(7,&0=::G$cs8WjbVUXMS$zb0M5Bqbya&Z-#R%Ku,6m%AOn&FAS6`Xl!fzCh`P@ftAb^FZ8)oqdtS32j!g1<qFCaV/R8dC@Ga?<Fx)k_mo0PG8@1G/`?OK&,X/q`&^2bM!oiy&Mnz.UDF`0uYwwYZozoJzBs(0/s>,PZ*dv*A+G4!`n&h;y7hD#@wz7Ed<6l*Tyhv?6J?HtSb_?BSM$*6rzLiN(ZnY;&^T70yAFJ1.qiHo<oh9EOqHn77:_J34aT.H&8p0x*nq<bl^O#=0!4jNI4xhcoc=OL2DF9QoUHySV?S7Iuv1m@USfY7`k2i%^mcCEY:<R&.fDTYS(2g6Uq>BdG@nTbY8z.U.wh<z#bYi%@H5H?ZA5c%$:NMGE-3lMllq3G57xzA#@e;xo<Z;v=fqYBy+3CLbSEefOKjMg<g=&s^(dpReLbf5TN3b61_J%cUYxfjGu74*>q<,)=4K;*D/8d^UFF7%t6k0z%t)%FrpHH9Q0N)I&qL?F!;@BT<XDxW%14B!cI/nnv#ea=NGKmJFdUhd3/_9(FvT,bt)bT(0;n2FMR^;(XoqjbiD(iRpq&Wl4OHS4&b_xqX(V3:P/;;fykx.L;5jfLr5)Xre;sZoK;3XyKipj)ZcF&`(4C4f)NsNrKw=_=ci1lzwx!QvBft!>mNnF@K*N)TT?o1dyNT=x$Ok6_SB.rxV1qB@V5f9..@QvJG@Jt=V8SKynZQj^PfRhgq84re91?)/C_9Jvgd!x//?g8&DSN?nVvzcY%YlH#2YzXp$FpC-69Noi4T8^/?(BhW/;bAZ#fA8x`6;mCyfpsZt:)hU&>`HeG-S1%%?o31et:T:QJ-a+)CJ&?UNE)sA`uB&DcM%op^K5!*Yfiiyln.>q0,zb7><,`R)b#@zQqv!WM.n1s6n0h1R9;O`c:W9(?CWJ*ORErUnM9xnl!8eZ4Ej1AvLDfS.4q?@)oy-%6A<JkXKlXoSy9$(eCNtn.=;y8:Pl^9i#*=;01,Dpa.MP52:a.eg-IoV(n*XDt3.pl3*`>X4a59xwu0P=6@^9/y/V^H1l=5Ld9S,HDfU%U#q/Ae&(kGuCaYXAxgi3h78m:ZYYR7>YH*qIEF:U;@>EfA7R,y>k)Q9yPq&kje3HG;Y@xdk%19!%>h$fKXI?PGhik?2y$Us-0J,bI*6OY3cF!UCfAPG(,4;:,iiY*rRQ%)KeUq,ugT(L^vJmA2w+(;1Six9O/,KZbHti2pau`Z(y7RRjaQfY4tNsQHG,tL0w$IyyTum:<;&_Q5-1^qRS:l;`C%C%r@SQfyIHz:vlYA-ikWu-3525a-!cgi=z9<rgsz@Y5@_uqdz6nFd5R#mNy&:SHy:5DVqy_TMSz;bQ1)sB>%PzkzRu%_nsz0t!NDTLrT/xWvw2D#(y?8`I1VHAM^`&(&w9nrc36Vy7?6O1M/w6TVEDA:p@r:mM+bW9&s!e_Fhd*;xv#=KY@UTs85OnrrS?Z<cjZEl!N!!Nii;U=-xPEAWoY>cp)78S_UcBS8>R>-2?rIZw6wIZl.zs<p$qA9EX$IXM_Wp_GuA`*6?/OGMaPuo8SJxSb%FBqdVKb+$pKv<@GWxjVCcbhB6oyW5b<VzHYuXw%m1RL.OBDq._t)NEeWk*HWTfYU*0Rvbedt>H8oyMEuQel)wY:0G9(t_d@ZAHdr1$wo7dS%,=<awO6T;tF-7qic?-A3);L<sg2MP^*Gt`f>Q.uc+OiyF6KoxTgH&Vxf58kRRHwGRk>Bwo>q/yrM^&>;l;4B+8vw;Op:?9@HBEv:T$Jd#!Sxx5fc<s&+/THod0vqE3@OEfi^K8==mv$c9,Wc8uMXsRnD-/>a(WCnE6k2/h/26T8DYDG5I_5l(g#tI`1=b0ikwj1dt0i,D-HgTa)!.BeoTwQ,.;0=Q2%NNXonUTV+7Y`;8(c$cGub=ecGahZvBJO.uwM)Y)0C6K>2L@Q?#o5rzvC4txQ16I;7a*lV)N$Mbes#OQed1vmg7c8*a44Gs6N(YQA=(fB.;&bO<!6`ot$BvDuE9#*;wB.$W2HOG5^P(F^<6)JY0`ej6yEh63uN&^2KredG:&*MoO*2u&V!ABD$Lqc7ga3c):10:KcC@E%jnwV^$#Ep-C-zH`pXOty/4S?(@$d,Mb-*MfCw%*hNJ/-Wj>9RTSV#X0>W1.=I+eUtF7*5zcG`<3`Ylw+E`%K@S*L-^.r+nM*a/Mk?;M#hEBehOn-B2Emxj#.m-st;f8au7xt$YpcJ2Z(ZkexHq`%EIcqhVDauj_s=KC5*z7jsuPEs?`Uqur1*V8Z2>CxoZ:raL*`9DnjFp)b_EL`!4=e@)pB+Pqy.K-aMqZF-#7rNrdhLPgFEma,u$:gnnxXq>sp0g<HVhbn!i5vvJ2BmqACwF-zWT9b<J>_Lj:RbI*J5`!xiFsNELbn#^AFeOsSpZ$%3rBnBy3#$v_XxH+xo_8Q*nr/Po43Y4:QW/MH7BLY<aHfKLcH%*R$Fm26MZDT@tP,YnF(73(x&23^@k^4BUS>KK/6cU)PTD,rphNgAQ!$FTuOJoYg)@D6aAW#K^6l%Mmob2EuwtyGW(g/9S75BE:(9lW`$)^!to$6^zIr%uX(HXNhe^b`1i0WrcQ.,)RS-^!r.(K^3_&Y<JVlCRi_/^po`VyIXvuwK!hu^7vc71#VVB1/0&Bck7IA/S70VpjeK<%&A!$M4Gb72`k=2FwCZ)oK2FFflYiCB6(hx1%@pfK)<AeG5nb%iXdP6BDstN#I,r-Y^>I;2^>7^UBnshn_e;``Wm;Q$duYyhT&dpC+mXtF>U&z*=4K<0nbSEMmMP_lSSX3LCFha+*?D8Ai%E5j6I%z#?)Nx7e0fy-xT=XuYaok@(f+QM)%4?<6XF?UX>j>uX!f3ZW_#lSZY2_1aFl>a*:VGj%C`X(ntxoO`:Si):(nY_-rAQ7A=+v(,S!G9*L4:/zZHa7(pkfHFM*iK2a!<q%g;tFx4*VRtk&^@_Dv+N5$aq^oAx2t%%T,Gx&l_>5,3p8RIz77Nz@,<QjS6alTKs_r9272cC(,uK.mc=3GtBVrW(V)2YKv5EfkCdaiKW$^8t#PQZo3+0OK,c+_^V*4:9NWbkzI*%wV7NTA4-YO1)P:L#@xV@V2U8`R4A`sTT?Hs=,m=CV/rlLf//?.g,pQ<l`Fv-hUkSbViYyWa1%oB@0Zf`C(Qdg5`P1qb+3,1,Ir=1H^!9k1>LH`J@aKey6>B,uVBv-yx@X`4)^p8$^(-/w=o_31URH0x;Prr%%e.#3+(a.r$c>CklD_i.e$szc9mf<`er#%C?EwP&y#gF_9qO:ccy.wu1T,BH%!7h;fZXmk0/fo4)x@Q)d`Ff#D3SnMemeksg:bGHvOt-txwKd.Y;#*Py6e@r7yH%e9g#r8-`k#.cpdyuTtu3t*9HWdV_Eu#TArd(5mVO15E2M>MElN>?B^&y7I0S@/n-+Z1-&UL2cTAExyf/oBwQii/q:7l-how1iHG.+aus63$GvM;$X._.oA(A)*9hj91kr0Tpuf`>KwTorns!,.Zmpy_NS)V,fh2QJDZYJWlKH&?=CA;hrg<8gv4y/#6WX3ep%t5J,s8#7sm,Vza8m%2cgTpnnEvH.h9JJ_/ndX-&WrhRpxqzVQ;*?H`sQA(X.X-*U/Il.x%/N$Gl5vfV4VoCrw@Uq*e3rAk$mcSu$Ums=j$d-.9@:ZSs-K!At!?+SA8nF,6zc;q6tD(e@bwsN>nUmw3=+`0hH7sM4BZ/5iEh(x9u;flgtNUF&$KrFLEEmbq2v)ZUkLWyWcxZ3U#d8q:^d)7_KE5flNc/91(:u)aa1pSnNfE=lHz_+2Bs2b*99*Edv769?;R_(_6C+o#0er-#n&-zG0Nb3/m%Pb5I,CkhPv9>DFq3i2#2mu(%f2`OP6aCf&Y;nKRl:o0fQ/!Ny.ZIbWfEvV5Dlwe6c95-xhQFKLXwAu+!lwk9CcIV`/^BGY?<?p0thVnswxP)0SKglrfELPB$)xbR5Yy7v3(k,dD`r4*?bnQ+DQP4%.j(YI45*y5Qe_7gK4.gk;H&_2mKoO@hFL+Le5f=f,d52b,4(Y/=xEHmghf!U9?MTv;eE1<M,m7U(MB;Fl3XyOD&WR_oXkm-I.tkN/@z^^s!?;h8DYCe3mQWr6BT<*0@6!,HS.Cyuonujq_ML!LG(3*JE.<KZXPzzc<zKzvTrors)BxI9Mk*<f7@L7fAxH(@TNmdyZn58chg8CJ4Hc+pO,3j=KlWFyc4qqKj_QAFxbG<aEh!PA+^hZFLhHRdT0e))f^HKm),B%SJUp(R4NcLv`TAp,$bvfkJ1JMl<+8Od-Q_rOb4E0#</@ucK8!Cz%I1lhO<=xtcaF#U&vzxUco/K/f;x)3:uQGIX3H2`+ZNAH0lN/Gl9aQqkB/Q*cG4dVN^zM:3cPHk1)pK6r2kvfmlnk8O5UFw:lvEWX8sHZg2FO(4aTEdJ-&k@jI+7qwbI-%sba4U`aF3=X$;9ak1@wjy<i-MD8_Kh(k_;%YM)/1qUf@c0CgYkyiudNbf;wPnhR@-VW4fK*;yuoBaLY*9e9(thKH(Xtn0<fNQwk:ch)CYck*S3JVb4+=lHRcvV4X6>?,jy%vU)`ShjFCv%Fhqt3suf0P15ZuV4Y`Hf84D@3Ttm;.j2+>oT:FC^`02fl^d>;LNB)p/ob9=L=zcIzyjpHi%o,.u+^pG`XGNe!IEdYZ.>hEs)42.25v@ovm+>se!ZikH(!IJ?;JrC)xDAR1s,hwofqBeIQxU@N4K20ay!jYfe76P$DCa!OAE4v57tK$L$e7w_GoK7xm/-b6WM/^TCp$_$CCMCovq*W`yKddzd?iF!XP/uwn5H3fZ^m00Hs#m.Z;^9>`w#)_Om;<IC$ERibu1qM$9?U34=ASv>e>)4kX1BZ8fiALkGVDIj9D=bKFH#RaH-$_W=YIuKLd((6iz>lFYy%fn??_vNny^%3A-:cj)sd2!K+n<P(rK>nmwEE>0b2.lw2@4ayu1P-sIsyj<?z#MrJ>!:K1.tM9WIw:TgGEVj6uh.6Vtq:!04L",
-"H#v^rTp)=amWmvIsn*_QJ2/p2aKfcj;0nl^!vvw_%B&99cXrmfj2)*,xjahup(o72E9;NVYOCA1B`@b/4NN-`$H!7hT%wDnpj(YR%Xck$Ml-Fb#TWRamQq_4`<!$cMCW3k..MFu?MoYEpjpS`ADVQzRfG:c>Ul*dIX#HOcu9AzRR!eQcK,OD=uF5F;D2v>yp%b<-pAD@6bA$!G8R^d9gOEWK=n!Ly)82IQ?QB/$/&f(Wn(2tU)Gb,QUapIe/(z65k4qFjr88ks6Ph8m;rxeyQ9V/vc&Tr4o@9sGRH;&qI!<dFl$2KE>NQKy&/&,mS2fSlg5^T25MqwyL12y%%5giC@5#Aj1ggz`.,gWo_#9VZt7wCP,U5LX5l4BT@?39ng=o-$Kjv=vazA,ue#Z1^4j>>idk1$wjbm!WCIb3>StHzr-8oYrmEv<*%I;q7?O)nF_rv,$?^EHn38v+(CttM^yMQB71IzEW_k+29p$dy(0f^fFc!).Lv,mLlAtfX2j28jXCG+t84TeC,)FF+rU0;yTidlYd!g@W#?0xVmuVjkrg@.>t8-j-UV=^k/(3+<qR:nsL2lKV2j+so26V5)8Y?c00$-l%Y@FA$AWB#u$uRVB!)^w8a$$GVePW+0f.@VtsyU5sznO5hFH4+e79o?>8L0:>6^jgAMoDD.,EP-=p!F)K12yuD+6lHGl7WRr1zO(=?3VpxCrs<qVN-g*i)qE*,bpX-F0A(Lpm^_Wlxn=CEP17YpY=<n!7Tw**A8OCG9Zvh.Jin-`L5wFV<p,b=(Od17EM/R<5qEB(9kvQ3Y#K4iw^C8dC^4y:xLQ,d*txH+Br>FrLZ.R6D3/qpgZVWc=yWyT%PE*fEWz>8vHH/<qT43Q95sb/+*mo:aW?1js>UUp@e)>2DC_<*DeglsIZ/9rlvwcE_K2tlvM9.rZe;i)EAOefPX1QF5?l9bc+De=?PpsV;KL=QY$TeJ+80j&eh;O!Rka<AMK4Qx@%<46RqVUT`(h*<7mY<mq<!V9R$_.-*;R$)-!6Zm_(!>$;)DDiR2d@c=@!@PFAmy.xlw?Jb=Q=s>GMfK!IV$iCfOa^2I6qsp(yaO<LrLE%V+/yFk4WeITDM,Mp<IsF9m<-s_iQC_R@&PBIs45<Uk!sW<Kn-6$@QbR=<nt_dJ6i_)w13<P.i<lMyFllr+4yRJWM@D;E@WcqQqrDamzc@h(3UL<nI;DKc6vh=uXQiiw?wPDv9BtSr+MfMSftk@o;YZ1*BZsgA3Z$d)G_TltF#i:sr(AY%%HyJJ;rs&o!1q^=ym,&bI&q3zWP;Ev>?sX`V1Bi<WM-H^+G>@)*@IuF^HhfBAec^WH(6mDU5Om3n>oW>^Ajg#BuQ:KLkj%dZ(+8%V#SAT-?n*Z)?TaJhK&hO!_O%-)s1?E8R3QETPvt=rpuH>)K$v:W>0Y5Hfxwk>(iX67aOdj5RiIt^qU_-xX.hW>zRQk_V**wr8AI&wXNV5b1q.d#?h*#FA#vw>s<)b+9o.QiSx:xwWk_I/mV0_MskS0M!u5B4Ja-gZcus?h/CNNpewh%i6KvI->Vd#p=pmOir!f95?39yaC1Ictj^2:P=ZoCrvpIK>lhp_qkecOyBnobRhw_soVLDQZT8?C2ud*atR%0%;(A?$K?c<Zz<K%eW6=MfhhXC8=mvaOvpS#-^up&U,D(M#Xdkdr7gQjlfcdtZbLb7<j#eoIKDK-z$HndsB3ev/#/UEB^9`oW8jU!tu#,4(=7bYCM7v83E&U)(<?%O#,6a_iyguIzi%5A6&#8?YY.qGL/rHaM<16KMeLI^!NF/+6GQ9*5r4!W?24c>c4!J$4kg`*-EaCvNG(V?D-.(!Ly^ee`47$i8#LCBsApby;G=@WtxIR`_(h2dcTY#Jn%#eG%,rMFZA6OSO,yy=jGK4R+!i/a:Ovkj/j7^+;!WiUexI6uhaN;doG0^gut.pwJvumz!v$biggo03:R+(hd$V.+jd*.@EPAXa3vhIEOu:LY`wvY8)dLZOqc-OAqTbwZ=n+2@Shm:X?s<=,LS<xWRK58xX8Dq2HtO>:8v0%=nfv6N0OpINgU.x^pC:0NS+y^G9LquvrfG1mUi@$gs>,,(F=MoOx;uq8+`&v55PPiy;(RTL49U55gQmD%Pn@Y8z/lYC.-a?lP+C2Hf<ou=yM1MUt0JbYg4j5tz>sWj^i&oG;uP8-0HCqlBu.TF$u0eY8C9%4.pO@/28(NC.+;(R2S>Y$;W6DO4U9LiNiw?D@SGK,Y<@v;Q0++T!9R5-Kqnoy>3P$xifgcUne+c7W6:2(x(NhtZSX;:TL#!P;W#)dbw!r=z--@M(*wwoT%2aY+!,Gh3XL.@ir(Sz;D8;;B,Z;ipZAT:(9OgOWXA$Z^NPInKaFDbJWOd(e.&JIu,m;0EsG-zYxgC9q1JJxm(sZ>LyH=0GXmyATW?<68qHn51hk<hiZUX5n)vW:oWD*0c(Qi8uNP^;bW1e^Hi;@(j>dtuwi.jyKtsY;&10D7y0S;^jCSk#vn^*fgr(VJk7A7bI1mstx4Nrf_a+hI*K66^+3m*If0igUsg<:e,-fT#51-O@/0QyyjArr7r%IIMW%!fieZHQ6IS^k)8OkZ%-)+Y%O__t-ZTY868TU3G9C(Ycu,fg)/n(NO-#*EeC_)fQ7V5.at3o5QMQ=B25Tf9Kq13%FnrRnh@PV8U=_5hBF1k*=F(l3elupGRQ$Z2*>ztgwbqA70)=:kIsmVvepr>z?rSg;(K0Tmc?(i<VMDACQiiC3A%I1!l5=+f<x76JO(Eg@SciQciXh6d/E3C:bznU-*8QEze<!z@b0-9ar1/Ais%ogdQBRzlDOvI4O,&I:z8?<obaFox2$tu:Sp/vw^Nfe1i<SZ&2W,5QiJ,3opq5-+4dcKF<3KYJ4i<w9L-FQG$<?K@9lbqwRgSxBLhBvStSL(`sugHn9*yo9J=KrCQS!qDUpuS7C3qj/RP-wyCMDMriV./>56`OpKM,zju,,iE2%IC$*XyqZpA+A>JQ6(zzVO#8rPy5)P^9SBC%l(V(x@8Ihf*Gdyf_$6%9T6DC+5XLW,7?m&6/s`jup+#p=VOa?pAW;Ty+y1gSbrk5Y6:v;2tFgFlI-k!J3^mP<=2wK<CY2Cdjs1gO4MWyBy56D.q?e/L,#&+ge)kqGaQS8kC3#=Ji_rumG!I?<ex1IL@e(Q0X`Lut.x$faVn60c(33h<Ib2pVpMNNbO/nC1$hf-j7#ACj2Zcm<axA/.,)4n;*NZf!4(K.%UQXN5f)@>n;p30><.1/$a55=xj#UU&eM`Kqu!r6;TR8ma/-bltM9%r+<q9Mk4Ve^bMR%i<KM@ITKg+k<iQokQu=^hfa(i$%D$9QILfciW$i.MU45aRh`Zu@ilXDS9Oc0/GWCS=l6AR;Qe1+G4K^QYi7j>E=>ZGs%R8V5VNN)rx1.T1H!;IbCwm*Li.@svj5wx(GNv!u=Y0);B2AiKeiC.39T04OsvWd.yTiA^04+UdothqES^cuuJ2!S5u&`u!t4gpFk(8`iFxqBDZZ^HgmO7h`yw)b-FFyg*jiC>_U+&,^gV^@xT>KF3LWu)P#O_@/)_^Ifrz<-X^8($$9&uS;kAu5<e!Ous`$.<Zu3E!!OBw#jQ0;F_&ha:$k2g=ifBI<@D`V-r,lBO_1TiASk^vQ0A?Up@D@Lg6kju5pR<R/Q_&kRuP-<,XJ)8im9^jiXCp.Eluw=%NMMLf7#+Xu,`h8AB@+^9L*2.892QKokfVFGKa(,_AT>hvaZ266)<yDFjJt5IhP?Gkt:O.TGrtZe!79qmw!`csnx7FjEA!9V>&X4d=7ua2dBoch*,cAA>B#lkw^M9Yd-x3)nb8zEbMcO#uRVs9u6#g^:sB)<E*%w@yVd.7No8v9J0yh18-?F35B0bA<YQL1S#=bzLiV-nJVgjQ>.gARue01<Z-5$Cq0VGlt=2%<$@p(fyvcklM%;Fe!vOG8vE>xGgDc,vr>VsFSZ=3bD!*xlsO@n@;Ha*rxVh,vF4l148Ohjt4u/vVmy+5F&X6;Dle>RvH1$B2=+!Z)a+eTVcE$B%yGcSZT:SuHDLvC8Ru/lhs)cV>Js7L3G^<nx4`HJ@VIk5!Zx70jsasr*9k7<3eRo%HbWzYe&ciTV!gs;k5ZH<Mdr7V1^bG0MKk9yf:LtXRi#Vk3qHu/M!#k88wLnT6/4WO^(!wZtC/kGksu+c685pp?J$zb*<8,XwZh#kUDTyoEaOT++06pb!(+65@pnh_BWp&vWJ6TPmW&ImXUNZ7%Np7mPcncgm>@WjEW7_@enQ^rF;2cZ`ax!G`ZRD#nO..KaiCBLC)ce06R6p3w25<nj(mXIXzZPO*!/(&:TQOvk6NS1(qyE-oeG3ZAik#-o<.P^$fXI@mFtKUlW;j*0x<tu;WSky<SEQvjry%mTV@h#yrT_ppF4nfH+$hA6O&/#y3.j;Gatd2+BC=SF2I1N*1V(shLeZqOp_Z#>#:j&531QZg+YRckI<XpLzBiy$0DnJ%IlX,uchtRGZtPAGU3Rk?H-4/av<Mh(51-D+>!vZp<p_4/DnLfFqX8j?-r9Gdavz4guhTLCO/LKnX;``IXavtan2o*!uM7#m`FYEHU%<2q/,-b2os@O5zULj`_-0rQBRx*d_Ef0ndwsme1`kArZ&!6,WT`e6B@Umn_wEsmA40T@s0I^(/2r%ge(<2S<Zd79,-D2Z,B1:H5kIWm%TWfcnr<qzJ?aT#?O(#/>`sndj79)<-FUR7Oq%9/(v=K(&v(WBXMHvz?tp;_4-U(1O/PGPn*5is.=RHsZwutIO>i+vwPQ<,S_f_j5YImRyoqAUt7^22uy35ka:xpYju<I+b+!n?mLXzQ>!$3#h=R&h.)tus.judvR!ei5:ncJTy`U-2(3+@m,=/YpqLanZp^1eryKe`f^y8Wf,V-bAxT9>;=I6kY8X(<WhK$#n^pg%e1E&I(YY?n>C2i4t`!Tk!6,lcu2QQaZlDPSugGIh7lUPka*a*pine3vdW$)X!cqSKehZ+W^e$!kBS?Xt,I+GhK`Pxf@R@+qssER3/p?vN^2lqRo<9Xf1RC0Y?puslOq:fZ.A&`>8t`DA*KN</e_4b0tCXwzZgeyZG^_`Sirf)f<xx$kQ?ZR:moZ>yEC+Gg:>91:alj4dU&&QK<q4%-PXg2R7>*XNZsvyU9-+,K,M1*mVmL#y=MClmfJ3!nP*E4wUlxo>V.7(Nh%ZO:moba=7Bz`5KB=&Lq#P/(pc9a1-)g<iNTFp.q>6I=;k^8:8ZpyH5H9^B8=Ts+ttp00koUPqGlrgVT=tRM#jHf!GjL@n-7cPO.;hrb:yz0?I#qWT<?emR*Q`f:jb7F$RSEqvc-.YJnvuDpe8^Hx=XIgdICXlw9/=UK@T9r!>^cp9/jfw^-x4t$kl@pwN><PN,x;LkFC(Sx:+_(U4x1tuCqCFDgKKL*Xz%!_hXz7JTehpR):7F(5?$%#bJCPupNizQdQ0x_MW3agB7Cj^CQor7=cdhxWQVq+>x^xVmt9patwt#+(D3^8><iktag9Nk@D.G@CqP6g>,dNf@d.>pGY3eHv<?jojs5Fa4#69aqqxG;z%Q1qY,rYjk-<Tw3J>N3c&FaVGTSClS4%ZWL7*RIhpHTKW_hp$B#43>;=4bp;(q^<HT&E=DE:#GDYsoxx;PxR=8uMoPoa<n@iC18Ghwq!R+c7A^?77HRE#vlDG@BOytRVl;V#SBf9RM:ApF)4ks&Vcrh7xB+n#VWNxl=Ma&Y%kbsbCL&c>ktMt0@bmO*!Ge$&GP%<MqFe?x65Fc8^uWa$EQ+baae.*2T@K.JspX?>uH0K1WV$tmcCTEK.P8<z9D=RCg/>uD,lNoGo/Uh*2R:=L3xL3Uf*K6OdonJ0/LcDlh)4=LE)w#qy*9voc`XGp!7;Zg28yv>q!7Vq#?cc_OQgH:VK3(O4A(+>5Bm&?jZs))@dWc%>iU%W$=UCD@LPK8+>?2!_+;;*l>Fj*g)p>?Ec%a!Cz)Qhr5eSKQ=d<H+NuHsdV_J1F5$`B%4@FK#:TLel1?`.UJCO.!;J/O1Tp*vIkkqxq,c+US+Yk.R.=tP41uS6w_g15w,XJlf@&,gt?Bf0^:#>,j:RU$1,;ha;hdWv3t5<?@6v<Eoss(^OJRgXRJ^2NufoZJ9VFL6Hx0g;Kh)61c-cHVplr3&P:C,:UB+%@1G)C/?6@mMU_X,B!S$%s3EFmH%GgZ/cbfmAhI.&?=v?c&G^?L+I&t$NzjYkprMhTjqUlN=wy)4sS;EHdhMc(z^X;5lNcYx$-*oYtAn6nyB5;w3##92YTf`cflD3*$<;Mwmhou*H06B2+^p<6982E_p*p<*$I_6Jc=s92e0GFSZ;Ln/,df8=05ld?0$BsxD,sIDGNXReV`atDQ8.s(Srrue1eY&HXovDWWU(:@w1Ivk@72nA)TeYAq,me=4A:c9>jW:K,*XYtoa5<Vj(;H12xI?3ekP1-9D+1q-NDUo/nXwei%$Iv-hr7W$6(6e>)6Tz#YaVl2#!._A_7mfNV(b#%z@NuE).d9sw#kb>dwYX/*HDTpwdu9yH)He=WtO;/zsd#YVNQj/X#w@idTuRsGAsiVR&i1:@T.24q,Sd0bE+KjOnl^+7I:P(=Ku&&WGh;.s3VCu%R::gl$hrBS>5j+Rx46CAdx>aH;;5rjfrbi0(^&9#IxSX=5?VabftxbA;as<P.P8B?e/K0R7viWPCvlEUcm3&a+#z6jSm5b-oW/4B:!.sibA2pc0snmoY-RDQI1sCB,Ftylw??eH?8xW4VbECC!;fhO/G@xRc_S!?:cvv?xIqsh&9u9E=acOQ^n<I*.m-Aq.O7)X0Wp#g=k)@G3wQg%V%`IRD9p!fi#eiEq_Ub1slTKKOVxP4@A(Bvm2qL=gyGVva3`yx2*#N.*i$aO1og%RaA@g>XM@!jj6vInw+=dNFtBZN/mw^F?_7;ttvMAm;EqSc^!2:V#UAIP7fhC_fDrdQD.idwix1#)yoPbso(S1kLITz`)<wiUF,U/)WQoq+i&LLM,dT*Zzdp94GhIuO$Xi5o0BhS(RITqdt)AMREE3dDYX)&<1W$3qX;Q`^-Ip%M`:`^U$zqpRevT`GCaC^58vNlYX?J^gHY:3j%!/-%HJjLN4EUuyerj4jU<WRNbD+.UtrCD7**R;T=j)/+hV3lli!q!uzu?L.=zh#5Y13iU@4LB=6D+wgB-uG/?Chby9W$U+S$p6Se4_2*+IV;*&piB@Y^pTl$;!_/39fhRE2-Ns/RIF7PY(1YCt0h7l/J)h$U:kbDQ1Yo(22cC!GNtKLM`U2yRf5pW&9)T01*zOkJLsv%Su/&6d1L#Z$n:uBdR7a:V/,@)Z:2l#W8+yo--(j3Sp+OH`dTlZ&66`u2VAm,_>tZq?OFF^GhBVN29rv<4&V3E$s(qC`e-=c=3lXw4p5U,39r/l2k.TsA3=-M8tLrlOsmrBUA4?il&vKgp)W2i?/ZHTm5skGJd`PD*eN.Lx>U>0x1V-Q!3k&DjJ,uL@bNj(Vg;2Xv)i4g#;mX+sP`I`_$*._lCT,XS00H#m3&e&TT//@U49g+sGF#wedH.//<Z47Kv5ukpM1OT.Fr9P+1f/KFbTbqqNQ!1r*p_P4VnMDe-0xgUhe@glvNSu%RqC5BlW?VqS.66CstGM)4MtO+GH)I@s&e@B`0Q0)x?CbjS*C>xZ!iNEz7So*&u7jnES1PS$2c6BfIoAh_MyjXgfu)rOC$o-VD4STgZS8%uP@8/v73#y_.v739Ok*2#fcEqTWfiL95#3:?0u$C,MZlhkfl.;aa+ggW#s4A)%H/-cK1^J%#eSyaii`=s-9s9.6hO!1:V1HuAs-`uEwkxf2KRKq317ym-+P^$r(?j$8dZhOj%QRu%_,q!b<YVNFQ/5@n`q^&n!tWX4k@RBD*mI7P,%N/n?`qnOM5y0QX-+iS?s$Be52&AY*Z^UHD2l`Nsk(7dL#CdLKWnfYZ@:p6tKr)6;Ejw,)-;2I_mjmKs=$`9Q6y_v%SuDW-bCQ.O,3/Ux4^?k7P*V8N-k)Fi6yy-=m;jS-8DG_/!RKpzH`<MnV*;EUQR)_pgAchf8(Orc*Z,RBts6yX*L-Z3.CuC@P8Uo`o`1/gbV43ty95q/zZ0LRGDh&.IY@cNP7Xqn6V8iITnL<_V?SQZazDPvtEC9&iWeOkKCe^b8Xafsg_C8)X+C5*AKuX6(il0n9hcy+9l0B#mdE!jc!H-6o,obyxa*cvwrN0HnA,5&&aJnWpj7Vr3!^pYBXkPI0rcC3DJ7teH7461mq=!yRr:Hza.e!OcJt&rGP:i!:U2W.y1kuz-w+`@xMs-!XMO`wK,wj_?RBkdY$^e@)7+e;rx-S3$:`DB`IPAd)cSS/-7i4)i37,ID&zg,Fwe9G#&%TuUOBg,(/!l.m^`<;@k-OX8,<)0M34h?>Su9V;#`s9C4CEQ7a)3UTDc&4v414OD<lG#8f7Ta!F,AW^ELR,L$5lc6E`Ji`8nNLz&!g%_O?!N,xHn7ydNATFAKVqunAmvXEKr.5FfB<63$<II/n4V!#gngVW^hD$H2;sUCZGXhX7iB^L&k2!c=u)6Vp9pYoX3l(H4cI8HT&&$S0gvg+f!,)OI`C*!ZYkT&U$DUeOA6$+Ud6r7+hHn6N$*k50F=dYE1w7HXH*B!Xy-c7dqH.@GIaUz.iT*9xIg)T.96ub+E0VfTF4mHAMrufZFgv=`SXF`ch(5_`vByXpOg3t5:GRYy./Udtt/x7j.OVNTTQhkzr9+DZojKCndl;_WV)5VseP*au2+N^4pe;&_i2+6+3PJK:_qIyd<%FAiMsim73^Nb,RWgvG,geA*0rL@=S8kr^ZI5h>;y2^0;KV8x/j?aC9Qy7!C9.xr!?m9*w5!XIw#T&xHl=J^:d(m109`uISEZ6kHX(Ffa!$A@`Q.ufS4-Qxr*9x,Lqh<-yh_10V-wq2--3Z(,`?5,<HFe!F=md?zgI5jJ<b2Jnw:cU51Tm!Hg122`,`+VNM46r9N+-%1wyU(@gpfO`RC:*h%Rq=9.Rd!t9>nA(dPA9y>xzli#g`1xs#3MPERCuJwNVp&BYu0%PV`?$3zJxz0@5/IhFj^e+(Jzuo-ys$;RXZUt31KLPrq_60@P(_gjIfWxc+`e8*qE968avH5<tRv8s^MZf<rQ;8mL@U`3UItjAz$8KQhCW,d_X(0YaAZiO5tT+H?waz23NhlzUKof4XaAPcvGE+=9>9rIZ^cu9$v`&;5bli)c?g@)XyOPQjkX(lo=zr3qA*&$Goi!(A?s#Kq-),>86VjRtpso@54_t7Zre$u1/(SQc=&%YUsTC1s4n!wLC^pnSE6SQi8;#We>*&`!SY;rE.:biY7pL7*b+2rIC!$*kcSj%3Yr&2tU8.Y3KdycoPs^mhgttPD<EI.3C!N`31G2`-GS@mGKG3Gr>f!J5y%&*:P43*G1jag31d>$mEDeY#&0zGypnzU=&,KoP:PPVX?BaVa3@W+9cSC>=!b?><S_k,CiWQJuKEI($oH9f9c:+>hg0&`sGha/7K9&D<q`O67Pg&MjQJeJ^(M?N/0XR,63p6UB.%c*axXKW4aft59E3%j(VB_qWdoHW0G.W(%Dd=ky0(rfL(L)Nq!pWNfw:+3UWsFr4<e9uPd7eWu1).12qT1p6id%ND!t=w3Xn=pLp/Hg>=F_7fiJw8QFWdMqfD/2HC6nz+K2Y@^OkIB432t7QYh#Mv7yeID`;=JBJ^=NDRXtivhA3+Du>7=a<Xos_LJ0Y0fKQDe.NwNRjJSY?X=O1q!O<=JgQE%5krvZ#^$@s6w,(8$zOKMTHe!Fzi3>RF8GZuX^==gnyhg/QM<@iH=m&dE_261RQpT>;/mZ<Z1f*Q5d(7.^8zG_k^(Q`4_.36X<x^k/5pFPz3^3^s:c/vsFL+K1.)odo^?QlDr83exV#!6hq12s!;`re.>#6;zDFWfsu;wa@.hz_!*?HomC#.%1?Vn)Bo68@@LzyDP1&0fi2F+:b0,vR,qzij%x>OPH8.,Nk5,lQ$q`?eGFm0=BY.F,O=dEWTB<cj6>%GX^Gb9u+o/^:3HFs82!=*2/egFVHn,%^<bZ%Bfn?Yu.QSFP%61/U)AwC:)&:s(T8`2ZX9u!n:2&M6r$QI0w3H^.(8pQ+.CS-b7z=P1h7duG>xVbZ:Q.D*WKO-HwAhrukCAPK4IpWegsSPsTCrQ$hTW(C#?9efS1->=YoniT:%2S.GJd+Vj2Oc^PD9M73UG1&yHq6ehYRj;M9iC_H6VU$sIu2(u&KP_VV(sA%AzZQ*%iy`iFkx!)EvK_Ii<A!cUs9m6d:!/M!ud/ws-?UOZYBT,a^v3jUfPCxy`cCJZWZ$;XK>DOYa3e?O&nHcd4ya,OxrTfw7kYM(cf*aSQ<#Wp!+viVB.wW-Y<%&5ojp.zA3B<@`vWohT30Yr`(_=Cg#zfCSexV7kFWn<6,=5n(Z/&V5<&Z`WUzVvP`C%=IkNyA31.!P`CWr`4k#EHLdPlq55UoD+6u_-T2g>ciS5Cz44QhIeK5%1#tuWZi7_xD:89EqznSpXW(OS<2tPD%87F@j0o(Zd1Yew)-0=x8^xj=#e3BGM!M+Nt:6vEf@yXA:7,)4Oda^-HwEO9?#UX87%DjF*+du#vi(6r?E^kRbjrdOLvY1JD+4Ui6#;85=?WbY9fTZs9fiG3_z)l%t/eK:MD7iqJXOZ(c:.8dp<E7`;?dtvXB(WAS-M>Hnk/pO1MQ,qTyh,/V?Zy.d$eUSj@)2WP#gkqPopeIuTsL0!9I/1xCw53b3qO:kbYVTq%NSG%I%I:*KM%^Mj!)HIlK`=f^xt2yUf%hS05IDHTNG)!Pe>=pH)^QU78J`d^hACt&p@WSOnGPX/Qr>cKnpM)T/tzIpOFNN!)OPYB9vk?/L^3E0xnLRO;I3zVPDkYOWT#bNANr*^&Hh_sriyhlQ(,B^vH8ZJwi5-y.-bYxpIMqW3jayg.r7Rl!vU^HMdgs:)$uQZmZY(w0P8QEjk&,I/yFM!1DU`mAxgl7!C+T7W$J07Y4#IiOu`>zvV0IEEqyj?zZud`IZ5E^)jD1fC$x4fS3Wt6oM%sn&&?kO(G%2a2SRY?<zcm%$2w.^K/-*(0!RSy_1lAm4)^qtKcc:$ae^CFSm@jwV9#Jwiw2#J?%Arocf!v#p6-=1f0`b88R5hW)+2K+@QI(:WLJ%1,:w.y`EM;EyG^Y!)?xgW`%rV6oFvD#(L945!Xvhd@hnn5VlB7A9RE:Xnj6ro-+<,6!z67v$v1S9WW#N>6r!(Opn_j+!$_(eZ?M&(98r03xx$B-CG1&%67wA0yRG78A^1koDVGn9cIxUg9zCCDIz^,XjU!@X6>YKte2Y0BzK^_83G+8GXibjX=huja#!4SQk+;jY6@@zH%xJ$.z0Z_Z^kv6Hh=Kn@PwqQ1,#$d;&Cyq57x7m/Xs^Z*.sR/s`,BURSwVzpl/4X5f=iBtaTOR2)E=ePyr0@oQb/YvKLPVVLm;9g?r6fq@gdB4l8(0DR+fCd.?eTDr)eB#u85ryy#Rzv-.MHhrO+:b$8*6B,4PHVGhG-2CX71WfA_APb1O-5/%78dKe0z*-Uu(Po&yS,D2m4Yg<f@vq8.SQm*Gwfn/<zKNl#%2-3bjd(A*R.wIAnXBHrqq(3.lh8Ec^55dtp00@c6bo>$DpNxz9_#762^5+F!ZKG:N&f`do,B+ak1dO:!B*=%J)*dj!*qpbH$B4RD=FDQ-Pc4`y9nY>^W+`A$_?k@Cc#_^JCqkN?pi9ds?bf;>#i2`opsT8SOt4B.%S/<Zu(p6pm_i3x,8Tj0DY=D_#5_Hj(@*H.:h2,hSO<M9Ii*rjP)mdoJK%MM:^:ILELpu9X>.f.V@/<Y9nf@wnp`e-l#H9G.Z)kWD/#>zAwnKduUu-_K@`Pu+w<(d,4FXq>N0&hYxUb=fpS(t,d=+bTrE@c0O`p$@0DYe+zNOvgRo)/YvG;dOE:$kBXe`,%y&-C_<HR",
-"/38+;6ytGyKV_5q-/T!hDL?)Z^7E5Q9ru9VcYSPIeHu(2%XeauF_-q`^0xOWz>od!%zK.74O-NMqTyU#r0WY%qGB;2C;HlR.?VUe$GdhYGUeLHv<gdyOkcH;ytI(_/wb!YFm0s$teEjIsb<mp_`@23E+jrsLus?m2w_%h<b5F5(wCgNEkLjLNV_!/zE%7<2x7kLVHrwgGgwxE^/<>TPHD9FSn2ix/wc-#O4%WU,dA4DH,w24seWXi$j_E@x0?&6HiesECt`m$ZUzAW_8`lblLTu_@A0PdUNB=Gc7QZKTtBuG&vCXyxg)5B.H#d)%8,1b*_us`T68teRRX;*K4969!S2*8KD1.0_>i_Q>Y<6mFJ/_Mv+Nnwui!=XLuXMw,#&DB=90BhVxp(tSy8G+8!XlG`//<`7CiCylPj!#15^nnsxSd/Nm#YYM`!V=)$cs%jIar_d!XS77t`*@0ZCVW*B-L#Y/oo+N^XPlSqi.#)^%p,rFr6<m^iKZLxYtfn-v=lC,3b*d@xr6E;;oEYc8f+v,x`^hpq/3W?Y,SccFu?Z#/S8=9^vsMg09G9;S!1`%G=)RQ5eWqBHKOU`@(s-I/?r+y@J@K@`IrUi5cEw9?<98&%wVx2?cQpx=hae4->P#etXrkSK)c0CN+<7Gx64.IKYbk3EilCSjA)Hy3/=A)QOju><:Q+S?yFe5RNR0jumVU->wz=7Q+K-8/y@cA^Ow86p&n%nt:5KgI%e!S6z0h,U41tx3s>R%.,)-?>as3YGzFEOFJFjf6nyljIaQc0gF)l9h4JIc@2+p_tk5MaVoA$SNVkgg?O/G8(6fHD`rAHXj;,L70q;bPpR%`z6nz,/jQSHT_1T2K^XU_kqw2o)W9;_DL@/mYVI(4sK<^BLzuJI8CkXDUz_bM#le7?X@MYeJGUJYtVZXQ8g!dUYj4BKvY*K&XAuM>YT:p-2s1l^e-+TVi`yfyi`+Jty-RKn2)@js$uuH9D2n3e*WO=q%,tP#7be/-8ceW=uyW.!T_SV$%s2ZQHoU^0c=A4ed9xfGrYzHI1o=:eVr^8SFM)AK2;s^20XPqe3APFfI#O-O:XoTt<#<_T;eYJu:Ok9V,.AH?`%g/d#Ct8g>#;D:IMZdlwu3MNB@,@^(O%O`Rc4RN:l%oLHr+/N3b`zc`)c-@-+zfhOz+xk>`Wo;fKj774kCm2%5k%Cl?SyoP#CDDqdD`s=hT,:7LWp;fe(tRsu6znF4$r@jFx`tI0aCdz0X.b3e#=B3-)pm=dc-fQA0bUj2lEZu!)1&PYwTs=K$5j3`A0)*wG$_Tq>0G=$K5)K@D%@K(bF0c,E-V6BpTa!4R1fZg2>vanrOghCtbS_tAao?&h=Dez&nnM=6u/Z60h!ADUoD^IdvCX*#-H(+VCmRU;G?N08e(5LQip3YcRBR#BGhs%lSF.+6uT2!%z,`kaJFNRW46W)Qy(KCd^ZjKBOm/PW+Fi^;hC14bPeu%C&ok%_s_D&zceiEW7_(FQ)g1%v.Z;2YyrU?0S;Qf/;9dh98wKfaE`dco4`,@La6EswDn(#g9bEr`cRfrqlFWRFBIy!GcLenONZpaTj_muHzWCLFB#RLZ-Tys-YKKvL3twsGg;L_m:^Fd&0xP8LY7>;O&Si?=dDk*4N=&DY_O84(,Z/^OwY-1Jb_6q(,1j)R,!=CJxA=y8_EFW9c>DkyPoGZr(FNjZ/OPcpZ_PsMmphf`<Q9Z@k:lEtgRZCS/^Fa8(kN#6v*6e&zwc?MREQOdJKKRnZqFNWGnY+p_Y@v(.;5(b<mHMe^W%?qz/<G^EvJT$*KbvKl9WQ6Ofgr*_C%d>A$oB2B@5q$)e2jc2WO35h?F$J7,WjtJtUMGKk*$80LrVQ.YETRoZxPpzc@qnC-uZKk0h1gFK/`SYaeWk6k@N*<qNIE@Y%@F)g>I8RHvG&TmT2m,tKK,+.iv=UE0-h9iirj+I6f33*`wjFj`7QqJ,UaUG3aPb#kQt`g->ZJN:om#wU?`A&/^)a;-_o+T1m,VQH+WN!?RFRRWAkD5%O@F;R00jEQYwdGuj9bFJLs,l:(6Zp>)hE/mA,EWt&&0ktkFUYZN,d;RNIftIWm/<JZSp?j=nF5sWaT7C*aR49sTJZFu^T6zNf@fd9ZQ3(2#kY7&5RfwbM-v.oex;M2qM@2V#YxUBEaIJaw9CO>G&l1yl0oMICp)vXXev6bnoRl^W4_&q$PJ10bgZ>tjaof*v%7(Mnx-hR4*ZjExY894*$v#/E!U1NPp2`_nuXB$FYG@PJ0&ILfy$?g2j0PnVz-@DJz)I-(Vd;Z5rs:=n^@5<F3)-<6t<@vx7@),?yFZ5PG_AfZNFgL9G_hPEjDv<QTYM3scu&sU.OnC:1qoVa6AG-?AuV?p<lR5XoLWZ+e<<Cg9s.6$U0ITh$DpH4zmS7Z^`<Ehqva*5U&0UJVjh6Mxw>lfS-mj-4x^9VgsAIsgo4Vm7_9Y8d&j4C86OqAZDJ_KAyUFM*>lk2#.mRoE5<GAXo&!Qbf)df3Bb@K<w1P,7,^vN@p_)xlgKDd84mev87_tahSc>!TyKdd7+/s8)9iEDi3_ZdI61$.C%Ta-$.7*/WSIzvpQ>vKzONH+Dcd!3CM+862odvg4Z)cpaYCf,==t5C4wM-QqZJX_:gm<^+Mv(ROJ>AaKV;-ewhfwd5K5,w1VH9/c4JgqbUAr0bmC;D0Q^4QT;CIG+DnN@%:0Fiu7a>7^0E2#*PVU!41pM+-V2SAeS.6`L&-g_yw_b?A6A=M=oQqVL.wH!/Uig(l#JjB@SnGc4?o)(U98Tu:K:KX:*_Fp?R1#<DYUn*Fgop1jjl1XhjX_%kya`K^0eKd>=.A?zly/Mnug&58m93O5et5lK21%i>*`qz1_&%%I^-4z>XY&.A@jK#UOzrXA5lsqPPGgP-K0gw+zYr=VN9QQ9yvx(q@u,xg^#(c%dkF?l?YR$,-jutip@P&!H.eNrmw76i>=+/`>fvjwd3uZ:w6>/=JhkcU$-B$0xu7(Y;o9L%lqi#uf:pu4<@.4.X9p_H6Y9&F>dy,Y33y@m%hgwNWokQ4^KZ&<X2Pz6(X%$q?;XygmRnb-PU5*&c`L1p&M;eV%L3B#T5txiSjHjV`K)R5qPD(#kY^l_pvb?1Pcg;e_PuSj1<uM2*S>CfiU>j.oZc@wZ&;(96=<qr*/XkwHdSCuS&8H+Y<u3hz_X:QVYLvMbrW>G-KT&VL*4y/%^T>j/Bx,cCA+`ju9D!mx(e!@54oyaI59?/9!Qtwo3Z:L>VFPYdTM>Sh0C5C+)6wEbYpBEk%1m0?tq=1o^BPMfV=e*UeMB#5ez6.wSSVfpA3;_Z08y<EKNhnryZKrNASUTjIuJ>@(r1LCXBJ,h4%FPYDb+z`^WU9nfkg6E@_1<,&tJni@Tx,4.n<Ls_8=I,+`=3Ot2h:Pl,*@;xb>!<x#_aK@hzYYzDo7RqGoa/K3.Z)W&$UK1D,&iOpg@_6r.qmYl,j`kGBuhc=P?xs`j6kL+)MydepHS.Pb%9.MBokKwvYb/qPqU`SSUMNOw=v8yhOJ;5-HhT0>dpX4w_c3Mt$Kz)d&dlErJN6g9ur)FVa&2=LXoaM$a-ShD7Ra77Z*BE*@M<zmME5&3PEH2TDha+6awJqaI=z!.G)2/Vd^vRNfwsIxFXnro+$n^$;h$A1XyC=:&mFb21kkRf=oQQ(WPoW(D+GfgA@EXMM9ksh`Rbdb@AeYFo!I+*Aj;T3V-8wczsKLi5NC>t(<qAw*Lu3@I:M&e:bd`Sns1l&x-J8$xEq!+eRuvm^dzUj4xyKTVBR5*FH1Iv+=,4&p?A6fw2rq!UfUtC1:!>:7DJi?3Hm*Z%ZRDVmw&*Z4U-XPtDHn_%9fR%,)Jp8TZMFQf0FbE-SbU^d<^2qSePOPx2YYYJ9M-baHI+qqpF1n<nQA2f!!,`(uLe3Q-_jD3sIbB*pCe1OHx_T7Zb;tfmQCc*fx5,j(D_:htG_.-$g;$0)NCPzy>LbA5)9.%o4*v(1xcC!RsR2_gH^x_ioWIBQ?HVjqJQh=8-U90m*Ej3RnHBe-euNEu=VGInvkU(Njh?z6u=41ci3dbT7pH+A&*RzFkByO?W*%V9`MP07?)PO5_zVg0%c*@%b`I)-nhuvliu-_E2%0OBhO*>J;F?FbG)7xg:uPwmMnC(ew8_)Kk,1i`B;-hNvVXeyp9n(S/u,.hxZF2HN`p-oAH7/lM^k-x+4rq>il<yG/$0=>Xc3+k`Ut5I%ER;&3alLS83mBc54$&dP&wsWDE?UymOdt:%jt^+/1EGjl2)GI!7yi(TYmBqc)TcZZeb`Jg-Pt3&IZxk09%7a,ExnFQv:VckyM<uTP>yC&oN?-,<P^-*cak(,-x`Kgq.(C/ZO4<R3!qR)wQR4WsVfG5qQcg9.JO-_i2ax!+cNPylB/$Kk.sjO.Su84Dna-?BZ`whGv$2.S`!U6%%!1bP))Wdpuvu3@6-eg*;WW!`g>+Q%qzZw@i%A2YR/;7lKmcBtYShsV<gOVXew)#Gd(b6XduE&wr(KBolGiZ&$8.IA&Cs0NsOTUCF#M#4Z?i%fPa6H9_6UDn*sGkUCR+uImPgNZNsRYg-^,Cbp5N^cD6kZzDpkR`t+,fF_*U+6.Nbg2g5B^5Ef%`KNQVyp4_bI=BYXRtyw;9=lK22glAM%CZ64i2vC)p>@-f@`Xe&IylRN;3&plH(-M/KTMD(,WqBDf@o4#M(DfI)>wwkAq<DdE#FcGJ;taSCuxrRpBHhU;>y;W(YD7u;AohrtC8/Q:+Cm;CAEjE#rFbXGSfQ>iarJ=Q@vh7sWz+Kuu<C>7VS^mWXNZyg68`FqU=++8g9i<lUHPM-8`2-B0I@Skn)2I(E`Q.ir:wN).nT/UxBZt7yxNWw1D5=uODs7z4eMd)b<-GXwA0(Jzk(@?RL=45PcO5Be#uK^hQ=pTWbP;ex!Pc;$j$^7sqm@L^!`9#hiCTIo$U.Y)4)=0&HYD^K*WZ;rG:Qlrp49*`^CmZz-pS4.vk0QxuuWhz+mFo_`(mYmPBMboCE8&h6!ekp(3?5^6PFlEYI54>fb0!n43v*8EK*:I/5B4d.hs3eFNW0DF>xH,AwXN0VElHikh>^U&o-m$M1DF*qOAcdwRC,epRK>QlE1kZQESoa`N:2i:;4dcl_8;7!T=4Uwj#(a%lEi0%d@VC%x9)QWtlPAOGU&P&7@Yd*aw?2#`>d.H9%M%@`i_YfKPz%XTx&bAlNS0&<%?vW*mYX+5Tu1=i3!EM1ov&nSrV4D$.HHofUkxaFIOpjDZj/b3cfv!tp7TJ4P`jim;u-l0hF,$C^6n4fGfY=1zl034$B5bHX&=xZ(/N.4^KCUyURPUL$:KKC8diJqCcCrG:-,^KbM/A56q;OX&OpaI4?yL4LpLl;<P1jWfr*sM=t.uK0Q3h:),uqEI;ea4Mf6ssA#*(iB-o:!wR`qnGB%&$xMKMyDWLnxEoXS:Vr;t7I#0WUsPwfjC>98;;%?*gJQ>Y@UbHZ.lKFwqQC.O^EM6jp45Hmt^T#<06Z+2HO`#JlSoyvkH$xwM9<s+j;`NhtCNojeR;D@V_XU2vcC>At)qSa#i@$O-@TBmxYq`jmu^oJ3Ntf.3zQ/#rc5xdjsh?xWAZ%fx!p9^raFRZU.uk+(19!4K-)^=//H(_2rgoz?`qfwURDsu+AE$pn+b?`9$gkenh?6F&W;/C(L1p`_2&w3*Ie&z/>ebrlzE_Tm<8b4=;KpQKR!FjCeL0ULNdphMSC>tod8>@IzFT++`<^tlbm32)g>xiGYkd3=1C77AnSq>8*@$:&*V*UPcl_l8E4T=/#^$_e:NB_k=FQ_L`!59l9:Zp-jtQhwWtBYhXFhIq6Db-OyW_JXn%#BM;j<O1iUvN1f0EzgbJHt3eK,RYOw=$#j%AFI&aaKy.jV#&nlp`c&DRO9*B2./b%&aDN.`ovU7n/Rn3IeozZ3N3vKZ/6<!oH5=h^<1=6E)s3Y#v9.,an2z7Aa-krv?R7xx#oh6)fb3qz$1d$vTh>Bv(&;)IxXr).n2l52!HCq/*yt88%x.JNw3_u1q,=/TW4Ry8r$=!D0Yl0h=m05)GgM^1Y!mW)x2dR+nIL@BM-uXuUUWp*OBUCy?x%A.<;sN2o7?12DkiCFxyo)8di=_-XhAROz/boKyv<8tJ*qw#YWkX%L>,sUuVc*%,=qkK;&1WGM4ItEEL<Q%9K4DDrsz*H,b:*bLKcks47P4p)^(Jy:l?ek;ZwfzfCgtA+-YY_rkc+U82E;/T1*C/dg5z%bl6/Z:/@_iVf$z(.v`nGpm3W@>cc/I^-wzYlOmVqBAx$Ts,HVHceDgHHXptmdWRb^&ZpgXa#*`4bZATx6mp?Qu/iT,,CCxd3P(3p6z-ec,++:iT*8W(GnK9H2#l1M/VrW+^Qq3T+YJ3s_AOQW3!6<1dniBYGixRyl^o-uoLBJVmwJc<&R$LawXqz/PyBIqQ<HSc6ZmL<#BFI#1n$?OR;h/d7#QjpBI3&TdC04EnAgg.OgjUqvuY19H>Os6TuS(`5-pOkd=jKZYMj2Fzs`6ZCtHhL(#JTY8)4-L?=kX<N51CG,$H7RM0#q*+^N_C*I7d<q8O0`<v>Qg>i:,`fOMgalv4C*g:3cWtB;rCQKyph=Kd)@w=D3bs?l47QXgjM4NT34wu-N!-y7L.&%*/2K87!B;rlp`<jx3P%N-I!9o*e9`qjBgPzn`Z6axFQ5u#S(OM+H#W-NWk-;g>u2E%f(C4f(6CbqE7VOLKHr$v9M-9Q_ol&L3UDMtEXm!d>,NI,y8g?EdWMp-3eH^s4@:KMw9n9NF%=HiKa<vRW0/dBMDS0$WwoJkSD<LDc=lIc5,*s9$E*p-xz(P&J5kIC5)u.&q-D2AhN!1,3u@I_>0%)D=l8Q2GAktAY7n$K;x!tF6<!.Rh^<.8tn?)@A2K!/c<hM87V&,e316;r%6K0.q%TZ2R77S<t,i6y_j?)6C^I9vx*+l4awEF@.Bj4v-&,*&+$1MmR-pE@$nan_ncTE0LHqPJ0N/yML7Cb&YQ3fAfZvRDDD+w:VzW>J$B5&^gtn_V6U/EOm4Od#_Fz&ndZD3I7(9xVlMua0NQAe3qgLRzJ9X!44ak)7zo:w<^;qP8v)@6%66)TxO1-8@DFKW#+Dw>(jStN;c5-lA;XB(&jtNLM^`2BiW)3j17/stPPqCd5=_V3?wCsvipk.lnW-r!)5tPZGfxl+p@=hb5Hm>n<&&;DJ5Zz5j=7,Q=Wo7/6awIM`Cj_RPol0/90G.^zs,c>/.n)P(2<E#%G(1w1T,F`4-f8@4.UQYX$0o#p_&fY<nNB%Q=M!`:^^pXPWHqD5sA5ausREMp$Z6EZi-Vt1p,<J^j)4W;#W3iF;WO/V:KV-,qT90<*!MGfRZ<ow6DqfTxY(_X9w%1ZBt3N(8D/JPL8T:W%<RTG%.`N@kj:Xs-irRAI6=W)8^vyE@ItP)96nDHA/oYHE2tsm2_h,dHrJWqDumK,RnP/p7HEW>qj/9wke2%)aTjgjR4F!B(hTbPDmPAymo#p4Et/6;a&TXt(s1:V.rvWP091n^AU1`iA5G*tCCRIxB&N*OjB8q@iqTgng@_f=aomyi<hvJ!Jx=d4E6V?S_6*ZwUY!cI$=4u>AFlDUD(9Sf*+(Rk!+h-^@P!Chobx.9lHHCC7Z#kO;hPvMV6cmpF/=P6*a,z=$qPQWd%0yKTFaenH(QACL#Al:)16T/jrmr6J5NyFEzOvBl0(Os2;w,P>)?b=Lj:fy-Zs)FuAuiFEP=/N508#kmo#dDy!bC+*W(yMA+m)R;v5?6JF:!nk&;sf7s&n,f7;w2EAUWT4Blxx0LXO%XNuh+u-`k>*ZHsnApI:`)+3?WljlQO,KT2USf^eN@BayC&T0l2g7e(J;KNdb)QxukjxCE@Q`-yP8!V6z/XdjQRju?@7R9vdFNM&i<,=rvaNsHexVf0XJ;WQ&3p?.>%;bsvx!442#%-hk3giZs+cB1>Zf>WZPwg;Ys`.cxinHBWhwWl?rUl;m%NUU3y?I^p2umtI^1SeQA8GHRG4Kb7P<!iwFQ.!X+g@Or+Sdf7=>&E2;(K<IHM?>z=WWsd-lV=7!arO:ULf88p?#PZ?7!TH>Tc%uN/4H.M9n%e9>cLnnL7X6Cy<G,EVgHyX$FY@T)t.NrokfT0N9sfC%p=>%D7nQX-9zGOYKMZ0hN)84);hC`njkqpPoaO2%RQ4qHz7MU;ppix*q6l)>AM9x4:T0ru(Q49B2+;xIQ0vde?n86L0^U9nU>b33hGrD0F$pRK`T4*nDTW>2^ypTF$^(gip41YK6XhIt-v&1H>bi$1UCO/5Jq^r4b,>t&>pMsayeS1^^s-7bnXf8kz:j5$?y<&gWzrx.KkFAnL0iOw2*qcS?UMBl)%wptrH:CHngM8cYx!hIJ@Pa!tE.aZgbyXD7O9=#tpRTT9?!!/!^=d>mv)I<f)+m6Q-:lSQwtc1..uYQ<8RbEQvSkd0m)1S%`-3hNG^H=ZQq%wn5SjC.4Ic1G!;Pk3(-b^Dq=zDw1=#Gb48Z^9?VfE3@9%!=8!bX.=lGto.@iWq8@bO:U:vA>mXIfTNf(+w>d*Fx5zW.1=k4W:QX).c4NWqqf(?1PGvruVP^Uq-+_:``KEVs5/3mq6-%mN^ZjXS)F6hFEXXS=&vqe=O9P?nj3s7T>MGxoh!Y`l2MLhScG1CO0s4BD+S2<wq>Yk70Xk/1^wf),=EZ6R?`@6dLIW8fd8u0/Q/&rU`-Wm,V$!1PW*P&%gzZK;!8$)XlV$5Fz&f2hCkC?T1jsre5E&utDi1Dk>R%)cR/wSHy#(ZmVzb$=3dEMys=g-@Vha>7*.pWCl>.$PolOSz!O<XIP9qjUE?L^o&R#/0u!3<4t3ndbnnLV$Po*JQQAAhPa1Q#WC8Vwuv6;ky?Sdoly0(lRQ7+xv1msc-YR^C`6FxoN$aP`BWd>F.K/=-`cA(nVKd`?y(=vuv:gx(fdkOLI2>m;O4&_YsYOj+E(D<FIl*l:@cU-@IWm<Xrd^+nXldK%y(!4bBI#o)f,R05C.Ap$!prn,9D%-YV@S:m_4TzCNZVs.h86Q8?$KW)c^sj((/Tb#2Pi7TsdTa:z?OjORz8SD6Qe>z#t>6xM:K`.KCk6#b!CqG8UGS1CSZpJ6nWG,qy6Ay27gpoNe-WwwLH$Ii,#ntSZCA=GrtZ8hGwL_.Hcvx#k`m/W2rNHc!jKmiF$,0R4Tz*XPM2M<oTU_=-tAZK.1uc1#U>Y/e_o,UV?M$NCYzi!)O=3E(dg#QIrA/QvjCV8^HY%r2><S#*Rvgne<$zE*.3;D%h4a&`zuY;(+c!NGj,jv%>o(@8;$%/aI_)*7pp`$O<T=UZO?;QmxWdf?N-AwOw?@qw!QO7A22(vR/<ZSWZ&<Bk`5W`H?Wa)gpb0rDWDcd&eKjkaNb;rDt-mwi*H*dYu_5y1QaS0!+FnhE&_-o_1AiiJ/a-=42k9H2mUPXaxnB_Z?J>a:l8:bs5?Zc`(35g>B2CeHM^D`VOtJbl#>;kXn3WFtRUO,UWlgwDkf*!8$@n%<!G^ZIUdbyInnnYNcJVrYRZbR,$:AWUMmww6lf=&5aEN^%:6>_%xe83>hoZuggx3Wxut7vd+pta7ELM1QA_+BE<ZCoDJovR>2n*t;)c;U<&IxF_Q4$v6+,YAYQ%F%U^?psOTT(Ma+KZdoLT`=x4E2@jw9^*5l.qz>?TnF,JA^Fat;K3.A0H67/-1VDu=f&fI`&wd#R8FgW@aSyPX^S?G4Kc-u<@<E7lXb.KyPeY8%*^U!lG)$P#iRsT^*Cdg3?g0XYi.EBz-jpG.^r1hkzwt1e.xV1<OgqOQ.sbD<`8e;lEdZd&Z`As35cf^^D$$i#@FkWM:!n6rRbHhf56LKB^f6%#;-DGK;b`I!N;IGA^fo,UvPeVF.YQglM$Uzc2)356lbaW_ydvghw8j0ELxTH&jGX-1iYIKYWcPY51.>Xu*!zYqWh6/gh=sUp7j<%&m3zepkOL$+p@uRQt$@=lUll#=3cN$O2S1x)fE5ifn/Onam7m)::yEKm7@zR=tUhj(wU>vyYfx=5z4sUj9h!R?yBSZveTH&3Q`w=g+8X9=.YNlw6QkJLU++6QGp?#X<^WWM7!x&gaL;ex^%?ms>Z/f+B`K9Cad6gTCm%$,Ks^DG,8Hk8ZzjM2TGvp)oECi48ryJj</@ax3lu=q83PcB`!#,WIr/CRBX#Py01Fx<vt-1UlIMv6oy5KaF`Sj<Oyz*PCKO/NV=*bjuuf1-B705_>hDDf<BPSEJLEJ*_l&1tz-pKxL^VST9)G9iImDN+^LTwXhX?#9t(,YIq>_CU<,=bgfFqTaxo#U?^l_:*jQ_HPX>ITFw>s/k*x<o2S93:XfIBtstMsOsljf8:BC<3W.iq6uALb.F8F%93+8Mb$(f5AUtk40CgC5cj:c1ma<Zoo!;>I&boonFoor$j>P>T9Vr!4KM+xmV/HN-f=%vb(x1;hu4IsL^)U*Y<VP-3$QD*2czf$NHi>*Hp4FG(B4s9*lIdT6#3`iwa4Xhw3DSz^Fi!d2T*(mGgHGaCB%1Hz7%oT6:/uR1h#%nATH6RTacxkZ$PLz4<=.+;)Yc)AZ3z4:d`9eZHI09K:Qh`1I0L<IO7k_i:ZWBl,#?mq_VU7u1-;q&AtChU,<w,s3qe5m5KA8*1VeP?f5sLIyMin9!M:5do-aOdM$6lf2HHw)fxOBo`rV^F^gNtLXui!XAb-uQiXJB(A1?6LMR`K,:SBa*v6:3!WP6-VWm;jI#ZOBi6OQsT?VwYZlc)U^vw+zusk1NWTC^1T/xjg;7Sl%ThzY;LLWi6Ipg^YK#-2%h<mEoO7WHQs42nX.+L+0ZQ_My5=2Gg6d@(Pvgs90dSKqcF?/1NN3@vD<&Ql#%NiCn6i!&sE/;?VFOSSe2!YY$Nq%vh&sBC4GRsC;*8dT8Qziiq2p(%;lul:8aQ$Tyy+M!yKlFmQvL!O6UEH?B%5bgsHK<hHtc>rkx@-4p>/Ag@ZIn!qLJ0:u.x&JkSoK`(`NZkUu)mCt3&Na1kMGl@RSZ4Xx.adf*W.SEC.$nj7P`/GiPi,n4y/%3p4$y.@&eWgtF_0k`aiWW:P9q8mUc4%8WIrZQ=jdq(lk^zN_mQfkmfR!=B+ivOJE<@OdMn5-of2P6`VGS$u/AIjOvG3IrOZs>T95tX3AE6Iw2saoya73sL79u1VqKcM4>-yF:b>4gDK6ZvR<,MC=dEAe*dlx%bBSD5^TTbFTIIcUrph@zOu/REx_,o,)$,9Yj/+8qJQ5=ImWshDQ_JxUO^xmLV.(9l>+QR20a@DBC<oY.Z1U&*`ZFpRmf-WBI78dm.aC4*;0pb-P2P_%bj&YKTYTgYm/>u<aMa.NsuKKa1^u&`f($dBRs4*f,U!+dV6E-!DPx^@ELN*&VPC<;!8$h$W4-Gze!S,wV-CfHq4Krk.y,<owP*r8%;L9QR<;)Gh$c<MJ10g^p#6)sgI*oUWTu,E%j4q:/cO$MV=IvDx1?zLH0DWXV-/M6FTQq1t$e9-$5GV$Wwtp#;k*49$Ms^epvb_DW&)uI:Qc4cJ*^3F4Vt!TwF@$YuInA^s_eAfhpfV?,=6v3EPa`_)>a>2#ka?EkGvke`i7Vz(mt%`s#5xWU%:y;hJR14ncU;#b2ffxPu8fF._aVVwrFMJ<UquPd2ILbL;Iz@,j-SXX_JO@qO9w.2!Du1KQY08O%`yKWPgowLQ44fdvUfp@m6IiH%kc#Qd4Y):SW4@CB5mZ7mcx<ryDb%yH!z4CCK#lgFq2dWPTf4SHn3uYXLnzQ#_L/$P,gYffkD)U?%FjW`-?HFNFI+5b(VXlVmb3yA(7^=o*K/n/Qi+?WIL!.Y#HUyeZrZl_ag!=f4p(!>(Z8;Ab0GDhM0M)$+;Ozfr8_3wWiR)NZE%dwsnoEIjR(paw--Kak<.4V($(:?ge,5L8;86F+(6H4)7*nTFHLcMYshCYoDR;-F%@jK!,A;<;",
-"EV*5vNsH0Bt*5U1,R+Xs4v^EI!ZX5BxEr=XA%=w?/u:vGI,GIVz31yHtR8kJQ-;vF_S.tL%+MOfp&vF0kNfYBdJ$T@!q3F,f#&f$.>!F.sD6#)aRe_jkgBHZIo^i%A6saev3C4-MD>8w%qKPYU`1SKc0.y6>NHq@sSkQpScayygU0b!McM_t#3B;vQDtbrj!bWozI@v%8ddCdjJ<@atcOG66R0FJ8_S>b`LP6ne^x?*fVHIzwBFn6DESDp+a&zV3WQ-WzaZ3eQ$WVYSXkU((m`I/T=EDK%;v$6pNq?Z;RDvr-rg<lFP:n`8Z#.2@rp)2ygU+*,clz.r6w#3X9,$&k6ZDL$neKL4r_iIhl5jz7NaJG$rw-vGnY_dbbxL.K$KvAF=xok$4z=KhfZW%yX.2>Y0Yic0Ybbw1nM<-T`tz1tpSlcW%S3#lm(VZSjdFw9W+Y%;fL988SI>NLU`MmO9GjtrSXn*Ocq&R*$7eB^A(==/aLN%U8xl%rO#K9HZ./S(vO1_,dc+r`J0$)(eV/6RO8F/Fc`eNUQVfHW1SO2B&!/5>BXZMNI7_0fMe!.YA(+MpD**-!LfFuHBhuv+FbS@1%Ou3^W+M.*=Kp/i=2>P>pZ)`V`XQEZI6yUVR`rsV4Zwr7tj4,,IfR%qdi^6gJmP6SN%mRO&0xOQTIl.j)SD5qt&4QH)<*%4?@Jp;vl#,3IG?XirT>?eZl:`0IdkRUA$VP4P20R4^xygly?eo%3JYeQleP-)J<=I^P1@!8;TvpVVmmZZ+a>/2uEuMt.`oH$fPpPdbxiL+(RiRrrw3d5Mk*L6HFR;r,lU2?J$9Txyp.Q;p92s)x&l$&C+s:/LvffTuB`gdXx5e,s(rJAAF1QgQD3LxXp1a$p-47qvlWjqJESOT$HX6z:I3&P/c$s(Lkq(Ok+wpI%dT_.SAwFsNrnFU0c,ISy.3:h3D`.&sAL1CJc^?76i,VG/jY4q#zXp;+7aaexO`&&F)G((S)x0U,x<mz$Bn<1,bSW%3^S$.bi-H9t$uFbolH;osxSD,#e<d8vx!H)zq^<>J9Y-ihHK7f:a!O2`C4Rey^KgEF/f&GnN*h&2@On_q3_ql^MO@2C0uX4)0sfb,QnwRq<og41NFQi`QzY42_w3+VdJhG_yntuOt.P2Lx8pSkCNiM9$hp)A.OmzDu2d%(;@r((r7^kn:UXBT>iL$=0ONlJy+!_CHoNKJLquo_11c7)zY.98lrway-HXu3ricw=:#foSb2JIB6=cd/82Sk-4EyRw05xAk?Ak140Uusj(1`@UfEA3tlj,*p(g*199&%v#<zxmFW?luR3VU2i6UT#GYe,O1st$7RAmV5w3hZMi4?Fi7w=3S*XJ7NB.kLU-N@e3yUdU`f!@R>rxZ6P(3<^bnFG1v&5G5i!0AAByj6SLXWOa9*h+u^sdh<q2iK%6%K.flK0Z-*4MB83/=qXy.gs$(28q9Gd)g:*;C3d2e0xl5SEvO6KdLkVNEa)Q7&J)zJ3Y)eO3M+5KRyDoHg%)wZq*G8#)#&f4Qy4@nj-6pJle,c6fcaHv4d33>K!d2tq:eN>a%V^N0-.$3ZAz+*4iKar&fRX#Ik2#jl^aVea-u@X,RtlLFOtw%eoD@27$_!HajRpGZzKy`X&LBhhpVy`,k<;FIeQq>nY,(zud;Fq_XMF@/#MLFd-qOQ3Qpre+rQTnvVQ`RXvX!#+Yrth&-),l:OH@xM`0yG6(2Ff`;!%&Xx6o,bVHS&nR.4%aEs?D13&O(tB61oeesX-yrmF&-<YrE&OXcg%1=U!@t!V@2(bkO*@S7Iqj&Aql^H40?m5-?xOQv/O_:Ri>N8B+uwZcRpm`?Fq9kC$Dy&D$,IsHH/lGFKt/%S16(0G,F!Tj4F6R#p,qYQ=Z/T<Cln-;91+-YqxE+IdXuGTs=vm`kC`_;L^6_yVwQT7+eTNf>_?NSxf@HBaPWE.eXzr8a4ftypK1Y5fljC/&K%N0RTS;^)wAbHuSyVy)CK867%IxiAZ:XRKBR@&!(09$MC:A/4v^w-w0EZP6.O2PTbOe=SKz_4!B<@Q<pRN($ua@?VK8;6mJu(s9Ridc8F1WQ/X_mvhmS3!-H$^y5ky:a`BRc8N=4P7<2=E9j3^iKe@200hz->RE`_H!wo*j$eJ@Rgb?/J*U5;ZoEa,+,=WZ@2x7;5o1HnH!0=S7ysd#t6z3..)#`-lYvv;zRAJ`ZDJ)6/D?5f:7nXJKji&a_<rqLN$;x5=^*RA9uC<jt6bq?C(K0uB8M;&@3N=Um0AKxoxSFvcPq;UI5_2$q;8`+OVYmR=<&SieCPbE6r,UbKf#G.Sj0>P!yZhN8>>%>V=8KR5=n5!:TEr3s>Z!lFs%irhBQyURaA:OD(jPA.no9*Q7+y)OMFA*h%)zHPSqbXLqR&F&w9IeyX36b^<GK,,&NZ5#e:0QxldT&Wh:(A^IX(br5`0y@;kv?ETTACj@=hO_NO!NGtIAoBRC;A:yhy8!@8mns`kZ8^R<EH=A$Vc<w9N&dtvWWI*C-NBh`/DhE#3b!u;6XE=pW><rtDQ.ZcR6wwykADc2Pd47KN&>%8^Xe!,(xtKH1z,nh<H(G%0I_o&o#M3fklI?SZsHjT.Jxnsr04%(H`$@l@)hrL#Tvc?,6lT(KzrzJ1F0v+J3kZBkqtXy85j8R+rl/&N3J6ZiMK*3lk<_Pxzd.-XQCZ^bVW8a&s+^P1=)_Jqh&/!m<IvDBLf0WV&4!<,uSUsSJU70!<zYdGPO!<^GR^hV`u`KBsCFJc`L<+)$y&5YeMNCsqtInbfK21%aeI+<$+8$Ov_q-h*MUQC+M2/VL)K45e&SCt9JS4s1;yF.:1PZ39N^?7(gFzQfws4;!^^W1rVEe$yo&WOs+vDX5zD%`?7cIfZl_&#Xy^n*3LuhV.W431(txsC(;@z34uU;IuRzH:JbsyQO2_LqzS^od@+q=/Gplk=mdv`Z4oVW3>;*abw%D/(chXg78w;@6QE@;G5)_kTKLR47:.*w9-`pAq6w4h:w@dbixAqyKzq.RYUS;59LyeW8kwBebj!R1@OUk3%KPewtG36S2by7@ZnX%=e!cfeRj3t#4as$AXZX7SS(LLR#torVCAzn=x+:+tr1A_(+KuV@@7A`,H7OlIZKIzQS2&+WJ%G`aVJFYRibQAmfWNve@@J;8uD<1&3>48Wu%TOOk#.x.-l<<4=-UVxua2PW>ocUP(Sgu$JhMKj.SvhWEeAvn^!!W@SvFAk`R)XLYm^l=!(E?_sQT%<FVY$C9_LNAmo;BKy/u*^;F`%cV*jXGu/aVx=8m`zo1U<lLU1*Jt):F6pxQAjFW_;!^#nz!-?5P>Nsb`Snej3Cj.^Zg;m$FKgOMUA>X.&37Y`w3y0YMs+uYhN30i-.f*iDOEr8_zioh_r?zPraC?/,ts8,,e_,wC0c.y>(Jhzf#iB/bjHQ;ar41>@3!N6qnJ.Zx/9<UIVrs5+xE3&zbke(;I%KgBo:3Z6_wm9C.kP9&C+8o8/>OG=<k`dWwA>uUNdZ<CJWvq<znpIII#&7rC:M!)3`m,Fo3M(-Ymu>hEAO97h^>.Te32f8S($;CpDep9STcmvFk>F;<$cfZdgh63wQ09fnN=)GbtevirOzWZPA4JYZ/f45!Ro1d*%cSOI/5#Ti_Nlf/D-iKg.`/,3`>.8DA*MfKW7&$*0m)`<A/Ob=3)x5FX^Mf9-Lnz(PfPu6<0Cx&+;a$n2Fl=x2<r)!uK4vL>)P1X06B6cD%ji&*3Ye%7SZ>8Tk=LVeN_c/YobN!8=ZlR;xPP^1t+-4=*u`.j95yPsIweA<Lm*qQGe/yQO4Q%:5,^enP:#6M(qoRhJXg7AF4F@rfNb+-3I;dZbiEW)Uvo+KB+KHQBr&7ZR&yTKj2sEI!;ep!cu8ds2+yUYByTsiKR_xgX9?V.f$<X7Zu*j=wc7)jU&z*o)Cp5&uaG1W_&CeLygaAAGs<tX(JSY6P=/Qdm%IEKbMjm_aYhcB*JA1BVSF&6_Bp@.UY>cDNu%7#P%kiZ(SqwJu:c=zr@;N*K(2668x%@ELXPMDI+3nsIbaSspHKu6QxVU/b<4/:q>e.rf2<C$O5@wZsc?gUNTM5m7pG-`vW(pr?s/&F,73?Yd:Iy&QNr^NSQcC#;26-DJrZFUBAU.!c73D&_aA1Y`4ZvQ5Xz8u#:Np#:9c6O^r/!=HCU<>xn(+pYC#FJ`$3Q1GlA%.KYGjO96xDHC)BX.Tl`!5y-(9E4t<0wh+xs%(PvdRJzagYMHbzO?XzGTL@IryZ5KKuIzBscXDIF0A6rMab<aIJ)89m:>RN><i^cr@I)$?yQ,F#ZFMV4r$1VcX;H%0g*<X/$DDlj@oQ0MSq_WXEBe-GIuGWQP!aSZ5@#.iXj)2$HRTRU)s/pIMB/H_furBV098pDMQNxB;Juqlw5pwktQJoEj:Snz:3mGI>=yTZ?_pBf+.ceszOn#&tbG0mvG!P9l46Oc<dD+Kf@z7lS%PBW((nbg4E`Nn-!hR_X(.kol0%Byfz7p4+JySd`OZb$S9dYeey>#Aw3&oD61<xicojtpu%JEvw*4IU6+=g?(gGo8l_<Hia?.N.Md6Q2R=l,Y<;zxp^<el4dBgV#x^rekuGEd>E8c9sv1S`A/xrA:uZj/efO=s$Qz5THo1l)%Ofc,>N)1O_9402zMMlCN!j4-Osa5jHmUx>MA@l+im$c^5UeQGbw+-mNnOY@`BNAPCUKT4@cgzLb=f./>!wkz=zB2P#vl?tn,_-qSW8z<74&3d?`*fM=b5KVwMEz;Gr43a!V2v&cgKEhZM8P$88:V.B3#;3*uT%N9cx$6k^f6C,b6,dm&xTH^_u>+hC@ip//`0(sj1?Or>dx6erj`KJBmW);j)8n3-<Du`sX33aQs%x%fXD!G<`QmZ:d2*K6:,?rKtIY=2Z0cNtivT+hb@pX6`!rlZchUI#7w$H_SLFydx_>x^U_!4BRWD0jN)0D?$G7MP@pZw=ElQX-1ju65sm,FB^1=B)8f<^ERK<13bEa.N<Gp*Qgaol>SLIs14^#As@DegN+6+742+ODM?^_uWaJ>W6&@xMA@A6M>t+3P_aDYJ^0*qwSmE=VjsXaX0E=-x,O!B?8geUG6tnDRE6&t/fTNgxD7Dzs.(Ocaq:zH+VXmP+$No(LOqJ6)B5>.#v`#=DZ6MK&*_PBDqc*^58+Y3M%+Pf&XlP+i5Jo2-ZrlOeGZAnDgfHi5.L2k^EvKa(<sVY7o@^Caxp2FIx6l>WPxzwI$ruVKNhN^i11S9xFspW!$)fl,ck;4%WK@x:?ccERfebQX20*>k<!7v!1J?gP2E-ykm+%Q_/&LP&;Y+zwKY.2eY1/1;+9!.%7_c>Lb=m#HoE6R0@Cj<yA1m$@qT`lSq,i.hqj.R$&R9>,f*0(_;%p%1h^OP5E;c3HBgSIx1kc@.jamMsgwP.3AVs91OHH=+.LUc:pUO4-0^>xDnId36WRG/d(.*+wqm4Tw*p?KkV-w+ap,SxAHpnu;Ihyyx,m`e_uY&18OY,4k,jT&czrcv(de7V<$q=p992<e!-R)#i-e3b:eYkYL,(IC3/Zl%tRlg_z%uh4/nYgzHpw>$r)m+^Xbq8b1(MlfnUQAUd7*K<5F&4i)VBFEkm8^/.dsd$PEC%0c.owYB.7?f:2UUaKbHvS^9FNKBm?L6ClC+N,EjRU`RiVH@M`9;CFDIpRf5-K%nHHmVsEvov(+_%+pnp1(z_=RoPHvGJeEu&EaCb$rOR)QTFC.L8^xuA;$$SOBAz80vpgjO8A&;B.jr9bYJrY`,pe1qzT9?BKBMv*?:SY=QuDtot!fL(Etr0>uGf(^Xl5WinP=Z;+5/8?M.eOrF).N2cos7x+CtP?R^UC7r;bMW3K8<4wHBO;i8V@I9J>y@h/R>sQbn:=L#D?rK`>7e^`4H6<K2n36)mQeg^PWw?C2s^!i$Or?d6A,0(TUs?Yu%Hdv>.)jdv8hMVH)L>lss;j86wrXftN*GO3p&WF*HD-GeEqIWX:npSi6e_G`=>EX+-CjVM)pO5jOLX,<2j1wsR2`DnsoS(:STKH#a`8URAuK1qUBIlkV3k.)M>E0%GpVA+5YCzcOQI3n?`G#$C.$5x=AF0wyr3L_y6-!j5FF<cUe_J_nIk(4!ulq2sNo)I(+xbvtgh8Mnt0j3>bVaAHB3t$(svt3Z0hMWjQ):z@)).QKqrDpxc9PM5vj4)`9!xczlEs#qb.a(4Prr>W=suf/@I+y6HxcgAin?ZE@Ug!DB+F>if<CAe_Ql$@xpp<Mo+L)XH(MO+69EurB/cpYQD_4I%bQiAdYF6X_ASCX^8FMHxS;6OLIFrslvZUF1na=hi*mILBZG$_k5Vin^Y?uO8,J>ajUc-oX3-jd1Hnk?hzoWzH`Q9w1LgxbqOyf<9#;kc.MK=^*W?9a*ENz#K#QrfuydqUv4.X104TbxOHoc2^4sB4VbAxDBOm>%^v5?G2P462dO^KS@7h^UYh-t7>V2mD2IS(xM`eNv>3cmNg13>9ikPC7&`_r&W!f=F>wD;2nq$k*U*XhECdthk9L(38Hnt$Dyy9wU44T>_mNngQQsj=dKN=7S1WC*l`X4-fG0L*;%dyn:6QfSK<CZB/VE%5Jg?ALl0p.za;Vk<ZOrqy9aET:e<:=FGSY)mtvg@Alg5YpaV7biVO:CNZ&.gl.7/Liy%v;57Pa>azk5CE>Nnes6I2<0muVtFJPg0(J>HNL2Y)SK)22l>qzBE4C=-edj%Kr.`(Y5*H65?#zl5u22q%I`YvE=<`oRXC#(f9-cUW>i<?jocipLHi9yb089hnNvpY8H_P^.Uj^Np.:PgUg1b,!vqkhloxd@a8SyEMRRVchZk?l!mBhdY!N$;x0RNZwrlOy8lxFCZ3`DdH4hB-#hd:L4>ln*)>`H!fp!u;C4Lj-0abfyy<ki@.t_HW=x#IE7C7*)lyke)Gpmrvec^tBe9/B.>6k8>>*B.)0;GL<Ygk&8^19dSA>^#eu<IsK(hGV/uOwSgDnS3GYn+q3r_d%-.@254y!bR%Fur.uFlj+n^p-Vd.+m99<bM-vndryKL<1kZWM5QM+*5n+T?ZDo+mw$Wnus:#1e3$EMvZ!.D3=3_)=)i+v8a*s7hb*SVAu/&=`L-,4SC6&U7SJ>Spl52@a@QSs6*Wb%<#7G>XgL698gUlLI67lw,Kn!I`eWy5:/!y%W:TahDi8(no7Ee!xuwLsiP.&O22?0&QrljOwc6E?Sjp=IY^colrOxhrAjXPK3y2VrH$mYZH,p^Zxqo`8TdQc84h!zf8k9!lpOB=D392o2+y:)xL7?zkWI??O4z5eKM)%Ou4(?X+`FhCR_Y0n0#TU_7/RSK>W$)I>q(T5wv+(LX$/&+@:0/#UoY**qfQF4AJx;Y&7o/tIQU_P*KsSc*?GO+Dwbz,v_MVdhfh;4K^HC93a9wI`-0G=vfG1IebI9=/qp(A>^Fm.-hK=^9G5O.pEfd7UMGwv73Q`<R1QiGRfCfrqHIo(:py(r=1+iBUerb#<.)@s8SP^=67k=/CDcWD4,i-4R6b!hI0ttZPfUxs^)i(hE9T._psy&sM>/+lnCrJHgLiG8sTYd+;F8(.b(0A?BNHK2EZ44Vg9t7IW&oBilaIlFtL/6ygyo..ixo`CuT50.3,gzB=:EQR#o5N1x.UKH9FD1U)vEKcF3,v(AL*-sTBg9Nj!JxWIXv;VaeIxeNQAW/6K*u,9O:8-2wi!>yL!*Q;#YEC(>HmWOWgN`-M1q0=?s6;i:rQt+:@%i;v`14C6F0Z>63uMHUO#2oZ_/pz6sGEC+R=8e-z4Wx9`:2R:2>2XLzS;SA(;W8bmRL_e1fI7FII*?M@+91ngz+zU^KkzIa/_u!3:wz$v%3Gay/-N$#lSl6a?EC3:Hla#z9,CeFqZoi@K4T<.3Fl8`7rbZT`wTqHtgK1@?vAH__dIErOPOO*2<d!a^tc5d6=Y&7Y3n+>o18bC)YE/@J;I-9*j!jE4^Y2jJiEkk=x?@<)+b*,9w)Do<6<9sktr?;Gb2Dat(A2kR$JB171$#jw3$PY<Fz^bBCM`G=YLw:(NFmt=p$F<.,0Z.+I8LTFZoq>cAKx5%2!r^gdFGwUe>4^$e>JK/wXK^V!Tl<c_Y2:9Ss.Ws6Tsb/mx.0)1DH9WTirBrqyvzs4#K1=21A4>>^+P5tr;5Drr!jyK3!jxHmUpVX3UbwMVN6tni$8V9wi%/k^32A$?L+D#S6-mEL1$4gsa,cAId9Ul4(o3(`4mLe>-i/OgKt$ogwIf&T)Ai4XV(VoBFj.b:t`+47=2(W;sT+4;ugQZN*BCQR?.N<k$=&btrsHGgA;M%p8GZd^=I>I+Y6nW*Ja3LsGKI;9cEvfkq:f^FP%leBg!ZeJ<Vuv2ZZ>+@_!EYAxj*w=&FUhgd3q6K;B4/#31FvZ9:knfH$`3WGQ6T90$O#&-)w,<9aCX+)fdG1^<VPX3yxMCl<Hx3yXao_$_g=&x4u4z!mYVyGY=.T5Ln6VVIb!ei&/UOZjh<KMbYGWf-ZT8*^ftvxeTRYf6$/p8CM5(kAohxaw64Ugd+Fb$.rNkpJWeShO7v3m^=1-!uC0%9OCgo)`1RIfO$VUL,mDiXzg`s;9%P!q4ko4NqV%@nMsTMzp9-4Wp/bdZP^$OO@_3L@QH@zF?sTN3yTa>n_)9QXeo)PHNd9cY#rpqr6zRIqRgQ_EO`bTod;E/#FxmqvE7i`i/TbH_M+gQ,w)gImZ!F&cI1DA%8BAdt(TcHoLcq)&lHO-<U!t^fyo2In:PHuGxVXY-J0pldVpfN8Pg!o>T!HyM4Vsm0+45;n:1kyF_QZ`EJqIC=wu<!j@qZ?j@3OLc07Bo4sQ(gw(=now>z<@pk8Os*AdZ2mJIo$xQV+7YkO(_QTIzF4@n9w8/C(aM2wF2&sYp,)FhIHhIQQZ`J#DxM/u3=LGV,<Z+1Cj0)(+b_/!f9>b3b!GHWVfeim^:oUV$MT1`5tY(3P/q#hX2vjZ0wd=OWVt/4I&+tT0YPfeCXS@pf*R5f3mYQgQ?r8*3a_kq7yL@S5,836y!5dtI%dxQFbYHZ0Qxdn<6:wYtsRzDC)xAw2k`q2(Pe:0k;Z.+f0#24-B#hw8YbQc$7`@TWHQbi3yKtSnx4Ws5@iUTR73hXu#$9g;;cVePBK.tc(_abs;P)UIt;mz=W,?h%Gj*(!QsPiuV-I4bw$<,#w?*QM=o%4ToN^RD^HY#IOwB$?n<afN8t&^p/vKop>k=3=aKU-ZA53jG>k/hQJqQI;-(a8zGWHjOV79Xc,3.k?1oITGU_a4W8j&z%gf#nqoff<PHb3($_XRRjX;z5b@!5t8z5O-@@s0t_,PMB64.&!n`:jXRTuJSEctl$Ku/8(2%YH^H9wb;OWo$D<Spgz9)IA,ocKDm8dBwl,Ude?P9J1L&AA)?i9>=B=%Nu9ETbNOtuPUd1JT-KWhB?%#uHg-r-.a)x@-3fIQF6+vH0DpF=P8z(/$LtIx3!$fRf7ZBHcpLZR-_I.LGWSuOY5P*4?vn,ry:93X:JBp)_Mu3Z!$TL&_E2ZA!8i+x6fK2pN!,tRRB/0nZmex@O2rV;gOdLbo@k0FRT8>k^+5lW5JZ3CNm.O@qZ?#T3ueqgZb#<$C25MCwCEkJaFTc.>5g5_w:UG`uNs/+sp-&(l2LCi#_R&>?l!RNR(Sv7.%ILyTJD%2:DeFjvGg!oFrwi5YT0WnvS+RX54m<!vd*ECN_Lvq,nY6cUsM`ke@g26?2Y0*g#U9k8$=o^lYJ/cu3,SQ*tLi=c6nBUriwx_Fe(+j!RoXQmN?V;ay7m725VpT!R#27b(N^@Wye$SP/D&^)0X%VX)xBYZ8VbDn,wrJA1<(6KQrIcON<#KaHPg7Ux-oV+qLIX/A(Z!evB61I>Sm%Vx`7J2nfCZSyBiX(lu@2XA%KxR+z4fM_4a3#$vj_u2Bx6#<$o#27Vq5JMXkIWgY9?zCPH+r(uG%?OH5K8*Anr%4fLO:6FEih4y=Vav<kiV`68?^_A_@70nrHy3zbQkQR+_&Bih!?sIEHHz2QvXs%L+;yL=v0xg0l$uj91<Ck`Pk0PwDdncMP/_aojEhC85;CKkh5ciG4Gz#r9=*c#P!Y9i&>83g9`-ZPxnyz-#4lh010mdy+GC^0n>OtfiRl-tb6$*@jlVY@u=JnsX^v<($$Uzm7Tkzi#LrSRf4jSD<6nQ&Xb(2/_&0DL;kRb4Svpy1QZJR-eirXW*>an$ey#UB)fhX<2#!6Mk/i<arZt^5;qiAhe%`2L(F*U(V8Gka+rDjD@25Z4k3va70-si`-4-tU-%h6fzb9WKnBH:px)@R37V%$?+o1AXWjI*WDBkLAl5#5RC;hb*oxR,6B!^Q&&QhN8af6wkj8L-(x34e29Mb<Z<)H/fSo*s,Q+K%I!fHV*O:5cGSGYi$Y(RPRahDcXPU(98CAnK?WR43;(WJqgZ&iicEzAotT8BWf3bCVdjlq>_N9PV8iq6:&`L-^p>N3)k!60Y#Z:e3z%NbLr(,y(CY%6I1?H5b$wAXPPO?xj^+<VOYCN?4IrMy;2)o1B4WHy_^)YB<O7sVB+#P!N/)Ei25GkRY9kqOoOlEZc*h&##u)a5$p%/LvBXzB45`_6pkr%ZLDqxRT!#%Hx4(D,,T,;28NXsC2QR*1AFyYp8H-LEb!LZYZ6Pb3/.8(&7*0Fu1*lkO7HF#VDr?LXFn8XYiEf4.Z@LffIjFu)9f4/k7,$7fNc2+R(Q*k4@rOjqwrDLuPLfLETC!tk6,t$HVv9.cjwQYpQuwCXS,B?39SxEB-?S>l`mF/sVg,v1AjaK;!XlX-o3Thq%rwC#z/3_>C58N0Iun1>sCihvqbOf`vR98ufz8+GEOse0%z=2cqS=P@Gep!l0NuffmY=T&qyiN&)ID#<gNByYt2>FfQ?#nI7qyTnsaojpaR.Nfg#KfFy9iIwdgZK(4ME7q.g?n2Cf2xF>uY0cQ?GQljb6`=-8nnjg3UH(Cswud3;`%@JYN-sM72)id=<T.o1%z884RhbKNv#(CZ)O^<sOpeEKoF?a7vN44T):E)6i.xa+KEKh,hPw(SEo;:BrU/w>ULvdugR$R47Q0Zz,xq#KYg1Aj#IFIn659LQl..!.m/$5>iliw9$#BfQV8k`nFo1-a,Mw/ULW0HVvvckpxpZ3w6Hx.GP>9*GgwS`yTA_0;#FkwQg^G,5t`_Qv69%)13WGWCJn5yzxv4mIy8byEHPkWSSFuB0jM:Zu)1pKI;$X6?x5:!o=Yw6K-gzq(C_YqgBdty`)DPk?0X&:PNRf_^-tj@GqKDod>d?,FKO$6IAo+hp@##M1cg=CUuI*S(hEYWNc@YK6$TxLQ<Fc_Ty#5hWCq1e(BZwFf9+cj,Xqp!b%R&n(LWOeOF<:CI(&JP_Z3XXCR;k%MAuEL1<KQNtG2p&*XDD_;_a$n,-R-)-p&LO(rIIoX%hUV(.GSK@i>ygNQO2.e2D0h5Zps)pA6=x+@&w=nAgXRy2hC&g&v:b)_T<24s*5&iZhDP#8P_,3<0g6!dryBIoeJt&J09Qk_fJmT=b&Q3@@lz3$Vpx$i<@1gISOfTn(@<UEikyl?1_vSoywbd&a5la-8AOLV6:DhCs+bM&1l%!R/u^Z.:-Forj#ZdpzpubMgAf6iXrol+Q5g,@EY%!d$.v7wac^rEx.2C%cQ247%=hr?4;t,WNHaU?zP%;+^0+e.e&5s+T+pY9Diy9osGyR>.D:Pzh8+@)W65)M<1:sIUH/i`TfP7mnj2lI&2^#WCwnGW1v;;)**mH6n%@>3$h8X3fqdMQJ5gM2SV1H*.u.(*u`;EnA+H^,3+(C2k!>olfvA,u*5AouQD^&3!&!/?)O;AvYVr-Ue:UGabAOM!)fK#<@uVYmaqmO7sl)&P6.$Bfo-93dc4.omyz)4H&n+g&_F%@fnN>Up;/4Ak0_I3HBi.TwY96=f$A!wh$Ce4SGZyXKd%VtfAQDrA_",
-{102,245,45,65,172,115,38,199,69},
-{54,42,123,172,11,144,27,199,100,230,92,180,234,195,107},
-55,
-{27,62,116,138,101,8,176,121,23},
-{85,193,205,6,215,205,220,185,114,213,106,187,242,223,210,164,93},
-74,
-{12,47,99,187,42,205,142,95,45},
-{88,214,45,107,75,77,84,49,205,123,236,5,7,215,217,190},
-93,
-{33,56,106,188,43,242,172,125,11},
-{98,230,3,53,157,6,225,184,86,239,120,138,161,57,187},
-112,
-{210,105,153,237,248,191,126,47,221},
-{156,154,227,25,184,59,170,113,30,49,33,103,146,38},
-131,
-{199,146,192,214,209,148,64,233,167},
-{137,245,6,58,153,24,151,98,38,36,30},
-150,
-{248,67,127,151,22,217,134,39,229},
-{176,174,197,226,254,244,182,88,18,113,193,207,4,214},
-169,
-{237,76,134,152,23,222,148,85,51},
-{189,179,204,29,184,61,172,117,60,17,16,103,189,46},
-188};
-local I={1642188556,876953237,3218966097,4158407730,3179626564,3689357234,1462381411,1728015713,4216290972,4172408142,3013596096,3627435056,4256220327,2182334455,3815293814,4040069038,890529231,518509821,2563425846,1399760331,2536147420,2888339518,405264218,2861368565,2350411560,694715356,1968194253,1974981598,2879995753,3732403487,3262955911,1474001617,873608346,2521730601,3667350309,813678443,631317904,1601475850,3298607259,1060797136,3238236361,3783953034,1597408102,1890601156,1791598793,3126801365,1668741827,2034951633,1504375400,999603914,492962827,447149612,1137294475,106334089,831754869,1235079278,2466971383,2805166743,2252875103,52163647,1758683992,2972039144,3726112601,1714072607,1117027496,2850772522,2231254764,1554464519,3046972370,3679560739,904226465,1611912594,2069855401,1898234301};local R={};local pc,ni,ik=1,37,2118755249;local va={...};while pc<=ni do local i2=pc*2-1;ik=q1((ik*214013+2531011)%4294967296,(pc*2654435761)%4294967296);local e1=I[i2];local u1=q1(e1,ik);ik=q1(q1(q5(q4(ik,7),q3(ik,25)),e1),2781081897);local u2=q1(I[i2+1],ik);local op=q2(u1,255);local A=q2(q3(u1,8),255);local B=q2(q3(u1,16),65535);local C=u2;pc=pc+1;if op==13 then R[A]=K[B]elseif op==55 then local t=w1(C-B+1);for j=B,C do t[j-B+1]=K[j]end;R[A]=w0(t)elseif op==25 then R[A]=w7(R[B],R[C])elseif op==73 then R[A]=w8(R[B],R[C])elseif op==67 then R[A]=w9(R[B],R[C])elseif op==79 then if w5(R[A])~=R[B]then error("LVM:"..tostring(C))end elseif op==19 then R[A]={K[B],K[C]}elseif op==31 then local f=R[B];R[A]=_lootoraReplace(R[A],w6(f[1],f[2]),w6(R[C],q1(f[2],92)))elseif op==37 then local fn,er=w3(R[B],"@LootoraKaitunV4");if not fn then error(tostring(er))end;R[A]=fn elseif op==43 then pc=B elseif op==49 then return R[A]((unpack or table.unpack)(va))end end end)(...)
+-- Lootora Kaitun V4 v5.2 | Original Attack + Group4 | Training Anti-Freeze Tab v6 | Attack cap 0.20s (5/s)
+
+local
+ Qs=false 
+do
+ 
+local
+ jx=(type(getgenv)== "function" and getgenv())or _G 
+local
+ JW=(type(shared)== "table" and shared)or _G 
+local
+ C3=(jx.__LootoraFromTeleport==true)or(_G.__LootoraFromTeleport==true)jx.__LootoraFromTeleport=nil _G.__LootoraFromTeleport=nil 
+local
+ zs=nil for ii,uO in ipairs({jx,_G,JW})
+do
+ if type(uO)== "table" 
+then
+ 
+local
+ kQ=(type(uO.config)== "table" and uO.config)or(type(uO.Config)== "table" and uO.Config)or nil if kQ and not kQ.__LootoraDefaultGenerated 
+then
+ zs=kQ break 
+end
+ 
+end
+ 
+end
+ Qs=(not C3)and(type(zs)== "table" )if zs 
+then
+ jx.config=zs _G.config=zs 
+end
+ jx.config=jx.config or{__LootoraDefaultGenerated=true,Language= "vi" ,Enabled=true,[ "Auto Load" ]=true,FPS= 60 ,TweenSpeed= 200 ,Team= "Marines" ,AutoTrial=true,AutoUpgradeRace=true,HelpGhoulV3=false,Main={Account={ "" },Tier= 6 ,Gear= "A-B-A" ,},Help={Account={ "" , "" },Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url= "" ,PingMode= "Kh\195\180ng ping" ,UserId= "" },trainingAreas= "Bone" ,HopNear=false,HopFullMoon=true,}
+end
+ if not game:IsLoaded()
+then
+ game.Loaded:Wait()
+end
+ 
+local
+ WF=game:GetService( "Players" )
+local
+ Wu=game:GetService( "ReplicatedStorage" )
+local
+ D6=game:GetService( "RunService" )
+local
+ sY=game:GetService( "TeleportService" )
+local
+ th=game:GetService( "HttpService" )
+local
+ Mo=game:GetService( "Lighting" )
+local
+ Bh=game:GetService( "CollectionService" )
+local
+ Z5=game:GetService( "TweenService" )
+local
+ tG=game:GetService( "UserInputService" )
+local
+ jQ=WF.LocalPlayer while not jQ 
+do
+ WF.PlayerAdded:Wait()jQ=WF.LocalPlayer 
+end
+ 
+local
+ Sz=(type(getgenv)== "function" and getgenv())or _G 
+local
+ yw=(type(shared)== "table" and shared)or _G 
+local
+ 
+function
+ Wr(a2)
+local
+ oY={}if type(gethui)== "function" 
+then
+ 
+local
+ XA,fZ=pcall(gethui)if XA and fZ 
+then
+ table.insert(oY,fZ)
+end
+ 
+end
+ 
+local
+ Zs,BS=pcall(game.GetService,game, "CoreGui" )if Zs and BS 
+then
+ table.insert(oY,BS)
+end
+ 
+local
+ lN=jQ:FindFirstChildOfClass( "PlayerGui" )if lN 
+then
+ table.insert(oY,lN)
+end
+ for sf,bj in ipairs(oY)
+do
+ pcall(
+function
+()for ve,lQ in ipairs(bj:GetChildren())
+do
+ if lQ~=a2 and lQ.Name== "LootoraKaitunV4_UI" 
+then
+ pcall(lQ.Destroy,lQ)
+end
+ 
+end
+ 
+end
+)
+end
+ 
+end
+ for YR,y5 in ipairs({Sz,_G,yw})
+do
+ if type(y5)== "table" and type(y5 .__LootoraKaitunV4Cleanup)== "function" 
+then
+ pcall(y5 .__LootoraKaitunV4Cleanup)
+end
+ 
+end
+ Wr(nil)
+local
+ fg=tostring(os.clock()).. "_" ..tostring(math.random( 100000 , 999999 ))Sz.__LootoraKaitunV4Token=fg _G.__LootoraKaitunV4Token=fg yw.__LootoraKaitunV4Token=fg 
+local
+ ms={}
+local
+ S1 
+local
+ 
+function
+ OG(sF)if sF 
+then
+ if#ms>= 96 
+then
+ 
+local
+ w= 1 for r= 1 ,#ms 
+do
+ 
+local
+ c=ms[r]if c and c.Connected~=false 
+then
+ ms[w]=c w=w+ 1 
+end
+ 
+end
+ for r=w,#ms 
+do
+ ms[r]=nil 
+end
+ 
+end
+ table.insert(ms,sF)
+end
+ 
+return
+ sF 
+end
+ 
+local
+ 
+function
+ q4()
+return
+ Sz.__LootoraKaitunV4Token==fg and _G.__LootoraKaitunV4Token==fg and yw.__LootoraKaitunV4Token==fg 
+end
+ 
+local
+ HS= "https://raw.githubusercontent.com/ntduong16042009-oss/Lootora/refs/heads/main/LootoraKaitunV4.lua" 
+local
+ aE= "LootoraKaitunV4" 
+local
+ HA=aE.. "/sync_state.json" 
+local
+ Bt=aE.. "/done_mains.json" 
+local
+ PY=aE.. "/joined_servers_" ..tostring(jQ.Name).. ".json" 
+local
+ iQ=aE.. "/lever_" ..tostring(jQ.Name).. ".json" 
+local
+ pX=aE.. "/config_" ..tostring(jQ.Name).. ".json" 
+local
+ sc=aE.. "/vm_boot_cache.lua" 
+local
+ RG=aE.. "/loader_url.txt" 
+local
+ UO=aE.. "/v3_" ..tostring(jQ.Name).. ".json" 
+local
+ z0=aE.. "/force_fm_" ..tostring(jQ.Name).. ".json" 
+local
+ 
+function
+ CO(KJ)
+local
+ RJ={Language= "vi" ,Enabled=true,[ "Auto Load" ]=true,FPS= 60 ,TweenSpeed= 200 ,Team= "Marines" ,AutoTrial=true,AutoUpgradeRace=true,HelpGhoulV3=false,Main={Account={ "" },Tier= 6 ,Gear= "A-B-A" },Help={Account={ "" , "" },Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url= "" ,PingMode= "Kh\195\180ng ping" ,UserId= "" },trainingAreas= "Bone" ,HopNear=false,HopFullMoon=true,}if type(KJ)~= "table" 
+then
+ 
+return
+ RJ 
+end
+ for o6,zu in pairs(KJ)
+do
+ if type(zu)== "table" and type(RJ[o6])== "table" 
+then
+ for b3,J1 in pairs(zu)
+do
+ RJ[o6][b3]=J1 
+end
+ 
+else
+ RJ[o6]=zu 
+end
+ 
+end
+ RJ.TweenSpeed=math.clamp(tonumber(RJ.TweenSpeed)or  200 , 50 , 200 )RJ.FPS=tonumber(RJ.FPS)or  60 
+do
+ 
+local
+ SY=string.lower(tostring(RJ.Team or  "Marines" ))if string.find(SY, "pirate" , 1 ,true)or string.find(SY, "tac" , 1 ,true)or string.find(SY, "t\225\186\183c" , 1 ,true)
+then
+ RJ.Team= "Pirates" 
+else
+ RJ.Team= "Marines" 
+end
+ 
+end
+ RJ.Main.Tier=math.clamp(tonumber(RJ.Main.Tier)or  6 , 1 , 6 )RJ.Main.Gear=tostring(RJ.Main.Gear or  "A-B-A" )
+return
+ RJ 
+end
+ Sz.__LootoraRamFS=type(Sz.__LootoraRamFS)== "table" and Sz.__LootoraRamFS or{}
+ Sz.__LootoraFsMeta=type(Sz.__LootoraFsMeta)== "table" and Sz.__LootoraFsMeta or{ReadAt={},MissAt={},FolderOk=false}
+local
+ 
+function
+ P1(Qy)if type(isfile)~= "function" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ f4,es=pcall(isfile,Qy)
+return
+ f4 and es==true 
+end
+ 
+local
+ 
+function
+ Ne()if Sz.__LootoraFsMeta.FolderOk 
+then
+ 
+return
+ 
+end
+ if type(isfolder)== "function" and type(makefolder)== "function" 
+then
+ 
+local
+ OY,xA=pcall(isfolder,aE)if not(OY and xA==true)
+then
+ pcall(makefolder,aE)
+end
+ Sz.__LootoraFsMeta.FolderOk=true 
+end
+ 
+end
+ Ne()if type(delfile)== "function" and P1(aE.. "/script_cache.lua" )
+then
+ pcall(delfile,aE.. "/script_cache.lua" )
+end
+ 
+local
+ 
+function
+ l3(le)
+local
+ fm=Sz.__LootoraFsMeta 
+local
+ nw=os.clock()
+local
+ pn=tostring(jQ.Name or  "" )
+local
+ tt=(pn~= "" and string.find(tostring(le or  "" ),pn, 1 ,true)~=nil)and 12.0 or 2.5 
+local
+ VL=nil 
+local
+ cS=Sz.__LootoraRamFS[le]if type(cS)== "string" and cS~= "" and fm.ReadAt[le]and(nw-fm.ReadAt[le])<tt 
+then
+ VL=cS 
+elseif
+ cS==nil and fm.MissAt[le]and(nw-fm.MissAt[le])<tt 
+then
+ 
+return
+ nil 
+else
+ if type(readfile)== "function" and P1(le)
+then
+ 
+local
+ p6,Lb=pcall(readfile,le)if p6 and type(Lb)== "string" and Lb~= "" 
+then
+ VL=Lb Sz.__LootoraRamFS[le]=Lb fm.ReadAt[le]=nw fm.MissAt[le]=nil 
+end
+ 
+else
+ fm.MissAt[le]=nw 
+end
+ if not VL and type(cS)== "string" and cS~= "" 
+then
+ VL=cS fm.ReadAt[le]=nw 
+end
+ 
+end
+ if type(VL)== "string" and VL~= "" 
+then
+ 
+local
+ pJ,Of=pcall(th.JSONDecode,th,VL)if pJ and type(Of)== "table" 
+then
+ 
+return
+ Of 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ Qr(Qv,xP)
+local
+ Ee,Mp=pcall(th.JSONEncode,th,xP)if not(Ee and type(Mp)== "string" )
+then
+ 
+return
+ false 
+end
+ 
+local
+ pv=Sz.__LootoraRamFS[Qv]
+local
+ fm=Sz.__LootoraFsMeta Sz.__LootoraRamFS[Qv]=Mp fm.ReadAt[Qv]=os.clock()fm.MissAt[Qv]=nil if pv~=Mp and type(writefile)== "function" 
+then
+ Ne()pcall(writefile,Qv,Mp)
+end
+ 
+return
+ true 
+end
+ 
+do
+ 
+local
+ 
+function
+ Uu(EP)if type(EP)~= "table" 
+then
+ 
+return
+ false 
+end
+ if type(EP.SyncKey)== "string" and EP.SyncKey:gsub( "%s+" , "" )~= "" 
+then
+ 
+return
+ true 
+end
+ for pB,jS in ipairs({EP.Main,EP.Help})
+do
+ 
+local
+ L1=type(jS)== "table" and jS.Account or nil if type(L1)== "string" and L1:gsub( "%s+" , "" )~= "" 
+then
+ 
+return
+ true 
+elseif
+ type(L1)== "table" 
+then
+ for QY,pb in ipairs(L1)
+do
+ 
+local
+ PS=tostring(pb or  "" ):gsub( "%s+" , "" ):lower()if PS~= "" and PS~= "tenaccmain" and PS~= "tenacchelp1" and PS~= "tenacchelp2" 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ v3=l3(pX)if(not Qs)or type(Sz.config)~= "table" or(not Uu(Sz.config)and Uu(v3))
+then
+ if type(v3)== "table" 
+then
+ Sz.config=v3 
+end
+ 
+end
+ 
+end
+ 
+local
+ ry=CO(Sz.config)ry.__LootoraDefaultGenerated=nil Sz.config=ry _G.config=ry Qr(pX,ry)if type(setfpscap)== "function" and ry.FPS and ry.FPS> 0 
+then
+ pcall(setfpscap,ry.FPS)
+end
+ 
+local
+ 
+function
+ cp()
+return
+ string.lower(tostring(ry.Language or  "vi" ))~= "en" 
+end
+ 
+local
+ 
+function
+ DO(Zi,Pz)
+return
+ cp()and Zi or Pz 
+end
+ 
+local
+ t7 
+do
+ 
+local
+ LR=nil 
+local
+ 
+function
+ og()
+local
+ Hs=false pcall(
+function
+()
+local
+ jT=game:GetService( "VirtualUser" )if jT 
+then
+ jT:CaptureController()
+local
+ cv=workspace.CurrentCamera 
+local
+ ZK=(cv and cv.CFrame)or CFrame.identity pcall(jT.ClickButton2,jT,Vector2 .zero,ZK)pcall(jT.Button2Down,jT,Vector2 .zero,ZK)task.wait(0.1)
+local
+ kf=workspace.CurrentCamera pcall(jT.Button2Up,jT,Vector2 .zero,(kf and kf.CFrame)or ZK)Hs=true 
+end
+ 
+end
+)if not Hs 
+then
+ pcall(
+function
+()
+local
+ JS=game:GetService( "VirtualInputManager" )if JS and JS.SendMouseMoveEvent 
+then
+ JS:SendMouseMoveEvent( 1 , 1 ,game)
+end
+ 
+end
+)
+end
+ 
+end
+ 
+local
+ 
+function
+ kU()if type(getconnections)~= "function" 
+then
+ 
+return
+ 
+end
+ pcall(
+function
+()for k3,rX in ipairs(getconnections(jQ.Idled))
+do
+ if rX~=LR 
+then
+ 
+local
+ Kk=false if type(isexecutorclosure)== "function" and type(rX.Function)== "function" 
+then
+ 
+local
+ AL,IV=pcall(isexecutorclosure,rX.Function)Kk=(AL and IV==true)
+end
+ if not Kk 
+then
+ if type(rX.Disable)== "function" 
+then
+ pcall(rX.Disable,rX)
+elseif
+ type(rX.Disconnect)== "function" 
+then
+ pcall(rX.Disconnect,rX)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ kU()LR=OG(jQ.Idled:Connect(
+function
+()kU()task.spawn(og)
+end
+))task.spawn(
+function
+()while q4()and jQ.Parent 
+do
+ task.wait( 180 )if not q4()or not jQ.Parent 
+then
+ break 
+end
+ kU()og()
+end
+ 
+end
+)
+local
+ P6= 0 t7=
+function
+(preserveV4)
+if preserveV4 then return end
+local
+ Qe=os.clock()if Qe-P6< 18 
+then
+ 
+return
+ 
+end
+ P6=Qe if type(sethiddenproperty)== "function" 
+then
+ pcall(sethiddenproperty,jQ, "SimulationRadius" , 450 )
+elseif
+ type(setsimulationradius)== "function" 
+then
+ pcall(setsimulationradius, 450 , 450 )
+end
+ pcall(
+function
+()
+local
+ ag=Wu:FindFirstChild( "Assets" )
+local
+ gu=ag and ag:FindFirstChild( "GUI" )
+local
+ dc=gu and gu:FindFirstChild( "DamageCounter" )if dc and dc:IsA( "BillboardGui" )and dc.Enabled 
+then
+ dc.Enabled=false 
+end
+ 
+local
+ pg=jQ:FindFirstChildOfClass( "PlayerGui" )
+local
+ nf=pg and pg:FindFirstChild( "Notifications" )
+local
+ nd=nf and nf:FindFirstChild( "DamageCounter" )if nd and nd:IsA( "GuiObject" )and nd.Visible 
+then
+ nd.Visible=false 
+end
+ -- During training never stop camera, animation tracks or destroy effect objects.
+ if preserveV4 then return end
+ 
+local
+ ut=Wu:FindFirstChild( "Util" )
+local
+ cs=ut and ut:FindFirstChild( "CameraShaker" )if cs 
+then
+ 
+local
+ okS,sk=pcall(require,cs)if okS and type(sk)== "table" and type(sk.Stop)== "function" 
+then
+ pcall(sk.Stop,sk)
+end
+ 
+end
+ 
+local
+ ch=jQ.Character 
+local
+ hm=ch and ch:FindFirstChildOfClass( "Humanoid" )
+local
+ am=hm and hm:FindFirstChildOfClass( "Animator" )if am 
+then
+ 
+local
+ tr=am:GetPlayingAnimationTracks()if#tr> 12 
+then
+ for i= 7 ,#tr 
+do
+ pcall(tr[i].Stop,tr[i], 0 )
+end
+ 
+end
+ 
+end
+ 
+local
+ wo=workspace:FindFirstChild( "_WorldOrigin" )if wo 
+then
+ for _,v in ipairs(wo:GetChildren())
+do
+ if v.Name== "DamageCounter" or v:IsA( "Sound" )
+then
+ pcall(v.Destroy,v)
+end
+ 
+end
+ 
+end
+ 
+local
+ en=workspace:FindFirstChild( "Enemies" )if en 
+then
+ for _,m in ipairs(en:GetChildren())
+do
+ 
+local
+ eh=m:FindFirstChildOfClass( "Humanoid" )if eh and eh.MaxHealth> 0 and eh.Health<= 0 
+then
+ pcall(m.Destroy,m)
+end
+ 
+end
+ 
+end
+ 
+end
+)
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ kX(CU,Ln)Ln=Ln or  0 
+local
+ ge=type(CU)if ge== "string" 
+then
+ 
+return
+ string.format( "%q" ,CU)
+elseif
+ ge== "number" or ge== "boolean" 
+then
+ 
+return
+ tostring(CU)
+elseif
+ ge== "table" and Ln< 5 
+then
+ 
+local
+ it={}
+local
+ l6=true 
+local
+ ae= 0 for B3 in pairs(CU)
+do
+ ae=ae+ 1 if type(B3)~= "number" or B3< 1 or B3% 1 ~= 0 
+then
+ l6=false 
+end
+ 
+end
+ if l6 and ae==#CU 
+then
+ for nv= 1 ,ae 
+do
+ table.insert(it,kX(CU[nv],Ln+ 1 ))
+end
+ 
+else
+ for nm,pZ in pairs(CU)
+do
+ 
+local
+ uI if type(nm)== "string" and string.match(nm, "^[%a_][%w_]*$" )
+then
+ uI=nm 
+else
+ uI= "[" ..kX(nm,Ln+ 1 ).. "]" 
+end
+ table.insert(it,uI.. "=" ..kX(pZ,Ln+ 1 ))
+end
+ 
+end
+ 
+return
+  "{" ..table.concat(it, "," ).. "}" 
+end
+ 
+return
+  "nil" 
+end
+ 
+local
+ x1,kI,fJ 
+do
+ 
+local
+ hJ={Armed=false,LastPayload=nil,Teleporting=false,TeleportStartedAt= 0 ,}fJ=
+function
+()if not hJ.Teleporting 
+then
+ 
+return
+ false 
+end
+ if(os.clock()-hJ.TeleportStartedAt)> 25 
+then
+ hJ.Teleporting=false 
+return
+ false 
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ YF(h4)
+local
+ al=(tostring(h4 or  "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))if al== "" 
+then
+ 
+return
+  "" 
+end
+ al=al:gsub( "([%?&])v=[%w_%-]+&" , "%1" )al=al:gsub( "[%?&]v=[%w_%-]+$" , "" )
+return
+ al 
+end
+ 
+local
+ 
+function
+ Z2()
+local
+ kE=YF(Sz.LootoraKaitunV4Url)if kE~= "" and string.find(kE, "^https?://" )
+then
+ if type(writefile)== "function" 
+then
+ Ne()pcall(writefile,RG,kE)
+end
+ Sz.LootoraKaitunV4Url=kE 
+return
+ kE 
+end
+ if type(readfile)== "function" and P1(RG)
+then
+ 
+local
+ xs,kF=pcall(readfile,RG)
+local
+ CH=xs and YF(kF)or  "" if CH~= "" and string.find(CH, "^https?://" )
+then
+ Sz.LootoraKaitunV4Url=CH 
+return
+ CH 
+end
+ 
+end
+ Sz.LootoraKaitunV4Url=HS 
+return
+ HS 
+end
+ 
+local
+ 
+function
+ ED()
+local
+ Gd=(type(getgenv)== "function" and getgenv())or _G 
+return
+ queue_on_teleport or queueonteleport or request_queue_on_teleport or queue_on_tp or(syn and syn.queue_on_teleport)or(fluxus and fluxus.queue_on_teleport)or(delta and delta.queue_on_teleport)or(codex and codex.queue_on_teleport)or(arceus and arceus.queue_on_teleport)or(appleware and appleware.queue_on_teleport)or(cryptic and cryptic.queue_on_teleport)or(ronix and ronix.queue_on_teleport)or(hydrogen and hydrogen.queue_on_teleport)or(vegax and vegax.queue_on_teleport)or(wave and wave.queue_on_teleport)or(swift and swift.queue_on_teleport)or(solara and solara.queue_on_teleport)or(velocity and velocity.queue_on_teleport)or Gd.queue_on_teleport or Gd.queueonteleport or Gd.request_queue_on_teleport 
+end
+ 
+local
+ 
+function
+ Iz()
+local
+ LO=(type(getgenv)== "function" and getgenv())or _G 
+return
+ clearqueueonteleport or clear_teleport_queue or clearteleportqueue or(syn and syn.clear_queue_on_teleport)or(fluxus and fluxus.clear_queue_on_teleport)or(delta and delta.clear_queue_on_teleport)or(codex and codex.clear_queue_on_teleport)or(appleware and appleware.clear_queue_on_teleport)or(cryptic and cryptic.clear_queue_on_teleport)or(ronix and ronix.clear_queue_on_teleport)or LO.clearqueueonteleport or LO.clear_teleport_queue 
+end
+ 
+local
+ SV=table.concat({ "-- __LootoraKaitunV4Boot" , "repeat task.wait(0.2) until game:IsLoaded() and game:GetService('Players') and game:GetService('Players').LocalPlayer" , "local _env = (type(getgenv) == 'function' and getgenv()) or _G" , "local _lk = tostring(game.PlaceId) .. ':' .. tostring(game.JobId)" , "if _env.__LootoraKaitunBootKey == _lk and type(_env.__LootoraKaitunBootAt) == 'number' and (os.time() - _env.__LootoraKaitunBootAt) < 8 then return end" , "_env.__LootoraKaitunBootKey = _lk" , "_env.__LootoraKaitunBootAt = os.time()" , "_env.__LootoraFromTeleport = true" , "_env.config = %s" , "_env.LootoraKaitunV4Url = %q" , "local _ld = loadstring or load" , "local function _comp(s)" , "    if type(s) ~= 'string' or #s < 1000 then return nil, 0 end" , "    local ok, fn = pcall(_ld, s)" , "    if ok and type(fn) == 'function' then" , "        return fn, tonumber(string.match(s, 'Build:%%s*(%%d+)')) or 0" , "    end" , "    return nil, 0" , "end" , "local _cFn, _cBuild = nil, 0" , "if type(isfile) == 'function' and type(readfile) == 'function' then" , "    local okF, ex = pcall(isfile, %q)" , "    if okF and ex == true then" , "        local okR, raw = pcall(readfile, %q)" , "        if okR then _cFn, _cBuild = _comp(raw) end" , "    end" , "end" , "local _u = _env.LootoraKaitunV4Url" , "local _sep = string.find(_u, '?', 1, true) and '&' or '?'" , "local _req = request or http_request or _env.request or _env.http_request or (syn and syn.request) or (http and http.request) or (fluxus and fluxus.request) or (delta and delta.request) or (codex and codex.request) or (appleware and appleware.request) or (arceus and arceus.request) or (cryptic and cryptic.request)" , "local _maxT = _cFn and 2 or 6" , "for _t = 1, _maxT do" , "    local _fu = _u .. _sep .. 'v=' .. tostring(os.time()) .. '_' .. tostring(_t)" , "    local _ok, _src = false, nil" , "    if type(_req) == 'function' then" , "        local rok, res = pcall(_req, { Url = _fu, Method = 'GET', Headers = { ['Cache-Control'] = 'no-cache, no-store', ['Pragma'] = 'no-cache' } })" , "        local rb = rok and type(res) == 'table' and (res.Body or res.body) or nil" , "        if type(rb) == 'string' and #rb > 1000 then _ok, _src = true, rb end" , "    end" , "    if not _ok then" , "        _ok, _src = pcall(game.HttpGet, game, _fu)" , "    end" , "    if _ok then" , "        local _rFn, _rBuild = _comp(_src)" , "        if _rFn and (not _cFn or _rBuild >= _cBuild) then _rFn(); return end" , "    end" , "    if _cFn and _t >= _maxT then _cFn(); return end" , "    task.wait(1.2)" , "end" , "if _cFn then _cFn() end" ,}, "\010" )
+local
+ 
+function
+ FV()
+local
+ kD=Z2()
+local
+ Dl=string.format(SV,kX(ry),kD,sc,sc)Sz.__LootoraKaitunLoader=Dl 
+return
+ Dl 
+end
+ x1=
+function
+(jg)Qr(pX,ry)
+local
+ vu=Iz()if ry[ "Auto Load" ]==false 
+then
+ if type(vu)== "function" 
+then
+ pcall(vu)
+end
+ hJ.Armed=false hJ.LastPayload=nil 
+return
+ false 
+end
+ 
+local
+ dx=ED()if type(dx)~= "function" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ HK=FV()if hJ.Armed 
+then
+ if HK==hJ.LastPayload and not jg 
+then
+ 
+return
+ true 
+end
+ if type(vu)~= "function" 
+then
+ 
+return
+ true 
+end
+ pcall(vu)
+elseif
+ type(vu)== "function" 
+then
+ pcall(vu)
+end
+ 
+local
+ UH=pcall(dx,HK)if UH 
+then
+ hJ.Armed=true hJ.LastPayload=HK 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ kI=
+function
+()Sz.__LootoraKaitunBootKey=nil Sz.__LootoraKaitunBootAt=nil x1(false)
+end
+ 
+local
+ 
+function
+ nt()hJ.Teleporting=false hJ.Armed=false hJ.LastPayload=nil task.delay(0.35,
+function
+()if q4()
+then
+ x1(true)
+end
+ 
+end
+)
+end
+ Sz.__LootoraClearTpLock=nt Sz.__LootoraQueueKaitunTeleport=x1 task.defer(
+function
+()if q4()
+then
+ x1(true)
+end
+ 
+end
+)OG(jQ.OnTeleport:Connect(
+function
+(v1)if v1==Enum.TeleportState.Started or v1==Enum.TeleportState.InProgress 
+then
+ Sz.__LootoraKaitunBootKey=nil Sz.__LootoraKaitunBootAt=nil hJ.Teleporting=true hJ.TeleportStartedAt=os.clock()Qr(pX,ry)if not hJ.Armed 
+then
+ x1(true)
+end
+ 
+elseif
+ v1==Enum.TeleportState.Failed 
+then
+ nt()
+end
+ 
+end
+))OG(sY.TeleportInitFailed:Connect(
+function
+()nt()
+end
+))
+end
+ 
+local
+ 
+function
+ jA(QF)
+local
+ hQ=tostring(QF or  "" )hQ=hQ:gsub( "\239\187\191" , "" ):gsub( "\194\160" , " " ):gsub( "\226\128[\139-\143]" , "" ):gsub( "[%c\034'`]" , " " ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" )
+local
+ s5=string.match(hQ, "roblox%.com/users/(%d+)" )if s5 
+then
+ 
+return
+ s5 
+end
+ if string.sub(hQ, 1 , 1 )== "@" and#hQ> 1 
+then
+ hQ=(string.sub(hQ, 2 ):gsub( "^%s+" , "" ))
+end
+ 
+return
+ hQ 
+end
+ 
+local
+ 
+function
+ DS(MB)
+return
+ string.lower(jA(MB))
+end
+ 
+local
+ 
+function
+ lI(_Y)
+local
+ wE={}
+local
+ qw={}
+local
+ 
+function
+ x9(P7)
+local
+ x4=jA(P7)if x4== "" 
+then
+ 
+return
+ 
+end
+ 
+local
+ SG,DF=string.match(x4, "^(.-)%s*%(%s*@?([%w_]+)%s*%)$" )if DF and DF~= "" 
+then
+ 
+local
+ Yk=string.lower(DF)if not qw[Yk]
+then
+ qw[Yk]=true table.insert(wE,DF)
+end
+ 
+local
+ VD=jA(SG)
+local
+ ys=string.lower(VD)if VD~= "" and not qw[ys]
+then
+ qw[ys]=true table.insert(wE,VD)
+end
+ 
+return
+ 
+end
+ 
+local
+ gL=string.lower(x4)if not qw[gL]
+then
+ qw[gL]=true table.insert(wE,x4)
+end
+ 
+end
+ 
+local
+ 
+function
+ ex(ab)
+local
+ a7=tostring(ab or  "" )if string.find(a7, "[,;\013\010]" )
+then
+ for ck in string.gmatch(a7, "[^,;\013\010]+" )
+do
+ x9(ck)
+end
+ 
+else
+ x9(a7)
+end
+ 
+end
+ if type(_Y)== "table" 
+then
+ for A4,PM in ipairs(_Y)
+do
+ ex(PM)
+end
+ 
+elseif
+ type(_Y)== "string" and _Y~= "" 
+then
+ ex(_Y)
+end
+ 
+return
+ wE 
+end
+ 
+local
+ ua=lI(ry.Main and ry.Main.Account)
+local
+ bT=lI(ry.Help and ry.Help.Account)
+local
+ 
+function
+ kS(c2,DN,Le,Ik)
+local
+ fo=DS(DN)
+local
+ J4=DS(Le)
+local
+ ec=Ik and tostring(Ik)or((fo==DS(jQ.Name))and tostring(jQ.UserId)or  "" )for Qi,To in ipairs(c2)
+do
+ 
+local
+ Pd=DS(To)if Pd~= "" and(Pd==fo or(J4~= "" and Pd==J4)or(ec~= "" and Pd==ec))
+then
+ 
+return
+ true,Qi,To 
+end
+ 
+end
+ 
+return
+ false,nil,nil 
+end
+ 
+local
+ CX,iq=kS(bT,jQ.Name,jQ.DisplayName)
+local
+ rx,If=kS(ua,jQ.Name,jQ.DisplayName)
+local
+ 
+function
+ hs(yT)if#yT== 0 
+then
+ 
+return
+ true 
+end
+ if#yT== 1 
+then
+ 
+local
+ Cf=DS(yT[ 1 ])if Cf== "" or Cf== "tenaccmain" 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ r1= "IDLE" if CX 
+then
+ r1= "HELP" 
+elseif
+ rx 
+then
+ r1= "MAIN" 
+elseif
+ hs(ua)
+then
+ r1= "MAIN" If= 1 
+else
+ r1= "HELP" iq=(#bT< 2 )and(#bT+ 1 )or  2 if not kS(bT,jQ.Name,jQ.DisplayName)
+then
+ table.insert(bT,jQ.Name)
+end
+ 
+end
+ 
+local
+ 
+function
+ Py(fb)if not fb or fb==jQ 
+then
+ 
+return
+ true 
+end
+ if kS(ua,fb.Name,fb.DisplayName)
+then
+ 
+return
+ true 
+end
+ if kS(bT,fb.Name,fb.DisplayName)
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ WO(E6)
+local
+ dG={}
+local
+ ND={}for EA,TO in ipairs(WF:GetPlayers())
+do
+ if TO~=jQ 
+then
+ 
+local
+ vY,SU=kS(bT,TO.Name,TO.DisplayName)if vY and(not E6 or(SU and SU<=E6))and not ND[TO]
+then
+ ND[TO]=true table.insert(dG,TO)
+end
+ 
+end
+ 
+end
+ 
+return
+ dG 
+end
+ 
+local
+ 
+function
+ Vv()
+    if D6:IsServer() 
+then
+
+        
+return
+ game.PrivateServerId ~= "" or game.PrivateServerOwnerId ~= 0
+    
+end
+
+    
+local
+ explicit = ry.PrivateServer
+    if type(explicit) == "boolean" 
+then
+ 
+return
+ explicit 
+end
+
+    
+return
+ game:GetAttribute("IsPrivateServer") == true
+
+end
+
+
+local
+ 
+function
+ Pb(xw)
+local
+ gK={}for wq in string.gmatch(string.upper(tostring(xw or  "A-B-A" )), "[AB]" )
+do
+ table.insert(gK,wq== "A" and  "Alpha" or  "Omega" )
+end
+ 
+local
+ bP={Gear1= "Omega" ,Gear2= "Alpha" ,Gear3= "Omega" ,Gear4= "Alpha" ,}if#gK>= 4 
+then
+ bP.Gear1=gK[ 1 ]bP.Gear2=gK[ 2 ]bP.Gear3=gK[ 3 ]bP.Gear4=gK[ 4 ]
+elseif
+#gK>= 1 
+then
+ bP.Gear1= "Omega" bP.Gear2=gK[ 1 ]or  "Alpha" bP.Gear3=gK[ 2 ]or  "Omega" bP.Gear4=gK[ 3 ]or bP.Gear2 
+end
+ 
+return
+ bP 
+end
+ 
+local
+ AW=Pb(ry.Main and ry.Main.Gear)
+local
+ xS,KP,RK,cV,tJ,Sl,U1 
+local
+ Mt={}
+do
+ 
+local
+ yG= "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAumElEQVR42o2debBtd1XnP+u39xnu9PLG5L2MEJBAJkMYJISEQUCFMIUKAiJ2qd2t0NBqWZat3ZRtd6F/tFa3XQ6AqG0pIo0EITIE7QpzDBEhhkASMg/v5Q333fnec87+/Vb/sX/jPucmvqr73rv3nrPP3r9hre/6ru9aPxnOLamIoKqoKiICQPjZrD+qIOD/eqrXpp8LEt8TL9ReYOr9Gi8v/rtZF6e83pP8ae+xfZMgKJpdP3yCpsv5cWjfJO1HxZ8B4j/cj5lm96jq367En8f3dv7U+TfGmDhoswY0/ExEsjFpH0xF/D1JfKT2RmZ9sL+77HfhdWFMJRvjWe8VBTXiv9M0wU82Cf4vEUE0G1SluE4x7yLxumHi4uDHxRMurNldG8TsvnbCy+py9WrxSwkfkD9gfIowfgZFca5B3QRVl16n/ibCH9euHCE9nKrGS8b7EBCMf4MBBRfvgWJHKdpeNkydlOs6vksVlWzywirPNmXc2cVohKXsUAGoMKZuv9Tfcxh4Ff98EhdgvnhF0lSGO6tBSSYorMT2TrS7z/3IhYFHLdZtIVIz7O+nNzhEv3eQureAVHMgPcQIIgYEjAiKiePU3qpMmaZ2IhRVC7YdLZXwav9gqqCKAep4/QrjJ0bE+NeAc+30GW1XQTK3fhrDjCio2mIcBLBqcXaHptlgc3ySjdExRs0qDkWqPhU1qi7b9QT705q6bBcFMxiXxtz8Hs1t1WzjmibAiME5h7Xb9Ht7WVq6iOH803EMaJodJuMtJs0m1o5QZ9uVmdlOERNXgEq7aiRs62hvs381M8mqaQLCBdVPjAiCwUg0UohmS0g7vsRPcvnIyfDFPS9gpKZn5hn2Fhn0F+lVPaxusLp1H8ub9zB2W1TVEIN4C6DRImmyb+VHhJEdzi1pvkXSDMoMk21o7A693hL7919J3TvM9tYmG5uPszM6iXM7oA2IAwWTP47kljQsOI22uDU3mhvf7HXBLwTXKXEnhhU1bV41+QTtXmna1LejlZnYYNE6xgxq+maRxf6ZnDF/DsN6wNr4Po6t34HD0jN9UButxdStSendZBYKioMSn7W9TWd32Lv/B9m7/wWsrhxjefkuJs1pjAhC3w+yS9tMXeGEE1rwg6v5IKbHlDjAwT/tapm7z5P+6xdSF0skcKPR9OWvkTT/3icEE+p3pd+FTi2qhvn6TA6fcRnzwzkeWfl/rO48Rq8aAn4nzIZG0efFHVBCTPG2u31U6yzONhw+/Erq4QUcO/qP7Gw9gqnabZ92s0bnJk/q/jtrVUu0Kdmkx+0rGWAs3FIGAbVc11oALcnGIf2u+5rcWWoHoUW0iPH3I6g2OAt7h8/h/IOXc3LnVh47/S169Ryizk9cctIqmsCSSG6C/I0EWCbtzDt1qIUjR17DaGx54sRtGLGICM7Z1nRkF0xIQssNLx2bHsdYO5DUP7qLT+uthxYDng9K/HjVJ532PBYo45fk3JUWLESkFwYm38n5g3kHa62lJ/t5xllXs20f4KFTX6Guh9kkJJ8QfJS2kKTcmll8gcPhrHLk7Neytb3JsSe+1A6+glpHhhkzGOmtu2icfZUAFtufibQooEUO3uSEAfboRmlvXLQcZsX5gXMFdIwrVhXBZXYlRzhKmFkpgkRNPskvinC/4eeoQ5wiqjiPYkTTdYypsbLC3cdupmfO5rz9VzGxO4hU+QYoYHxYX+n5NFlYMYKdjDnrzFexvTPixMnbqKsKVHE4MN7GafkI7crWcpXHgQkD7Dwe9/ga1zou59qB9UhC8+8lX+safUxy3n71ZFC39SPtV3tv7XUlvMcvmPD7YKPVw1LVFqlpHi+rYkgLQ51mQY5BzIT7nvgiA3M+B+efxdhug1SZKRM/Pu2XKXa+pC3VNNvs3fs8xOzjxMnbqaqet9UJCrpsxQOIkXZK/UVdx/u1jr7F4ahLq8+5bA3vTmkkB+piOCNCu821hbwme7gwShomoouSxAdwfhuJfzYJsUG2cFx+ZxE1p0lUvztbrL7Dwydv48D88xjW+7HatPY/7rhE95jcPkY6QBv6vb0sLl3MseO3+hXjZ8ilrY4E85K2omq7ssNqV3Xt9zO5oifnSYxQDmRcsUXUVgxMi4ySzUVLaqPdIYl60Bw1FXRDWEcuLhrNqCBHdnFVxDn/jA6hZqzLHF+9n7OXXtQGlGKYCrUAM8VCiGDthL17n8/KykNMxif9VnOlbZSSGnBhNag3Hc62psNPinMurnrN/9YnpUoy4znj95JRG5ItjIze6FhYT55puelJI6uSkFkiJ8UjJsX6Z3cBewXPHXaSaxedkZrT2/eidsiBuWfS2FHrD8Iwt6sLkwcb7QqfMBichakOsb52D1VVxQ2YiKi0nTXCwWwCOqPaAREFC5lsezahoohJdl2x2XbPgyItCLgCcopMkXn5RGkGlJOr1chuJt+Q7i+CxAgUtFhMaWmFmMpxfP1eDixciqFCsVPEpulgRaxrWFy6iM2No1i7ldk45wejszpdMDkpImofwMykpHfnKcWbtJbMUyfT+0Ho4GoipZHNj0etGUqR9itiLi2WAEbEB5PpvSYiZI2LKyfW4wRL6bmCyQVHJYbN5jHGDewZnot14yLSb82sJjuqaqmqBer+YTY3H0GMlLFN5v3TWGjhjCKZV7rg6YTC7jbFr2Y/8a5lRgOHJJhix2o2wZoNkmrnDuIvXGe3aKLfMz+YhyAl8ioxCx6WMs2c+d1mWd1+nD1zT8vuM/NzYWWICOomDAdHmEwaJuMVRNooV12icJNddp5qSE5UOqt9Ksmi7JKAmb2Fg+3NgoHI2k5NWm62OqSXdHa5ZmYsx3Ex3zGTOZIprkmFwozlSRvxfqESYXN0goE5RG0WcJE11bjTEoLB0eufyWjnFIoNRHHC0TrN5qmmqHE276QdvKGdPFT2O8njET9JASrKLrsmd6hxRHQqNRMYU2V2pichQGXWSwI/K6SYQTuEXjB1ifZoXze26zinDOp9qDaeyteEgmJGRytMtYfxeCUjzlxx8eD5VXPYames6ALkeczeTrJmVGly0MktisSQxNtrg5EqRevS3QF+IYhEPxUcqtO01vOUawkGZKZVlC6NIYlEkACvOzDc+UA1Mh5qcG7MyG4x7O3z9E14CMEkOOgQU4HpYyfr8YaniEiXuPL21253p1oMf+6/QlKlzDmoBnYyyz+YisoIzWQTa12RzChiCPEmMadxpZM/i3SJZBlg7QSAMtPwlLFMtn91KqLwy9a1kNU//ajZoG/20mWrTFrFDjEDRGqcHfnArHMX2YSEOMAVt5qzf5ohC1dy85ohGBVQQ8noKKaqMAYmk9OMx2tcesmlLC3O+3hEZvgZIcSVJg8KM9OiKpnJDAGZ8e+TnAgvYXa29XSmV8gkBOI6YoJ2hMbNFr1qAeNBRKDKTE4li/Q8y+kIydwA50qMR4Ra5fYwheeKEWXmgUXyBZomX/12NqZGjNCMV2jGY156zSv464/+NTd/4dMcPLgH1UmRwC9BlOIClBX/CFJGAkb8EKjBhOFQ/P9MHGAVg2KyFU4WhyR4GoO6Ii+cUrcFPJVeSVZGVYRk8XgxtV7CoV1MoLtigwLtdK5ZBk0BW7fEX2UM1jns+BTG7OG1r3kT7373v+eVr7yWXt+wvLyGc5npyxQami1C0ZA5xhNnLQUnKt63SJnw6chRAk2cxAJ5biCQQAk1pUxiewOBHwt5Eol+1CWDpCkgrIv0D+2yiQ4FRaZ0OW42UZaWepbOK/mX/JNbMqyirgy2cUzGK/R6S1z/5nfwnvf8PNdc80LEwPbWxFPYEmUz08A1UyQInSRmMC0SkVD7O0NjLSIGY0xKdqrLTJHiNO7tLA2tMfdh8qSO5AtTs2nN8hBKkZyvZ2luNB/kIl2lKRmiXbSgiZuXTMykIYFiCulJVQnNZIJrNpmb28/1b/w3vPe9P8cLX/RcADY2xu0WrQ2VqVr7nSdSukAzuhjXSkc0EdBVGHipUDEYMYybhmc+4yLW19c5cfwJqrqHC3FN9iwVYDMY2oVhqp3/qBQ7S2NutBPUeZVHHdJw6Q2B+StDDMlWmpZuKvLwLS0she6lpeYznYxP5DbjdQ4ePMwNN/wM//Znf4rnXnlZO/DrI0CoKhN5BFVwLuURutY/mCMXJCAZ5Kriyjft7pYKU9XoeJtXv+oVfP++B/j8zZ9jUM3R2MbHH01BgUuG6aOhynK8KaeWhZIhq+jpmkAaRgznfUVNkU9tbabn6Ha185IFGhEHZ7ILZToXHVd+XWEnG7z1x9/Bb/32f+NpTzsbgM2NcYtjjIl4WqaYi8AxlTnfhCNSIKYeRCSKWaioEGoqUwM9XvnD17Jv334+f/PfY8wQY3dQGqwnIRKtne/olJfI9RtTg4+kCFw8YAmitUDlK9R5jlTDZAXSTcsEdxJlkWKE4FyVXYWa3QBIdcIb33gdT3va2aytblHXPYyRSAEHbkm8bXaa0c6FRNLbV2nhnIpgtGXkgy9rJ6zFO23GqsK5mn1nnMfzX3ApVVUj7EekRmTis29Vysrh/O4Oqx6cSgwq892dw88pOjwko7IFL9EJ64yQKfgqVz5s+0mtrVTJeBmVguBiSgelmQOEtbVVP4ntSnVOC11qrtbD+ZRk0DlmgolcSmHizhavS2pNj5EaqBBT06sHbG7DNVe/kHPO20/TPItzzrqA5ZWjGNPDWm8FxGZKEudzUeqFZEThgiI+rZoxqio+QdlhBwrk1j6bKWJXl0V0fsZj8js6lGJjFH5Ac0WZlpFqTGxgMrMiWOtwLn2pcz6c1yRRzLgcHz16p9pRLecRiYZ0R7vyq6rHoD9PVS3SWOFtb38t423hyJFDvPpHX8zWaJPhYJ66N6SSGhHPwKopaA8NOeWgsFC8b5HAznv06AO/LDYuUpkhJZl0mJ3JCtZepkXcJRqV8ndKV2ecDZCSawEClrauNTNOvRQ0M0XaoR66+lHJaOiMbMUZj8Z8wNc0ytr6hNXVET/5E2/iute8jGOPjTl93PHe9/wkF190KadWNxhtKUqNkV7mb0yG8KQIyoKuNOFEV1IYxbC6lNZ07fPVU2PnhayScecJjfoPkxThdocnqn9FZ8jFPRrBYEzVYmjSgBemygnO43+NO1OmfUpHAphYnhZFOWcxVY+DB8/ih174It75zjfx4he/kJWTlsbCzlbD/j1n8+kb/5hP3vRZbvzE5/nOd+5kY+MkpioELwXYKNFnu4DCzgy5iIigSFm0ImkH1OKdWJ75IUMOiXtwhdBVpYwc8vhHO+q1DoveUgLGFDmEwNUUoikv0FJTFkWEpM9UcJPLXwScgx+48Dm85YY38+brX8elF5/D6io8cP8WuFa5bUTYWm+Ym5/nPe96C+/62bdwyy3/zN/87af4zGc/y/GTj2KMJIl7HtlrmhqTFWvkDIJLWvgURWep1VqiskAilJuq+EAwavyK7NauaEFQiHR2VEyES6GPp7OCykRLm8Q3JgvklRmKbZd2T+RfWtdnUYwxPPTYw/zBB/+Mv7nxH7jyiit5w3U/xsUXXcGp42NsY1AHg4Fhz7zhEx/7Bp/45Ge487v/xOnTx1ldb3WvqrYYeMgHvyTl1I+lydaui3xRlgH2f9UpMOhStmWgM1UrkItM8xRcLrp02snPBRxfYa1meVwtzFB0My4zQarZPXrCUKVFZJkpirSIrylomh1WVk6yvLzCnd/9Dn/98Y/xjre9jXf9zC+xerw1G9Zs8J/e9zt86nOfYWQ3qJlgKutNrdcFBfJRtaPhztXUAS64RKnnMvkZFQCmUAaEwgRx2cC5jH6W6BSlAzFbK1UypzkXZDTnYtpgy1pfPKGtuUimKP3fufZralHkGapAgRfcvJcnqsMYR3+gLC3U1LXlw3/+B9x6+y3s3Vezb1/Fx2/6S/7v3/0pg4Flaa6i1wdjFNUmJptStJ3nx50fbBcLP/BsQL64QlCmmU8N1zDTSuXA9bhoYHIpXfpv+t6EWFBK8K/ZdnUBs3gn3CowyAY4mZMWkgb+vtxweT41hDXaEQYUHkct6ATbjBiPN4EGY/p87MaP0ZtzrG+s8OnP3USvXqSx24wnm1g3xrom0TJePtmKHjXbaaU6I0/y5LlyFxUdRQDja8ToBLFKQT9HAbOPBsvV3/7MCTEKjR5Bc3mKRATUipMqHGHV58mSBCPVlxPNrMCMXFUn6R8isQAFtV1jTltzouKwFgZ1j29+6xscP3mMB+59kPsfvpu5QY/G7aBMkoAsRq4Z14TG4DQyDSbzX5J8kmhOYuYCXI0WuXYZksvNSY7vI7UqaTJC1slJHvhoqZsJTlclRrEtDK08SggTINkqTkIHdVAZsoDGZdBLy4yYahz8VFeS6AKJENAiVc36xuPc8S+3c+9996Asg+wHbVB1rfhYNUay2hEhzwJ4caGoFts/VWEGqyJxJ0jYASUq0SxsyGfVJVsmwTSF8tSQ5UkRsEYBVMtCFlswoy5aX+2wVqPEUVQxlWBMNaOCMyf/ytIW0egCPS0NolVSOKtDsdQ6AUbc9q0v8vjRR4EG68Y+aZLJKQMPFLeTK7IhKaOX61yToCuv2NS8zlN3qRPOXbUUYVbi+1RKNWvKxEmWFwky7FxQ1aYDIxAVQ+XlZ862A69OPdpoDVcPh8NECXjC/xprB3bT3IlTnAHEIupTjSbQH2OEiq98/Ytsb28h0sO6ps0HhFUsNka2Jq9fKIbKFQWkOpUxzLbzdAIVxFCnSr4cSmmKfDM61kX9f8rPu5Dm01RzKyI4v/LbTFlFJam+Fmof3LQD73wpqXOlss34uMOpm6rjypVvSYYohDXqXUiqUqTyztLSAMb0ePSx+9vJNj0vmPI7X4KvC/R8J7CUpCZMlZgmsyBSBp4zayhaw153V3SMC0Sni8xykjTOV6ip0mjrNUm6gIqq6qNU7IwtS4NFkAYxBuegcS0+sk6JZQMCxoBVh3GSwdAsoz9j6TtJdK+oL/WOBRYuEoDi9UOmrjLQIUlmGCtzssSikSKlWgK+TlSQFT22tGxCa4kp8GlWCfRq0RuBOIDG6Uwtp3jHKzEhJlHyoEgs9KirHo1V5vr7ePPL3oHIAsjAF4Eo1rbIxFrFNrbA/eqgcUpjNQtsStohPqTkrFS+ADJ5owS8bj3banw1jSmK/XJyT8OOUDdbEdiJ6lVLqCmJDMrIxQSIzJTkQjv0U+ZITEdKnmtMNHO4we5Xdc2o2WKuXuJ/vvePee6l17I13gZTYZ1rB7dRnFVfodQWgattf9ZOhsN681SoMQqVRRogk1eiS7eMVVNg5O/VmLbK3dqd5K8ysVdL00tS4EWtTypDjX5SNJOvu8IMuULikzax6aYPowWNWFjL4odsfzhC/4UQk0rU3vTqPuPxDmfuO5s/e9/Hsabit//P+5gbGLAjrG3aOMAPtA0yQm2lHWHwnQuT4Ur7qt7/KIiamEZ1RRWLDw7Uxx9atf8aAVNh6iHNZEyv7nP2+c+N6ui8LCDWEoddkDPEJS+ajVtetBGWSYaCst1h8nrbllZ1RQViKgIptUGixL4MoYWB8SurZ4ZMGuWsg0/nj/7zx4Eh//F33s7OzgmwI9BNrLVxcqOVy6gIp+AssRbN5RWNmu/aVJEpapLKLgZ9pk2eiCBVmxUzVR9Qmp0VDp1zMW991wcYLh7CNTveh5VMb3DIZXpRiwg8ljEVSoikB1K/yLRTUW6Ki+bVvZ2KFglRbqc+Vvwqa4VPFXU1ZGIN+xbP4fd/9S8464xz+dU/+ndsjZ6gVxms3QYmLW4wBWHespja3qh1rk3UWNfK4+kmgAo5kKc7AgVgouRQjEFMH1MNqXpzSNWjGW1jpOba63+Fn/7Nz7K84bj/rlvoDc5oqYupuhB9sgKqTGQsSbKjblqXr4Wgu42ES+q5lH5IZ7MlCWNZWimeJTFUGCpGdoe3vuwXOcAz+Y0//EW+/9BtzM/vx7qGOsLQNg5o8xGp0CIwn0Gb6lQ61exlwR6xeC50XUm0hxqDSI2phtSDeUY7IwZze3n6xc/gBa/7Bc688AVsbWxz77c/x3DpIJPReiapScLaCPCU3bUi3Z4VkudS0vNJVissItSaETBC1ndHU3Fm0YIFk1HCIQvUbvfa9NkaLfMjz3831z3vBm766t9x822fYG5uP9Y6/7oa6GNMTWVMpmORiHzUR9vGKWp0uqIFLZP/gWeiRTViBJUKwVD150H67OzAhZdcw+t++pfYe85zWFmGydaIsw5VnHX2AR64cyfqgbKUSrcMIRMcTHfdSk1NklTRSCoQb2vEJCntNFfGSakwTqXHXqYi+Iiyq4IIKcY+25M1Ljryct54xa/w2NHTfOxLv0tdV6irvGA2cEIVRkxWI5DZVB+cGTGpkM1IykrF4XExIS+0yjlM5e19hal6QMVka4ulg0d41dt/hpe8/scR6bN+esSRgwNG4xE3fei/c/s//BWI9bbcJkvQbcY0w/p047PpYC3TDOWiXf/DmkLFkFjGVJjmCoGuZKKttnZLMFLT2BFLc2fy+st+k2o0zxfu/VMePvFPDAdn4XSc6SwTjFOXum4Z40thu30gVGcEXmWdZLsDWtlhVQ/A1DRbm/QG8zz31e/gh97w8+w5cj4nTjfsmZ9wwQUD7r7zbj7ye7/FsbtuoR7WuKZBXRMFVNMlNDpDFJCJFaQUiZDlxGPteqvlyQrexVMRkoLkoOoq0m4RLklh9wPKEFPRjEe89vJf4+D8sznRnORLd/45RoZYN/LqSkFxON0BtnBOaRpvwkzYeTU0TYtY/MpHwTYu1qTl1HZxP3UPU/VpRiOMOC656ke59oaf59CFL+DUqrJ8qmFxThnOG278yMf5wl99ALf1OL2FOex4PS6K1EaBFNyF3Z4TbMLuTQNDYbl0HXiiNcKd18h0WVGAXVN6h0Lx7EGn6bMz3uaKC67jivPfiOK47+SXOXrqQXrVIqrj1vx4L9aCg5Hn2sFUQl0ZjNG2LsBk/Rf8h00ax3gyxmnTTqb2IqEnpgIV7GgLqZRnXf4SXvT6n+Xws1/Bxthwelnp94X1U4+ycarhe7c/yOf+5P3U9Yi6cjTjTVStZ0pdUWCnGZ6f2YBQdgFGksGzKHfPKvBNMmk13eB2F56lFJ0E8q3CKcz15nnFJT/H1gTmFuGuR27xH2bbsD94fxWqUM5v2niorg39XkVjFdPYtiWah3C2aUVa8/PzIDXOjoERMEdVDVsd0XgNMXDhxVfzvFe/h6df+WomrmZ1DawoK8e+ywN3f5PFvUe46JLncPOn/wDjToHr0zQj0AniU4/dHhNFwZ+U/YZEEwNctHrUXLMkhSbIqZvSFtdln0iJbOZUF6WYeA5Qr5X87TRrvOjpN3BG7wpOb21gqzGPnbyjrZJyo5ggUZW2XYK2RHNdGera0e/V9GqDEcfYBaZSGA4HLMwNaazlvvvu46Mf/UtOHH+Cum79jbOb9Pt7eOaVr+XSl76TA09/GaNmjuVlGMxbjn3/i3z7Hz7M40cf59wr3szhc57JZz/065x44HaqnqGZbHo1dzA7ri06z0FNlJU7iioQyqKQQquUD5lKkVuPzTyyYqI6qKO6xc9SpAY7aRtfkehw9Os+P3jeW1lZtYxNxer6E2zuPIJgvW4yiymdREfbH/RZmDdsrNuYTxjOLXDGnj6I5YknHufmz32ZG2/8JF/+8ldZXX08rpqlpcNcdMX1XPzid3LgvOexvlOzsqogE1ZPfIXvfOVDPPTPN0M9x8HnXI9dfZSbP/BBJhvLVP0ertlBnEWdi72LRPMGUlk7tSm2Uzs4n5l10RJbcmbkXEcuJ606Okm9pEzITmsoJMk9KjGMm21+4PDlnLVwOcfXN5FejWqVlBX5jYacgpsgBv7kT/6cq69+PhdeeAHOwfr6mO997x6+8Y1b+eIXb+Hrt97GY4+e8FHzhEp6nHnkWTzjshs459K3Mdz/LAyOjU0Y2y1OPvxV7v7aH/LI925GrVAvnM/g0BVsHr2Dk8e/SdUfUPWHuGa75TiwsaQ1dbLSDqQP7XC6xYhZZWm3qlJ2M+EeaGT8jrYFGpQJZ7LuiWTdQoo6rGC9trnozJdS10tUgxVUHItzRzh7/5WcWv8kldmDcxP/IC0NrM5SSc0tt3yJl7zkR3j9615DYyfcc/d3+fa3v8Xa+il/R0OEAXNzBzly/pU8+8ob2P+0V7Pt9rO+PWG0ogx6Wxy9/zPc840/48RDt2KbDer+HqQ/B6ZidOKf0fEy9XCx3dmubbWGadsDJN1rah6WitIrv3kdztqsSaDmovHOppBOzVies45wsrAwtYRiBilr2A15XyDJ9KKh1YDFSM05Z1yOE0fVNzhgZ+K45vJf5dFT3+b0xqOI7GmrUpi0wY6PAwaDJZ54YoMPfPBDwFZMuBsD8/Nnc+DQ1Zz/jGs4csFLWDj4LHaccHrNoTJB7TKPPvB5Hrrjwyw/ejvWNqnua3waWANO+QIjgUmO6x3QZOrinK/erb/FAKHn0VDpFyXqYGd1CShVgppX+vqFXccG1HGApeCOJAe8QlaCNKE2wqDex7hpWo0JhlGzxWDuUn7iZTfytbt+lwdO/CNrmydo3GlgHG+wsVtUZon5uX3MDc9lfm4vi3su5NBZV7Pv8DUsHrgIxDButthYdZh+zWT7QR6591M8fvdHWT3+L7H57zOfeTFvuv4G9h84h83NHcQIvbpqv3o1xvhGfNLqkCZNE5V5RdTqI/HKtAUao8mYM5b6fOgDv8d3v3cXxsz5LrymbF5QdGDcpbZIdboKVbVFQa38L/VowH8v0hHLBmV0UMx6Ctg1Gk2WwTDa2WA4dyHXXfUBtu0xTq/dz8rWg4wmq1htEOnTH57BYOEQw8W99PqHmOhedpo5Jk5RGTPeHEPVZ6LK6eXbefT+T3D0wU+ztf5wfLjLL7+Kt73tp3jJK16DyB42Nnd8XrltklFXBlOLj9Y9Kx/FYC1NbERSftpLmtvCQGFxzxKTrQd4/3//NYzpdTixXD/VortuW5scpYZ8guSLWj0KaunePH3kMnuTNSyVZDErMYztDiN7kgPDmp3tpMeuKwO6w8bmiLp3gANLh9k7/xImto2JqRTtW+gpDY6t0YiNnRFWJwwX5hnML7I1epxH7vscD973MU4fv5XJeL31DMMlrrrqGl77urfz3Be8DFPN8cTxFcbjo9Smdf7BsUZBcN6IQ/LKz2TTJai1BXp9Q1UJ5xyZ4zfe/1ucPHWCqtqDc03W+l6KQpOyH+cM6lpBpEpxlncCdaRLhazjoRStZ0Tylo9tfa9vKMB3Hv8yz73gDaxtb7Tr3/eCqLRqG1VMGkZ2h51GaZyilWL6AljsxGFdhdMlhvUijZzi9PLXePjbN/H4o3/P+sq9HgXBoUPnct1r38Tr3/TjnHv+xZxesxw/fhrn1qh7FYN+5c1MRY7s2qBdMvtNLJBL7RiUqq7ahJJpxWCHD+/n0Yfv4uN/83GMGWJtk8VHgY0ymV8JgoS8uXI2VQJqTNGvzkfCUojZmMFdxNWfyVYcjp5Z5OsPfIorzv8RfuDgq3h0eQ1kEre7WocFmonFWr87+jX9/oDeYIBVWNte5vjKl3ns2Bc4dvwLrK58n6ZZ858/x+WXXcHr33A9b3jjm9l34HyOPrHO40eXmTQN/b4B7fkibkkxokqmttYpykA1mJ02KVSZClPhzVF7jYN75/kf7/99trbWqKqlNq7R1AM7byComkfJkklhsvMNRKZa74uC9AcL7aWcpaoWGS5dxdqp2xAdFVxI3nEEWv6/kgGKoZZ53nzFL3PFkbegLNFUjrE4xs4xboSJMygV1VAwgx1Gk+McP30HD564lfsf/wynVu7E2UkMzs85+2m8/OXX8mOvuZ7Lr3ghCwt7WF3b5PTKJta1tHZjfbYsqK5NEA14lOZyWWEaNI18FLFg3BhDXbe8lDrH/gN7eeKxu3jdda9kMknSydwXxuYkmUPO2zBo0Xzb0u+fy/z8OWysfwWp+pGkq4u8RpENcp0ET9A+Sqx7tTqmoqZhlb+4/Zf56v6PcMnhl3HOvsuYGx5ERRg1I9Z3VlgbH2V58xFOrt/DidX7Wdk8iqNlISsjnLHnTK655lre8IbXcc21L2fPGWeyurrD8ukNlk8fo9erWJirsFrFGivnSNWGkuQ1klfpqEbMHulGlzJYlQimEno9Q11XNM5y1qE5/uuv/y9Goy3qeg9NM8k1mskUdSt1isE3U6FbIU3081XnxdCxRjJ2Dc85juxAAlJ/USsOQ0W/WuCB5Tt4YPkOjAzpGcFIg9UdJnbsP7zXYmrTp6oG1KZi0izz0pf+MB/64IfZu/9MTG1YXdngieOnaRpHXUOv36MyQtU6mKiRss5LGqPIKfbgQfMKGqdF20r1ExiPKKmgVxtE4Mih/dz1L7dz001/izFzWN9PYor86fQeymkbEZ0uMJ9F6YikbilB3Rahkufvk2A2TxBoPGkCWgUbWHqmh5g6SgSttuKnqpoDej5lCNCg2tDYVqv/j7d9lY/81V/wC7/0y+yMGobDAYfPGni9TqsdRaAy4gvnUqPtvBCioFM6CobUEzSTuMfuv2AqQ1XBWYeG/If//XuMJzvU1SKNc51G4VkhCyaueNWsk4sU2dKkMin0s75GTLMMTp6KT4V2qVecziCeYhth38xU3CR7cSpmgHGnstBTE2LY3nL8l/f9CnfedRfvftfPUfcGVMb46nktaomT9DD1XNAphULWEsYXfLS3maC0yVocWNt+xsJ8n898+jt86lM3YsyQJjQo73RcL59fO5rV5JQlIq+sB1uU8njH3B8saDg7RcwC/aUXsXnqnxC2skhRd1FkSDx5olx5eVo7Ly910yk+by+r2tA0q9R1n36/F9vn4zU1sVol52x1mq2UWQFo0W5yWnYTYavAaNR4CsPM1P+XDHH43pS53pi18/Xyaun1z2Vu8Ty21r6EVP3oS1pZimgrv0NjS91SdTCdl4ktF3MTF854ycvxs3rjgJy1EKiatiiicdTVAqqO0Y6dhnEzivM7KbqMFNOy01GnbWXR5aMzY1U1aKWSmd4/P78gcEFh4MtKng5godvGs0lrT7KMWNvTp4VLQWBVqqw7tUOSqmVCTrlQBRSloxR9gjTuBCnC+dYUhPswncPWEhOZRLrT5eGxkbbvdyqZMiFneWPgRF4ZSqGH6ox7UQSS+p5qOpRIp8+1yXMpbQv75AskVMgkSsm01LFaxPTQxpV9f7LvQlepQo8ceCSdSo7OVDMUjZ4Ctgqy8Oi4CsxVPlC3c2JR5moiAiqi112axerMhqdSNtcIRXm7kG2xSdXMQ4UUYwY+Q1jmA0yEZeLrp2SCqeeys2CkaJRRBmR5Ykg9D+NS445cZZc1+RYpO3BNi21c0UN0+oit6UxUTJ5IqiXLa55zTuhfc/rh7H7XMn2rM5NXOsVDmd4iqttlFwLJ2lbiixhss4qpl0puXPKB73QAyWR8uVxQSFJtVc1WdGYnZ8ots1YAors2/p4SKEhe9Edhk59c1fnkgy+7nXMpeWZMss+dRenUVPU8drIWuaqgJTXdmiU7OYnUC0y3rtZUCiRdmUapGZrVOHhqxWadp6IZyU7xSMUOs4dQZ0XpT7mCy/fsdnDEk02M6nST11AXIEX/JGIvISMLiNSoXfFaqk7vaBPNTI2bnKCqa8QspGyYatEgSXfZxIldLM90lJn50dkPN92yoDQhsssVZ93L7MGbvu6siXmqCUoLyBWt8+MkREWFpeqfieoOzm16fSyxDqFo6qQiqN0Gt049PJxkFBlicDDVnkyk2/63bAmv0pVx61OalClX3W35RTfQ+9f/SeZKd905u5s+mdH/KM+bSKeECeq5s2nGR9tW9VrWHZtEUwRNTMVk+yHqhfMQBh7WMdVBJdm+LIWpWZKjS79mvXS6nR7ZxTVOT4p0rhfKoaZ3ylSjbpFdbfysxE1ZaNetC5aMdpAOeMgtgUWqQ0ivj915GKpeWXGZKmdDbwvFSA+dnATdppq/EKUpbzbvPIsWDienYdM21HQ2WJlsfpJBefI4cLYrfSqbPm1yClpB9SnQzQygkK34aXzWjlF/8dk0O/eDjmLBet6A1uRnoWjUXNXYjTvpL56PyJ6ObdaMvOvafsoEDjN6k2cr9KlMh2aIY/rcgvSqskG3zjwfOQ/MpsFAWeM8y/7PTrZnR/sWLTUNqmPq3nlUvSF2616oBjPRlMnVvrFNmdS45hR29BD9vZdMQeA4IUgHhmVt63WXk0r0X4M2ZsHCvICEklt6kqPXu9/rruiG1ChwZlW8djo1SqGfKnevRRgy3HMZk41vpryzTIuozbSz89yGGWA37gSxVAvP9v00DeWxB6muoFNBXBJkYpC8uZ92Tj+asvMywwlnVZjI1Gun0n2zkM1TOvypPHoWWUso9+4sDFecDhLAwnDPVTTj+7GTx1tmIZ7ClDOiPg7IBVghgd02Tq2w67dRDw9QDZ/ht6uJRdmu6BHYcZBxqPLDSqSku0m9g6SYuLxaR7L0X2wa2eGAJKtZpjjbpZTXyxRpNhPhZO0wJXbg7VLeugu0VubOuAbMFpOtb1OZ4QwzWT5heaR4cfKzQbC4ta/SXzyP3uIlBV6fZR8lJ6p2O5YwWj7XcV7lTtKpXdGZIJll7qTco2KK1+QtD3KOMSTXyzbJ4oMlnT79plB1tS2+lQELB16FqRvG61/DmMEu1tdDVlFkMFzUPENUdCh3wXNZ0Jr6jKtprNKsfgt1a219R5GgSM5s1mFuOsUNa+GOEo02PZnBXSV5jMwWEPvItIyi3QyzVt5H6naSV+FM+6Hpz/MCnf65DPe9EMYPMVr9uq9F7kjdybB/uMJguJhqUDU7/TujotuQ2qKuwSxcRjU4l8nWwzRbj4Jup5Wmku0enYm5p1ePTkXHRVO8LPfaJdeKa4eUn3bbXuiMWCIroMibxFAmeFKr5VyQq7H/D4Cp99FbejZmcBbN2jdxO/dgqmGnzjrXkEohbZfhcEmnzv6a5gkirle7jakPYBaegzML6GgZOzqGa9bBjf81VNeMwe+UmExjkF0GcbYIXJ8SbmW7CnbpgbUbb2oQGVD1D1DPn4vp78eOHqNZvwPYbgdf8/LZLO6JDHO26IIJynVX8eTQjgoiZZkb1Fqo91HNnUfVO4TSwzUbqN3C2W3UTVBtis45oQ/Z1IHn0u3YQqTD87xYLMxmujmp5s07sv6cMu3YUrSbc1syY3qz077FDDBmHtNr+09Dgx0dpdl+AG3WENNHqhpxLlMaZv4olPrmbe0JR5qng7DyA6iLdGDusYJsRXWCuglIH6n3YeozMNUeMANM1UdMXRx4FnkbV56qmmiFohllIvayMlnt5gM0K5c2JjvgRzoHCGkxlZk4KFOt+QUiUjQxV7uDOovaEc6u4SaruGYF0cYffFSlJRaCxvxEvewUbekcjR4nQMP56UX7YXmSxtl5axuNPkLzahryk+2ybNHUOYMl7pby+KHpY1NyXVS5THY9cG9WbiPFKUwfMVKc5EfhN8TUKW0bLml81xEjxbn3U6e9FqVLoW2l8S0n83Plja8bySrWi3PU8+M8wlEEpi05y3OmcXJJVUvayaWXyfM0GurBUalJSjqmkLQt9JgzcgjFWZIixXlo3UaPeaI+74GdJ9LDvBvpeKzKxFozo1nfitysdSicummayF2LyTr+OQrLNEWqqEtRoXagp5R9o6dXdmcXdK6fN53SGcdqlrhWpiTndIqqyT9SZxz2oflCyvSlebmW5Gg5s+NaLqTcj4ltF3Kcc5W89KhVxu3fv386Pu+qIALHLVoeZjaDZNGijXoX5TCzCLBo+p1VKxZQU2SqF7Xkh2o6LeaklGl0mm1keiXJet+F41AK1lM6JVvdXaTlqqYwO5nfyUFChpL+P5jKt7MoQJPFAAAAAElFTkSuQmCC" 
+local
+ tI=aE.. "/lootora_logo_v2.png" 
+local
+ 
+function
+ Fq(Hu)
+local
+ cW= "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" 
+local
+ hH={}for fF= 1 ,#cW 
+do
+ hH[string.byte(cW,fF)]=fF- 1 
+end
+ 
+local
+ As,fG={}, 0 
+local
+ O6,Wv= 0 , 0 for Fu= 1 ,#Hu 
+do
+ 
+local
+ LX=string.byte(Hu,Fu)if LX== 61 
+then
+ break 
+end
+ 
+local
+ K7=hH[LX]if K7~=nil 
+then
+ O6=O6* 64 +K7 Wv=Wv+ 6 if Wv>= 8 
+then
+ Wv=Wv- 8 
+local
+ CV= 2 ^Wv 
+local
+ eq=math.floor(O6/CV)% 256 O6=O6%CV fG=fG+ 1 As[fG]=string.char(eq)
+end
+ 
+end
+ 
+end
+ 
+return
+ table.concat(As)
+end
+ 
+local
+ 
+function
+ In()
+local
+ DI=getcustomasset or getsynasset if type(DI)== "function" and type(writefile)== "function" 
+then
+ Ne()
+local
+ z6=true if P1(tI)and type(readfile)== "function" 
+then
+ 
+local
+ Qc,K_=pcall(readfile,tI)if Qc and type(K_)== "string" and#K_> 1000 
+then
+ z6=false 
+end
+ 
+end
+ if z6 
+then
+ pcall(
+function
+()writefile(tI,Fq(yG))
+end
+)
+end
+ 
+local
+ r6,gN=pcall(DI,tI)if r6 and type(gN)== "string" and gN~= "" 
+then
+ 
+return
+ gN 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ Dv=In()U1=os.clock()xS={Status=DO( "\196\144ang kh\225\187\159i t\225\186\161o..." , "Initializing..." ),Phase= "INIT" ,CurrentTier= 0 ,GearCount= 0 ,RaceLevel= 0 ,LeverPulled=(l3(iQ)or{}).Done==true,TempleDoorOpen=false,JustCollectedBlueGear=false,LeverVerifiedInTemple=(l3(iQ)or{}).Done==true,StatusSynced=false,UpgradeCode=nil,UpgradeCount= 0 ,UpgradePrice= 0 ,TrialStarted=false,ResetDone=false,DoneAt=nil,FailAt=nil,CountAt= 0 ,MoonEndAt=nil,BlackScreen=false,LastWebhookAt= 0 ,WebhookStatus=(ry.Webhook and ry.Webhook.Enabled and ry.Webhook.Url~= "" )and DO( "\196\144ang b\225\186\173t (ch\225\187\137 b\195\161o khi xong m\225\187\145c)" , "Enabled (reports completed milestones only)" )or DO( "Ch\198\176a g\225\187\173i th\195\180ng b\195\161o" , "No notification sent yet" ),RerollTarget= "" ,AutoReroll=false,InputJobId= "" ,}KP={JoinJobId=
+function
+(ty)
+end
+,Rejoin=
+function
+()
+end
+,HopFullMoonNow=
+function
+()
+end
+,RandomFruitNow=
+function
+()
+end
+,BuyGhoul=
+function
+()
+end
+,BuyCyborg=
+function
+()
+end
+,}Wr(nil)RK=Instance.new( "ScreenGui" )RK.Name= "LootoraKaitunV4_UI" RK.ResetOnSpawn=false RK.IgnoreGuiInset=true RK.ZIndexBehavior=Enum.ZIndexBehavior.Sibling pcall(RK.SetAttribute,RK, "LootoraRunToken" ,fg)S1=
+function
+()for Et,Iv in ipairs(ms)
+do
+ pcall(
+function
+()Iv:Disconnect()
+end
+)
+end
+ table.clear(ms)if RK 
+then
+ pcall(RK.Destroy,RK)
+end
+ 
+end
+ Sz.__LootoraKaitunV4Cleanup=S1 _G.__LootoraKaitunV4Cleanup=S1 yw.__LootoraKaitunV4Cleanup=S1 
+do
+ 
+local
+ ID=false 
+local
+ 
+function
+ WA(jD)if not jD 
+then
+ 
+return
+ false 
+end
+ 
+local
+ GJ=pcall(
+function
+()RK.Parent=jD 
+end
+)
+return
+ GJ and RK.Parent==jD 
+end
+ if type(gethui)== "function" 
+then
+ 
+local
+ V3,Rz=pcall(gethui)if V3 and Rz 
+then
+ ID=WA(Rz)
+end
+ 
+end
+ if not ID 
+then
+ 
+local
+ Zw,R2=pcall(game.GetService,game, "CoreGui" )if Zw and R2 
+then
+ ID=WA(R2)
+end
+ 
+end
+ if not ID 
+then
+ 
+local
+ VH=jQ:FindFirstChildOfClass( "PlayerGui" )or jQ:WaitForChild( "PlayerGui" , 20 )WA(VH)
+end
+ Wr(RK)
+end
+ task.spawn(
+function
+()while q4()
+do
+ Wr(RK)task.wait(12.0)
+end
+ pcall(S1)
+end
+)
+local
+ 
+function
+ m8(YK,T9,UE)
+local
+ Cg=Instance.new(YK)for gw,IC in pairs(T9 or{})
+do
+ Cg[gw]=IC 
+end
+ if UE 
+then
+ Cg.Parent=UE 
+end
+ 
+return
+ Cg 
+end
+ 
+local
+ 
+function
+ Mn(DM,rj)
+return
+ m8( "UICorner" ,{CornerRadius=UDim.new( 0 ,rj or  8 )},DM)
+end
+ 
+local
+ 
+function
+ V9(Po,UI,CE,DC)
+return
+ m8( "UIStroke" ,{Color=UI or Color3 .fromRGB( 72 , 78 , 94 ),Thickness=CE or  1 ,Transparency=DC or 0.45,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,},Po)
+end
+ 
+local
+ 
+function
+ ix(VK,_b,mP)if Dv 
+then
+ 
+local
+ Jl=m8( "ImageLabel" ,{Size=UDim2 .fromScale( 1 , 1 ),BackgroundTransparency= 1 ,Image=Dv,ScaleType=Enum.ScaleType.Fit,ZIndex=_b,},VK)Mn(Jl,mP or  10 )
+return
+ Jl 
+else
+ 
+local
+ aN=m8( "TextLabel" ,{Size=UDim2 .fromScale( 1 , 1 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBlack,Text= "L" ,TextSize= 20 ,TextColor3=Color3 .fromRGB( 235 , 242 , 255 ),ZIndex=_b,},VK)
+local
+ lY=m8( "TextLabel" ,{Size=UDim2 .fromOffset( 14 , 14 ),Position=UDim2 .new( 1 ,- 15 , 0 , 2 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,Text= "\226\156\166" ,TextSize= 11 ,TextColor3=Color3 .fromRGB( 167 , 139 , 250 ),ZIndex=_b+ 1 ,},VK)
+return
+ aN,lY 
+end
+ 
+end
+ 
+local
+ 
+function
+ hi(sC,NK,gy)
+local
+ VV=false 
+local
+ oC=nil 
+local
+ ZM=nil 
+local
+ sH=nil 
+local
+ BJ= 0 OG(sC.InputBegan:Connect(
+function
+(yk)if not q4()
+then
+ pcall(S1)
+return
+ 
+end
+ if yk.UserInputType==Enum.UserInputType.MouseButton1 or yk.UserInputType==Enum.UserInputType.Touch 
+then
+ if VV 
+then
+ 
+return
+ 
+end
+ VV=true ZM=yk.Position sH=NK.Position BJ= 0 
+local
+ wS=nil wS=(yk.Changed:Connect(
+function
+()if yk.UserInputState==Enum.UserInputState.End 
+then
+ if wS 
+then
+ pcall(
+function
+()wS:Disconnect()
+end
+)wS=nil 
+end
+ 
+local
+ Ev=VV VV=false if not q4()
+then
+ pcall(S1)
+return
+ 
+end
+ if Ev and gy and ZM and BJ< 10 and(yk.Position-ZM).Magnitude< 10 
+then
+ gy()
+end
+ 
+end
+ 
+end
+))
+end
+ 
+end
+))OG(sC.InputChanged:Connect(
+function
+(AH)if AH.UserInputType==Enum.UserInputType.MouseMovement or AH.UserInputType==Enum.UserInputType.Touch 
+then
+ oC=AH 
+end
+ 
+end
+))OG(tG.InputChanged:Connect(
+function
+(T8)if VV and T8==oC and ZM and sH 
+then
+ 
+local
+ mO=T8 .Position-ZM if mO.Magnitude>BJ 
+then
+ BJ=mO.Magnitude 
+end
+ NK.Position=UDim2 .new(sH.X.Scale,sH.X.Offset+mO.X,sH.Y.Scale,sH.Y.Offset+mO.Y)
+end
+ 
+end
+))
+end
+ 
+local
+ vB=m8( "Frame" ,{Name= "LootoraStatusBanner" ,AnchorPoint=Vector2 .new(0.5, 0 ),Position=UDim2 .new(0.5, 0 , 0 , 9 ),Size=UDim2 .fromOffset( 304 , 62 ),BackgroundColor3=Color3 .fromRGB( 9 , 13 , 22 ),BackgroundTransparency=0.08,BorderSizePixel= 0 ,ZIndex= 30 ,},RK)Mn(vB, 12 )V9(vB,Color3 .fromRGB( 56 , 172 , 255 ),1.4,0.15)
+local
+ Vb=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 14 , 7 ),Size=UDim2 .new( 1 ,- 72 , 0 , 16 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 13 ,TextColor3=Color3 .fromRGB( 76 , 194 , 255 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "Lootora Kaitun V4" ,ZIndex= 31 ,},vB)
+local
+ bX=m8( "TextButton" ,{Position=UDim2 .fromOffset( 14 , 23 ),Size=UDim2 .new( 1 ,- 72 , 0 , 14 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,AutoButtonColor=false,Font=Enum.Font.GothamBold,TextSize= 10 ,TextColor3=Color3 .fromRGB( 115 , 162 , 220 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "https://discord.gg/bwZ5H67KSv" ,ZIndex= 32 ,},vB)OG(bX.MouseButton1Click:Connect(
+function
+()
+local
+ P5=setclipboard or toclipboard if type(P5)== "function" 
+then
+ pcall(P5, "https://discord.gg/bwZ5H67KSv" )
+end
+ 
+end
+))
+local
+ JR=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 14 , 38 ),Size=UDim2 .new( 1 ,- 72 , 0 , 17 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 12 ,TextColor3=Color3 .fromRGB( 244 , 247 , 255 ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Text=DO( "Tr\225\186\161ng th\195\161i : " , "Status : " )..xS.Status,ZIndex= 31 ,},vB)
+local
+ mZ=m8( "Frame" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 ,- 11 ,0.5, 0 ),Size=UDim2 .fromOffset( 40 , 40 ),BackgroundColor3=Color3 .fromRGB( 13 , 18 , 32 ),BorderSizePixel= 0 ,ZIndex= 31 ,},vB)Mn(mZ, 9 )V9(mZ,Color3 .fromRGB( 76 , 194 , 255 ),1.3,0.15)ix(mZ, 32 , 9 )hi(vB,vB,nil)
+local
+ gb=Color3 .fromRGB( 76 , 194 , 255 )
+local
+ oI=Vector2 .new( 576 , 344 )
+local
+ pa=Vector2 .new( 650 , 392 )
+local
+ wD=false 
+local
+ Di=m8( "Frame" ,{Name= "LootoraMainWindow" ,AnchorPoint=Vector2 .new(0.5,0.5),Position=UDim2 .new(0.5, 0 ,0.53, 0 ),Size=UDim2 .fromOffset(oI.X,oI.Y),BackgroundColor3=Color3 .fromRGB( 23 , 25 , 31 ),BackgroundTransparency=0.08,BorderSizePixel= 0 ,ZIndex= 15 ,},RK)Mn(Di, 9 )V9(Di,Color3 .fromRGB( 75 , 82 , 98 ), 1 ,0.35)
+local
+ mc=m8( "UIScale" ,{Scale= 1 },Di)
+local
+ Sm=m8( "UIScale" ,{Scale= 1 },vB)
+local
+ 
+function
+ Li()
+local
+ Se=workspace.CurrentCamera 
+local
+ nV=(Se and Se.ViewportSize)or Vector2 .new( 1280 , 720 )
+local
+ ct=wD and pa.X or oI.X 
+local
+ uz=wD and pa.Y or oI.Y 
+local
+ VA=(nV.X- 32 )/math.max(ct, 1 )
+local
+ PH=(nV.Y- 76 )/math.max(uz, 1 )mc.Scale=math.clamp(math.min(VA,PH, 1 ),0.65, 1 )Sm.Scale=math.clamp(nV.X/ 800 ,0.78, 1 )
+end
+ 
+do
+ 
+local
+ eP=nil 
+local
+ 
+function
+ os()if eP 
+then
+ pcall(
+function
+()eP:Disconnect()
+end
+)eP=nil 
+end
+ 
+local
+ Xp=workspace.CurrentCamera if Xp 
+then
+ eP=OG(Xp:GetPropertyChangedSignal( "ViewportSize" ):Connect(Li))
+end
+ Li()
+end
+ os()OG(workspace:GetPropertyChangedSignal( "CurrentCamera" ):Connect(os))
+end
+ 
+local
+ tk=m8( "Frame" ,{Size=UDim2 .new( 1 , 0 , 0 , 38 ),BackgroundTransparency= 1 ,ZIndex= 16 ,},Di)
+local
+ UT=m8( "Frame" ,{Position=UDim2 .fromOffset( 12 , 9 ),Size=UDim2 .fromOffset( 18 , 18 ),BackgroundColor3=Color3 .fromRGB( 14 , 18 , 30 ),BorderSizePixel= 0 ,ZIndex= 17 ,},tk)Mn(UT, 5 )ix(UT, 18 , 5 )
+local
+ y7=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 36 , 0 ),Size=UDim2 .new( 1 ,- 150 , 1 , 0 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,RichText=true,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "Lootora Kaitun V4  <font color=\034#8C95A8\034>by Lootora</font>" ,ZIndex= 17 ,},tk)hi(tk,Di,nil)
+local
+ 
+function
+ Vx(EK,su,_D,mg)
+local
+ vS=m8( "TextButton" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 ,-su,0.5, 0 ),Size=UDim2 .fromOffset( 30 , 26 ),BackgroundColor3=Color3 .fromRGB( 45 , 49 , 60 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,Font=Enum.Font.GothamMedium,TextSize=_D or  13 ,TextColor3=Color3 .fromRGB( 205 , 212 , 226 ),Text=EK,ZIndex= 18 ,},tk)Mn(vS, 6 )OG(vS.MouseEnter:Connect(
+function
+()vS.BackgroundTransparency=0.35 
+end
+))OG(vS.MouseLeave:Connect(
+function
+()vS.BackgroundTransparency= 1 
+end
+))OG(vS.MouseButton1Click:Connect(mg))
+return
+ vS 
+end
+ Vx( "\226\128\148" , 72 , 13 ,
+function
+()Di.Visible=false 
+end
+)Vx( "\226\150\161" , 40 , 13 ,
+function
+()wD=not wD 
+local
+ kJ=wD and pa or oI Z5:Create(Di,TweenInfo.new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Size=UDim2 .fromOffset(kJ.X,kJ.Y),}):Play()Li()
+end
+)Vx( "\226\156\149" , 8 , 13 ,
+function
+()Di.Visible=false 
+end
+)
+local
+ YI=m8( "TextButton" ,{Name= "LootoraMenuToggleIcon" ,Position=UDim2 .fromOffset( 16 , 76 ),Size=UDim2 .fromOffset( 48 , 48 ),BackgroundColor3=Color3 .fromRGB( 10 , 13 , 24 ),BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=true,ZIndex= 40 ,},RK)Mn(YI, 12 )
+local
+ DU=V9(YI,Color3 .fromRGB( 112 , 128 , 255 ),1.7,0.12)ix(YI, 41 , 12 )
+local
+ bu= 0 
+local
+ 
+function
+ cd()if not q4()
+then
+ pcall(S1)
+return
+ 
+end
+ 
+local
+ q0=os.clock()if(q0-bu)<0.22 
+then
+ 
+return
+ 
+end
+ bu=q0 Wr(RK)Di.Visible=not Di.Visible DU.Color=Di.Visible and Color3 .fromRGB( 76 , 194 , 255 )or Color3 .fromRGB( 138 , 92 , 255 )
+end
+ hi(YI,YI,cd)
+local
+ s9=m8( "Frame" ,{Position=UDim2 .fromOffset( 8 , 42 ),Size=UDim2 .new( 0 , 156 , 1 ,- 50 ),BackgroundTransparency= 1 ,ZIndex= 16 ,},Di)m8( "UIListLayout" ,{Padding=UDim.new( 0 , 4 ),SortOrder=Enum.SortOrder.LayoutOrder,},s9)
+local
+ zb=m8( "Frame" ,{Position=UDim2 .fromOffset( 174 , 40 ),Size=UDim2 .new( 1 ,- 186 , 1 ,- 48 ),BackgroundTransparency= 1 ,ZIndex= 16 ,},Di)
+local
+ rd=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 2 , 0 ),Size=UDim2 .new( 1 ,- 4 , 0 , 28 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 20 ,TextColor3=Color3 .fromRGB( 245 , 247 , 252 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "" ,ZIndex= 17 ,},zb)
+local
+ 
+function
+ tP(Nn,zm)
+local
+ UX=m8( "Frame" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 11 ,0.5, 0 ),Size=UDim2 .fromOffset( 16 , 16 ),BackgroundTransparency= 1 ,ZIndex= 18 ,},zm)
+local
+ jU=Color3 .fromRGB( 215 , 222 , 236 )if Nn== "pulse" 
+then
+ for oO,uW in ipairs({{ 0 , 8 , 4 , 2 , 0 },{ 3 , 5 , 6 , 2 ,- 55 },{ 6 , 8 , 7 , 2 , 60 },{ 10 , 6 , 5 , 2 ,- 50 },{ 12 , 8 , 4 , 2 , 0 },})
+do
+ 
+local
+ Si=m8( "Frame" ,{Position=UDim2 .fromOffset(uW[ 1 ],uW[ 2 ]),Size=UDim2 .fromOffset(uW[ 3 ],uW[ 4 ]),Rotation=uW[ 5 ],BackgroundColor3=jU,BorderSizePixel= 0 ,ZIndex= 19 ,},UX)Mn(Si, 1 )
+end
+ 
+elseif
+ Nn== "server" 
+then
+ for WI,WZ in ipairs({ 2 , 9 })
+do
+ 
+local
+ F2=m8( "Frame" ,{Position=UDim2 .fromOffset( 1 ,WZ),Size=UDim2 .fromOffset( 14 , 5 ),BackgroundTransparency= 1 ,ZIndex= 19 ,},UX)Mn(F2, 2 )V9(F2,jU,1.3,0.05)
+local
+ P_=m8( "Frame" ,{Position=UDim2 .fromOffset( 3 , 2 ),Size=UDim2 .fromOffset( 2 , 2 ),BackgroundColor3=(WI== 1 )and gb or jU,BorderSizePixel= 0 ,ZIndex= 20 ,},F2)Mn(P_, 1 )
+end
+ 
+elseif
+ Nn== "bell" 
+then
+ 
+local
+ xq=m8( "Frame" ,{Position=UDim2 .fromOffset( 3 , 2 ),Size=UDim2 .fromOffset( 10 , 9 ),BackgroundTransparency= 1 ,ZIndex= 19 ,},UX)Mn(xq, 5 )V9(xq,jU,1.3,0.05)m8( "Frame" ,{Position=UDim2 .fromOffset( 1 , 9 ),Size=UDim2 .fromOffset( 14 ,1.5),BackgroundColor3=jU,BorderSizePixel= 0 ,ZIndex= 19 ,},UX)
+local
+ jL=m8( "Frame" ,{Position=UDim2 .fromOffset( 6 , 13 ),Size=UDim2 .fromOffset( 4 , 2 ),BackgroundColor3=jU,BorderSizePixel= 0 ,ZIndex= 19 ,},UX)Mn(jL, 1 )
+elseif
+ Nn== "fruit" 
+then
+ 
+local
+ we=m8( "Frame" ,{Position=UDim2 .fromOffset( 2 , 4 ),Size=UDim2 .fromOffset( 12 , 9 ),BackgroundTransparency= 1 ,ZIndex= 19 ,},UX)Mn(we, 5 )V9(we,jU,1.3,0.05)
+local
+ NR=m8( "Frame" ,{Position=UDim2 .fromOffset( 8 , 1 ),Size=UDim2 .fromOffset( 4 , 3 ),Rotation=- 28 ,BackgroundColor3=jU,BorderSizePixel= 0 ,ZIndex= 19 ,},UX)Mn(NR, 2 )
+end
+ 
+return
+ UX 
+end
+ 
+local
+ LI={}
+local
+ RF={}
+local
+ HW=nil 
+local
+ 
+function
+ GI(e0,Ro,PA)table.insert(RF,{Label=e0,Vi=Ro,En=PA})e0 .Text=cp()and Ro or PA 
+end
+ 
+local
+ 
+function
+ Ub(xk,lE,ok,ZL,eW)
+local
+ xW=m8( "TextButton" ,{LayoutOrder=lE,Size=UDim2 .new( 1 , 0 , 0 , 34 ),BackgroundColor3=Color3 .fromRGB( 45 , 50 , 62 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=false,ZIndex= 17 ,},s9)Mn(xW, 7 )
+local
+ G6=m8( "Frame" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 2 ,0.5, 0 ),Size=UDim2 .fromOffset( 3 , 16 ),BackgroundColor3=gb,BorderSizePixel= 0 ,Visible=false,ZIndex= 19 ,},xW)Mn(G6, 2 )tP(ok,xW)
+local
+ dt=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 34 , 0 ),Size=UDim2 .new( 1 ,- 38 , 1 , 0 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 12 ,TextColor3=Color3 .fromRGB( 186 , 194 , 210 ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex= 18 ,},xW)GI(dt,ZL,eW)
+local
+ hy=m8( "ScrollingFrame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 1 ,- 34 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,ScrollBarThickness= 3 ,ScrollBarImageColor3=Color3 .fromRGB( 92 , 102 , 124 ),CanvasSize=UDim2 .fromOffset( 0 , 0 ),AutomaticCanvasSize=Enum.AutomaticSize.Y,Visible=false,ZIndex= 17 ,},zb)m8( "UIListLayout" ,{Padding=UDim.new( 0 , 6 ),SortOrder=Enum.SortOrder.LayoutOrder,},hy)m8( "UIPadding" ,{PaddingTop=UDim.new( 0 , 2 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 2 ),PaddingRight=UDim.new( 0 , 6 ),},hy)
+local
+ KL={Key=xk,Vi=ZL,En=eW,Btn=xW,Bar=G6,Label=dt,Page=hy,NextOrder= 0 ,}LI[xk]=KL OG(xW.MouseButton1Click:Connect(
+function
+()HW=xk for bW,uN in pairs(LI)
+do
+ 
+local
+ F7=(bW==xk)uN.Page.Visible=F7 uN.Bar.Visible=F7 uN.Btn.BackgroundTransparency=F7 and 0.28 or  1 uN.Label.TextColor3=F7 and Color3 .fromRGB( 246 , 248 , 255 )or Color3 .fromRGB( 182 , 190 , 206 )
+end
+ rd.Text=cp()and KL.Vi or KL.En 
+end
+))
+return
+ KL 
+end
+ 
+local
+ 
+function
+ Ri(om,_J)om.NextOrder=om.NextOrder+ 1 
+local
+ lJ=m8( "Frame" ,{LayoutOrder=om.NextOrder,Size=UDim2 .new( 1 , 0 , 0 ,_J or  46 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3 .fromRGB( 37 , 40 , 49 ),BackgroundTransparency=0.16,BorderSizePixel= 0 ,ZIndex= 18 ,},om.Page)Mn(lJ, 7 )V9(lJ,Color3 .fromRGB( 78 , 85 , 102 ), 1 ,0.55)m8( "UIPadding" ,{PaddingTop=UDim.new( 0 , 9 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 14 ),PaddingRight=UDim.new( 0 , 14 ),},lJ)
+return
+ lJ 
+end
+ 
+local
+ 
+function
+ dB(Yv,kA,Bu,Fz)
+local
+ Zz=Ri(Yv, 54 )
+local
+ Xf=m8( "TextLabel" ,{Size=UDim2 .new( 1 , 0 , 0 , 17 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 19 ,},Zz)GI(Xf,kA,Bu)
+local
+ Yl=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 0 , 20 ),Size=UDim2 .new( 1 , 0 , 0 , 16 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency= 1 ,Font=Enum.Font.Gotham,TextSize= 12 ,LineHeight=1.18,TextColor3=Color3 .fromRGB( 164 , 172 , 188 ),TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Text=tostring(Fz or  "..." ),ZIndex= 19 ,},Zz)
+return
+{Card=Zz,SetValue=
+function
+(W5)Yl.Text=tostring(W5 or  "" )
+end
+,}
+end
+ 
+local
+ 
+function
+ qs(Ph,at,Zo,CQ,xa)
+local
+ NC=Ri(Ph, 44 )
+local
+ J7=m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 0 ,0.5, 0 ),Size=UDim2 .new( 1 ,- 64 , 0 , 20 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 19 ,},NC)GI(J7,at,Zo)
+local
+ _9=(CQ==true)
+local
+ qC=m8( "TextButton" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 , 0 ,0.5, 0 ),Size=UDim2 .fromOffset( 42 , 21 ),BackgroundColor3=_9 and gb or Color3 .fromRGB( 30 , 33 , 41 ),BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=false,ZIndex= 19 ,},NC)Mn(qC, 9 )
+local
+ ZV=V9(qC,Color3 .fromRGB( 142 , 150 , 168 ),1.2,_9 and  1 or 0.25)
+local
+ K2=m8( "Frame" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=_9 and UDim2 .new( 1 ,- 18 ,0.5, 0 )or UDim2 .new( 0 , 3 ,0.5, 0 ),Size=UDim2 .fromOffset( 15 , 15 ),BackgroundColor3=_9 and Color3 .fromRGB( 14 , 18 , 26 )or Color3 .fromRGB( 190 , 197 , 212 ),BorderSizePixel= 0 ,ZIndex= 20 ,},qC)Mn(K2, 8 )
+local
+ 
+function
+ K8(i2,Uc)_9=(i2==true)Z5:Create(qC,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundColor3=_9 and gb or Color3 .fromRGB( 30 , 33 , 41 ),}):Play()ZV.Transparency=_9 and  1 or 0.25 Z5:Create(K2,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Position=_9 and UDim2 .new( 1 ,- 18 ,0.5, 0 )or UDim2 .new( 0 , 3 ,0.5, 0 ),BackgroundColor3=_9 and Color3 .fromRGB( 14 , 18 , 26 )or Color3 .fromRGB( 190 , 197 , 212 ),}):Play()if Uc and xa 
+then
+ task.spawn(xa,_9)
+end
+ 
+end
+ OG(qC.MouseButton1Click:Connect(
+function
+()K8(not _9,true)
+end
+))
+return
+{Set=
+function
+(RO,er)K8(RO,er)
+end
+,Get=
+function
+()
+return
+ _9 
+end
+,}
+end
+ 
+local
+ 
+function
+ Kd(mK,gB,vh,hA)
+local
+ AD=Ri(mK, 44 )
+local
+ qF=m8( "TextButton" ,{Position=UDim2 .fromOffset(- 14 ,- 10 ),Size=UDim2 .new( 1 , 28 , 1 , 20 ),BackgroundTransparency= 1 ,Text= "" ,ZIndex= 21 ,},AD)
+local
+ Xe=m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 0 ,0.5, 0 ),Size=UDim2 .new( 1 ,- 34 , 0 , 20 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 19 ,},AD)GI(Xe,gB,vh)m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 , 0 ,0.5, 0 ),Size=UDim2 .fromOffset( 20 , 20 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 15 ,TextColor3=Color3 .fromRGB( 195 , 202 , 218 ),Text= "\226\128\186" ,ZIndex= 19 ,},AD)OG(qF.MouseButton1Click:Connect(
+function
+()Z5:Create(AD,TweenInfo.new(0.1),{BackgroundColor3=Color3 .fromRGB( 54 , 60 , 74 )}):Play()task.delay(0.14,
+function
+()if AD and AD.Parent 
+then
+ Z5:Create(AD,TweenInfo.new(0.15),{BackgroundColor3=Color3 .fromRGB( 37 , 40 , 49 )}):Play()
+end
+ 
+end
+)if hA 
+then
+ task.spawn(hA)
+end
+ 
+end
+))
+return
+ AD 
+end
+ 
+local
+ 
+function
+ wt(iW,za,Ff,Ls,K9,dn,hV)
+local
+ Hi=Ri(iW, 46 )
+local
+ m5=m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 0 ,0.5, 0 ),Size=UDim2 .new(0.45,- 8 , 0 , 20 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 19 ,},Hi)GI(m5,za,Ff)
+local
+ CF=m8( "Frame" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 , 0 ,0.5, 0 ),Size=UDim2 .new(0.55, 0 , 0 , 28 ),BackgroundColor3=Color3 .fromRGB( 48 , 52 , 64 ),BorderSizePixel= 0 ,ZIndex= 19 ,},Hi)Mn(CF, 6 )V9(CF,Color3 .fromRGB( 88 , 96 , 114 ), 1 ,0.45)
+local
+ HL=m8( "TextBox" ,{Position=UDim2 .fromOffset( 9 , 0 ),Size=UDim2 .new( 1 ,- 18 , 1 , 0 ),BackgroundTransparency= 1 ,ClearTextOnFocus=false,Font=Enum.Font.Gotham,TextSize= 12 ,TextColor3=Color3 .fromRGB( 238 , 242 , 250 ),PlaceholderColor3=Color3 .fromRGB( 134 , 142 , 158 ),PlaceholderText=cp()and(K9 or  "" )or(dn or  "" ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Text=tostring(Ls or  "" ),ZIndex= 20 ,},CF)OG(HL.FocusLost:Connect(
+function
+()if hV 
+then
+ hV(HL.Text)
+end
+ 
+end
+))
+return
+{Box=HL,Set=
+function
+(Fg)HL.Text=tostring(Fg or  "" )
+end
+,}
+end
+ 
+local
+ 
+function
+ Hb(o0,XO,yA,Px,q1,wJ,Dm,R_)
+local
+ DD=Ri(o0, 46 )
+local
+ kC=m8( "Frame" ,{Size=UDim2 .new( 1 , 0 , 0 , 28 ),BackgroundTransparency= 1 ,ZIndex= 19 ,},DD)
+local
+ ag=m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 0 ,0.5, 0 ),Size=UDim2 .new(0.46,- 8 , 0 , 20 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 20 ,},kC)GI(ag,XO,yA)
+local
+ hM=m8( "TextButton" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 , 0 ,0.5, 0 ),Size=UDim2 .new(0.54, 0 , 0 , 28 ),BackgroundColor3=Color3 .fromRGB( 48 , 52 , 64 ),BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=false,ZIndex= 20 ,},kC)Mn(hM, 6 )V9(hM,Color3 .fromRGB( 88 , 96 , 114 ), 1 ,0.45)
+local
+ z4=tostring(q1 or  "" )
+local
+ G3=m8( "TextLabel" ,{Position=UDim2 .fromOffset( 10 , 0 ),Size=UDim2 .new( 1 ,- 28 , 1 , 0 ),BackgroundTransparency= 1 ,Font=Enum.Font.Gotham,TextSize= 12 ,TextColor3=(z4~= "" )and Color3 .fromRGB( 238 , 242 , 250 )or Color3 .fromRGB( 160 , 168 , 184 ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Text=(z4~= "" )and z4 or(cp()and(wJ or  "Ch\225\187\141n..." )or(Dm or  "Select..." )),ZIndex= 21 ,},hM)
+local
+ VE=m8( "TextLabel" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 ,- 8 ,0.5, 0 ),Size=UDim2 .fromOffset( 16 , 16 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 11 ,TextColor3=Color3 .fromRGB( 185 , 192 , 208 ),Text= "\226\140\132" ,ZIndex= 21 ,},hM)
+local
+ pQ=m8( "Frame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 0 , 0 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3 .fromRGB( 29 , 32 , 40 ),BorderSizePixel= 0 ,Visible=false,ZIndex= 22 ,},DD)Mn(pQ, 6 )V9(pQ,Color3 .fromRGB( 78 , 86 , 104 ), 1 ,0.4)m8( "UIListLayout" ,{Padding=UDim.new( 0 , 2 ),SortOrder=Enum.SortOrder.LayoutOrder,},pQ)m8( "UIPadding" ,{PaddingTop=UDim.new( 0 , 4 ),PaddingBottom=UDim.new( 0 , 4 ),PaddingLeft=UDim.new( 0 , 4 ),PaddingRight=UDim.new( 0 , 4 ),},pQ)
+local
+ c3=false 
+local
+ X_={}
+local
+ 
+function
+ js(aS,wC)z4=tostring(aS or  "" )G3 .Text=(z4~= "" )and z4 or(cp()and(wJ or  "Ch\225\187\141n..." )or(Dm or  "Select..." ))G3 .TextColor3=(z4~= "" )and Color3 .fromRGB( 238 , 242 , 250 )or Color3 .fromRGB( 160 , 168 , 184 )for qe,dr in pairs(X_)
+do
+ dr.BackgroundTransparency=(qe==z4)and 0.35 or  1 dr.TextColor3=(qe==z4)and gb or Color3 .fromRGB( 224 , 230 , 242 )
+end
+ c3=false pQ.Visible=false VE.Text= "\226\140\132" if wC and R_ 
+then
+ task.spawn(R_,z4)
+end
+ 
+end
+ for ME,m2 in ipairs(Px)
+do
+ 
+local
+ Lf=m8( "TextButton" ,{LayoutOrder=ME,Size=UDim2 .new( 1 , 0 , 0 , 26 ),BackgroundColor3=Color3 .fromRGB( 52 , 58 , 74 ),BackgroundTransparency=(m2==z4)and 0.35 or  1 ,BorderSizePixel= 0 ,Font=Enum.Font.GothamMedium,TextSize= 12 ,TextColor3=(m2==z4)and gb or Color3 .fromRGB( 224 , 230 , 242 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "   " ..tostring(m2),ZIndex= 23 ,},pQ)Mn(Lf, 5 )X_[m2]=Lf OG(Lf.MouseButton1Click:Connect(
+function
+()js(m2,true)
+end
+))
+end
+ OG(hM.MouseButton1Click:Connect(
+function
+()c3=not c3 pQ.Visible=c3 VE.Text=c3 and  "\226\140\131" or  "\226\140\132" 
+end
+))
+return
+{Set=js,RefreshPlaceholder=
+function
+()if z4== "" 
+then
+ G3 .Text=cp()and(wJ or  "Ch\225\187\141n..." )or(Dm or  "Select..." )
+end
+ 
+end
+,}
+end
+ 
+local
+ eB=Ub( "V4" , 1 , "pulse" , "Tr\225\186\161ng th\195\161i n\195\162ng V4" , "V4 Upgrade Status" )
+local
+ gi=Ub( "Server" , 2 , "server" , "M\195\161y ch\225\187\167" , "Server" )
+local
+ aM=Ub( "Webhook" , 3 , "bell" , "Webhook Discord" , "Discord Webhook" )
+local
+ Bv=Ub( "Fruit" , 4 , "fruit" , "Tr\195\161i \195\161c qu\225\187\183" , "Devil Fruit" )
+local
+ A6 
+local
+ gc=dB(eB, "Tr\225\186\161ng th\195\161i" , "Status" ,xS.Status)
+local
+ W8=dB(eB, "T\195\160i kho\225\186\163n" , "Account" ,(r1== "HELP" and( "Acc ph\225\187\165 #" ..tostring(iq or  1 ))or  "Acc ch\195\173nh" ).. " - " ..jQ.Name.. "\010T\225\187\153c: ... | Tier: V4 0\01000h 00m 00s" )
+local
+ g0=dB(eB, "Tr\225\186\161ng th\195\161i n\195\162ng t\225\187\153c" , "Race Trainer Status" ,DO( "\196\144ang ki\225\187\131m tra ti\225\186\191n \196\145\225\187\153..." , "Checking trainer progress..." ))
+local
+ dV=qs(eB, "T\225\187\177 \196\145\225\187\153ng ch\225\186\161y Kaitun V4" , "Enable Auto Kaitun V4" ,ry.Enabled,
+function
+(lt)ry.Enabled=lt xS.AutoStoppedByFullGear=false xS.AutoStoppedAtRace=nil ry._AutoStoppedHelp=nil ry._AutoStoppedMain=nil if lt 
+then
+ xS.CompletedStopMsg=nil 
+end
+ x1(false)
+end
+)
+local
+ Gc=Hb(eB, "Ng\195\180n ng\225\187\175" , "Language" ,{ "Ti\225\186\191ng Vi\225\187\135t" , "English" },cp()and  "Ti\225\186\191ng Vi\225\187\135t" or  "English" , "Ch\225\187\141n ng\195\180n ng\225\187\175" , "Select language" ,
+function
+(Ld)ry.Language=(Ld== "English" )and  "en" or  "vi" x1(false)if A6 
+then
+ A6()
+end
+ 
+end
+)
+local
+ yC=Hb(eB, "T\225\187\153c mu\225\187\145n \196\145\225\187\149i" , "Target Race" ,{ "Human" , "Mink" , "Fishman" , "Skypiea" }, "" , "Ch\225\187\141n t\225\187\153c mu\225\187\145n \196\145\225\187\149i" , "Select target race" ,
+function
+(qQ)xS.RerollTarget=qQ 
+end
+)
+local
+ Mr=qs(eB, "T\225\187\177 \196\145\225\187\149i t\225\187\153c" , "Auto Reroll Race" ,false,
+function
+(Zt)xS.AutoReroll=Zt 
+end
+)Kd(eB, "Mua t\225\187\153c Qu\225\187\183" , "Buy / Switch Ghoul Race" ,
+function
+()KP.BuyGhoul()
+end
+)Kd(eB, "Mua t\225\187\153c Cyborg (2.500 fragment)" , "Buy / Switch Cyborg Race (2,500 Frag)" ,
+function
+()KP.BuyCyborg()
+end
+)
+local
+ _U=dB(gi, "M\195\161y ch\225\187\167" , "Current Server" ,tostring(game.JobId))wt(gi, "T\195\170n Acc Main / M\195\163 \196\145\225\187\153i (\196\145\225\187\147ng b\225\187\153 n\195\179ng)" , "Main Username / SyncKey (Live Sync)" ,(type(ry.SyncKey)== "string" and ry.SyncKey~= "" and( "key:" ..ry.SyncKey))or(ua[ 1 ]or  "" ), "Nh\225\186\173p @Username Main ho\225\186\183c key:nhom1..." , "Enter Main @Username or key:team1..." ,
+function
+(KB)if KP.SetLiveMainOrSyncKey 
+then
+ KP.SetLiveMainOrSyncKey(KB)
+end
+ 
+end
+)Kd(gi, "L\195\160m m\225\187\155i & b\225\186\175t l\225\186\161i t\195\173n hi\225\187\135u 3 Acc ngay" , "Force Refresh 3-Acc Sync Now" ,
+function
+()if KP.ForceResyncTeam 
+then
+ KP.ForceResyncTeam()
+end
+ 
+end
+)wt(gi, "JobId" , "JobId" , "" , "Nh\225\186\173p JobId..." , "Paste JobId..." ,
+function
+(Zc)xS.InputJobId=(tostring(Zc or  "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))
+end
+)Kd(gi, "V\195\160o m\195\161y ch\225\187\167" , "Join Server" ,
+function
+()KP.JoinJobId(xS.InputJobId)
+end
+)Kd(gi, "Sao ch\195\169p JobId" , "Copy JobId" ,
+function
+()
+local
+ Xx=setclipboard or toclipboard if type(Xx)== "function" 
+then
+ pcall(Xx,tostring(game.JobId))
+end
+ 
+end
+)Kd(gi, "\196\144\225\187\149i sang server Full Moon (\226\137\16410 ng\198\176\225\187\157i)" , "Hop Full Moon Server (<=10 Players)" ,
+function
+()KP.HopFullMoonNow()
+end
+)Kd(gi, "V\195\160o l\225\186\161i m\195\161y ch\225\187\167" , "Rejoin Server" ,
+function
+()KP.Rejoin()
+end
+)qs(gi, "T\225\187\177 t\225\186\163i l\225\186\161i script khi \196\145\225\187\149i server" , "Auto Load Script on Server Hop" ,ry[ "Auto Load" ]~=false,
+function
+(Kj)ry[ "Auto Load" ]=Kj x1(true)
+end
+)
+local
+ ln=dB(aM, "Tr\225\186\161ng th\195\161i webhook" , "Webhook Status" ,xS.WebhookStatus)
+local
+ 
+function
+ OW(MT)
+local
+ BP=DS(MT)if string.find(BP, "everyone" , 1 ,true)
+then
+ 
+return
+  "Everyone" 
+elseif
+ string.find(BP, "id" , 1 ,true)or string.find(BP, "user" , 1 ,true)
+then
+ 
+return
+  "ID Discord" 
+end
+ 
+return
+  "Kh\195\180ng ping" 
+end
+ wt(aM, "URL webhook" , "Webhook URL" ,(ry.Webhook and ry.Webhook.Url)or  "" , "https://discord.com/api/webhooks/..." , "https://discord.com/api/webhooks/..." ,
+function
+(p2)ry.Webhook=ry.Webhook or{}ry.Webhook.Url=(tostring(p2 or  "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))x1(false)
+end
+)Hb(aM, "Ch\225\186\191 \196\145\225\187\153 ping Discord" , "Discord Ping Mode" ,{ "Kh\195\180ng ping" , "ID Discord" , "Everyone" },OW(ry.Webhook and ry.Webhook.PingMode), "Ch\225\187\141n ch\225\186\191 \196\145\225\187\153 ping" , "Select ping mode" ,
+function
+(sZ)ry.Webhook=ry.Webhook or{}ry.Webhook.PingMode=sZ x1(false)
+end
+)wt(aM, "ID ng\198\176\225\187\157i d\195\185ng Discord" , "Discord User ID" ,(ry.Webhook and ry.Webhook.UserId)or  "" , "Nh\225\186\173p ID Discord..." , "Enter Discord User ID..." ,
+function
+(F6)ry.Webhook=ry.Webhook or{}ry.Webhook.UserId=(tostring(F6 or  "" ):gsub( "%D" , "" ))x1(false)
+end
+)qs(aM, "B\195\161o ti\225\186\191n \196\145\225\187\153 n\195\162ng t\225\187\153c" , "Report Race Upgrade Progress" ,ry.Webhook and ry.Webhook.Enabled==true,
+function
+(Lr)ry.Webhook=ry.Webhook or{}ry.Webhook.Enabled=Lr x1(false)if Lr and type(ry.Webhook.Url)== "string" and ry.Webhook.Url~= "" 
+then
+ xS.WebhookStatus=DO( "\196\144ang b\225\186\173t (ch\225\187\137 b\195\161o khi xong m\225\187\145c)" , "Enabled (reports completed milestones only)" )
+else
+ xS.WebhookStatus=Lr and DO( "Thi\225\186\191u URL webhook" , "Missing Webhook URL" )or DO( "\196\144\195\163 t\225\186\175t b\195\161o c\195\161o" , "Webhook disabled" )
+end
+ ln.SetValue(xS.WebhookStatus)
+end
+)Kd(Bv, "Random tr\195\161i ngay" , "Random Fruit Now" ,
+function
+()KP.RandomFruitNow()
+end
+)qs(Bv, "T\225\187\177 random tr\195\161i" , "Auto Random Fruit" ,ry.Fruit and ry.Fruit.Random==true,
+function
+(PZ)ry.Fruit=ry.Fruit or{}ry.Fruit.Random=PZ x1(false)
+end
+)qs(Bv, "T\225\187\177 l\198\176u tr\195\161i" , "Auto Store Fruit" ,ry.Fruit and ry.Fruit.Store==true,
+function
+(Vl)ry.Fruit=ry.Fruit or{}ry.Fruit.Store=Vl x1(false)
+end
+)
+do
+ HW= "V4" eB.Page.Visible=true eB.Bar.Visible=true eB.Btn.BackgroundTransparency=0.28 eB.Label.TextColor3=Color3 .fromRGB( 246 , 248 , 255 )rd.Text=cp()and eB.Vi or eB.En 
+end
+ A6=
+function
+()for rf,iK in ipairs(RF)
+do
+ iK.Label.Text=cp()and iK.Vi or iK.En 
+end
+ if HW and LI[HW]
+then
+ 
+local
+ I6=LI[HW]rd.Text=cp()and I6 .Vi or I6 .En 
+end
+ yC.RefreshPlaceholder()Gc.RefreshPlaceholder()JR.Text=DO( "Tr\225\186\161ng th\195\161i : " , "Status : " )..xS.Status 
+end
+ cV=
+function
+(cs)cs=tostring(cs or  "" )if xS.Status~=cs 
+then
+ xS.Status=cs gc.SetValue(cs)JR.Text=DO( "Tr\225\186\161ng th\195\161i : " , "Status : " )..cs 
+end
+ 
+end
+ Sl=
+function
+()
+local
+ mt=(type(request)== "function" and request)or(type(http_request)== "function" and http_request)or(type(Sz)== "table" and type(Sz.request)== "function" and Sz.request)or(type(Sz)== "table" and type(Sz.http_request)== "function" and Sz.http_request)or(type(syn)== "table" and type(syn.request)== "function" and syn.request)or(type(http)== "table" and type(http.request)== "function" and http.request)or(type(Sz)== "table" and type(Sz.http)== "table" and type(Sz.http.request)== "function" and Sz.http.request)or(type(fluxus)== "table" and type(fluxus.request)== "function" and fluxus.request)or(type(delta)== "table" and type(delta.request)== "function" and delta.request)or(type(codex)== "table" and type(codex.request)== "function" and codex.request)or(type(appleware)== "table" and type(appleware.request)== "function" and appleware.request)or(type(arceus)== "table" and type(arceus.request)== "function" and arceus.request)or(type(cryptic)== "table" and type(cryptic.request)== "function" and cryptic.request)or(type(ronix)== "table" and type(ronix.request)== "function" and ronix.request)or(type(vegax)== "table" and type(vegax.request)== "function" and vegax.request)or(type(hydrogen)== "table" and type(hydrogen.request)== "function" and hydrogen.request)or(type(wave)== "table" and type(wave.request)== "function" and wave.request)or(type(swift)== "table" and type(swift.request)== "function" and swift.request)or(type(solara)== "table" and type(solara.request)== "function" and solara.request)or(type(velocity)== "table" and type(velocity.request)== "function" and velocity.request)or nil if type(mt)== "function" 
+then
+ 
+return
+ mt 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ by=aE.. "/webhook_sent_" ..tostring(jQ.Name).. ".json" 
+local
+ ug=l3(by)or{}
+local
+ Te={}tJ=
+function
+(a0,GM,Jc,DP)
+local
+ w3=ry.Webhook if type(w3)~= "table" or not w3 .Enabled or type(w3 .Url)~= "string" or w3 .Url== "" 
+then
+ 
+return
+ 
+end
+ 
+local
+ _g=(type(DP)== "string" and DP~= "" )and DP or nil if _g 
+then
+ if ug[_g]==true or Te[_g]==true 
+then
+ 
+return
+ 
+end
+ Te[_g]=true 
+end
+ 
+local
+ Dk=Sl()if not Dk 
+then
+ if _g 
+then
+ Te[_g]=nil 
+end
+ xS.WebhookStatus=DO( "Executor kh\195\180ng h\225\187\151 tr\225\187\163 HTTP" , "Executor lacks HTTP" )ln.SetValue(xS.WebhookStatus)
+return
+ 
+end
+ 
+local
+ zh= "" 
+local
+ iC=DS(w3 .PingMode)if iC== "everyone" or iC== "@everyone" or string.find(iC, "everyone" , 1 ,true)
+then
+ zh= "@everyone" 
+elseif
+ w3 .UserId and tostring(w3 .UserId)~= "" and(string.find(iC, "id" , 1 ,true)or string.find(iC, "user" , 1 ,true)or(iC~= "kh\195\180ng ping" and iC~= "khong ping" and iC~= "none" ))
+then
+ 
+local
+ gW=tostring(w3 .UserId):gsub( "%D" , "" )if gW~= "" 
+then
+ zh= "<@" ..gW.. ">" 
+end
+ 
+end
+ 
+local
+ sv=jQ:FindFirstChild( "Data" )and jQ.Data:FindFirstChild( "Race" )and jQ.Data.Race.Value or  "?" 
+local
+ ui=jQ:FindFirstChild( "Data" )and jQ.Data:FindFirstChild( "Fragments" )and jQ.Data.Fragments.Value or  0 
+local
+ dD={content=zh,username= "Lootora Kaitun V4" ,embeds={{title=a0,description=GM,color=Jc or  5030655 ,fields={{name= "T\195\160i kho\225\186\163n" ,value= "`" ..jQ.Name.. "` (" ..r1 .. ")" ,inline=true},{name= "T\225\187\153c / Tier" ,value=tostring(sv).. " \226\128\162 Tier `V4 " ..tostring(xS.CurrentTier).. "/" ..tostring(ry.Main.Tier).. "`" ,inline=true},{name= "Gears / Fragment" ,value= "`" ..tostring(xS.GearCount).. "/4` (`" ..tostring(xS.GearDetailText or ry.Main.Gear).. "`) \226\128\162 `" ..tostring(ui).. "` Frag" ,inline=true},},footer={text= "Lootora Kaitun V4 \226\128\162 https://discord.gg/bwZ5H67KSv \226\128\162 " ..os.date( "%H:%M:%S" )},}},}task.spawn(
+function
+()
+local
+ xK=th:JSONEncode(dD)
+local
+ IY=false for jB= 1 , 3 
+do
+ 
+local
+ g_,rq=pcall(Dk,{Url=w3 .Url,Method= "POST" ,Headers={[ "Content-Type" ]= "application/json" },Body=xK,})
+local
+ Bq=(type(rq)== "table" and(tonumber(rq.StatusCode)or tonumber(rq.Status)))or nil if g_ and(Bq==nil or(Bq>= 200 and Bq< 300 ))
+then
+ IY=true break 
+end
+ if Bq and Bq>= 400 and Bq< 500 and Bq~= 429 
+then
+ break 
+end
+ if jB< 3 
+then
+ task.wait(2.2*jB)
+end
+ 
+end
+ if _g 
+then
+ Te[_g]=nil 
+end
+ if IY 
+then
+ if _g 
+then
+ ug[_g]=true Qr(by,ug)
+end
+ xS.WebhookStatus=DO( "\196\144\195\163 g\225\187\173i m\225\187\145c: " , "Sent milestone: " )..tostring(a0)
+else
+ xS.WebhookStatus=DO( "L\225\187\151i g\225\187\173i th\195\180ng b\195\161o (ki\225\187\131m tra URL)" , "Send failed (check URL)" )
+end
+ ln.SetValue(xS.WebhookStatus)
+end
+)
+end
+ Mt.PillTitleLbl=Vb Mt.PillStatusLbl=JR Mt.AccountInfoCard=W8 Mt.TrainerInfoCard=g0 Mt.ServerJobCard=_U Mt.StatusInfoCard=gc Mt.EnableKaitunToggle=dV Mt.AutoRerollToggle=Mr 
+end
+ 
+local
+ 
+function
+ mj(bq,...)
+local
+ tb=bq for AV,VW in ipairs({...})
+do
+ tb=tb and tb:FindFirstChild(VW)
+end
+ 
+return
+ tb 
+end
+ 
+local
+ 
+function
+ Xa(n1)if not n1 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ pO=nil if type(getrenv)== "function" 
+then
+ 
+local
+ Ko,oi=pcall(getrenv)if Ko and type(oi)== "table" and type(oi.require)== "function" 
+then
+ pO=oi.require 
+end
+ 
+end
+ if pO 
+then
+ 
+local
+ d2,Pf=pcall(pO,n1)if d2 and Pf~=nil 
+then
+ 
+return
+ Pf 
+end
+ 
+end
+ 
+local
+ Lt,qB=pcall(require,n1)if Lt and qB~=nil 
+then
+ 
+return
+ qB 
+end
+ 
+local
+ tT=(type(setthreadidentity)== "function" and setthreadidentity)or(type(set_thread_identity)== "function" and set_thread_identity)or(type(syn)== "table" and type(syn.set_thread_identity)== "function" and syn.set_thread_identity)or nil 
+local
+ _I=(type(getthreadidentity)== "function" and getthreadidentity)or(type(get_thread_identity)== "function" and get_thread_identity)or(type(syn)== "table" and type(syn.get_thread_identity)== "function" and syn.get_thread_identity)or nil if tT 
+then
+ 
+local
+ jH,tc=false, 7 if _I 
+then
+ jH,tc=pcall(_I)if not jH or type(tc)~= "number" 
+then
+ tc= 7 
+end
+ 
+end
+ pcall(tT, 2 )
+local
+ i1,Kf=false,nil if pO 
+then
+ i1,Kf=pcall(pO,n1)
+end
+ if not i1 or Kf==nil 
+then
+ i1,Kf=pcall(require,n1)
+end
+ pcall(tT,tc)if i1 and Kf~=nil 
+then
+ 
+return
+ Kf 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ Iu(...)
+local
+ kG=Wu:FindFirstChild( "Remotes" )
+local
+ O2=kG and kG:FindFirstChild( "CommF_" )if not O2 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ PL=table.pack(...)
+local
+ LE=nil 
+local
+ jI=os.clock()local requestThread=task.spawn(
+function
+()LE=table.pack(pcall(O2 .InvokeServer,O2,table.unpack(PL, 1 ,PL.n)))
+end
+)while not LE and os.clock()-jI<4.0 
+do
+ task.wait(0.05)
+end
+ if not LE and type(task.cancel)=="function" then pcall(task.cancel,requestThread) end
+ if LE and LE[ 1 ] and LE.n >= 2 
+then
+ 
+return
+ table.unpack(LE, 2 ,LE.n)
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ ZR()
+local
+ Vm=game.PlaceId if Vm== 2753915549 or Vm==85211729168715 
+then
+ 
+return
+  "Sea1" 
+elseif
+ Vm==4442272183 or Vm==79091703265657 
+then
+ 
+return
+  "Sea2" 
+elseif
+ Vm==7449423635 or Vm==100117331123089 
+then
+ 
+return
+  "Sea3" 
+end
+ 
+local
+ ws=tonumber(string.match(tostring(workspace:GetAttribute( "MAP" )), "%d" ))if ws== 1 
+then
+ 
+return
+  "Sea1" 
+elseif
+ ws== 2 
+then
+ 
+return
+  "Sea2" 
+elseif
+ ws== 3 
+then
+ 
+return
+  "Sea3" 
+end
+ 
+local
+ tM,yY=pcall(
+function
+()
+local
+ fM=Xa(mj(Wu, "Util" , "Realm" ))
+return
+ fM and fM.getCurrentSeaAsync()
+end
+)if tM and(yY== "Sea1" or yY== "Sea2" or yY== "Sea3" )
+then
+ 
+return
+ yY 
+end
+ 
+local
+ Eb=mj(workspace, "_WorldOrigin" , "Locations" )if Eb 
+then
+ if Eb:FindFirstChild( "Castle on the Sea" )or Eb:FindFirstChild( "Mansion" )or Eb:FindFirstChild( "Great Tree" )or Eb:FindFirstChild( "Tiki Outpost" )
+then
+ 
+return
+  "Sea3" 
+elseif
+ Eb:FindFirstChild( "Kingdom of Rose" )or Eb:FindFirstChild( "Cafe" )or Eb:FindFirstChild( "Green Zone" )
+then
+ 
+return
+  "Sea2" 
+elseif
+ Eb:FindFirstChild( "Marine Starter" )or Eb:FindFirstChild( "Middle Town" )or Eb:FindFirstChild( "Jungle" )
+then
+ 
+return
+  "Sea1" 
+end
+ 
+end
+ 
+return
+  "Sea3" 
+end
+ 
+local
+ tx={Sea1= "TravelMain" ,Sea2= "TravelDressrosa" ,Sea3= "TravelZou" ,}
+local
+ 
+function
+ Sp()
+local
+ Wh=jQ.Character if not Wh 
+then
+ 
+return
+ nil,nil,nil 
+end
+ 
+local
+ yu=Wh:FindFirstChildOfClass( "Humanoid" )
+local
+ UA=Wh:FindFirstChild( "HumanoidRootPart" )if yu and UA and yu.Health> 0 
+then
+ 
+return
+ Wh,yu,UA 
+end
+ 
+return
+ nil,nil,nil 
+end
+ 
+local
+ 
+function
+ wz(U_)if typeof(U_)~= "Instance" or not U_.Parent 
+then
+ 
+return
+ false,nil,nil 
+end
+ 
+local
+ DT=U_:FindFirstChildOfClass( "Humanoid" )
+local
+ mJ=U_:FindFirstChild( "HumanoidRootPart" )if DT and mJ and DT.Health> 0 
+then
+ 
+return
+ true,DT,mJ 
+end
+ 
+return
+ false,nil,nil 
+end
+ 
+local
+ 
+function
+ GE(S9)
+local
+ Cq=jQ:FindFirstChild( "Data" )
+local
+ yP=Cq and Cq:FindFirstChild(S9)
+return
+ yP and yP.Value or nil 
+end
+ 
+local
+ W6={At= 0 ,Map={}}
+local
+ 
+function
+ BT(CS)if not CS and os.clock()-W6 .At< 5 
+then
+ 
+return
+ W6 .Map 
+end
+ 
+local
+ ue={}
+local
+ Y4=false pcall(
+function
+()
+local
+ x8=Xa(Wu:FindFirstChild( "ItemReplicationService" ))
+local
+ TL=Xa(Wu:FindFirstChild( "ItemConfig" ))if type(x8)== "table" and type(TL)== "table" and type(x8 .GetItems)== "function" and type(x8 .KEYS)== "table" 
+then
+ 
+local
+ m1={}for nb,OQ in pairs(x8:GetItems(x8 .KEYS.IS_OWNED))
+do
+ if type(OQ)== "table" and OQ.Value 
+then
+ 
+local
+ Qa,gH=pcall(
+function
+()
+return
+ TL.match(OQ.ItemId):unwrap()
+end
+)
+local
+ JH=Qa and type(gH)== "table" and gH.Index if type(JH)== "table" and type(JH.StorageKey)== "string" 
+then
+ 
+local
+ Y3={Name=JH.StorageKey,Type=JH.IdType,Count= 1 }ue[JH.StorageKey]=Y3 m1[OQ.ItemId]=Y3 Y4=true 
+end
+ 
+end
+ 
+end
+ if x8 .KEYS.QUANTITY 
+then
+ for kj,jj in pairs(x8:GetItems(x8 .KEYS.QUANTITY))
+do
+ if type(jj)== "table" and m1[jj.ItemId]
+then
+ m1[jj.ItemId].Count=tonumber(jj.Value)or m1[jj.ItemId].Count 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+local
+ ZO=Iu( "getInventory" )if type(ZO)== "table" 
+then
+ for qq,nL in pairs(ZO)
+do
+ if type(nL)== "table" and type(nL.Name)== "string" 
+then
+ ue[nL.Name]=ue[nL.Name]or nL Y4=true 
+end
+ 
+end
+ 
+end
+ if Y4 
+then
+ W6 .Map=ue W6 .At=os.clock()
+end
+ 
+return
+ W6 .Map 
+end
+ 
+local
+ 
+function
+ mE(OP)if BT()[OP]~=nil 
+then
+ 
+return
+ true 
+end
+ 
+local
+ is=jQ:FindFirstChildOfClass( "Backpack" )if is and is:FindFirstChild(OP)
+then
+ 
+return
+ true 
+end
+ 
+local
+ F5=jQ.Character if F5 and F5:FindFirstChild(OP)
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ H3(ol)
+local
+ mi=BT()[ol]
+return
+(mi and tonumber(mi.Count))or  0 
+end
+ 
+local
+ 
+function
+ Vf(CN,GU)
+local
+ od={jQ.Character,jQ:FindFirstChildOfClass( "Backpack" )}for OK,x2 in ipairs(od)
+do
+ if x2 
+then
+ for eV,nz in ipairs(x2:GetChildren())
+do
+ if nz:IsA( "Tool" )
+then
+ if GU 
+then
+ if nz:FindFirstChild( "EatRemote" ,true)==nil 
+then
+ 
+local
+ gv=nz:GetAttribute( "WeaponType" )
+local
+ LA=nz.ToolTip if gv==CN or LA==CN or(CN== "Blox Fruit" and gv== "Demon Fruit" )
+then
+ 
+return
+ nz 
+end
+ 
+end
+ 
+elseif
+ nz.Name==CN 
+then
+ 
+return
+ nz 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ LY(Sj)
+local
+ w1,Mx=Sp()if not w1 or not Mx or not Sj 
+then
+ 
+return
+ false 
+end
+ if Sj.Parent==w1 
+then
+ 
+return
+ true 
+end
+ pcall(Mx.EquipTool,Mx,Sj)if Sj.Parent~=w1 
+then
+ 
+local
+ M6=os.clock()while Sj.Parent~=w1 and(os.clock()-M6)<0.18 
+do
+ task.wait(0.03)
+end
+ 
+end
+ 
+return
+ Sj.Parent==w1 
+end
+ 
+local
+ Xt= 0 
+local
+ 
+function
+ A2(nK)
+local
+ YG=jQ:FindFirstChildOfClass( "PlayerGui" )if not YG 
+then
+ 
+return
+ 
+end
+ 
+local
+ C2=false for wk,LL in ipairs({ "Main (minimal)" , "Main" , "ChooseTeam" })
+do
+ 
+local
+ Ix=YG:FindFirstChild(LL)
+local
+ _R=Ix and(Ix.Name== "ChooseTeam" and Ix or Ix:FindFirstChild( "ChooseTeam" ,true))if _R and(not _R:IsA( "GuiObject" )or _R.Visible~=false)
+then
+ 
+local
+ w_=_R:FindFirstChild( "Container" )or _R 
+local
+ cc=w_:FindFirstChild(nK)if cc 
+then
+ for EV,td in ipairs(cc:GetDescendants())
+do
+ if td:IsA( "GuiButton" )
+then
+ if type(firesignal)== "function" 
+then
+ pcall(firesignal,td.Activated)pcall(firesignal,td.MouseButton1Click)
+end
+ if type(getconnections)== "function" 
+then
+ for hY,Ak in ipairs({td.Activated,td.MouseButton1Click})
+do
+ 
+local
+ ko,Jf=pcall(getconnections,Ak)if ko and type(Jf)== "table" 
+then
+ for lc,f1 in ipairs(Jf)
+do
+ if type(f1 .Fire)== "function" 
+then
+ pcall(f1 .Fire,f1)
+elseif
+ type(f1 .Function)== "function" 
+then
+ pcall(f1 .Function)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if(not C2)and(not jQ.Team)and td.Visible and td.AbsoluteSize.X> 12 and td.AbsoluteSize.Y> 12 
+then
+ C2=true pcall(
+function
+()
+local
+ Bo=game:GetService( "GuiService" ):GetGuiInset()
+local
+ GZ=game:GetService( "VirtualInputManager" )
+local
+ yI=td.AbsolutePosition.X+td.AbsoluteSize.X*0.5+Bo.X 
+local
+ ti=td.AbsolutePosition.Y+td.AbsoluteSize.Y*0.5+Bo.Y GZ:SendMouseButtonEvent(yI,ti, 0 ,true,game, 1 )task.wait(0.04)GZ:SendMouseButtonEvent(yI,ti, 0 ,false,game, 1 )
+end
+)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ ow(F0,h5)F0=(F0== "Pirates" or F0== "Marines" )and F0 or ry.Team 
+local
+ MM=jQ.Team if MM and MM.Name==F0 
+then
+ 
+return
+ true 
+end
+ if(not h5)and MM and(MM.Name== "Pirates" or MM.Name== "Marines" )
+then
+ 
+return
+ true 
+end
+ 
+local
+ zH=os.clock()
+local
+ MS=h5 and 6.0 or 1.05 if(zH-Xt)<MS 
+then
+ 
+return
+ MM~=nil and(not h5 or MM.Name==F0)
+end
+ Xt=zH pcall(A2,F0)
+local
+ lA=Wu:FindFirstChild( "Remotes" )or Wu:WaitForChild( "Remotes" ,1.5)
+local
+ ze=lA and(lA:FindFirstChild( "CommF_" )or lA:WaitForChild( "CommF_" ,1.5))if ze 
+then
+ 
+local
+ Y_=false 
+local
+ pD=os.clock()task.spawn(
+function
+()pcall(ze.InvokeServer,ze, "SetTeam" ,F0)Y_=true 
+end
+)while(not Y_)and(not jQ.Team or(h5 and jQ.Team.Name~=F0))and(os.clock()-pD<2.2)
+do
+ task.wait(0.05)
+end
+ 
+end
+ if not jQ.Team 
+then
+ pcall(A2,F0)
+end
+ MM=jQ.Team if not h5 
+then
+ 
+return
+ MM~=nil and(MM.Name== "Pirates" or MM.Name== "Marines" )
+end
+ 
+return
+ MM~=nil and MM.Name==F0 
+end
+ if not jQ.Team 
+then
+ cV(DO( "\196\144ang v\195\160o \196\145\225\187\153i " ..ry.Team.. " & kh\225\187\159i t\225\186\161o t\195\173n hi\225\187\135u 3 acc..." , "Joining team " ..ry.Team.. " & starting 3-acc sync..." ))task.spawn(ow,ry.Team,false)
+else
+ cV(DO( "\196\144ang \196\145\225\187\147ng b\225\187\153 ti\225\186\191n \196\145\225\187\153 V4 & k\225\186\191t n\225\187\145i t\195\173n hi\225\187\135u \196\145\225\187\153i..." , "Syncing V4 progress & connecting team signals..." ))
+end
+ 
+local
+ cU=nil 
+local
+ uT,HZ,AX,p9 
+do
+ 
+local
+ Ut={}
+local collisionBefore=setmetatable({}, {__mode="k"})
+local
+ yo=nil 
+local
+ B2=nil 
+local
+ wA=nil 
+local
+ b2=ry.TweenSpeed 
+local physicsAt=0
+local
+ 
+function
+ Hc(HU)table.clear(Ut)if not HU 
+then
+ 
+return
+ 
+end
+ for L4,O7 in ipairs(HU:GetDescendants())
+do
+ if O7:IsA( "BasePart" )and(O7 .Parent==HU or O7 .Name== "Handle" or O7 .CanCollide)
+then
+ table.insert(Ut,O7)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ nS(Ih,sw)if not Ih or not Ih.Parent 
+then
+ 
+return
+ 
+end
+ 
+local
+ Db=Ih:FindFirstChild( "LootoraHoverLV" )
+local
+ zY=Ih:FindFirstChild( "LootoraHoverBV" )if sw 
+then
+ pcall(
+function
+()
+local
+ kR=Ih:FindFirstChild( "LootoraHoverAtt" )if not kR 
+then
+ kR=Instance.new( "Attachment" )kR.Name= "LootoraHoverAtt" kR.Parent=Ih 
+end
+ if not Db 
+then
+ Db=Instance.new( "LinearVelocity" )Db.Name= "LootoraHoverLV" Db.Attachment0=kR Db.RelativeTo=Enum.ActuatorRelativeTo.World Db.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector Db.ForceLimitsEnabled=false Db.MaxForce=math.huge Db.VectorVelocity=Vector3 .zero Db.Parent=Ih 
+else
+ if xS.Phase=="TRAINING" then
+ if Db.Attachment0~=kR then Db.Attachment0=kR end
+ if Db.ForceLimitsEnabled then Db.ForceLimitsEnabled=false end
+ if Db.VectorVelocity~=Vector3.zero then Db.VectorVelocity=Vector3.zero end
+ if not Db.Enabled then Db.Enabled=true end
+ else
+ Db.Attachment0=kR Db.ForceLimitsEnabled=false Db.MaxForce=math.huge Db.VectorVelocity=Vector3 .zero Db.Enabled=true
+ end 
+end
+ 
+end
+)if not Ih:FindFirstChild( "LootoraHoverLV" )and not zY 
+then
+ pcall(
+function
+()zY=Instance.new( "BodyVelocity" )zY.Name= "LootoraHoverBV" zY.MaxForce=Vector3 .new(1e6,1e6,1e6)zY.Velocity=Vector3 .zero zY.Parent=Ih 
+end
+)
+end
+ 
+else
+ if Db 
+then
+ pcall(Db.Destroy,Db)
+end
+ if zY 
+then
+ pcall(zY.Destroy,zY)
+end
+ 
+local
+ Cz=Ih:FindFirstChild( "LootoraHoverAtt" )if Cz 
+then
+ pcall(Cz.Destroy,Cz)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ _A(fl)if cU 
+then
+ pcall(
+function
+()cU:Disconnect()
+end
+)cU=nil 
+end
+ Hc(fl)if fl 
+then
+ cU=fl.DescendantAdded:Connect(
+function
+(Ni)if Ni:IsA( "BasePart" )
+then
+ if(yo or B2)and Ni.CanCollide 
+then
+ if collisionBefore[Ni]==nil then collisionBefore[Ni]=Ni.CanCollide end
+ Ni.CanCollide=false 
+end
+ if Ni.Parent==fl or Ni.Name== "Handle" 
+then
+ if#Ut>= 64 
+then
+ 
+local
+ wIdx= 1 for rIdx= 1 ,#Ut 
+do
+ 
+local
+ pRef=Ut[rIdx]if pRef and pRef.Parent and pRef:IsDescendantOf(fl)
+then
+ Ut[wIdx]=pRef wIdx=wIdx+ 1 
+end
+ 
+end
+ for rIdx=wIdx,#Ut 
+do
+ Ut[rIdx]=nil 
+end
+ 
+end
+ table.insert(Ut,Ni)
+end
+ 
+end
+ 
+end
+)
+end
+ 
+end
+ if jQ.Character 
+then
+ _A(jQ.Character)
+end
+ OG(jQ.CharacterAdded:Connect(
+function
+(yn)task.wait(0.2)_A(yn)
+end
+))uT=
+function
+()yo=nil B2=nil wA=nil 
+local
+ qm=jQ.Character if qm 
+then
+ 
+local
+ O5=qm:FindFirstChild( "HumanoidRootPart" )if O5 
+then
+ nS(O5,false)
+end
+end
+ for part,original in pairs(collisionBefore) do
+     if part.Parent and qm and part:IsDescendantOf(qm) and part.CanCollide~=original then
+         pcall(function() part.CanCollide=original end)
+     end
+     collisionBefore[part]=nil
+ end
+end
+ HZ=
+function
+(ha)
+local
+ wU=tx[ha]if not wU 
+then
+ 
+return
+ false 
+end
+ uT()kI()Iu(wU)
+return
+ true 
+end
+ OG(D6 .Stepped:Connect(
+function
+(vn,e6)
+local
+ lj=yo or B2 if not q4()or not ry.Enabled or not lj or fJ()
+then
+ 
+return
+ 
+end
+ 
+local
+ FN,ON,LQ=Sp()if not FN or not ON or not LQ 
+then
+ 
+return
+ 
+end
+ if xS.Phase=="TRAINING" then
+     local now=os.clock()
+     if now-physicsAt<1/20 then return end
+     e6=math.clamp(now-physicsAt,0.005,0.1)
+     physicsAt=now
+ end
+ nS(LQ,true)for Js=#Ut, 1 ,- 1 
+do
+ 
+local
+ kL=Ut[Js]if not kL or not kL.Parent 
+then
+ Ut[Js]=Ut[#Ut]Ut[#Ut]=nil 
+elseif
+ kL.CanCollide 
+then
+ if collisionBefore[kL]==nil then collisionBefore[kL]=kL.CanCollide end
+ kL.CanCollide=false 
+end
+ 
+end
+ if ON.Sit 
+then
+ ON.Sit=false 
+end
+ if ON.PlatformStand 
+then
+ ON.PlatformStand=false 
+end
+ if xS.Phase=="TRAINING" then
+ if LQ.AssemblyLinearVelocity.Magnitude>0.1 then LQ.AssemblyLinearVelocity=Vector3.zero end
+ if LQ.AssemblyAngularVelocity.Magnitude>0.1 then LQ.AssemblyAngularVelocity=Vector3.zero end
+ else LQ.AssemblyLinearVelocity=Vector3.zero LQ.AssemblyAngularVelocity=Vector3.zero end
+local
+ QU=LQ.Position 
+local
+ Lx=lj-QU 
+local
+ oj=Lx.Magnitude 
+local
+ iH=math.clamp(b2, 50 , 200 )*math.clamp(e6,0.005,0.1)
+local
+ J6 if oj<=math.max(iH,1.5)
+then
+ J6=lj 
+else
+ 
+local
+ En=Vector3 .new(lj.X-QU.X, 0 ,lj.Z-QU.Z)
+local
+ ca=En.Magnitude if ca> 320 and math.abs(lj.Y-QU.Y)< 450 and lj.Y< 230 and QU.Y< 230 
+then
+ 
+local
+ Lh=Vector3 .new(lj.X,math.max(lj.Y, 188 ),lj.Z)
+local
+ iE=Lh-QU 
+local
+ u5=iE.Magnitude J6=(u5>0.01)and(QU+(iE/u5)*iH)or QU 
+else
+ J6=QU+Lx.Unit*iH 
+end
+ 
+end
+ if wA and(wA-J6).Magnitude>1.5 
+then
+ LQ.CFrame=CFrame.lookAt(J6,wA)
+elseif xS.Phase=="TRAINING" then
+ if (J6-QU).Magnitude>0.05 then LQ.CFrame=LQ.CFrame+(J6-QU) end
+else
+ LQ.CFrame=CFrame.new(J6)
+end
+ 
+end
+))AX=
+function
+(gG,Ew,bL,i0)if fJ()
+then
+ uT()
+return
+ false 
+end
+ B2=nil wA=nil bL=bL or  8 b2=math.clamp(tonumber(ry.TweenSpeed)or  200 , 50 , 200 )if Ew 
+then
+ cV(Ew)
+end
+ 
+local
+ b7,y0,D7=Sp()if not D7 
+then
+ uT()
+return
+ false 
+end
+ if(D7 .Position-gG).Magnitude<=bL 
+then
+ uT()
+return
+ true 
+end
+ yo=gG 
+local
+ eC=os.clock()+ 140 while q4()and ry.Enabled and not fJ()and os.clock()<eC 
+do
+ if i0 and i0()
+then
+ uT()
+return
+ false 
+end
+ 
+local
+ Cm,nE,V_=Sp()if not V_ 
+then
+ uT()
+return
+ false 
+end
+ if(V_.Position-gG).Magnitude<=bL 
+then
+ uT()V_.AssemblyLinearVelocity=Vector3 .zero 
+return
+ true 
+end
+ task.wait(0.06)
+end
+ uT()
+return
+ false 
+end
+ p9=
+function
+(M3,dQ,rJ,XR,E0,Jb)if fJ()
+then
+ uT()
+return
+ false 
+end
+ rJ=rJ or  8 b2=math.clamp(tonumber(ry.TweenSpeed)or  200 , 50 , 200 )if dQ 
+then
+ cV(dQ)
+end
+ 
+local
+ rg,g7,_a=Sp()if not _a 
+then
+ 
+return
+ false 
+end
+ yo=nil wA=XR B2=M3 nS(_a,true)if Jb or(_a.Position-M3).Magnitude<=rJ 
+then
+ 
+return
+ true 
+end
+ 
+local
+ vQ=os.clock()+ 18 while q4()and ry.Enabled and not fJ()and os.clock()<vQ 
+do
+ if E0 and E0()
+then
+ if xS.Phase=="TRAINING" then uT() end
+return
+ false 
+end
+ 
+local
+ nw,Uv,qh=Sp()if not qh 
+then
+ if xS.Phase=="TRAINING" then uT() end
+return
+ false 
+end
+ B2=M3 wA=XR if(qh.Position-M3).Magnitude<=rJ 
+then
+ qh.AssemblyLinearVelocity=Vector3 .zero 
+return
+ true 
+end
+ task.wait(0.05)
+end
+ 
+local
+ xb,e9,TK=Sp()
+ if xS.Phase=="TRAINING" and (not TK or (TK.Position-M3).Magnitude>rJ) then uT() end
+return
+ TK~=nil and(TK.Position-M3).Magnitude<=rJ 
+end
+ 
+end
+ 
+local
+ k2,OA,uj,wm,Pi,JZ,fX,hw 
+do
+ 
+local
+ OH={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,GcScans= 0 ,LastActAt= 0 ,WepTiming={},MobNoCol=setmetatable({},{__mode= "k" }),}
+local
+ 
+function
+ fC(am)if type(am)~= "table" 
+then
+ 
+return
+ 
+end
+ for fr,g2 in ipairs(OH.MouseMods)
+do
+ if rawequal(g2,am)
+then
+ 
+return
+ 
+end
+ 
+end
+ table.insert(OH.MouseMods,am)if not OH.MouseMod 
+then
+ OH.MouseMod=am 
+end
+ 
+end
+ 
+local
+ 
+function
+ US(C5)
+local
+ t4={}if not C5 
+then
+ 
+return
+ t4 
+end
+ 
+local
+ 
+function
+ UV(Ja)if type(Ja)== "table" 
+then
+ for DE,dk in ipairs(t4)
+do
+ if rawequal(dk,Ja)
+then
+ 
+return
+ 
+end
+ 
+end
+ table.insert(t4,Ja)
+end
+ 
+end
+ 
+local
+ eF,Rb=pcall(require,C5)if eF 
+then
+ UV(Rb)
+end
+ 
+local
+ Aa=nil if type(getrenv)== "function" 
+then
+ 
+local
+ u1,jt=pcall(getrenv)if u1 and type(jt)== "table" and type(jt.require)== "function" 
+then
+ Aa=jt.require 
+end
+ 
+end
+ if Aa 
+then
+ 
+local
+ tE,tm=pcall(Aa,C5)if tE 
+then
+ UV(tm)
+end
+ 
+end
+ if#t4== 0 
+then
+ UV(Xa(C5))
+end
+ 
+return
+ t4 
+end
+ 
+local
+ 
+function
+ r3()
+if xS.Phase=="TRAINING" then
+ local now=os.clock()
+ if OH.RegisterAttack and (OH.RegisterHit or type(OH.HitSender)=="function" or (OH.GlobalMod and type(OH.GlobalMod.SendHitsToServer)=="function")) then return end
+ if now-(OH.TrainResolveAt or -100)<15 then return end
+ OH.TrainResolveAt=now
+end
+local
+ Mb=Wu:FindFirstChild( "Modules" )if Mb and not OH.CombatUtil 
+then
+ OH.CombatUtil=Xa(Mb:FindFirstChild( "CombatUtil" ))
+end
+ if not(type(OH.GlobalMod)== "table" and type(OH.GlobalMod.casFunc)== "function" )
+then
+ 
+local
+ Ex=Wu:FindFirstChild( "Global" )for GT,Cr in ipairs(US(Ex))
+do
+ if not OH.GlobalMod 
+then
+ OH.GlobalMod=Cr 
+end
+ if type(Cr.casFunc)== "function" 
+then
+ OH.GlobalMod=Cr break 
+end
+ 
+end
+ 
+end
+ if#OH.MouseMods== 0 and xS.Phase~="TRAINING" 
+then
+ 
+local
+ WP=Wu:FindFirstChild( "Mouse" )for zy,D_ in ipairs(US(WP))
+do
+ fC(D_)
+end
+ 
+end
+ 
+local
+ _f=not(type(OH.GlobalMod)== "table" and type(OH.GlobalMod.casFunc)== "function" )
+local
+ A3=(#OH.MouseMods== 0 )if (_f or A3) and xS.Phase~="TRAINING" and(OH.GcScans or  0 )< 2 and type(getgc)== "function" and(os.clock()-OH.LastGcScanAt)>=45.0 
+then
+ OH.GcScans=(OH.GcScans or  0 )+ 1 OH.LastGcScanAt=os.clock()pcall(
+function
+()for yR,rE in ipairs(getgc(true))
+do
+ if type(rE)== "table" 
+then
+ if _f and type(rawget(rE, "casFunc" ))== "function" 
+then
+ OH.GlobalMod=rE _f=false 
+end
+ if A3 and typeof(rawget(rE, "Hit" ))== "CFrame" and(rawget(rE, "UnitRay" )~=nil or type(getmetatable(rE))== "table" )
+then
+ fC(rE)A3=(#OH.MouseMods== 0 )
+end
+ if not _f and not A3 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ 
+local
+ ot=Mb and Mb:FindFirstChild( "Net" )if not ot 
+then
+ 
+return
+ 
+end
+ 
+local
+ tf=OH.NetMod or Xa(ot)if tf then OH.NetMod=tf end if tf and type(tf.RemoteEvent)== "function" 
+then
+ if not OH.RegisterAttack 
+then
+ 
+local
+ Dr,gT=pcall(
+function
+()
+return
+ tf:RemoteEvent( "RegisterAttack" ,true)
+end
+)if Dr and gT 
+then
+ OH.RegisterAttack=gT 
+end
+ 
+end
+ if not OH.RegisterHit 
+then
+ 
+local
+ e4,BX=pcall(
+function
+()
+return
+ tf:RemoteEvent( "RegisterHit" ,true)
+end
+)if e4 and BX 
+then
+ OH.RegisterHit=BX 
+end
+ 
+end
+ 
+end
+ OH.RegisterAttack=OH.RegisterAttack or ot:FindFirstChild( "RE/RegisterAttack" )OH.RegisterHit=OH.RegisterHit or ot:FindFirstChild( "RE/RegisterHit" )if OH.HitSender==nil 
+then
+ OH.HitSender=false pcall(
+function
+()if OH.GlobalMod and type(OH.GlobalMod.SendHitsToServer)== "function" 
+then
+ OH.HitSender=OH.GlobalMod.SendHitsToServer 
+return
+ 
+end
+ 
+local
+ Z4=getsenv or getmenv if type(Z4)== "function" 
+then
+ OH.HitSender=Z4(ot)._G.SendHitsToServer or false 
+end
+ 
+end
+)
+end
+ 
+end
+ 
+local
+ 
+function
+ ZF(Qk)if not Qk 
+then
+ 
+return
+ nil 
+end
+ 
+return
+ Qk:FindFirstChild( "HumanoidRootPart" )or Qk:FindFirstChild( "Head" )or Qk:FindFirstChild( "UpperTorso" )or Qk:FindFirstChildWhichIsA( "BasePart" )
+end
+ 
+local
+ xI={[ "Last Resort" ]=true,[ "Agility" ]=true,[ "Water Body" ]=true,[ "Heavenly Blood" ]=true,[ "Energy Core" ]=true,[ "Heightened Senses" ]=true,[ "Awakening" ]=true,}
+local
+ 
+function
+ N5(T6)if not T6 or not T6:IsA( "Tool" )
+then
+ 
+return
+ nil 
+end
+ if xI[T6 .Name]or T6:FindFirstChild( "EatRemote" ,true)~=nil 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ RA=tostring(T6:GetAttribute( "WeaponType" )or  "" )
+local
+ u_=tostring(T6 .ToolTip or  "" )
+local
+ Im=string.lower(u_)if RA== "Melee" or u_== "Melee" or string.find(Im, "c\225\186\173n chi\225\186\191n" , 1 ,true)or Im== "melee" 
+then
+ 
+return
+  "Melee" 
+elseif
+ RA== "Sword" or u_== "Sword" or string.find(Im, "ki\225\186\191m" , 1 ,true)or Im== "sword" 
+then
+ 
+return
+  "Sword" 
+elseif
+ RA== "Demon Fruit" or RA== "Blox Fruit" or u_== "Blox Fruit" or string.find(Im, "tr\195\161i" , 1 ,true)or string.find(Im, "blox fruit" , 1 ,true)
+then
+ 
+return
+  "Fruit" 
+elseif
+ RA== "Gun" or u_== "Gun" or string.find(Im, "s\195\186ng" , 1 ,true)or Im== "gun" 
+then
+ 
+return
+  "Gun" 
+end
+ r3()if OH.CombatUtil and type(OH.CombatUtil.GetWeaponData)== "function" 
+then
+ 
+local
+ Sw,N9=pcall(OH.CombatUtil.GetWeaponData,OH.CombatUtil,T6 .Name)
+local
+ z7=Sw and type(N9)== "table" and tostring(N9 .WeaponType or  "" )or  "" if z7== "Melee" or z7== "Sword" or z7== "Gun" 
+then
+ 
+return
+ z7 
+elseif
+ z7== "Demon Fruit" or z7== "Blox Fruit" 
+then
+ 
+return
+  "Fruit" 
+end
+ 
+end
+ if not string.match(T6 .Name, "%sFruit$" )
+then
+ 
+return
+  "Other" 
+end
+ 
+return
+ nil 
+end
+ k2=
+function
+()
+local
+ eY=mj(jQ, "Data" , "Stats" )
+local
+ B0=(eY and mj(eY, "Melee" , "Level" )and tonumber(eY.Melee.Level.Value))or  0 
+local
+ cH=(eY and mj(eY, "Sword" , "Level" )and tonumber(eY.Sword.Level.Value))or  0 
+local
+ nR=(cH>B0)and  "Sword" or  "Melee" 
+local
+ wp=(nR== "Sword" )and  "Melee" or  "Sword" 
+local
+ l2={}for VN,LF in ipairs({jQ.Character,jQ:FindFirstChildOfClass( "Backpack" )})
+do
+ if LF 
+then
+ for wy,bm in ipairs(LF:GetChildren())
+do
+ 
+local
+ oZ=N5(bm)if oZ and not l2[oZ]
+then
+ l2[oZ]=bm 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ l2[nR]or l2[wp]or l2[ "Melee" ]or l2[ "Sword" ]or l2[ "Fruit" ]or l2[ "Other" ]
+end
+ 
+local
+ qU= 0 local busoPending=false OA=
+function
+()
+local
+ TP,W9=Sp()if TP and W9 and W9 .Health> 0 and not TP:FindFirstChild( "HasBuso" )
+then
+ 
+local
+ Up=os.clock()if not busoPending and (Up-qU)>=2.2 
+then
+ qU=Up busoPending=true task.spawn(function() pcall(Iu,"Buso") busoPending=false end)
+end
+ 
+end
+ 
+end
+ OG(jQ.CharacterAdded:Connect(
+function
+()qU= 0 task.delay(0.85,
+function
+()if q4()
+then
+ OA()
+end
+ 
+end
+)task.delay(2.5,
+function
+()if q4()
+then
+ OA()
+end
+ 
+end
+)
+end
+))task.spawn(
+function
+()OA()while q4()
+do
+ pcall(OA)task.wait(1.6)
+end
+ 
+end
+)uj=
+function
+()
+local
+ oW,Dc=Sp()if oW 
+then
+ 
+local
+ oo=oW:FindFirstChild( "Stun" )if oo and oo:IsA( "NumberValue" )and oo.Value~= 0 
+then
+ oo.Value= 0 
+end
+ 
+local
+ R9=oW:FindFirstChild( "Busy" )if R9 and R9:IsA( "BoolValue" )and R9 .Value 
+then
+ R9 .Value=false 
+end
+ 
+end
+ if Dc and Dc.Sit 
+then
+ Dc.Sit=false 
+end
+ 
+local
+ ph=Wu:FindFirstChild( "Remotes" )or Wu:WaitForChild( "Remotes" , 2 )
+local
+ Dw=ph and ph:FindFirstChild( "CommE" )if Dw 
+then
+ pcall(Dw.FireServer,Dw, "ActivateAbility" )
+end
+ 
+end
+ 
+local
+ n2= 0 local awakeningPending=nil wm=
+function
+()
+local
+ _x=Sp()if not _x 
+then
+ 
+return
+ false 
+end
+ 
+local
+ XF=_x:FindFirstChild( "RaceEnergy" )
+local
+ xo=_x:FindFirstChild( "RaceTransformed" )if not XF or XF.Value< 1 or(xo and xo.Value)
+then
+ 
+return
+ false 
+end
+ if awakeningPending or (os.clock()-n2)<2.4 
+then
+ 
+return
+ false 
+end
+ n2=os.clock()
+local
+ ro=Vf( "Awakening" )
+local
+ xv=ro and ro:FindFirstChild( "RemoteFunction" )if xv 
+then
+ local ticket={}
+ awakeningPending=ticket
+ ticket.thread=task.spawn(function()
+     pcall(xv.InvokeServer,xv,true)
+     if awakeningPending==ticket then awakeningPending=nil end
+ end)
+ task.delay(12,function()
+     if awakeningPending==ticket then
+         if ticket.thread and type(task.cancel)=="function" then pcall(task.cancel,ticket.thread) end
+         awakeningPending=nil
+     end
+ end)
+return
+ true 
+end
+ pcall(
+function
+()
+local
+ uV=game:GetService( "VirtualInputManager" )uV:SendKeyEvent(true,Enum.KeyCode.Y,false,game)task.wait(0.06)uV:SendKeyEvent(false,Enum.KeyCode.Y,false,game)
+end
+)
+return
+ true 
+end
+ Pi=
+function
+(sQ,Vc,lk)t7(xS.Phase=="TRAINING")OA()
+local
+ Ot,Tw=Sp()if not Ot or not Tw 
+then
+ 
+return
+ 
+end
+ 
+local
+ ER=Ot:FindFirstChildOfClass( "Tool" )
+local
+ Df=ER and N5(ER)or nil 
+local
+ Zu=nil if lk and ER and(Df== "Melee" or Df== "Sword" )
+then
+ Zu=ER 
+else
+ 
+local
+ jb=k2()if not jb or not LY(jb)
+then
+ 
+return
+ 
+end
+ ER=Ot:FindFirstChildOfClass( "Tool" )Zu=(ER and N5(ER)~=nil)and ER or jb 
+end
+ r3()
+local
+ zV=ZF(sQ)if not zV 
+then
+ 
+return
+ 
+end
+ 
+local
+ OV=0.45 OH.Combo=(OH.Combo% 3 )+ 1 if Zu 
+then
+ 
+local
+ wt=OH.WepTiming[Zu.Name]if not wt and OH.CombatUtil 
+then
+ pcall(
+function
+()
+local
+ Kr=OH.CombatUtil 
+local
+ Q1=Kr:GetWeaponName(Zu)
+local
+ Gg=Kr:GetWeaponData(Q1)
+local
+ xF=math.clamp(#(Gg.Moveset.Basic), 1 , 3 )
+local
+ ln={}
+local
+ Ch=Kr:GetMovesetAnimCache(Tw)or{}
+local
+ pwN=Kr:GetPureWeaponName(Q1)for ci= 1 ,xF 
+do
+ 
+local
+ Nt=Ch[pwN.. "-basic" ..tostring(ci)]if Nt and Nt.Length> 0 
+then
+ 
+local
+ Oa=tonumber(Nt:GetAttribute( "SpeedMult" ))or  1 ln[ci]=Nt.Length/((Oa> 0 )and Oa or  1 )
+end
+ 
+end
+ wt={Max=xF,Len=ln}OH.WepTiming[Zu.Name]=wt 
+end
+)
+end
+ if wt 
+then
+ OH.Combo=((OH.Combo- 1 )%wt.Max)+ 1 OV=wt.Len[OH.Combo]or 0.45 
+end
+ 
+end
+ if OH.RegisterAttack 
+then
+ pcall(OH.RegisterAttack.FireServer,OH.RegisterAttack,OV,OH.Combo)
+end
+ if Zu and(not OH.RegisterAttack or(os.clock()-(OH.LastActAt or  0 ))>=2.2)
+then
+ OH.LastActAt=os.clock()pcall(Zu.Activate,Zu)
+end
+ 
+local
+ Su={}for Tc,eu in ipairs(Vc or{})
+do
+ if eu~=sQ 
+then
+ 
+local
+ IA,_o,SN=wz(eu)if IA and SN and(SN.Position-zV.Position).Magnitude< 60 
+then
+ 
+local
+ SI=ZF(eu)if SI 
+then
+ table.insert(Su,{eu,SI})
+end
+ 
+end
+ 
+end
+ 
+end
+ if OH.GlobalMod and type(OH.GlobalMod.SendHitsToServer)== "function" 
+then
+ if pcall(OH.GlobalMod.SendHitsToServer,zV,Su)
+then
+ 
+return true
+ 
+end
+ 
+end
+ if type(OH.HitSender)== "function" 
+then
+ if pcall(OH.HitSender,zV,Su)
+then
+ 
+return true
+ 
+end
+ 
+end
+ if OH.RegisterHit 
+then
+ return pcall(OH.RegisterHit.FireServer,OH.RegisterHit,zV,Su)
+end
+ 
+end
+ 
+local
+ qG= 0 
+local
+ Lp={}
+local
+ Ob={}
+local
+ Ry={}
+local
+ JC={}
+local
+ DR=setmetatable({},{__mode= "k" })
+local
+ wM= 0 
+local
+ Fi= 0 
+local
+ wB= 0 
+local
+ P2= 0 
+local
+ CK= "LootoraSkillAim" 
+local
+ fP={Installed=false,Active=false,CF=CFrame.new(),Part=nil,PlayerMouse=nil,OldIndex=nil,}
+local
+ 
+function
+ JM()if fP.Installed 
+then
+ 
+return
+ 
+end
+ fP.Installed=true if type(hookmetamethod)== "function" and type(checkcaller)== "function" 
+then
+ pcall(
+function
+()
+local
+ GD=jQ:GetMouse()if not GD 
+then
+ 
+return
+ 
+end
+ fP.PlayerMouse=GD 
+local
+ HO=(type(newcclosure)== "function" )and newcclosure or 
+function
+(aw)
+return
+ aw 
+end
+ 
+local
+ Wy Wy=hookmetamethod(game, "__index" ,HO(
+function
+(self,Ky)if fP.Active and rawequal(self,fP.PlayerMouse)and not checkcaller()
+then
+ if Ky== "Hit" 
+then
+ 
+return
+ fP.CF 
+elseif
+ Ky== "Target" and fP.Part 
+then
+ 
+return
+ fP.Part 
+end
+ 
+end
+ 
+return
+ Wy(self,Ky)
+end
+))fP.OldIndex=Wy 
+end
+)
+end
+ 
+end
+ 
+local
+ 
+function
+ r0(Wj)if not Wj 
+then
+ 
+return
+ 
+end
+ 
+local
+ Ms=Wj:FindFirstChild( "Stun" )if Ms and Ms:IsA( "NumberValue" )and Ms.Value~= 0 
+then
+ Ms.Value= 0 
+end
+ 
+local
+ No=Wj:FindFirstChild( "Busy" )if No and No:IsA( "BoolValue" )and No.Value 
+then
+ No.Value=false 
+end
+ 
+end
+ 
+local
+ 
+function
+ kT(s4)if not(s4 and s4:IsA( "TextLabel" ))
+then
+ 
+return
+ false 
+end
+ 
+local
+ lb=s4 .TextColor3 
+return
+(lb==Color3 .new( 1 , 1 , 1 ))or(lb.R>0.94 and lb.G>0.94 and lb.B>0.94)
+end
+ 
+local
+ 
+function
+ yd(Fw,XC)if not Fw or not XC 
+then
+ 
+return
+  "UNKNOWN" , 0 
+end
+ 
+local
+ Ss=jQ.Character if not Ss or Fw.Parent~=Ss 
+then
+ 
+return
+  "UNEQUIPPED" , 0 
+end
+ 
+local
+ Ao=mj(jQ, "PlayerGui" , "Main" , "Skills" )
+local
+ Oe=Ao and Ao:FindFirstChild(Fw.Name)if not Oe 
+then
+ 
+return
+  "UNKNOWN" , 0 
+end
+ 
+local
+ YW=Oe:FindFirstChild(XC)if not YW 
+then
+ 
+return
+  "UNKNOWN" , 0 
+end
+ 
+local
+ XN=YW:FindFirstChild( "Title" )
+local
+ nB=YW:FindFirstChild( "Cooldown" )
+local
+ RM=(nB and nB:IsA( "GuiObject" )and tonumber(nB.Size.X.Scale))or  0 if XN and XN:IsA( "TextLabel" )
+then
+ if kT(XN)
+then
+ 
+local
+ xj=Fw.Name.. ":" ..XC JC[xj]=nil if RM<=0.025 
+then
+ 
+return
+  "READY" , 0 
+end
+ 
+return
+  "COOLDOWN" ,RM 
+end
+ 
+local
+ JB=false for LG,Gq in ipairs(Oe:GetChildren())
+do
+ if Gq~=YW and Gq:IsA( "GuiObject" )
+then
+ 
+local
+ nM=Gq:FindFirstChild( "Title" )if kT(nM)
+then
+ JB=true break 
+end
+ 
+end
+ 
+end
+ 
+local
+ ri=OH.GlobalMod 
+local
+ tO=ri and ri.busy~=nil and ri.busy~=false 
+local
+ mI=os.clock()-(DR[Fw]or  0 )if JB and not tO and mI>=0.32 
+then
+ 
+return
+  "UNLEARNED_NOW" , 1 
+end
+ 
+end
+ if nB and nB:IsA( "GuiObject" )
+then
+ if RM<=0.025 
+then
+ 
+return
+  "READY" , 0 
+end
+ 
+return
+  "COOLDOWN" ,RM 
+end
+ 
+return
+  "UNKNOWN" , 0 
+end
+ 
+local
+ 
+function
+ v4(c4,N4,Ib)
+local
+ wg=Lp[c4]if wg and N4>0.05 and N4<0.95 
+then
+ 
+local
+ hG=(Ib-wg)/math.max( 1 -N4,0.05)if hG>=1.5 and hG<= 45 
+then
+ Ob[c4]=hG 
+end
+ 
+end
+ 
+local
+ ky=Ob[c4]or 8.0 Ry[c4]=Ib+math.clamp(N4*ky,0.35,14.0)
+end
+ 
+local
+ 
+function
+ Ce(af,YV)if not af or not YV 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ xn=mj(jQ, "PlayerGui" , "Main" , "Skills" ,af.Name,YV)if not xn 
+then
+ 
+return
+ nil 
+end
+ for fc,iD in ipairs(xn:GetDescendants())
+do
+ if iD:IsA( "GuiButton" )
+then
+ 
+local
+ KQ=string.lower(tostring(iD.Name or  "" ))
+local
+ k0=iD:IsA( "TextButton" )and string.lower(tostring(iD.Text or  "" ))or  "" if KQ== "use" or k0== "use" or string.find(k0, "use" , 1 ,true)or string.find(k0, "d\195\185ng" , 1 ,true)
+then
+ 
+return
+ iD 
+end
+ 
+end
+ 
+end
+ if xn:IsA( "GuiButton" )
+then
+ 
+return
+ xn 
+end
+ 
+local
+ ll=xn:FindFirstChildWhichIsA( "GuiButton" ,true)if ll 
+then
+ 
+return
+ ll 
+end
+ if xn.Parent and xn.Parent:IsA( "GuiButton" )
+then
+ 
+return
+ xn.Parent 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ nf(Ks,PJ)if not Ks 
+then
+ 
+return
+ false 
+end
+ 
+local
+ hg=false if type(firesignal)== "function" 
+then
+ if not PJ 
+then
+ pcall(firesignal,Ks.MouseButton1Down)pcall(firesignal,Ks.Activated)
+else
+ pcall(firesignal,Ks.MouseButton1Up)pcall(firesignal,Ks.MouseButton1Click)
+end
+ hg=true 
+end
+ if type(getconnections)== "function" 
+then
+ 
+local
+ q9=(not PJ)and{Ks.MouseButton1Down,Ks.Activated,Ks.TouchTap}or{Ks.MouseButton1Up,Ks.MouseButton1Click}for j5,B6 in ipairs(q9)
+do
+ if B6 
+then
+ 
+local
+ WM,G8=pcall(getconnections,B6)if WM and type(G8)== "table" 
+then
+ for Z1,KX in ipairs(G8)
+do
+ if type(KX.Fire)== "function" 
+then
+ pcall(KX.Fire,KX)hg=true 
+elseif
+ type(KX.Function)== "function" 
+then
+ task.spawn(pcall,KX.Function)hg=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ qN=(not PJ)and Ks.InputBegan or Ks.InputEnded if qN 
+then
+ 
+local
+ Kn,rV=pcall(getconnections,qN)if Kn and type(rV)== "table" and#rV> 0 
+then
+ 
+local
+ YY=Ks.AbsolutePosition+(Ks.AbsoluteSize*0.5)
+local
+ oG={UserInputType=Enum.UserInputType.Touch,UserInputState=(not PJ)and Enum.UserInputState.Begin or Enum.UserInputState.End,Position=Vector3 .new(YY.X,YY.Y, 0 ),KeyCode=Enum.KeyCode.Unknown,}for oE,H6 in ipairs(rV)
+do
+ if type(H6 .Function)== "function" 
+then
+ task.spawn(pcall,H6 .Function,oG,false)hg=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ hg 
+end
+ 
+local
+ 
+function
+ Yp(wR,Np)if not wR or not wR.Parent or not wR.Visible 
+then
+ 
+return
+ false, 0 , 0 
+end
+ 
+local
+ v0=wR.AbsoluteSize if v0 .X<= 4 or v0 .Y<= 4 
+then
+ 
+return
+ false, 0 , 0 
+end
+ 
+local
+ sr,bS,Nj=pcall(
+function
+()
+local
+ BK=game:GetService( "GuiService" ):GetGuiInset()
+local
+ p8=wR.AbsolutePosition 
+local
+ ss=p8 .X+v0 .X*0.5 
+local
+ y3=p8 .Y+v0 .Y*0.5+BK.Y 
+local
+ s7=game:GetService( "VirtualInputManager" )s7:SendMouseButtonEvent(ss,y3, 0 ,Np,game, 1 )
+return
+ ss,y3 
+end
+)if sr 
+then
+ 
+return
+ true,bS,Nj 
+end
+ 
+return
+ false, 0 , 0 
+end
+ 
+local
+ 
+function
+ JD(Ul,Tt,J9,vT,Bz)r3()JM()
+local
+ AO={}fP.CF=Ul fP.Part=J9 fP.Active=true for K4,q7 in ipairs(OH.MouseMods)
+do
+ if type(q7)== "table" 
+then
+ pcall(
+function
+()q7 .Hit=Ul if J9 
+then
+ q7 .Target=J9 
+end
+ if Bz and(Tt-Bz).Magnitude>0.5 
+then
+ q7 .UnitRay=Ray.new(Bz,(Tt-Bz).Unit)
+end
+ 
+end
+)
+local
+ cC,sV=pcall(getmetatable,q7)if cC and type(sV)== "table" and type(sV.__index)== "function" and sV.__newindex==nil 
+then
+ 
+local
+ TS=sV.__index 
+local
+ S6=rawget(q7, "Hit" )pcall(
+function
+()rawset(q7, "Hit" ,nil)sV.__index=
+function
+(xi,aK)if aK== "Hit" 
+then
+ 
+return
+ fP.CF 
+elseif
+ aK== "Target" and fP.Part 
+then
+ 
+return
+ fP.Part 
+end
+ 
+return
+ TS(xi,aK)
+end
+ sV.__newindex=
+function
+(vO,xz,Ju)if xz== "Hit" 
+then
+ S6=Ju 
+return
+ 
+end
+ rawset(vO,xz,Ju)
+end
+ table.insert(AO,
+function
+()sV.__index=TS sV.__newindex=nil rawset(q7, "Hit" ,S6)
+end
+)
+end
+)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ MD()
+local
+ vo=fP.CF 
+local
+ KY=vo.Position for Mk,dp in ipairs(OH.MouseMods)
+do
+ if type(dp)== "table" 
+then
+ pcall(
+function
+()dp.Hit=vo 
+end
+)
+end
+ 
+end
+ if vT and vT.Parent 
+then
+ pcall(
+function
+()for xU,WR in ipairs(vT:GetDescendants())
+do
+ if WR.Name== "MousePos" 
+then
+ if WR:IsA( "Vector3Value" )
+then
+ WR.Value=KY 
+elseif
+ WR:IsA( "CFrameValue" )
+then
+ WR.Value=vo 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ 
+local
+ e7=workspace.CurrentCamera if e7 and(e7 .CFrame.Position-KY).Magnitude>1.5 
+then
+ pcall(
+function
+()e7 .CFrame=CFrame.lookAt(e7 .CFrame.Position,KY)
+end
+)
+end
+ 
+end
+ MD()pcall(
+function
+()D6:UnbindFromRenderStep(CK)
+end
+)pcall(
+function
+()D6:BindToRenderStep(CK,Enum.RenderPriority.First.Value,MD)
+end
+)
+return
+ 
+function
+(Yd,ez)if Yd 
+then
+ fP.CF=Yd if ez 
+then
+ fP.Part=ez 
+end
+ MD()
+return
+ 
+end
+ fP.Active=false pcall(
+function
+()D6:UnbindFromRenderStep(CK)
+end
+)for gE,Lv in ipairs(AO)
+do
+ pcall(Lv)
+end
+ table.clear(AO)
+end
+ 
+end
+ 
+local
+ 
+function
+ K1(uf,CW,OL,WT,ce,Nm)r3()
+local
+ tn,vG,R6=Sp()if not tn or not vG or not R6 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Pn=(typeof(CW)== "EnumItem" )and CW or Enum.KeyCode[tostring(CW)]if not Pn 
+then
+ 
+return
+ false 
+end
+ 
+local
+ M8=Pn.Name uf=uf or tn:FindFirstChildOfClass( "Tool" )if not uf or uf.Parent~=tn 
+then
+ 
+return
+ false 
+end
+ r0(tn)
+local
+ 
+function
+ Uo(SX)
+local
+ p1,DX,dY=Sp()
+local
+ pU=(dY and dY.Position)or R6 .Position 
+local
+ Id=SX-pU if Id.Magnitude> 1 
+then
+ 
+return
+ CFrame.lookAt(SX,SX+Id.Unit),pU 
+end
+ 
+return
+ CFrame.new(SX),pU 
+end
+ 
+local
+ Dt=OL or(R6 .Position+R6 .CFrame.LookVector* 45 )
+local
+ wx,Ww=Uo(Dt)
+local
+ sX=math.clamp(tonumber(ce)or 0.12,0.08,0.45)
+local
+ bD=OH.GlobalMod if bD and bD.busy 
+then
+ 
+local
+ jr=os.clock()+0.45 while bD.busy and os.clock()<jr 
+do
+ r0(tn)if Nm 
+then
+ 
+local
+ x5=Nm()if x5 
+then
+ Dt=x5 wx=Uo(Dt)
+end
+ 
+end
+ task.wait(0.04)
+end
+ 
+end
+ 
+local
+ cl=uf.Name.. ":" ..M8 
+local
+ zR=os.clock()Lp[cl]=zR Ry[cl]=zR+(Ob[cl]or 2.0)
+local
+ Z9=JD(wx,Dt,WT,uf,Ww)
+local
+ XW=false 
+local
+ 
+function
+ R1()if bD and bD.busy~=nil and bD.busy~=false 
+then
+ 
+return
+ true 
+end
+ 
+local
+ xB,x7=yd(uf,M8)if xB== "COOLDOWN" and x7>0.01 
+then
+ 
+return
+ true 
+end
+ 
+local
+ FJ=uf:FindFirstChild( "Holding" )if FJ and FJ:IsA( "BoolValue" )and FJ.Value==true 
+then
+ 
+return
+ true 
+end
+ 
+local
+ Fs=tn:FindFirstChild( "Busy" )if Fs and Fs:IsA( "BoolValue" )and Fs.Value==true 
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ N6=pcall(
+function
+()
+local
+ QK=Instance.new( "BindableEvent" )
+local
+ _c=Vector2 .new( 400 , 300 )pcall(
+function
+()
+local
+ XL=game:GetService( "GuiService" )_c=tG:GetMouseLocation()-XL:GetGuiInset()
+end
+)
+local
+ Qx={KeyCode=Pn,UserInputState=Enum.UserInputState.Begin,Position=_c,Changed=QK.Event,}if bD and type(bD.casFunc)== "function" 
+then
+ task.spawn(
+function
+()pcall(bD.casFunc, "DevilFruit" ,Enum.UserInputState.Begin,Qx,Pn)
+end
+)
+end
+ task.wait(0.05)if Nm 
+then
+ 
+local
+ ma=Nm()if ma 
+then
+ Dt=ma wx=Uo(Dt)Z9(wx,WT)
+end
+ 
+end
+ 
+local
+ Fp=nil 
+local
+ UL=false 
+local
+ aW,dI,HV=false, 0 , 0 
+local
+ TM=false if not R1()
+then
+ Fp=Ce(uf,M8)if Fp 
+then
+ UL=nf(Fp,false)task.wait(0.03)
+end
+ 
+end
+ if not R1()
+then
+ Fp=Fp or Ce(uf,M8)if Fp 
+then
+ aW,dI,HV=Yp(Fp,true)
+end
+ pcall(
+function
+()game:GetService( "VirtualInputManager" ):SendKeyEvent(true,Pn,false,game)TM=true 
+end
+)
+end
+ 
+local
+ Z8=math.max(sX-0.05,0.05)
+local
+ IS=os.clock()+Z8 while os.clock()<IS 
+do
+ if Nm 
+then
+ 
+local
+ xO=Nm()if xO 
+then
+ Dt=xO wx=Uo(Dt)Z9(wx,WT)
+end
+ 
+end
+ task.wait(0.04)
+end
+ Qx.UserInputState=Enum.UserInputState.End pcall(QK.Fire,QK, "UserInputState" )if UL and Fp 
+then
+ nf(Fp,true)
+end
+ if aW 
+then
+ pcall(
+function
+()game:GetService( "VirtualInputManager" ):SendMouseButtonEvent(dI,HV, 0 ,false,game, 1 )
+end
+)
+end
+ if TM 
+then
+ pcall(
+function
+()game:GetService( "VirtualInputManager" ):SendKeyEvent(false,Pn,false,game)
+end
+)
+end
+ task.wait(0.07)if bD 
+then
+ 
+local
+ nd=os.clock()+1.65 while bD.busy==uf.Name and os.clock()<nd 
+do
+ if Nm 
+then
+ 
+local
+ QJ=Nm()if QJ 
+then
+ Dt=QJ wx=Uo(Dt)Z9(wx,WT)
+end
+ 
+end
+ task.wait(0.04)
+end
+ 
+end
+ pcall(QK.Destroy,QK)XW=true 
+end
+)Z9(nil)if uf and uf.Parent==tn 
+then
+ 
+local
+ uY,yz=yd(uf,M8)if uY== "COOLDOWN" and yz>0.02 
+then
+ v4(cl,yz,os.clock())
+end
+ 
+local
+ oa=uf:FindFirstChild( "Holding" )if oa and oa:IsA( "BoolValue" )and oa.Value 
+then
+ 
+local
+ Wo,mS=Sp()if mS 
+then
+ pcall(mS.UnequipTools,mS)
+end
+ 
+end
+ 
+end
+ 
+return
+ N6 and XW 
+end
+ 
+local
+ 
+function
+ Wi(yU,Nq)if not yU or not Nq 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Kx,dC,Wn=Sp()if not Kx or not dC or not Wn or yU.Parent~=Kx 
+then
+ 
+return
+ false 
+end
+ 
+local
+ NP=Nq-Wn.Position if NP.Magnitude<= 1 
+then
+ 
+return
+ false 
+end
+ 
+local
+ hF=yU:FindFirstChild( "LeftClickRemote" )if hF and hF:IsA( "RemoteEvent" )
+then
+ pcall(hF.FireServer,hF,NP.Unit, 1 )
+return
+ true 
+end
+ if N5(yU)== "Fruit" and(os.clock()-wM>=0.42)
+then
+ 
+local
+ bf=dC:FindFirstChildOfClass( "RemoteFunction" )if bf 
+then
+ wM=os.clock()task.spawn(
+function
+()pcall(bf.InvokeServer,bf, "TAP" )
+end
+)
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ yq={Buddha={Z=true},Diamond={Z=true},Portal={C=true,V=true},Door={C=true,V=true},Rubber={V=true},Phoenix={V=true},Mammoth={V=true},[ "T-Rex" ]={V=true},Venom={V=true},Gas={V=true},Tiger={V=true},Leopard={V=true},Yeti={V=true},Kitsune={V=true},Dragon={V=true},Werewolf={V=true},Empyrean={V=true},Fiend={V=true},}
+local
+ 
+function
+ LJ(Un,MP)if MP== "Fruit" 
+then
+ 
+local
+ pp=tostring(Un and Un.Name or  "" )
+local
+ eh=nil for NH,Io in pairs(yq)
+do
+ if string.sub(pp, 1 ,#NH)==NH or string.find(string.lower(pp),string.lower(NH), 1 ,true)
+then
+ eh=Io break 
+end
+ 
+end
+ 
+local
+ ni={}for n5,q6 in ipairs({ "Z" , "X" , "C" , "V" })
+do
+ if not(eh and eh[q6])
+then
+ table.insert(ni,q6)
+end
+ 
+end
+ 
+return
+ ni 
+elseif
+ MP== "Melee" 
+then
+ 
+return
+{ "Z" , "X" , "C" }
+elseif
+ MP== "Sword" 
+then
+ 
+return
+{ "Z" , "X" }
+elseif
+ MP== "Gun" 
+then
+ 
+return
+{ "Z" , "X" }
+end
+ 
+return
+{ "Z" , "X" }
+end
+ 
+local
+ YX={ "Melee" , "Sword" , "Fruit" , "Gun" }
+local
+ MU={Melee= "Melee" ,Sword= "Ki\225\186\191m" ,Fruit= "Tr\195\161i \195\129c Qu\225\187\183" ,Gun= "S\195\186ng" ,}
+local
+ 
+function
+ E3()
+local
+ Ow={}
+local
+ fS={}
+local
+ yc={}for Gy,KE in ipairs({jQ.Character,jQ:FindFirstChildOfClass( "Backpack" )})
+do
+ if KE 
+then
+ for qj,RQ in ipairs(KE:GetChildren())
+do
+ if RQ:IsA( "Tool" )and not yc[RQ]
+then
+ 
+local
+ rw=N5(RQ)if rw== "Melee" or rw== "Sword" or rw== "Fruit" or rw== "Gun" 
+then
+ yc[RQ]=true 
+local
+ Dh={Tool=RQ,Kind=rw,LabelVi=MU[rw]or rw,Keys=LJ(RQ,rw),}if not Ow[rw]
+then
+ Ow[rw]=Dh 
+else
+ table.insert(fS,Dh)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ HM={}for iX,Wa in ipairs(YX)
+do
+ if Ow[Wa]
+then
+ table.insert(HM,Ow[Wa])
+end
+ 
+end
+ for Cv,u0 in ipairs(fS)
+do
+ table.insert(HM,u0)
+end
+ 
+return
+ HM 
+end
+ 
+local
+ 
+function
+ nr(oS)if not oS or not oS.Parent 
+then
+ 
+return
+ false,nil,- 999 
+end
+ 
+local
+ V4=oS:FindFirstChild( "HealthBBG" )or oS:FindFirstChild( "HealthBBG" ,true)
+local
+ mQ=nil if V4 
+then
+ pcall(
+function
+()for Ji,Hr in ipairs(V4:GetDescendants())
+do
+ if Hr:IsA( "TextLabel" )and type(Hr.Text)== "string" 
+then
+ 
+local
+ pW=string.match(Hr.Text, "([%d,]+)%s*/%s*[%d,]+" )if pW 
+then
+ 
+local
+ U2=tonumber((string.gsub(pW, "," , "" )))if U2~=nil 
+then
+ mQ=U2 break 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ if mQ~=nil and mQ<= 0 
+then
+ 
+return
+ false,nil,- 999 
+end
+ if mQ==nil 
+then
+ 
+local
+ HY=false pcall(
+function
+()for FS,IQ in ipairs(oS:GetChildren())
+do
+ if IQ.Name== "Health" and IQ:IsA( "ValueBase" )
+then
+ 
+local
+ xd=tonumber(IQ.Value)if xd~=nil and xd<= 0 
+then
+ HY=true 
+end
+ 
+end
+ 
+end
+ 
+local
+ _W=oS:FindFirstChildOfClass( "Humanoid" )if _W and _W.MaxHealth> 0 and _W.Health<= 0 
+then
+ HY=true 
+end
+ 
+end
+)if HY 
+then
+ 
+return
+ false,nil,- 999 
+end
+ 
+end
+ 
+local
+ dL=oS:FindFirstChild( "HumanoidRootPart" )or oS:FindFirstChild( "RootPart" )if not(dL and dL:IsA( "BasePart" ))
+then
+ pcall(
+function
+()if oS:IsA( "Model" )and oS.PrimaryPart 
+then
+ dL=oS.PrimaryPart 
+end
+ if not(dL and dL:IsA( "BasePart" ))and V4 and V4:IsA( "BillboardGui" )and V4 .Adornee and V4 .Adornee:IsA( "BasePart" )
+then
+ dL=V4 .Adornee 
+end
+ if not(dL and dL:IsA( "BasePart" ))
+then
+ dL=oS:FindFirstChild( "HumanoidRootPart" ,true)or oS:FindFirstChildWhichIsA( "BasePart" ,true)
+end
+ 
+end
+)
+end
+ if not(dL and dL:IsA( "BasePart" ))
+then
+ 
+return
+ false,nil,- 999 
+end
+ 
+local
+ zN=dL.Position.Y pcall(
+function
+()for sa,cR in ipairs(oS:GetDescendants())
+do
+ if cR:IsA( "BasePart" )
+then
+ 
+local
+ dm=cR.Position.Y+(cR.Size.Y*0.45)if dm>zN 
+then
+ zN=dm 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+return
+ true,dL,zN 
+end
+ 
+local
+ 
+function
+ _k(Is,TZ)if not Is or not Is:IsA( "Model" )
+then
+ 
+return
+ false 
+end
+ if TZ 
+then
+ 
+local
+ Zp=string.lower(Is.Name)if string.find(Zp, "leviathan" , 1 ,true)
+then
+ 
+return
+ false 
+end
+ 
+return
+ true 
+end
+ 
+local
+ mR=string.lower(Is.Name)if string.find(mR, "seabeast" , 1 ,true)or string.find(mR, "sea beast" , 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+local
+ QV=Is:FindFirstChild( "HealthBBG" )if QV 
+then
+ 
+local
+ dl=false pcall(
+function
+()for ny,M7 in ipairs(QV:GetDescendants())
+do
+ if M7:IsA( "TextLabel" )and string.find(string.lower(tostring(M7 .Text or  "" )), "sea beast" , 1 ,true)
+then
+ dl=true break 
+end
+ 
+end
+ 
+end
+)if dl 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ qO(B9,RH)
+local
+ Ll,im,JL=Sp()
+local
+ _m=B9 or(JL and JL.Position)if not _m 
+then
+ 
+return
+ nil,nil,- 999 
+end
+ 
+local
+ hK=tonumber(RH)or  3800 
+local
+ YL,SM,_n=nil,nil,- 999 
+local
+ H8=math.huge 
+local
+ 
+function
+ Mf(Gj,Ai)if not _k(Gj,Ai)
+then
+ 
+return
+ 
+end
+ 
+local
+ Uq,GR,hB=nr(Gj)if not Uq or not GR 
+then
+ 
+return
+ 
+end
+ 
+local
+ k1=Vector3 .new(GR.Position.X-_m.X, 0 ,GR.Position.Z-_m.Z).Magnitude 
+local
+ Qu=JL and(GR.Position-JL.Position).Magnitude or k1 if math.min(k1,Qu)<=hK 
+then
+ 
+local
+ ig=(GR.Position.Y<- 240 and hB<- 120 )and  5000 or  0 
+local
+ wF=Qu+ig if wF<H8 
+then
+ H8=wF YL=Gj SM=GR _n=hB 
+end
+ 
+end
+ 
+end
+ 
+local
+ py=workspace:FindFirstChild( "SeaBeasts" )if py 
+then
+ for O4,Q0 in ipairs(py:GetChildren())
+do
+ Mf(Q0,true)if not Q0:IsA( "Model" )
+then
+ for NI,Fm in ipairs(Q0:GetChildren())
+do
+ Mf(Fm,true)
+end
+ 
+end
+ 
+end
+ 
+end
+ if not YL 
+then
+ 
+local
+ oA=workspace:FindFirstChild( "Enemies" )if oA 
+then
+ for nC,pM in ipairs(oA:GetChildren())
+do
+ Mf(pM,false)
+end
+ 
+end
+ 
+end
+ if not YL 
+then
+ for Pq,Qz in ipairs(workspace:GetChildren())
+do
+ if Qz:IsA( "Model" )
+then
+ Mf(Qz,false)
+end
+ 
+end
+ 
+local
+ KR=workspace:FindFirstChild( "Map" )if KR and not YL 
+then
+ for FZ,UQ in ipairs(KR:GetChildren())
+do
+ if string.find(string.lower(UQ.Name), "water" , 1 ,true)or string.find(string.lower(UQ.Name), "trial" , 1 ,true)
+then
+ for JX,EQ in ipairs(UQ:GetChildren())
+do
+ Mf(EQ,false)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ YL,SM,_n 
+end
+ 
+local
+ 
+function
+ S8(OD,Sb)
+local
+ DV=OD.Tool if not DV or not DV.Parent 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Tf=(jQ.Character~=nil and DV.Parent==jQ.Character)for E8,em in ipairs(OD.Keys)
+do
+ 
+local
+ KD=DV.Name.. ":" ..em if Sb>=(JC[KD]or  0 )
+then
+ if Tf 
+then
+ 
+local
+ un,_j=yd(DV,em)if un== "READY" 
+then
+ 
+return
+ true 
+elseif
+ un== "COOLDOWN" 
+then
+ v4(KD,_j,Sb)
+elseif
+ un== "UNLEARNED_NOW" 
+then
+ JC[KD]=Sb+3.0 
+elseif
+ Sb>=(Ry[KD]or  0 )
+then
+ 
+return
+ true 
+end
+ 
+else
+ if Sb>=(Ry[KD]or  0 )
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ fX=
+function
+(AS,VQ,lO,R7)
+local
+ Lj,fu,DQ if AS 
+then
+ Lj,fu,DQ=nr(AS)
+else
+ AS,fu,DQ=qO(VQ, 3800 )Lj=(AS~=nil and fu~=nil)
+end
+ if not Lj or not fu 
+then
+ 
+return
+ false, "none" ,nil 
+end
+ 
+local
+ kw=fu.Position if kw.Y<- 240 and DQ<- 120 
+then
+ 
+return
+ false, "submerged" ,kw 
+end
+ 
+local
+ Gk,d7,E4=Sp()if not Gk or not d7 or not E4 
+then
+ 
+return
+ false, "nobody" ,kw 
+end
+ r0(Gk)OA()wm()
+local
+ gr=os.clock()if(gr-Fi)>=2.0 
+then
+ Fi=gr uj()
+end
+ 
+local
+ sy=math.clamp((VQ and VQ.Y)or-4.25,- 15 , 10 )
+local
+ cS=d7 .Health/math.max(d7 .MaxHealth, 1 )if cS<0.48 
+then
+ wB=math.max(wB,gr+2.8)
+end
+ 
+local
+ VI=(gr<wB)and(cS<0.74)
+local
+ 
+function
+ H4()
+local
+ Xd,u7,VS=nr(AS)
+local
+ SP=(u7 and u7 .Position)or(fu.Parent and fu.Position)or kw 
+local
+ Dj=(VS and VS>- 500 )and VS or DQ 
+local
+ Oj=(Dj>sy+ 12 )and math.clamp(Dj- 18 ,sy+ 26 ,sy+ 54 )or(sy+ 40 )
+local
+ yx=Vector3 .new(SP.X,Oj,SP.Z)
+local
+ Kw=os.clock()*1.35 
+local
+ eG=VI and  102 or  50 
+local
+ KH=VI and(sy+ 122 )or(sy+ 76 )
+local
+ v2=Vector3 .new(SP.X+math.cos(Kw)*eG,KH,SP.Z+math.sin(Kw)*eG)
+return
+ v2,yx 
+end
+ 
+local
+ qc,Zq=H4()
+local
+ Ho=(E4 .Position-qc).Magnitude 
+local
+ Rq=(E4 .Position-Zq).Magnitude if Ho> 150 and Rq> 180 
+then
+ p9(qc,lO, 48 ,Zq,R7,false)
+else
+ p9(qc,lO, 48 ,Zq,R7,true)
+end
+ 
+local
+ Bx,n8,gf=Sp()if not gf or(gf.Position-Zq).Magnitude> 270 
+then
+ 
+return
+ true, "approaching" ,kw 
+end
+ 
+local
+ IG=E3()if#IG== 0 
+then
+ 
+return
+ true, "noweapon" ,kw 
+end
+ 
+local
+ Vh=#IG if P2< 1 or P2>Vh 
+then
+ P2= 1 
+end
+ 
+local
+ l_=nil 
+local
+ S2=nil for XI= 0 ,Vh- 1 
+do
+ 
+local
+ Tu=((P2- 1 +XI)%Vh)+ 1 
+local
+ Bg=IG[Tu]if S8(Bg,os.clock())
+then
+ l_=Bg S2=Tu break 
+end
+ 
+end
+ if not l_ 
+then
+ S2=P2 l_=IG[S2]
+end
+ P2=(S2%Vh)+ 1 if l_ and l_.Tool 
+then
+ 
+local
+ Ou=(lO or  "Sea Beast" ).. " [" ..tostring(l_.LabelVi or l_.Kind).. ": " ..tostring(l_.Tool.Name).. "]" 
+local
+ N0=(l_.Tool.Parent==Gk)if LY(l_.Tool)
+then
+ if not N0 
+then
+ DR[l_.Tool]=os.clock()
+local
+ AU=os.clock()+0.24 while os.clock()<AU 
+do
+ if R7 and R7()
+then
+ 
+return
+ true, "aborted" ,kw 
+end
+ qc,Zq=H4()p9(qc,Ou, 48 ,Zq,R7,true)
+local
+ Y9=mj(jQ, "PlayerGui" , "Main" , "Skills" ,l_.Tool.Name)if Y9 and(os.clock()-DR[l_.Tool])>=0.14 
+then
+ break 
+end
+ task.wait(0.04)
+end
+ 
+elseif
+ not DR[l_.Tool]
+then
+ DR[l_.Tool]=os.clock()-1.0 
+end
+ for mu,AF in ipairs(l_.Keys)
+do
+ if R7 and R7()
+then
+ break 
+end
+ 
+local
+ yl,m4,d3=nr(AS)if not yl or(m4 .Position.Y<- 240 and d3<- 120 )
+then
+ break 
+end
+ if l_.Tool.Parent~=jQ.Character 
+then
+ if not LY(l_.Tool)
+then
+ break 
+end
+ DR[l_.Tool]=os.clock()task.wait(0.12)
+end
+ 
+local
+ uP=l_.Tool.Name.. ":" ..AF 
+local
+ KT=os.clock()if KT>=(JC[uP]or  0 )
+then
+ 
+local
+ yB,fp=yd(l_.Tool,AF)if yB== "COOLDOWN" 
+then
+ v4(uP,fp,KT)
+elseif
+ yB== "UNLEARNED_NOW" 
+then
+ JC[uP]=KT+3.0 
+elseif
+ yB== "READY" or((yB== "UNKNOWN" or yB== "UNEQUIPPED" )and KT>=(Ry[uP]or  0 ))
+then
+ qc,Zq=H4()
+local
+ RP=Ou.. " (" ..AF.. ")" p9(qc,RP, 48 ,Zq,R7,true)K1(l_.Tool,AF,Zq,m4 or fu,0.12,
+function
+()
+local
+ t5,fD=H4()p9(t5,RP, 48 ,fD,R7,true)
+return
+ fD 
+end
+)
+end
+ 
+end
+ 
+end
+ if l_.Kind== "Fruit" or l_.Kind== "Gun" 
+then
+ qc,Zq=H4()p9(qc,Ou, 48 ,Zq,R7,true)Wi(l_.Tool,Zq)
+end
+ 
+end
+ 
+end
+ 
+return
+ true, "attacking" ,kw 
+end
+ 
+local
+ vJ= 0 
+local
+ n6= 0 
+local
+ uU= 0 
+local
+ vZ=setmetatable({},{__mode= "k" })
+local
+ 
+function
+ iB(EF,gJ)if not gJ 
+then
+ 
+return
+ false 
+end
+ 
+local
+ km=os.clock()
+local
+ q_=vZ[gJ]if q_ and(km-q_.At)<0.9 
+then
+ 
+return
+ q_.Big 
+end
+ 
+local
+ Vk=false 
+local
+ AC,rZ=pcall(gJ.GetExtentsSize,gJ)if AC and rZ and rZ.Y> 14 
+then
+ Vk=true 
+elseif
+ EF 
+then
+ 
+local
+ lq=mj(EF, "Data" , "DevilFruit" )
+local
+ eo=gJ:FindFirstChildOfClass( "Tool" )if lq and string.find(tostring(lq.Value), "Buddha" , 1 ,true)and eo and N5(eo)== "Fruit" 
+then
+ Vk=true 
+end
+ 
+end
+ vZ[gJ]={Big=Vk,At=km}
+return
+ Vk 
+end
+ JZ=
+function
+(n9,wl,qR,P9,si)if not n9 or not n9 .Parent or not n9 .Character 
+then
+ 
+return
+ false 
+end
+ 
+local
+ mV=n9 .Character 
+local
+ Kl,jO,pS=wz(mV)if not Kl or not jO or not pS 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Ca,b0,TT=Sp()if not Ca or not b0 or not TT 
+then
+ 
+return
+ false 
+end
+ r0(Ca)OA()wm()
+local
+ d1=os.clock()if(d1-uU)>=1.8 
+then
+ uU=d1 uj()
+end
+ 
+local
+ BY=iB(n9,mV)
+local
+ Jx=b0 .Health/math.max(b0 .MaxHealth, 1 )if Jx<0.35 
+then
+ n6=math.max(n6,d1+2.5)
+end
+ 
+local
+ Wx=(d1<n6)and(Jx<0.70)
+local
+ uC=qR or Vector3 .new(28700.875,14889.656,-154.111)
+local
+ Wf=math.max((tonumber(P9)or  165 )- 16 , 75 )
+local
+ vE=math.clamp(math.floor((jO.Health/math.max(jO.MaxHealth, 1 ))* 100 +0.5), 0 , 100 )
+local
+ _i=wl and  "Ng\198\176\225\187\157i l\225\186\161" or  " \196\144\225\187\145i th\225\187\167" 
+local
+ _0=DO(string.format( "V\195\178ng PvP: \196\144ang spam chi\195\170u h\225\186\161 %s %s (%d%% HP)..." ,_i,n9 .Name,vE),string.format( "PvP Arena: Spamming skills on %s (%d%% HP)..." ,n9 .Name,vE))
+local
+ 
+function
+ Ct()
+local
+ Rj=(pS and pS.Parent)and pS.Position or uC 
+local
+ ks=(pS and pS.Parent)and pS.AssemblyLinearVelocity or Vector3 .zero if ks.Magnitude> 85 
+then
+ ks=ks.Unit* 85 
+end
+ 
+local
+ KV=Rj+Vector3 .new(ks.X,ks.Y*0.35,ks.Z)*0.11 
+local
+ C6=os.clock()
+local
+ gt,U5,gI if Wx 
+then
+ gt,U5,gI= 46 , 28 ,3.1 
+elseif
+ BY 
+then
+ gt,U5,gI= 27 , 13 ,3.6 
+else
+ gt,U5,gI=11.5,6.5,4.5 
+end
+ 
+local
+ mx=C6*gI 
+local
+ Gz=Rj+Vector3 .new(math.cos(mx)*gt,U5,math.sin(mx)*gt)
+local
+ P0=Gz-uC if P0 .Magnitude>Wf 
+then
+ Gz=uC+P0 .Unit*Wf 
+end
+ if Gz.Y<uC.Y- 4 
+then
+ Gz=Vector3 .new(Gz.X,uC.Y+ 5 ,Gz.Z)
+end
+ 
+return
+ Gz,KV 
+end
+ 
+local
+ tZ,s1=Ct()if(TT.Position-tZ).Magnitude> 110 
+then
+ p9(tZ,_0, 22 ,s1,si,false)
+else
+ p9(tZ,_0, 22 ,s1,si,true)
+end
+ 
+local
+ gM,Kb,r4=Sp()if not r4 
+then
+ 
+return
+ false 
+end
+ 
+local
+ iU=mV:FindFirstChild( "HumanoidRootPart" )or mV:FindFirstChild( "Head" )or pS 
+local
+ m9=E3()if#m9== 0 
+then
+ if(r4 .Position-pS.Position).Magnitude<= 55 
+then
+ Pi(mV,{})
+end
+ 
+return
+ true 
+end
+ 
+local
+ g6=#m9 if vJ< 1 or vJ>g6 
+then
+ vJ= 1 
+end
+ 
+local
+ cx=nil 
+local
+ _5=nil for PV= 0 ,g6- 1 
+do
+ 
+local
+ fU=((vJ- 1 +PV)%g6)+ 1 
+local
+ be=m9[fU]if S8(be,os.clock())
+then
+ cx=be _5=fU break 
+end
+ 
+end
+ if not cx 
+then
+ _5=vJ cx=m9[_5]
+end
+ vJ=(_5%g6)+ 1 
+local
+ R4=false if cx and cx.Tool 
+then
+ 
+local
+ dP=_0 .. " [" ..tostring(cx.LabelVi or cx.Kind).. ": " ..tostring(cx.Tool.Name).. "]" 
+local
+ pH=(cx.Tool.Parent==Ca)if LY(cx.Tool)
+then
+ if not pH 
+then
+ DR[cx.Tool]=os.clock()
+local
+ Rg=os.clock()+0.20 while os.clock()<Rg 
+do
+ if(si and si())or not wz(mV)
+then
+ break 
+end
+ tZ,s1=Ct()p9(tZ,dP, 22 ,s1,si,true)if(cx.Kind== "Melee" or cx.Kind== "Sword" )and(not BY)and(not Wx)
+then
+ 
+local
+ HD,MJ,ah=Sp()if ah and(ah.Position-pS.Position).Magnitude<= 46 
+then
+ Pi(mV,{},true)
+end
+ 
+end
+ 
+local
+ E7=mj(jQ, "PlayerGui" , "Main" , "Skills" ,cx.Tool.Name)if E7 and(os.clock()-DR[cx.Tool])>=0.12 
+then
+ break 
+end
+ task.wait(0.04)
+end
+ 
+elseif
+ not DR[cx.Tool]
+then
+ DR[cx.Tool]=os.clock()-1.0 
+end
+ for TW,Jw in ipairs(cx.Keys)
+do
+ if si and si()
+then
+ break 
+end
+ if not wz(mV)or mV:FindFirstChildOfClass( "ForceField" )
+then
+ break 
+end
+ if cx.Tool.Parent~=jQ.Character 
+then
+ if not LY(cx.Tool)
+then
+ break 
+end
+ DR[cx.Tool]=os.clock()task.wait(0.10)
+end
+ 
+local
+ Sd=cx.Tool.Name.. ":" ..Jw 
+local
+ mk=os.clock()if mk>=(JC[Sd]or  0 )
+then
+ 
+local
+ qL,GQ=yd(cx.Tool,Jw)if qL== "COOLDOWN" 
+then
+ v4(Sd,GQ,mk)
+elseif
+ qL== "UNLEARNED_NOW" 
+then
+ JC[Sd]=mk+3.0 
+elseif
+ qL== "READY" or((qL== "UNKNOWN" or qL== "UNEQUIPPED" )and mk>=(Ry[Sd]or  0 ))
+then
+ tZ,s1=Ct()
+local
+ NS=dP.. " (" ..Jw.. ")" p9(tZ,NS, 22 ,s1,si,true)if K1(cx.Tool,Jw,s1,iU,0.10,
+function
+()
+local
+ EC,Xh=Ct()p9(EC,NS, 22 ,Xh,si,true)
+return
+ Xh 
+end
+)
+then
+ R4=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ tZ,s1=Ct()p9(tZ,dP, 22 ,s1,si,true)if cx.Kind== "Fruit" or cx.Kind== "Gun" 
+then
+ Wi(cx.Tool,s1)
+elseif
+(not BY)and(not Wx)
+then
+ 
+local
+ kv,YZ,a_=Sp()if a_ and(a_.Position-pS.Position).Magnitude<= 48 
+then
+ Pi(mV,{},true)
+end
+ 
+end
+ 
+end
+ 
+end
+ if(not R4)and(not BY)and(not Wx)
+then
+ 
+local
+ G7,PX,pm=Sp()if pm and pS.Parent and(pm.Position-pS.Position).Magnitude<= 50 
+then
+ Pi(mV,{})
+end
+ 
+end
+ 
+return
+ true 
+end
+ hw=
+function
+(mq,JN,M1,hb,dS,skipMob,trainMembers)
+local
+ Zd=workspace:FindFirstChild( "Enemies" )if not Zd 
+then
+ 
+return
+{}
+end
+ 
+local
+ UZ=tonumber(M1)or  320 
+local
+ nw=os.clock()
+local
+ mC=OH.MobNoCol 
+local
+ Ze={}
+local mobList
+if trainMembers then
+ mobList={}
+ for mob in pairs(trainMembers) do mobList[#mobList+1]=mob end
+else mobList=Zd:GetChildren() end
+for Al,Zv in ipairs(mobList)
+do
+ if#Ze>=(trainMembers and 4 or 8) 
+then
+ break 
+end
+ if Zv.Parent==Zd and (not JN or JN[Zv.Name])and not WF:GetPlayerFromCharacter(Zv) and (not skipMob or not skipMob(Zv))
+then
+ 
+local
+ ML,jR,wi=wz(Zv)if ML and wi and wi.Position.Y>- 250 and(wi.Position-mq).Magnitude<UZ 
+then
+ if not hb or(wi.Position-hb).Magnitude<(dS or  650 )
+then
+ 
+local
+ idx=#Ze+ 1 pcall(
+function
+()if not mC[Zv]or(nw-mC[Zv])>(trainMembers and 8 or 3.5) 
+then
+ mC[Zv]=nw for _,bp in ipairs(trainMembers and Zv:GetChildren() or Zv:GetDescendants())
+do
+ if bp:IsA( "BasePart" )and bp.CanCollide 
+then
+ bp.CanCollide=false 
+elseif
+ not trainMembers and (bp:IsA( "ParticleEmitter" )or bp:IsA( "Trail" ))and bp.Enabled 
+then
+ bp.Enabled=false 
+end
+ 
+end
+ 
+else
+ wi.CanCollide=false 
+end
+ if not trainMembers or wi.AssemblyLinearVelocity.Magnitude>0.1 then wi.AssemblyLinearVelocity=Vector3.zero end
+ if not trainMembers or wi.AssemblyAngularVelocity.Magnitude>0.1 then wi.AssemblyAngularVelocity=Vector3.zero end
+ if(wi.Position-mq).Magnitude> 6 
+then
+ 
+local
+ ag=idx*0.785398 wi.CFrame=CFrame.new(mq.X+math.cos(ag)*1.35,mq.Y,mq.Z+math.sin(ag)*1.35)
+end
+ if not trainMembers or jR.WalkSpeed~=0 then jR.WalkSpeed=0 end
+ if not trainMembers or jR.JumpPower~=0 then jR.JumpPower=0 end
+end
+)table.insert(Ze,Zv)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ Ze 
+end
+ 
+end
+ 
+local
+ Z7=l3(PY)or{}
+do
+ 
+local
+ ng=os.time()for Hf,Ym in pairs(Z7)
+do
+ if type(Ym)~= "number" or ng-Ym> 1800 
+then
+ Z7[Hf]=nil 
+end
+ 
+end
+ 
+end
+ 
+local
+ _M= 10 
+local
+ f7=_M- 1 
+local
+ VT,Hq 
+do
+ 
+local
+ Vg=game:GetService( "GuiService" )
+local
+ yQ= 0 
+local
+ Uj={PendingJob= "" ,PendingIsHelper=false,FailedAt= 0 ,BadPublicJobs={},HelperCooldownUntil={},}Sz.__LootoraLastTpFailAt= 0 
+local
+ 
+function
+ YB(X0)X0=tonumber(X0)if X0== 2753915549 or X0==85211729168715 
+then
+ 
+return
+  "Sea1" 
+elseif
+ X0==4442272183 or X0==79091703265657 
+then
+ 
+return
+  "Sea2" 
+elseif
+ X0==7449423635 or X0==100117331123089 
+then
+ 
+return
+  "Sea3" 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ A1(Q9)
+local
+ tH=Wu:FindFirstChild( "__ServerBrowser" )if not tH and Q9 and Q9> 0 
+then
+ tH=Wu:WaitForChild( "__ServerBrowser" ,Q9)
+end
+ 
+return
+ tH 
+end
+ 
+local
+ 
+function
+ Xl(R5,...)
+local
+ Kc=A1( 4 )if not Kc 
+then
+ 
+return
+ false,nil 
+end
+ 
+local
+ Eg=tonumber(R5)or 0.28 
+local
+ eJ=os.clock()-yQ if eJ<Eg 
+then
+ task.wait(Eg-eJ)
+end
+ yQ=os.clock()
+return
+ pcall(Kc.InvokeServer,Kc,...)
+end
+ 
+local
+ 
+function
+ WB(Ha)
+local
+ TA,FQ=pcall(Vg.GetErrorCode,Vg)if TA and FQ~=nil 
+then
+ 
+local
+ OI=tonumber(FQ.Value)if OI and OI>= 256 and OI<= 299 
+then
+ 
+return
+ false 
+end
+ if OI and OI>= 769 and OI<= 779 
+then
+ 
+return
+ true 
+end
+ 
+local
+ Cc=string.lower(tostring(FQ))if string.find(Cc, "teleport" , 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+local
+ RC=string.lower(tostring(Ha or  "" ))if RC== "" 
+then
+ 
+return
+ false 
+end
+ if string.find(RC, "267" , 1 ,true)or string.find(RC, "277" , 1 ,true)or string.find(RC, "268" , 1 ,true)or string.find(RC, "273" , 1 ,true)
+then
+ 
+return
+ false 
+end
+ if string.find(RC, "773" , 1 ,true)or string.find(RC, "772" , 1 ,true)or string.find(RC, "771" , 1 ,true)or string.find(RC, "770" , 1 ,true)or string.find(RC, "769" , 1 ,true)or string.find(RC, "774" , 1 ,true)or string.find(RC, "teleport failed" , 1 ,true)or string.find(RC, "d\225\187\139ch chuy\225\187\131n th\225\186\165t b\225\186\161i" , 1 ,true)or string.find(RC, "b\225\187\139 h\225\186\161n ch\225\186\191" , 1 ,true)or string.find(RC, "place that is restricted" , 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ gs(YO)
+local
+ G4={}pcall(
+function
+()for vl,wW in ipairs(YO:GetDescendants())
+do
+ if wW:IsA( "TextLabel" )or wW:IsA( "TextButton" )
+then
+ 
+local
+ md=tostring(wW.Text or  "" )if md~= "" 
+then
+ table.insert(G4,md)
+end
+ 
+end
+ 
+end
+ 
+end
+)
+return
+ table.concat(G4, " | " )
+end
+ 
+local
+ 
+function
+ zW()
+local
+ Zl=os.clock()Uj.FailedAt=Zl Sz.__LootoraLastTpFailAt=Zl 
+local
+ Ug=Uj.PendingJob if type(Ug)== "string" and Ug~= "" 
+then
+ if Uj.PendingIsHelper 
+then
+ Uj.HelperCooldownUntil[string.lower(Ug)]=Zl+3.8 
+else
+ Uj.BadPublicJobs[Ug]=os.time()Z7[Ug]=os.time()Qr(PY,Z7)
+end
+ 
+end
+ if type(Sz.__LootoraClearTpLock)== "function" 
+then
+ pcall(Sz.__LootoraClearTpLock)
+end
+ 
+end
+ 
+local
+ 
+function
+ qx(PR)if not PR or PR.Name~= "ErrorPrompt" 
+then
+ 
+return
+ 
+end
+ 
+local
+ xH=gs(PR)if WB(xH)
+then
+ pcall(
+function
+()PR.Visible=false 
+end
+)pcall(Vg.ClearError,Vg)zW()
+end
+ 
+end
+ 
+local
+ 
+function
+ XH(JI)if not JI or JI.Name~= "ErrorPrompt" 
+then
+ 
+return
+ 
+end
+ task.defer(qx,JI)pcall(
+function
+()OG(JI:GetPropertyChangedSignal( "Visible" ):Connect(
+function
+()if q4()and JI.Visible 
+then
+ task.defer(qx,JI)
+end
+ 
+end
+))
+end
+)
+end
+ task.spawn(
+function
+()
+local
+ vj,Da=pcall(game.GetService,game, "CoreGui" )if not vj or not Da 
+then
+ 
+return
+ 
+end
+ 
+local
+ e3=Da:FindFirstChild( "RobloxPromptGui" )or Da:WaitForChild( "RobloxPromptGui" , 15 )if not e3 or not q4()
+then
+ 
+return
+ 
+end
+ 
+local
+ iR=e3:FindFirstChild( "promptOverlay" )or e3:WaitForChild( "promptOverlay" , 15 )if not iR or not q4()
+then
+ 
+return
+ 
+end
+ for rn,B7 in ipairs(iR:GetChildren())
+do
+ XH(B7)
+end
+ OG(iR.ChildAdded:Connect(
+function
+(Bc)if q4()
+then
+ XH(Bc)
+end
+ 
+end
+))
+end
+)OG(Vg.ErrorMessageChanged:Connect(
+function
+(IM)if not q4()
+then
+ 
+return
+ 
+end
+ if WB(IM)
+then
+ pcall(Vg.ClearError,Vg)pcall(
+function
+()
+local
+ zD=game:GetService( "CoreGui" )
+local
+ mU=zD and zD:FindFirstChild( "RobloxPromptGui" )
+local
+ ej=mU and mU:FindFirstChild( "promptOverlay" )
+local
+ Mw=ej and ej:FindFirstChild( "ErrorPrompt" )if Mw 
+then
+ Mw.Visible=false 
+end
+ 
+end
+)zW()
+end
+ 
+end
+))OG(sY.TeleportInitFailed:Connect(
+function
+(hf,Rk,TV)if not q4()
+then
+ 
+return
+ 
+end
+ if hf==nil or hf==jQ 
+then
+ if Uj.PendingJob ~= "" then
+ warn("[Lootora Finder] TeleportInitFailed: " .. tostring(Rk) .. " | " .. tostring(TV) .. " | job=" .. tostring(Uj.PendingJob))
+ end
+ pcall(Vg.ClearError,Vg)zW()
+end
+ 
+end
+))
+local
+ Kt=nil 
+local
+ 
+function
+ I_(Er)
+return
+ type(Er)== "string" and string.match(Er, "^%x+%-%x+%-%x+%-%x+%-%x+$" )~=nil 
+end
+ 
+local
+ 
+function
+ g8(UK,EX)if not I_(UK)or UK==game.JobId or type(EX)~= "table" 
+then
+ 
+return
+ false 
+end
+ if EX.PrivateServer==true or EX.VipServer==true or EX.VIP==true or EX.IsVip==true or EX.Reserved==true or EX.FriendsOnly==true 
+then
+ 
+return
+ false 
+end
+ if type(EX.PrivateServerId)== "string" and EX.PrivateServerId~= "" and EX.PrivateServerId~= "0" 
+then
+ 
+return
+ false 
+end
+ if(tonumber(EX.PrivateServerOwnerId)or  0 )~= 0 
+then
+ 
+return
+ false 
+end
+ if type(EX.Password)== "string" and EX.Password~= "" 
+then
+ 
+return
+ false 
+end
+ if type(EX.AccessCode)== "string" and EX.AccessCode~= "" 
+then
+ 
+return
+ false 
+end
+ if EX.MaxPlayers~=nil and tonumber(EX.MaxPlayers)~= 12 
+then
+ 
+return
+ false 
+end
+ 
+local
+ KS=tonumber(EX.Count)
+return
+ KS~=nil and KS>= 1 and KS< 12 
+end
+ 
+local
+ 
+function
+ QR(mA)if type(mA)~= "table" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ zF=tostring(mA.id or  "" )if not I_(zF)or zF==game.JobId 
+then
+ 
+return
+ false 
+end
+ if mA.friendsOnly==true or mA.isPrivate==true or mA.isVip==true 
+then
+ 
+return
+ false 
+end
+ if mA.privateServerId~=nil and tostring(mA.privateServerId)~= "" and tostring(mA.privateServerId)~= "0" 
+then
+ 
+return
+ false 
+end
+ if mA.vipServerId~=nil and tostring(mA.vipServerId)~= "" and tostring(mA.vipServerId)~= "0" 
+then
+ 
+return
+ false 
+end
+ if mA.accessCode~=nil and tostring(mA.accessCode)~= "" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ vK=tonumber(mA.maxPlayers)or  12 if vK~= 12 
+then
+ 
+return
+ false 
+end
+ 
+local
+ OX=tonumber(mA.playing)
+return
+ OX~=nil and OX>= 1 and OX< 12 
+end
+ 
+local
+ 
+function
+ tL(X8)
+local
+ aC,j3=pcall(game.HttpGet,game,X8)if aC and type(j3)== "string" and#j3> 10 
+then
+ 
+return
+ j3 
+end
+ 
+local
+ V5=Sl()if V5 
+then
+ 
+local
+ fe,oJ=pcall(V5,{Url=X8,Method= "GET" })if fe and type(oJ)== "table" and type(oJ.Body)== "string" and#oJ.Body> 10 
+then
+ 
+return
+ oJ.Body 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ VT=
+function
+(Rr,vd)
+local
+ Ej=math.min(tonumber(Rr)or f7,f7)
+local
+ Ae=math.min(Ej, 9 )
+local
+ fI=vd and  4 or  1 
+local
+ ns={}
+local
+ rl={}
+local
+ XZ={}
+local
+ z9=os.time()
+local
+ i3=A1( 3 )if i3 
+then
+ 
+local
+ Xm={}
+local
+ XX= 0 
+local
+ iL= 121 
+local
+ jE={}if Kt and Kt>= 1 and Kt<= 115 
+then
+ table.insert(jE,Kt)table.insert(jE,math.max( 1 ,Kt+math.random(- 4 , 5 )))
+end
+ 
+local
+ bO={ 36 , 52 , 68 , 24 , 84 , 14 , 96 , 7 , 3 , 1 }for jV=#bO, 2 ,- 1 
+do
+ 
+local
+ ea=math.random( 1 ,jV)bO[jV],bO[ea]=bO[ea],bO[jV]
+end
+ for ip,uZ in ipairs(bO)
+do
+ table.insert(jE,uZ)
+end
+ 
+local
+ Mc= 0 
+local
+ iJ= 1 while iJ<=#jE and Mc< 8 and#ns< 20 
+do
+ 
+local
+ lU=jE[iJ]iJ=iJ+ 1 if lU>= 1 and lU<iL and lU>XX and not Xm[lU]
+then
+ Xm[lU]=true Mc=Mc+ 1 
+local
+ rW,Sx=Xl(0.14,lU)if rW and type(Sx)== "table" 
+then
+ if next(Sx)==nil 
+then
+ iL=math.min(iL,lU)
+local
+ Rn=math.max( 1 ,math.floor((XX+lU)/ 2 ))if not Xm[Rn]
+then
+ table.insert(jE,iJ,Rn)
+end
+ 
+else
+ 
+local
+ rh= 99 
+local
+ yK= 0 for FB,Tq in pairs(Sx)
+do
+ if type(Tq)== "table" 
+then
+ 
+local
+ gh=tonumber(Tq.Count)if gh and gh<rh 
+then
+ rh=gh 
+end
+ 
+end
+ 
+local
+ hv=Uj.BadPublicJobs[FB]if g8(FB,Tq)and not XZ[FB]and not(hv and(z9-hv< 900 ))
+then
+ 
+local
+ Ad=tonumber(Tq.Count)or  0 if Ad>=fI and Ad<=Ae 
+then
+ XZ[FB]=true yK=yK+ 1 table.insert(ns,{jobId=FB,players=Ad,maxPlayers= 12 ,fromBrowser=true,rand=math.random()})
+elseif
+ Ad>= 1 and Ad<=Ae 
+then
+ XZ[FB]=true yK=yK+ 1 table.insert(rl,{jobId=FB,players=Ad,maxPlayers= 12 ,fromBrowser=true,rand=math.random()})
+end
+ 
+end
+ 
+end
+ if yK> 0 
+then
+ Kt=lU 
+local
+ _q=lU+ 2 
+local
+ GF=math.max( 1 ,lU- 2 )if _q<iL and not Xm[_q]
+then
+ table.insert(jE,iJ,_q)
+end
+ if GF>XX and not Xm[GF]
+then
+ table.insert(jE,iJ+ 1 ,GF)
+end
+ 
+elseif
+ rh>=(Ae+ 1 )and rh< 99 
+then
+ XX=math.max(XX,lU)
+local
+ BL=(iL<= 120 )and math.floor((lU+iL)/ 2 )or math.min( 115 ,lU+ 22 )if BL>XX and BL<iL and not Xm[BL]
+then
+ table.insert(jE,iJ,BL)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if#ns< 6 and#rl> 0 
+then
+ for ax,gY in ipairs(rl)
+do
+ table.insert(ns,gY)
+end
+ 
+end
+ 
+end
+ if#ns< 8 
+then
+ 
+local
+ QI= "" for sD= 1 , 4 
+do
+ 
+local
+ cJ=( "https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=Asc&excludeFullGames=true&limit=100%s" ):format(game.PlaceId,(QI~= "" )and( "&cursor=" ..th:UrlEncode(QI))or  "" )
+local
+ Fa=tL(cJ)if not Fa 
+then
+ break 
+end
+ 
+local
+ of,UN=pcall(th.JSONDecode,th,Fa)if not(of and type(UN)== "table" and type(UN.data)== "table" )
+then
+ break 
+end
+ 
+local
+ W7= 0 for EL,sM in ipairs(UN.data)
+do
+ 
+local
+ Zj=tonumber(sM.playing)or  0 if Zj>W7 
+then
+ W7=Zj 
+end
+ if QR(sM)and Zj<=Ae 
+then
+ 
+local
+ pc=tostring(sM.id)
+local
+ BA=Uj.BadPublicJobs[pc]if not XZ[pc]and not(BA and(z9-BA< 900 ))
+then
+ XZ[pc]=true table.insert(ns,{jobId=pc,players=Zj,maxPlayers= 12 ,fromBrowser=false,rand=math.random()})
+end
+ 
+end
+ 
+end
+ QI=tostring(UN.nextPageCursor or  "" )if#ns>= 32 or W7>Ae or QI== "" or QI== "nil" 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+return
+ ns 
+end
+ Hq=
+function
+(qI,h_,us)qI=(tostring(qI or  "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))if not I_(qI)or string.lower(qI)==string.lower(tostring(game.JobId))
+then
+ 
+return
+ false 
+end
+ if us 
+then
+ 
+local
+ zt=Uj.HelperCooldownUntil[string.lower(qI)]if zt and os.clock()<zt 
+then
+ 
+return
+ false 
+end
+ 
+else
+ 
+local
+ LS=Uj.BadPublicJobs[qI]if LS and(os.time()-LS< 900 )
+then
+ 
+return
+ false 
+end
+ 
+end
+ if fJ()
+then
+ 
+return
+ true 
+end
+ 
+local
+ jk=ZR()
+local
+ JQ=YB(h_)or jk if JQ~=jk 
+then
+ 
+return
+ HZ(JQ)
+end
+ uT()kI()Z7[game.JobId]=os.time()if not us 
+then
+ Z7[qI]=os.time()
+end
+ Qr(PY,Z7)
+local
+ FT=game.JobId 
+local
+ nj=os.clock()Uj.PendingJob=qI Uj.PendingIsHelper=(us==true)task.spawn(
+function
+()
+local
+ fj,mf=Xl(0.35, "teleport" ,qI)if not fj or mf==false 
+then
+ warn("[Lootora Finder] ServerBrowser teleport rejected: " .. tostring(mf))
+ task.wait(0.85)if q4()and not fJ()and game.JobId==FT and Uj.FailedAt<=nj 
+then
+ kI()
+local
+ JT,Ge=Xl(0.45, "teleport" ,qI)if not JT or Ge==false 
+then
+ warn("[Lootora Finder] ServerBrowser retry rejected: " .. tostring(Ge))
+ if jk== "Sea1" and not A1( 0 )
+then
+ pcall(sY.TeleportToPlaceInstance,sY,tonumber(h_)or game.PlaceId,qI,jQ)
+else
+ zW()
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+return
+ true 
+end
+ 
+end
+ 
+local
+ oe,AP,aA,Cb,DA,n4,Zr 
+do
+ 
+local
+ 
+function
+ MG()
+local
+ Pr,ld=pcall(DateTime.now)if Pr and ld and tonumber(ld.UnixTimestamp)
+then
+ 
+return
+ tonumber(ld.UnixTimestamp)
+end
+ 
+return
+ os.time()
+end
+ oe=
+function
+(ih)ih=tonumber(ih)if ih== 2753915549 or ih==85211729168715 
+then
+ 
+return
+  "Sea1" 
+elseif
+ ih==4442272183 or ih==79091703265657 
+then
+ 
+return
+  "Sea2" 
+elseif
+ ih==7449423635 or ih==100117331123089 
+then
+ 
+return
+  "Sea3" 
+elseif
+ ih and ih> 0 
+then
+ 
+return
+  "Sea3" 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ Jk=aE.. "/team_uid_cache.json" 
+local
+ Mj=aE.. "/help_hb_local.json" 
+local
+ 
+function
+ WQ(qS,cy)
+local
+ sg=DS(cy)if sg== "" 
+then
+ 
+return
+  "" 
+end
+ 
+local
+ Ci= "LKV4_2026|" ..qS.. "|" ..sg 
+local
+ Ii,Qj= 2166136261 , 2654435769 for Ez= 1 ,#Ci 
+do
+ 
+local
+ K3=string.byte(Ci,Ez)Ii=bit32 .band((bit32 .bxor(Ii,K3)* 16777619 ), 4294967295 )Qj=bit32 .band((bit32 .bxor(bit32 .lrotate(Qj, 7 ),K3+Ez* 31 )+Ii+ 2654435769 ), 4294967295 )
+end
+ 
+return
+ string.format( "lk4_%08x%08x" ,Ii,Qj)
+end
+ 
+local
+ wn={ "https://ntfy.envs.net" , "https://ntfy.sh" }
+local
+ 
+function
+ Bb()
+local
+ TN={}for bw,Sf in ipairs(ua)
+do
+ 
+local
+ Gx=DS(Sf)if Gx~= "" and Gx~= "tenaccmain" 
+then
+ table.insert(TN,Gx)
+end
+ 
+end
+ table.sort(TN)if#TN== 0 and r1== "MAIN" 
+then
+ 
+return
+  "self:" ..DS(jQ.Name)
+end
+ 
+return
+ table.concat(TN, "|" )
+end
+ 
+local
+ DH=Bb()
+local
+ L7=l3(Jk)or{}if L7 .MainConfigKey~=DH 
+then
+ L7={MainConfigKey=DH}
+end
+ 
+local
+ L5={PrimaryMainUid=(r1== "MAIN" )and jQ.UserId or tonumber(L7 .VerifiedMainUid),AsyncCandidateMainUid=nil,CandidateMainUids={},KnownMainUserIds={},KnownHelpUserIds={},PublishTopics={},PollTopics={},PollCycleCount= 0 ,PendingPayload=nil,PendingSig= "" ,LastSentSig= "" ,LastSentAt= 0 ,LastTrySendAt= 0 ,SendCount= 0 ,SendBusy=false,PollBusy=false,LastPollAt= 0 ,PollSeq= 0 ,PreferredRelayIdx= 1 ,RelayCooldownUntil={ 0 , 0 },RelayLastOkAt={ 0 , 0 },CachedRemote=nil,FirstSeenByEventId={},MainSeqCounter= 0 ,FriendFallback=nil,PresenceFallback=nil,LastFriendCheckAt= 0 ,LastPresenceApiAt= 0 ,ConsumedTipJobs={},PendingHelperTip=nil,RemoteHelpers={},RemoteHelperCount= 0 ,LastHelperHbSentAt= 0 ,LastHelperHbSig= "" ,}if r1== "MAIN" 
+then
+ L5 .KnownMainUserIds[jQ.UserId]=true 
+else
+ L5 .KnownHelpUserIds[jQ.UserId]=true 
+end
+ if type(L7 .MainUids)== "table" 
+then
+ for V6,Oi in ipairs(L7 .MainUids)
+do
+ 
+local
+ EO=tonumber(Oi)if EO and EO> 0 
+then
+ L5 .KnownMainUserIds[EO]=true 
+end
+ 
+end
+ 
+end
+ if type(L7 .HelpUids)== "table" 
+then
+ for L2,nq in ipairs(L7 .HelpUids)
+do
+ 
+local
+ FF=tonumber(nq)if FF and FF> 0 
+then
+ L5 .KnownHelpUserIds[FF]=true 
+end
+ 
+end
+ 
+end
+ if r1== "MAIN" and#bT== 0 and type(L7 .HelpNames)== "table" 
+then
+ for Pc,Zb in ipairs(L7 .HelpNames)
+do
+ if type(Zb)== "string" and Zb~= "" and not kS(bT,Zb,nil)and#bT< 6 
+then
+ table.insert(bT,Zb)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ NT()
+local
+ Wq,OB,VY={},{},{}for I3 in pairs(L5 .KnownMainUserIds)
+do
+ table.insert(Wq,I3)
+end
+ for h9 in pairs(L5 .KnownHelpUserIds)
+do
+ table.insert(OB,h9)
+end
+ for dT,FH in ipairs(bT)
+do
+ 
+local
+ JJ=DS(FH)if JJ~= "" and JJ~= "tenacchelp1" and JJ~= "tenacchelp2" 
+then
+ table.insert(VY,FH)
+end
+ 
+end
+ Qr(Jk,{MainConfigKey=DH,VerifiedMainUid=L5 .PrimaryMainUid,MainUids=Wq,HelpUids=OB,HelpNames=VY,})
+end
+ 
+local
+ 
+function
+ K5(a4,_s,ie)if type(_s)== "string" and _s~= "" and#a4<(ie or  8 )
+then
+ if not table.find(a4,_s)
+then
+ table.insert(a4,_s)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ L_()
+local
+ Th,wh={},{}
+local
+ zz=type(ry.SyncKey)== "string" and DS(ry.SyncKey)or  "" if zz~= "" 
+then
+ 
+local
+ yv=WQ( "K" ,zz)K5(Th,yv, 8 )K5(wh,yv, 8 )
+end
+ 
+local
+ MV,pP={},{}for i4,Os in ipairs(ua)
+do
+ 
+local
+ rF=DS(Os)if rF~= "" and rF~= "tenaccmain" 
+then
+ table.insert(MV,rF)
+end
+ 
+end
+ table.sort(MV)for ht,db in ipairs(bT)
+do
+ 
+local
+ It=DS(db)if It~= "" and It~= "tenacchelp1" and It~= "tenacchelp2" 
+then
+ table.insert(pP,It)
+end
+ 
+end
+ table.sort(pP)if r1== "MAIN" 
+then
+ 
+local
+ RB=DS(jQ.Name)
+local
+ NE=DS(jQ.DisplayName)K5(Th,WQ( "M" ,RB), 8 )K5(wh,WQ( "M" ,RB), 8 )if NE~= "" and NE~=RB 
+then
+ K5(Th,WQ( "M" ,NE), 8 )K5(wh,WQ( "M" ,NE), 8 )
+end
+ K5(Th,WQ( "U" ,tostring(jQ.UserId)), 8 )K5(wh,WQ( "U" ,tostring(jQ.UserId)), 8 )for bx,o5 in ipairs(MV)
+do
+ K5(Th,WQ( "M" ,o5), 8 )K5(wh,WQ( "M" ,o5), 8 )
+end
+ if#MV> 0 and#pP> 0 
+then
+ 
+local
+ mB=WQ( "T" ,table.concat(MV, "," ).. "#" ..table.concat(pP, "," ))K5(Th,mB, 8 )K5(wh,mB, 8 )
+end
+ for sh,G_ in ipairs(pP)
+do
+ K5(Th,WQ( "H" ,G_), 8 )K5(wh,WQ( "H" ,G_), 8 )
+end
+ 
+else
+ for _3,Ng in ipairs(MV)
+do
+ if string.match(Ng, "^%d+$" )
+then
+ K5(Th,WQ( "U" ,Ng), 8 )K5(wh,WQ( "U" ,Ng), 8 )
+else
+ K5(Th,WQ( "M" ,Ng), 8 )K5(wh,WQ( "M" ,Ng), 8 )
+end
+ 
+end
+ if L5 .PrimaryMainUid and L5 .PrimaryMainUid> 0 
+then
+ K5(Th,WQ( "U" ,tostring(L5 .PrimaryMainUid)), 8 )K5(wh,WQ( "U" ,tostring(L5 .PrimaryMainUid)), 8 )
+end
+ for _E,x6 in ipairs(L5 .CandidateMainUids)
+do
+ if type(x6)== "number" and x6> 0 
+then
+ K5(Th,WQ( "U" ,tostring(x6)), 8 )K5(wh,WQ( "U" ,tostring(x6)), 8 )
+end
+ 
+end
+ if#MV> 0 and#pP> 0 
+then
+ 
+local
+ ox=WQ( "T" ,table.concat(MV, "," ).. "#" ..table.concat(pP, "," ))K5(Th,ox, 8 )K5(wh,ox, 8 )
+end
+ 
+local
+ _7=DS(jQ.Name)
+local
+ s2=DS(jQ.DisplayName)K5(Th,WQ( "H" ,_7), 8 )K5(wh,WQ( "H" ,_7), 8 )if s2~= "" and s2~=_7 
+then
+ K5(Th,WQ( "H" ,s2), 8 )K5(wh,WQ( "H" ,s2), 8 )
+end
+ 
+end
+ L5 .PublishTopics=Th L5 .PollTopics=wh 
+end
+ L_()
+local
+ Ua=WO WO=
+function
+(FW)
+local
+ fB=Ua(FW)
+local
+ gF={}for RN,aG in ipairs(fB)
+do
+ gF[aG]=true 
+end
+ for GG,GS in ipairs(WF:GetPlayers())
+do
+ if GS~=jQ and not gF[GS]and L5 .KnownHelpUserIds[GS.UserId]==true 
+then
+ gF[GS]=true table.insert(fB,GS)if FW and#fB>=FW 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+return
+ fB 
+end
+ 
+local
+ 
+function
+ aL(OZ,IK)
+local
+ HF=false OZ=tonumber(OZ)if OZ and OZ> 0 
+then
+ if not L5 .KnownMainUserIds[OZ]
+then
+ L5 .KnownMainUserIds[OZ]=true HF=true 
+end
+ if L5 .PrimaryMainUid~=OZ 
+then
+ L5 .PrimaryMainUid=OZ HF=true 
+end
+ 
+end
+ if type(IK)== "string" and IK~= "" and not kS(ua,IK,nil)
+then
+ table.insert(ua,IK)HF=true 
+end
+ if HF 
+then
+ L_()NT()if r1== "MAIN" and L5 .PendingPayload 
+then
+ L5 .LastSentSig= "" 
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ XB(yr,kY)
+local
+ _G=false yr=tonumber(yr)if yr and yr> 0 and not L5 .KnownHelpUserIds[yr]
+then
+ L5 .KnownHelpUserIds[yr]=true _G=true 
+end
+ if type(kY)== "string" and kY~= "" and not kS(bT,kY,nil)
+then
+ if#bT< 4 
+then
+ table.insert(bT,kY)_G=true 
+end
+ 
+end
+ if _G 
+then
+ L_()NT()
+end
+ 
+end
+ task.spawn(
+function
+()pcall(
+function
+()for Xj,jh in ipairs(WF:GetPlayers())
+do
+ if jh~=jQ 
+then
+ if kS(ua,jh.Name,jh.DisplayName)
+then
+ aL(jh.UserId,jh.Name)
+end
+ if kS(bT,jh.Name,jh.DisplayName)
+then
+ XB(jh.UserId,jh.Name)
+end
+ 
+end
+ 
+end
+ if r1== "HELP" 
+then
+ 
+local
+ Ba=false for ob,EI in ipairs(ua)
+do
+ 
+local
+ n3=DS(EI)if n3~= "" and n3~= "tenaccmain" 
+then
+ 
+local
+ w9=tonumber(string.match(n3, "^(%d+)$" ))if w9 and w9> 0 
+then
+ if not table.find(L5 .CandidateMainUids,w9)
+then
+ table.insert(L5 .CandidateMainUids,w9)L5 .AsyncCandidateMainUid=L5 .AsyncCandidateMainUid or w9 Ba=true 
+end
+ 
+else
+ 
+local
+ NF,kZ=pcall(WF.GetUserIdFromNameAsync,WF,n3)if NF and type(kZ)== "number" and kZ> 0 
+then
+ if not table.find(L5 .CandidateMainUids,kZ)
+then
+ table.insert(L5 .CandidateMainUids,kZ)L5 .AsyncCandidateMainUid=L5 .AsyncCandidateMainUid or kZ Ba=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if Ba 
+then
+ L_()
+end
+ 
+elseif
+ r1== "MAIN" 
+then
+ 
+local
+ FP={}for Xz,Lm in ipairs(bT)
+do
+ table.insert(FP,Lm)
+end
+ for da,ZX in ipairs(FP)
+do
+ 
+local
+ Gp=DS(ZX)if Gp~= "" and Gp~= "tenacchelp1" and Gp~= "tenacchelp2" 
+then
+ 
+local
+ oN=tonumber(string.match(Gp, "^(%d+)$" ))if oN and oN> 0 
+then
+ L5 .KnownHelpUserIds[oN]=true 
+else
+ 
+local
+ Dy,O0=pcall(WF.GetUserIdFromNameAsync,WF,Gp)if Dy and type(O0)== "number" and O0> 0 
+then
+ L5 .KnownHelpUserIds[O0]=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ NT()
+end
+ 
+end
+)
+end
+)
+local
+ 
+function
+ b8(QT)if type(QT)~= "table" 
+then
+ 
+return
+ 
+end
+ 
+local
+ k6=l3(Bt)or{}
+local
+ KF=false for bJ,gk in pairs(QT)
+do
+ if gk==true and not k6[bJ]
+then
+ k6[bJ]=true KF=true 
+end
+ 
+end
+ if KF 
+then
+ Qr(Bt,k6)
+end
+ 
+end
+ 
+local
+ 
+function
+ Uw(nO,kp)if not nO 
+then
+ 
+return
+  0 , "" 
+end
+ if type(kp)== "string" 
+then
+ 
+return
+  200 ,kp 
+end
+ if type(kp)~= "table" 
+then
+ 
+return
+  0 , "" 
+end
+ 
+local
+ ch=tonumber(kp.StatusCode)or tonumber(kp.Status)or tonumber(kp.status_code)or tonumber(kp.status)or  0 
+local
+ QD=kp.Body if type(QD)~= "string" 
+then
+ QD=kp.body 
+end
+ 
+return
+ ch,tostring(QD or  "" )
+end
+ 
+local
+ 
+function
+ ZG(jz,SF)
+local
+ AM,aH=Uw(jz,SF)if AM== 429 
+then
+ 
+return
+ false, 429 
+end
+ if string.find(aH, "\034code\034:429" , 1 ,true)or string.find(string.lower(aH), "too many requests" , 1 ,true)
+then
+ 
+return
+ false, 429 
+end
+ 
+local
+ fK=(AM== 0 )or(AM>= 200 and AM< 300 )if fK and(string.find(aH, "\034id\034" , 1 ,true)~=nil or string.find(aH, "\034event\034" , 1 ,true)~=nil)
+then
+ 
+return
+ true, 200 
+end
+ 
+return
+ false,AM 
+end
+ 
+local
+ 
+function
+ t1(Ui,lh,eZ,dZ)if type(lh)~= "string" or lh== "" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Zy=false 
+local
+ Jr=os.clock()
+local
+ yg=(L5 .PreferredRelayIdx== 2 )and{ 2 , 1 }or{ 1 , 2 }for o2,xr in ipairs(yg)
+do
+ if Jr>=(L5 .RelayCooldownUntil[xr]or  0 )
+then
+ 
+local
+ NQ=wn[xr].. "/" ..lh 
+local
+ EJ,z2=false, 0 if Ui 
+then
+ 
+local
+ kV,XG=pcall(Ui,{Url=NQ,Method= "POST" ,Headers={[ "Content-Type" ]= "text/plain" ,[ "Cache" ]= "yes" ,},Body=eZ,})EJ,z2=ZG(kV,XG)
+else
+ 
+local
+ oz,eN=pcall(th.UrlEncode,th,eZ)if oz and type(eN)== "string" and#eN< 3200 
+then
+ L5 .PollSeq=L5 .PollSeq+ 1 
+local
+ _u=NQ.. "/publish?message=" ..eN.. "&cache=yes&_cb=" ..tostring(MG()).. "_" ..tostring(L5 .PollSeq)
+local
+ xg,bA=pcall(game.HttpGet,game,_u)if xg and type(bA)== "string" 
+then
+ EJ,z2=ZG(true,bA)
+end
+ 
+end
+ 
+end
+ if EJ 
+then
+ L5 .RelayLastOkAt[xr]=Jr if not Zy 
+then
+ L5 .PreferredRelayIdx=xr 
+end
+ Zy=true if not dZ 
+then
+ break 
+end
+ 
+elseif
+ z2== 429 
+then
+ L5 .RelayCooldownUntil[xr]=Jr+35.0 
+else
+ L5 .RelayCooldownUntil[xr]=Jr+14.0 
+end
+ 
+end
+ 
+end
+ 
+return
+ Zy 
+end
+ 
+local
+ 
+function
+ RS(nk,oh)if#L5 .PublishTopics== 0 
+then
+ L_()
+end
+ 
+local
+ nX=Sl()
+local
+ mxT=(oh==true)and math.min(#L5 .PublishTopics, 3 )or math.min(#L5 .PublishTopics, 2 )
+local
+ Ft=false for Lk= 1 ,mxT 
+do
+ 
+local
+ z8=L5 .PublishTopics[Lk]if t1(nX,z8,nk,oh==true and Lk== 1 )
+then
+ Ft=true 
+end
+ 
+end
+ 
+return
+ Ft 
+end
+ 
+local
+ 
+function
+ Ir()if L5 .SendBusy 
+then
+ 
+return
+ 
+end
+ 
+local
+ Tb=L5 .PendingPayload 
+local
+ ia=L5 .PendingSig if not Tb or ia== "" 
+then
+ 
+return
+ 
+end
+ 
+local
+ ST=os.clock()
+local
+ d9=(Tb.needHelp==true)and 14.0 or 20.0 
+local
+ Gh=(ia~=L5 .LastSentSig)
+local
+ EB=Gh or((ST-L5 .LastSentAt)>=d9)if not EB or((ST-L5 .LastTrySendAt)<0.9)
+then
+ 
+return
+ 
+end
+ Qr(HA,Tb)L5 .SendBusy=true L5 .LastTrySendAt=ST pcall(
+function
+()L5 .MainSeqCounter=L5 .MainSeqCounter+ 1 L5 .SendCount=L5 .SendCount+ 1 Tb.seq=L5 .MainSeqCounter Tb.updatedAt=MG()Qr(HA,Tb)
+local
+ kg,u6=pcall(th.JSONEncode,th,Tb)if kg and type(u6)== "string" 
+then
+ if RS(u6,Gh or(L5 .SendCount% 2 == 0 ))
+then
+ L5 .LastSentSig=ia L5 .LastSentAt=os.clock()
+end
+ 
+end
+ 
+end
+)L5 .SendBusy=false 
+end
+ task.spawn(
+function
+()while q4()
+do
+ Ir()task.wait(0.5)
+end
+ 
+end
+)
+local
+ 
+function
+ TD(qY)if type(qY)~= "table" or qY.kind== "HELP_HB" 
+then
+ 
+return
+ false 
+end
+ if type(qY.mainName)~= "string" or qY.mainName== "" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ xL=tonumber(qY.mainUserId)if xL and(L5 .KnownMainUserIds[xL]or L5 .PrimaryMainUid==xL)
+then
+ 
+return
+ true 
+end
+ if not hs(ua)
+then
+ if kS(ua,qY.mainName,qY.mainDisplayName or qY.mainName)
+then
+ 
+return
+ true 
+end
+ 
+end
+ if type(qY.helpAccounts)== "table" and kS(qY.helpAccounts,jQ.Name,jQ.DisplayName)
+then
+ 
+return
+ true 
+end
+ 
+return
+ hs(ua)
+end
+ 
+local
+ E5=aE.. "/remote_helpers_cache.json" if r1== "MAIN" 
+then
+ 
+local
+ Nx=l3(E5)if type(Nx)== "table" and Nx.MainConfigKey==DH and type(Nx.Entries)== "table" 
+then
+ 
+local
+ so=MG()for w7,Fd in pairs(Nx.Entries)
+do
+ if type(Fd)== "table" and type(Fd.Name)== "string" and math.abs(so-(tonumber(Fd.UpdatedUtc)or  0 ))<= 90 
+then
+ L5 .RemoteHelpers[w7]={Name=Fd.Name,Race=tostring(Fd.Race or  "" ),Sea=tostring(Fd.Sea or  "Online" ),SeenClock=os.clock(),UpdatedUtc=tonumber(Fd.UpdatedUtc)or so,Source=tostring(Fd.Source or  "Cloud" ),}
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ ZJ()
+local
+ uM={}
+local
+ oc={}
+local
+ QB={}
+local
+ A8= 0 
+local
+ uH=MG()for wu,wj in pairs(L5 .RemoteHelpers)
+do
+ if type(wj)== "table" and type(wj.Name)== "string" and(os.clock()-(wj.SeenClock or  0 ))<= 120 
+then
+ 
+local
+ GB=DS(wj.Name)QB[wu]={Name=wj.Name,Race=tostring(wj.Race or  "" ),Sea=tostring(wj.Sea or  "Online" ),UpdatedUtc=tonumber(wj.UpdatedUtc)or uH,Source=tostring(wj.Source or  "Cloud" ),}if not oc[GB]and WF:FindFirstChild(wj.Name)==nil 
+then
+ oc[GB]=true A8=A8+ 1 
+local
+ GL=(type(wj.Sea)== "string" and wj.Sea~= "" )and wj.Sea or  "Online" 
+local
+ Jp=(wj.Source== "Friends" or wj.Source== "Presence" )and( "/" ..wj.Source)or  "" table.insert(uM,wj.Name.. " [" ..GL..Jp.. "]" )
+end
+ 
+end
+ 
+end
+ if r1== "MAIN" 
+then
+ Qr(E5,{MainConfigKey=DH,Entries=QB,})
+end
+ table.sort(uM)L5 .RemoteHelperCount=A8 xS.RemoteHelpersBadge=(#uM> 0 )and table.concat(uM, ", " )or  "" 
+end
+ 
+local
+ 
+function
+ Ur(Tz,ev)if type(Tz)~= "table" or Tz.kind~= "HELP_HB" or type(Tz.helperName)~= "string" or Tz.helperName== "" 
+then
+ 
+return
+ nil 
+end
+ if Tz.helperName==jQ.Name 
+then
+ 
+return
+ nil 
+end
+ if r1~= "MAIN" 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ vz=false if tonumber(Tz.targetMainUid)and tonumber(Tz.targetMainUid)==jQ.UserId 
+then
+ vz=true 
+elseif
+ type(Tz.targetMainUids)== "table" and table.find(Tz.targetMainUids,jQ.UserId)~=nil 
+then
+ vz=true 
+elseif
+ type(Tz.targetMainNames)== "table" and kS(Tz.targetMainNames,jQ.Name,jQ.DisplayName,jQ.UserId)
+then
+ vz=true 
+elseif
+ type(Tz.targetMainName)== "string" and Tz.targetMainName~= "" and kS({Tz.targetMainName},jQ.Name,jQ.DisplayName,jQ.UserId)
+then
+ vz=true 
+elseif
+ tonumber(Tz.helperUserId)and L5 .KnownHelpUserIds[tonumber(Tz.helperUserId)]
+then
+ vz=true 
+elseif
+ kS(bT,Tz.helperName,Tz.helperDisplayName or Tz.helperName)
+then
+ vz=true 
+elseif
+#bT== 0 
+then
+ vz=true 
+end
+ if not vz 
+then
+ 
+return
+ nil 
+end
+ XB(Tz.helperUserId,Tz.helperName)
+local
+ qa=DS(Tz.helperName)L5 .RemoteHelpers[qa]={Name=Tz.helperName,Race=tostring(Tz.race or  "" ),Sea=tostring(Tz.sea or  "Online" ),SeenClock=os.clock(),UpdatedUtc=MG(),Source=ev or  "Cloud" ,}if Tz.isFullMoonTip==true and Tz.isVipServer~=true and type(Tz.jobId)== "string" and Tz.jobId~= "" and string.lower(Tz.jobId)~=string.lower(tostring(game.JobId))and string.match(Tz.jobId, "^%x+%-%x+%-%x+%-%x+%-%x+$" )and not L5 .ConsumedTipJobs[Tz.jobId]and(tonumber(Tz.players)or  12 )<=f7 
+then
+ L5 .PendingHelperTip=Tz 
+return
+ Tz 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ p3(Bk,X6,o3)if type(o3)~= "string" or o3== "" 
+then
+ 
+return
+ false, "" 
+end
+ 
+local
+ Am=os.clock()if Am<(L5 .RelayCooldownUntil[X6]or  0 )
+then
+ 
+return
+ false, "" 
+end
+ L5 .PollSeq=L5 .PollSeq+ 1 
+local
+ NJ=tostring(MG()).. "_" ..tostring(L5 .PollSeq)
+local
+ Eu=wn[X6].. "/" ..o3 .. "/json?poll=1&since=140s&_cb=" ..NJ if Bk 
+then
+ 
+local
+ QP,vA=pcall(Bk,{Url=Eu,Method= "GET" ,Headers={[ "Cache-Control" ]= "no-cache, no-store" ,[ "Pragma" ]= "no-cache" ,},})
+local
+ pz,Rs=Uw(QP,vA)if pz== 429 or string.find(Rs, "\034code\034:429" , 1 ,true)or string.find(string.lower(Rs), "too many requests" , 1 ,true)
+then
+ L5 .RelayCooldownUntil[X6]=Am+35.0 
+return
+ false, "" 
+elseif
+ QP and(pz== 0 or(pz>= 200 and pz< 300 ))
+then
+ 
+return
+ true,Rs 
+end
+ L5 .RelayCooldownUntil[X6]=Am+14.0 
+return
+ false, "" 
+end
+ 
+local
+ Jt,bE=pcall(game.HttpGet,game,Eu)if Jt and type(bE)== "string" 
+then
+ if string.find(bE, "\034code\034:429" , 1 ,true)or string.find(string.lower(bE), "too many requests" , 1 ,true)
+then
+ L5 .RelayCooldownUntil[X6]=Am+35.0 
+return
+ false, "" 
+end
+ 
+return
+ true,bE 
+end
+ L5 .RelayCooldownUntil[X6]=Am+14.0 
+return
+ false, "" 
+end
+ 
+local
+ 
+function
+ E1(Vy)if type(Vy)~= "string" or Vy== "" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Qf=false 
+local
+ wv=nil 
+local
+ bV=- 1 
+local
+ fE=- 1 for hz in string.gmatch(Vy, "[^\013\010]+" )
+do
+ 
+local
+ CZ,xZ=pcall(th.JSONDecode,th,hz)if CZ and type(xZ)== "table" and xZ.event== "message" and type(xZ.message)== "string" and xZ.message~= "" 
+then
+ 
+local
+ KU,ZQ=pcall(th.JSONDecode,th,xZ.message)if KU and type(ZQ)== "table" 
+then
+ if ZQ.kind== "HELP_HB" 
+then
+ Ur(ZQ, "Cloud" )Qf=true 
+elseif
+ TD(ZQ)
+then
+ Qf=true 
+local
+ U8=tostring(xZ.id or  "" )
+local
+ pF=tonumber(xZ.time)or tonumber(ZQ.updatedAt)or  0 
+local
+ Fc=tonumber(ZQ.seq)or  0 if U8~= "" and not L5 .FirstSeenByEventId[U8]
+then
+ L5 .EventSeenCount=(L5 .EventSeenCount or  0 )+ 1 if L5 .EventSeenCount> 160 
+then
+ table.clear(L5 .FirstSeenByEventId)L5 .EventSeenCount= 1 
+end
+ L5 .FirstSeenByEventId[U8]=os.clock()
+end
+ if(pF>bV)or(pF==bV and Fc>=fE)
+then
+ bV=pF fE=Fc ZQ._eventId=U8 ZQ._firstSeenClock=(U8~= "" and L5 .FirstSeenByEventId[U8])or os.clock()ZQ._pollVerifiedClock=os.clock()ZQ._eventTime=pF ZQ._source= "Cloud" wv=ZQ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if r1== "MAIN" 
+then
+ ZJ()
+end
+ if wv 
+then
+ aL(wv.mainUserId,wv.mainName)b8(wv.doneMains)
+local
+ Mq=L5 .CachedRemote 
+local
+ Hy=tonumber(Mq and Mq._eventTime)or  0 
+local
+ JA=tonumber(Mq and Mq.seq)or  0 if(not Mq)or(bV>Hy)or(bV==Hy and fE>=JA)or(Mq.mainName==wv.mainName and fE>=JA and fE> 0 )
+then
+ L5 .CachedRemote=wv 
+end
+ 
+end
+ 
+return
+ Qf 
+end
+ 
+local
+ 
+function
+ XE()if r1~= "MAIN" 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ he=l3(Mj)if type(he)== "table" 
+then
+ 
+local
+ Ke=MG()for EY,U6 in pairs(he)
+do
+ if type(U6)== "table" and math.abs(Ke-(tonumber(U6 .updatedAt)or  0 ))<= 95 
+then
+ Ur(U6, "Local" )
+end
+ 
+end
+ ZJ()
+end
+ 
+return
+ L5 .PendingHelperTip 
+end
+ 
+local
+ 
+function
+ jP()XE()if L5 .PollBusy 
+then
+ 
+return
+ 
+end
+ L5 .PollBusy=true L5 .LastPollAt=os.clock()pcall(
+function
+()if#L5 .PollTopics== 0 
+then
+ L_()
+end
+ if#L5 .PollTopics== 0 
+then
+ 
+return
+ 
+end
+ L5 .PollCycleCount=L5 .PollCycleCount+ 1 
+local
+ up=Sl()
+local
+ Pt=(L5 .PreferredRelayIdx== 2 )and{ 2 , 1 }or{ 1 , 2 }
+local
+ VJ=table.concat(L5 .PollTopics, "," )
+local
+ checkBoth=(L5 .PollCycleCount% 4 == 1 )for LK,rv in ipairs(Pt)
+do
+ if VJ~= "" 
+then
+ 
+local
+ ey,Ox=p3(up,rv,VJ)if ey 
+then
+ L5 .RelayLastOkAt[rv]=os.clock()if E1(Ox)
+then
+ L5 .PreferredRelayIdx=rv break 
+end
+ if not checkBoth 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)L5 .PollBusy=false 
+end
+ Zr=
+function
+()if(os.clock()-L5 .LastPollAt)>=1.4 
+then
+ jP()
+end
+ 
+end
+ 
+local
+ 
+function
+ wV(qr)if type(qr)~= "table" or type(qr.mainName)~= "string" or qr.mainName== "" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ O3=tonumber(qr._pollVerifiedClock)or tonumber(qr._firstSeenClock)or  0 
+return
+ O3> 0 and((os.clock()-O3)<= 145 )
+end
+ 
+local
+ 
+function
+ pw()if type(jQ.GetFriendsOnline)~= "function" 
+then
+ 
+return
+ 
+end
+ 
+local
+ AR,vx=pcall(jQ.GetFriendsOnline,jQ, 200 )if not(AR and type(vx)== "table" )
+then
+ 
+return
+ 
+end
+ for IR,qH in ipairs(vx)
+do
+ if type(qH)== "table" and qH.IsOnline 
+then
+ 
+local
+ F3=tostring(qH.UserName or  "" )
+local
+ FG=tostring(qH.DisplayName or F3)
+local
+ Ah=tonumber(qH.VisitorId)
+local
+ oK=tonumber(qH.PlaceId)
+local
+ Ux=tostring(qH.GameId or  "" )
+local
+ Ve=(oK and oe(oK))or  "Online" if r1== "HELP" 
+then
+ 
+local
+ Rp=(Ah and(L5 .KnownMainUserIds[Ah]==true or L5 .PrimaryMainUid==Ah))or kS(ua,F3,FG)if Rp 
+then
+ aL(Ah,F3~= "" and F3 or nil)
+local
+ Ay=string.match(Ux, "^%x+%-%x+%-%x+%-%x+%-%x+$" )~=nil L5 .FriendFallback={mainName=(F3~= "" and F3)or FG,mainUserId=Ah,placeId=oK or game.PlaceId,jobId= "" ,friendGameId=Ay and Ux or  "" ,sea=(oK and oe(oK))or  "Sea3" ,phase=oK and( "IN_" ..string.upper(tostring(oe(oK)or  "GAME" )))or  "ONLINE" ,moon= "Friends" ,needHelp=false,allowHelpJoin=false,allowGhoulJoin=false,isFullMoon=false,_receivedClock=os.clock(),_source= "Friends" ,}
+end
+ 
+elseif
+ r1== "MAIN" 
+then
+ 
+local
+ Xr=(Ah and L5 .KnownHelpUserIds[Ah]==true)or kS(bT,F3,FG)if Xr and F3~= "" 
+then
+ XB(Ah,F3)
+local
+ Nl=DS(F3)
+local
+ Lc=L5 .RemoteHelpers[Nl]if not Lc or(os.clock()-(Lc.SeenClock or  0 ))> 25 or Lc.Source~= "Cloud" 
+then
+ L5 .RemoteHelpers[Nl]={Name=F3,Sea=Ve,SeenClock=os.clock(),Source= "Friends" ,}
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if r1== "MAIN" 
+then
+ ZJ()
+end
+ 
+end
+ 
+local
+ 
+function
+ tv()
+local
+ sK=os.clock()if(sK-L5 .LastPresenceApiAt)<18.0 
+then
+ 
+return
+ 
+end
+ 
+local
+ La=Sl()if not La 
+then
+ 
+return
+ 
+end
+ 
+local
+ Iw={}if r1== "HELP" 
+then
+ 
+local
+ ut=L5 .PrimaryMainUid or L5 .AsyncCandidateMainUid if ut and ut> 0 
+then
+ table.insert(Iw,ut)
+end
+ 
+elseif
+ r1== "MAIN" 
+then
+ for VC in pairs(L5 .KnownHelpUserIds)
+do
+ if type(VC)== "number" and VC> 0 
+then
+ table.insert(Iw,VC)
+end
+ 
+end
+ 
+end
+ if#Iw== 0 
+then
+ 
+return
+ 
+end
+ L5 .LastPresenceApiAt=sK pcall(
+function
+()
+local
+ xJ=th:JSONEncode({userIds=Iw})
+local
+ IL,hI=pcall(La,{Url= "https://presence.roblox.com/v1/presence/users" ,Method= "POST" ,Headers={[ "Content-Type" ]= "application/json" },Body=xJ,})
+local
+ EZ,yM=Uw(IL,hI)if IL and(EZ== 0 or(EZ>= 200 and EZ< 300 ))and yM~= "" 
+then
+ 
+local
+ jv,q2=pcall(th.JSONDecode,th,yM)
+local
+ XS=jv and type(q2)== "table" and q2 .userPresences if type(XS)== "table" 
+then
+ 
+local
+ lo=L5 .PrimaryMainUid or L5 .AsyncCandidateMainUid for f6,Aw in ipairs(XS)
+do
+ 
+local
+ G1=tonumber(Aw.userPresenceType)or  0 
+local
+ VG=tonumber(Aw.userId)
+local
+ _8=tonumber(Aw.placeId)if G1>= 1 and VG 
+then
+ 
+local
+ z1=(_8 and oe(_8))or(G1== 2 and  "InGame" or  "Online" )if r1== "HELP" and VG==lo 
+then
+ L5 .PresenceFallback={mainName=ua[ 1 ]or( "UID:" ..tostring(VG)),mainUserId=VG,placeId=_8 or game.PlaceId,jobId= "" ,sea=(_8 and oe(_8))or  "Sea3" ,phase=(G1== 2 )and( "IN_GAME (" ..tostring(z1).. ")" )or  "ONLINE" ,moon= "RobloxAPI" ,needHelp=false,allowHelpJoin=false,allowGhoulJoin=false,isFullMoon=false,_receivedClock=os.clock(),_source= "RobloxAPI" ,}
+elseif
+ r1== "MAIN" 
+then
+ 
+local
+ mW,f8=pcall(WF.GetNameFromUserIdAsync,WF,VG)if mW and type(f8)== "string" and f8~= "" 
+then
+ 
+local
+ SJ=DS(f8)
+local
+ Fx=L5 .RemoteHelpers[SJ]if not Fx or(os.clock()-(Fx.SeenClock or  0 ))> 25 
+then
+ L5 .RemoteHelpers[SJ]={Name=f8,Sea=z1,SeenClock=os.clock(),Source= "Presence" ,}
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ if r1== "MAIN" 
+then
+ ZJ()
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ 
+local
+ 
+function
+ f3(Rh)if r1~= "HELP" 
+then
+ 
+return
+ 
+end
+ 
+local
+ Hv=os.clock()
+local
+ nn=ZR()
+local
+ zw=Vv()
+local
+ CC=#WF:GetPlayers()
+local
+ gu=math.min(f7,(WF.MaxPlayers or  12 )- 3 )
+local
+ lm=(not zw)and string.match(tostring(game.JobId or  "" ), "^%x+%-%x+%-%x+%-%x+%-%x+$" )~=nil 
+local
+ jK=Mo:FindFirstChildOfClass( "Sky" )
+local
+ pY=Mo.ClockTime 
+local
+ en=((jK and string.find(tostring(jK.MoonTextureId), "9709149431" , 1 ,true)~=nil)or Mo:GetAttribute( "MoonPhase" )== 5 )
+local
+ DG=(xS.MoonEndAt~=nil)and((os.clock()-xS.MoonEndAt)< 180 )
+local
+ Bp=(nn== "Sea3" )and lm and en and(not DG)and(pY>=17.0 or pY<4.65)and(CC<=gu)
+local
+ kn=tostring(GE( "Race" )or  "" )
+local
+ vm=table.concat({tostring(jQ.Name),tostring(nn),tostring(Bp and game.JobId or  "" ),tostring(kn),tostring(ry.Enabled==true),tostring(L5 .PrimaryMainUid or  "" ),}, "|" )
+local
+ gR=(vm~=L5 .LastHelperHbSig)if(not Rh)and(not gR)and((Hv-L5 .LastHelperHbSentAt)<15.0)
+then
+ 
+return
+ 
+end
+ if(Hv-L5 .LastHelperHbSentAt)<1.1 
+then
+ 
+return
+ 
+end
+ L5 .LastHelperHbSentAt=Hv L5 .LastHelperHbSig=vm 
+local
+ Ia={kind= "HELP_HB" ,helperName=jQ.Name,helperDisplayName=jQ.DisplayName,helperUserId=jQ.UserId,helperIndex=iq or  1 ,targetMainUid=L5 .PrimaryMainUid or L5 .AsyncCandidateMainUid,targetMainUids=L5 .CandidateMainUids,targetMainName=ua[ 1 ]or  "" ,targetMainNames=ua,race=kn,sea=nn,enabled=(ry.Enabled==true),isFullMoonTip=Bp,jobId=Bp and game.JobId or  "" ,placeId=game.PlaceId,isVipServer=zw,players=CC,clockTime=Mo.ClockTime,updatedAt=MG(),}pcall(
+function
+()
+local
+ vR=l3(Mj)or{}vR[DS(jQ.Name)]=Ia Qr(Mj,vR)
+end
+)
+local
+ jf,hu=pcall(th.JSONEncode,th,Ia)if jf and type(hu)== "string" 
+then
+ task.spawn(
+function
+()RS(hu,gR or Bp or Rh==true)
+end
+)
+end
+ 
+end
+ DA=
+function
+()f3(false)
+end
+ n4=
+function
+()if r1~= "MAIN" 
+then
+ 
+return
+ nil 
+end
+ XE()if(os.clock()-L5 .LastPollAt)>=4.5 
+then
+ jP()
+end
+ 
+local
+ GA=L5 .PendingHelperTip if type(GA)== "table" and type(GA.jobId)== "string" and GA.jobId~= "" and not L5 .ConsumedTipJobs[GA.jobId]
+then
+ L5 .TipCount=(L5 .TipCount or  0 )+ 1 if L5 .TipCount> 120 
+then
+ table.clear(L5 .ConsumedTipJobs)L5 .TipCount= 1 
+end
+ L5 .ConsumedTipJobs[GA.jobId]=true L5 .PendingHelperTip=nil 
+return
+ GA 
+end
+ 
+return
+ nil 
+end
+ task.spawn(
+function
+()task.wait(0.1)pcall(pw)if r1== "MAIN" 
+then
+ ZJ()pcall(
+function
+()Cb(ry.Enabled and  "STARTING" or  "PAUSED" ,false)
+end
+)pcall(jP)
+elseif
+ r1== "HELP" 
+then
+ pcall(f3,true)pcall(jP)
+end
+ while q4()
+do
+ 
+local
+ pk=3.0 if r1== "HELP" 
+then
+ 
+local
+ V8=(AP()~=nil)
+local
+ iS=(not ry.Enabled)and(xS.AutoStoppedByFullGear==true or(type(ry._AutoStoppedHelp)== "table" and ry._AutoStoppedHelp.Active==true))pk=(V8 and not iS)and 6.5 or 2.4 pcall(jP)pcall(f3,false)if(not V8)and(os.clock()-L5 .LastFriendCheckAt>=5.5)
+then
+ L5 .LastFriendCheckAt=os.clock()pcall(pw)if not wV(L5 .CachedRemote)and not L5 .FriendFallback 
+then
+ pcall(tv)
+end
+ 
+end
+ 
+elseif
+ r1== "MAIN" 
+then
+ 
+local
+ ga=#WO()
+local
+ UJ=(#bT> 0 )and math.min( 2 ,#bT)or  2 if xS.Phase== "TRAINING" and#ua<= 1 
+then
+ if(os.clock()-L5 .LastPollAt)>=22.0 
+then
+ pcall(jP)
+end
+ pk=12.0 
+elseif
+ ga<UJ or#ua> 1 
+then
+ pcall(jP)if(os.clock()-L5 .LastFriendCheckAt>=10.0)
+then
+ L5 .LastFriendCheckAt=os.clock()pcall(pw)if L5 .RemoteHelperCount== 0 
+then
+ pcall(tv)
+end
+ 
+end
+ pk=4.5 
+else
+ L5 .RemoteHelperCount= 0 xS.RemoteHelpersBadge= "" pk=10.0 
+end
+ 
+end
+ task.wait(pk)
+end
+ 
+end
+)AP=
+function
+()for lS,k_ in ipairs(WF:GetPlayers())
+do
+ if k_~=jQ 
+then
+ if L5 .KnownMainUserIds[k_.UserId]or L5 .PrimaryMainUid==k_.UserId 
+then
+ 
+return
+ k_ 
+end
+ if kS(ua,k_.Name,k_.DisplayName)
+then
+ aL(k_.UserId,k_.Name)
+return
+ k_ 
+end
+ 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ aA=
+function
+()
+local
+ h0=AP()
+local
+ Jm=l3(HA)if TD(Jm)
+then
+ 
+local
+ Mi=math.abs(MG()-(tonumber(Jm.updatedAt)or  0 ))if Mi< 110 and Jm.isVipServer~=true 
+then
+ 
+return
+ Jm,true, "Local" 
+end
+ 
+end
+ 
+local
+ pK=L5 .CachedRemote if wV(pK)and pK.isVipServer~=true 
+then
+ 
+return
+ pK,true, "Cloud" 
+end
+ if h0 
+then
+ 
+return
+{mainName=h0 .Name,mainUserId=h0 .UserId,mainTeam=(h0 .Team and h0 .Team.Name)or ry.Team,sea=ZR(),placeId=game.PlaceId,jobId=Vv()and  "" or game.JobId,phase= "IN_SERVER" ,needHelp=false,allowHelpJoin=false,allowGhoulJoin=false,},true, "InServer" 
+end
+ 
+local
+ bQ=L5 .FriendFallback if type(bQ)== "table" and(os.clock()-(tonumber(bQ._receivedClock)or  0 ))< 65 
+then
+ 
+return
+ bQ,true, "Friends" 
+end
+ 
+local
+ kO=L5 .PresenceFallback if type(kO)== "table" and(os.clock()-(tonumber(kO._receivedClock)or  0 ))< 65 
+then
+ 
+return
+ kO,true, "RobloxAPI" 
+end
+ 
+return
+ nil,false, "None" 
+end
+ Cb=
+function
+(c6,Qd,Ag)if r1~= "MAIN" 
+then
+ 
+return
+ 
+end
+ 
+local
+ r7=ZR()
+local
+ zk=Vv()
+local
+ bn=Mo:FindFirstChildOfClass( "Sky" )
+local
+ wX=Mo.ClockTime 
+local
+ Gs=((bn and string.find(tostring(bn.MoonTextureId), "9709149431" , 1 ,true)~=nil)or Mo:GetAttribute( "MoonPhase" )== 5 )
+local
+ Bl=(xS.MoonEndAt~=nil)and((os.clock()-xS.MoonEndAt)< 180 )
+local
+ aI=(c6== "TRIAL_WAIT_TEAM" or c6== "TRIAL_ACTIVE" or c6== "PVP_FIGHT" )
+local
+ uv=aI and(wX>=16.8 or wX<4.92)or(wX>=17.0 or wX<4.65)
+local
+ ak=(r7== "Sea3" )and Gs and(not Bl)and uv 
+local
+ fs=r7 if r7== "Sea3" 
+then
+ if ak 
+then
+ fs= "Full Moon" 
+elseif
+ Gs 
+then
+ fs= "Full Moon (Ban ng\195\160y)" 
+elseif
+(bn and string.find(tostring(bn.MoonTextureId), "9709149052" , 1 ,true))or Mo:GetAttribute( "MoonPhase" )== 4 
+then
+ fs= "Near Full Moon" 
+else
+ fs= "Sea3 Normal" 
+end
+ 
+end
+ 
+local
+ c1=#WF:GetPlayers()
+local
+ Lq=WF.MaxPlayers or  12 
+local
+ kW=#WO()
+local
+ Vt=math.max( 1 ,c1-kW)
+local
+ PG=(#bT> 0 )and math.min( 2 ,#bT)or  2 
+local
+ tR=math.max( 0 ,PG-kW)
+local
+ WS=math.max( 0 ,Lq-c1)
+local
+ ik=(not zk)and(Qd==true)and(c6~= "HOPPING" )and(c6~= "PAUSED" )and(c6~= "STARTING" )and(c6~= "GHOUL_V3_HELP" )and(ak==true)and(Vt<=_M)and(WS>= 1 or tR== 0 )
+local
+ MZ=(not zk)and(Qd==true)and(c6== "GHOUL_V3_HELP" )and(ry.HelpGhoulV3==true)and(r7== "Sea2" )and(Vt<=_M)and(WS>= 1 or tR== 0 )
+local
+ gX=ik or MZ 
+local
+ VU={mainName=jQ.Name,mainDisplayName=jQ.DisplayName,mainUserId=jQ.UserId,mainTeam=(jQ.Team and jQ.Team.Name)or ry.Team,mainRace=tostring(GE( "Race" )or  "" ),helpAccounts=bT,sea=r7,placeId=game.PlaceId,jobId=gX and game.JobId or  "" ,currentJobId=not zk and game.JobId or "",isVipServer=zk,phase=c6,needHelp=gX,allowHelpJoin=ik,allowGhoulJoin=MZ,isFullMoon=ak,tier=xS.CurrentTier,gears=xS.GearCount,moon=fs,players=c1,nonHelperPlayers=Vt,freeSlots=WS,maxPlayers=Lq,doneMains=l3(Bt),updatedAt=MG(),}if type(Ag)== "table" 
+then
+ for l7,Kv in pairs(Ag)
+do
+ VU[l7]=Kv 
+end
+ 
+end
+ xS.Phase=c6 
+local
+ Ka=table.concat({tostring(VU.jobId),tostring(VU.currentJobId),tostring(VU.placeId),tostring(VU.sea),tostring(VU.phase),tostring(VU.allowHelpJoin),tostring(VU.allowGhoulJoin),tostring(VU.isFullMoon),tostring(VU.isVipServer),tostring(VU.nonHelperPlayers),tostring(VU.mainTeam),tostring(VU.mainRace),}, "|" )
+local
+ lC=(Ka~=L5 .PendingSig)or(Ka~=L5 .LastSentSig)if Ka~=L5 .PendingSig or(os.clock()-(L5 .LastLocalWriteAt or  0 ))>=10.0 
+then
+ L5 .LastLocalWriteAt=os.clock()Qr(HA,VU)
+end
+ L5 .PendingPayload=VU L5 .PendingSig=Ka if lC 
+then
+ task.spawn(Ir)
+end
+ 
+end
+ KP.ForceResyncTeam=
+function
+()L5 .RelayCooldownUntil[ 1 ]= 0 L5 .RelayCooldownUntil[ 2 ]= 0 L5 .LastSentSig= "" L5 .LastSentAt= 0 L5 .LastTrySendAt= 0 L5 .LastHelperHbSig= "" L5 .LastHelperHbSentAt= 0 L5 .LastPollAt= 0 L_()cV(DO( "\240\159\147\161 \196\144ang l\195\160m m\225\187\155i to\195\160n b\225\187\153 k\195\170nh \196\145\225\187\147ng b\225\187\153 3 Acc..." , "\240\159\147\161 Force-refreshing all 3-account sync channels..." ))task.spawn(
+function
+()pcall(pw)if r1== "MAIN" 
+then
+ Cb(ry.Enabled and(xS.Phase~= "INIT" and xS.Phase or  "STARTING" )or  "PAUSED" ,false)
+else
+ f3(true)
+end
+ jP()
+end
+)
+end
+ KP.SetLiveMainOrSyncKey=
+function
+(na)
+local
+ Qq=jA(na)if Qq== "" 
+then
+ 
+return
+ 
+end
+ 
+local
+ Nc=string.match(Qq, "^[Kk][Ee][Yy]%s*:%s*(.+)$" )if Nc and jA(Nc)~= "" 
+then
+ ry.SyncKey=jA(Nc)
+else
+ ry.SyncKey=nil ry.Main=ry.Main or{}ry.Main.Account=lI(Qq)ua=lI(ry.Main.Account)rx,If=kS(ua,jQ.Name,jQ.DisplayName,jQ.UserId)CX,iq=kS(bT,jQ.Name,jQ.DisplayName,jQ.UserId)if rx 
+then
+ r1= "MAIN" L5 .PrimaryMainUid=jQ.UserId L5 .KnownMainUserIds[jQ.UserId]=true 
+else
+ r1= "HELP" iq=iq or  1 L5 .PrimaryMainUid=nil L5 .AsyncCandidateMainUid=nil table.clear(L5 .CandidateMainUids)L5 .CachedRemote=nil if not kS(bT,jQ.Name,jQ.DisplayName,jQ.UserId)
+then
+ table.insert(bT,jQ.Name)
+end
+ task.spawn(
+function
+()for UW,JY in ipairs(ua)
+do
+ 
+local
+ tF=DS(JY)if tF~= "" and tF~= "tenaccmain" 
+then
+ 
+local
+ bB,N1=pcall(WF.GetUserIdFromNameAsync,WF,tF)if bB and type(N1)== "number" and N1> 0 and not table.find(L5 .CandidateMainUids,N1)
+then
+ table.insert(L5 .CandidateMainUids,N1)L5 .AsyncCandidateMainUid=L5 .AsyncCandidateMainUid or N1 L_()
+end
+ 
+end
+ 
+end
+ 
+end
+)
+end
+ 
+end
+ DH=Bb()NT()Qr(pX,ry)x1(true)KP.ForceResyncTeam()
+end
+ 
+end
+ 
+local
+ kB 
+do
+ 
+local
+ Oy=aE.. "/finder_expect_" ..tostring(jQ.Name).. ".json" 
+local
+ 
+function
+ FK(jY)
+return
+ type(jY)== "string" and string.match(jY, "^%x+%-%x+%-%x+%-%x+%-%x+$" )~=nil 
+end
+ 
+local
+ 
+function
+ Rl()if xS.MoonEndAt and(os.clock()-xS.MoonEndAt< 180 )
+then
+ 
+return
+ false 
+end
+ 
+local
+ dW=Mo:FindFirstChildOfClass( "Sky" )
+local
+ oR=(dW and string.find(tostring(dW.MoonTextureId), "9709149431" , 1 ,true)~=nil)or(Mo:GetAttribute( "MoonPhase" )== 5 )if not oR 
+then
+ 
+return
+ false 
+end
+ 
+local
+ rb=Mo.ClockTime 
+return
+(rb>=17.0 or rb<4.65)
+end
+ 
+local
+ 
+function
+ Ic(aB)
+local
+ W3=table.create(#aB)for aJ= 1 ,#aB 
+do
+ W3[aJ]=string.char(bit32 .bxor(aB[aJ], 90 ))
+end
+ 
+return
+ table.concat(W3)
+end
+ 
+local
+ yJ=Ic({ 50 , 46 , 46 , 42 , 41 , 96 , 117 , 117 , 52 , 51 , 61 , 50 , 46 , 50 , 47 , 56 , 116 , 41 , 51 , 46 , 63 })
+local
+ PT=Ic({ 2 , 119 , 20 , 18 , 119 , 25 , 54 , 51 , 63 , 52 , 46 })
+local
+ t2=Ic({ 2 , 119 , 20 , 18 , 119 , 14 , 41 })
+local
+ Tx=Ic({ 2 , 119 , 20 , 18 , 119 , 9 , 51 , 61 })
+local
+ dq=Ic({ 2 , 119 , 20 , 18 , 119 , 9 , 63 , 43 })
+local
+ Cd=Ic({ 20 , 51 , 61 , 50 , 46 , 18 , 47 , 56 , 17 , 63 , 35 })
+local
+ zZ=Ic({ 99 , 57 , 107 , 60 , 109 , 59 , 105 , 63 , 111 , 62 , 104 , 56 , 98 , 106 , 110 , 108 , 60 , 59 , 106 , 57 , 99 , 107 , 63 , 109 , 62 , 110 , 56 , 108 , 105 , 98 , 111 , 104 , 107 , 109 , 98 , 63 , 59 , 104 , 57 , 60 , 108 , 56 , 99 , 111 , 62 , 105 , 106 , 107 , 63 , 110 , 60 , 98 , 104 , 59 , 109 , 57 , 105 , 56 , 107 , 62 , 108 , 63 , 110 , 99 })
+local
+ QO={ 1116352408 , 1899447441 , 3049323471 , 3921009573 , 961987163 , 1508970993 , 2453635748 , 2870763221 , 3624381080 , 310598401 , 607225278 , 1426881987 , 1925078388 , 2162078206 , 2614888103 , 3248222580 , 3835390401 , 4022224774 , 264347078 , 604807628 , 770255983 , 1249150122 , 1555081692 , 1996064986 , 2554220882 , 2821834349 , 2952996808 , 3210313671 , 3336571891 , 3584528711 , 113926993 , 338241895 , 666307205 , 773529912 , 1294757372 , 1396182291 , 1695183700 , 1986661051 , 2177026350 , 2456956037 , 2730485921 , 2820302411 , 3259730800 , 3345764771 , 3516065817 , 3600352804 , 4094571909 , 275423344 , 430227734 , 506948616 , 659060556 , 883997877 , 958139571 , 1322822218 , 1537002063 , 1747873779 , 1955562222 , 2024104815 , 2227730452 , 2361852424 , 2428436474 , 2756734187 , 3204031479 , 3329325298 ,}
+local
+ Nv= 0 
+local
+ 
+function
+ Pj()if os.clock()-Nv<0.004 
+then
+ 
+return
+ 
+end
+ task.wait()Nv=os.clock()
+end
+ 
+local
+ 
+function
+ aZ(bH)
+local
+ Dq=#bH* 8 
+local
+ Ny,nG,ja,id,ft,B_,Eq,Lu= 1779033703 , 3144134277 , 1013904242 , 2773480762 , 1359893119 , 2600822924 , 528734635 , 1541459225 
+local
+ SB=bH..string.char( 128 )..string.rep(string.char( 0 ),( 55 -#bH)% 64 )..string.pack( ">I4I4" ,math.floor(Dq/4294967296),Dq%4294967296)
+local
+ vp={}for Y5= 1 ,#SB, 64 
+do
+ Pj()for tW= 0 , 15 
+do
+ vp[tW]=string.unpack( ">I4" ,SB,Y5+tW* 4 )
+end
+ for KZ= 16 , 63 
+do
+ 
+local
+ UF=vp[KZ- 15 ]
+local
+ LN=bit32 .bxor(bit32 .rrotate(UF, 7 ),bit32 .rrotate(UF, 18 ),bit32 .rshift(UF, 3 ))
+local
+ WD=vp[KZ- 2 ]
+local
+ ds=bit32 .bxor(bit32 .rrotate(WD, 17 ),bit32 .rrotate(WD, 19 ),bit32 .rshift(WD, 10 ))vp[KZ]=(vp[KZ- 16 ]+LN+vp[KZ- 7 ]+ds)%4294967296 
+end
+ 
+local
+ Rf,fT,Vd,A0,TY,RV,Sg,kN=Ny,nG,ja,id,ft,B_,Eq,Lu for H1= 0 , 63 
+do
+ 
+local
+ ek=bit32 .bxor(bit32 .rrotate(TY, 6 ),bit32 .rrotate(TY, 11 ),bit32 .rrotate(TY, 25 ))
+local
+ kd=bit32 .bxor(bit32 .band(TY,RV),bit32 .band(bit32 .bnot(TY),Sg))
+local
+ HI=(kN+ek+kd+QO[H1+ 1 ]+vp[H1])%4294967296 
+local
+ PF=bit32 .bxor(bit32 .rrotate(Rf, 2 ),bit32 .rrotate(Rf, 13 ),bit32 .rrotate(Rf, 22 ))
+local
+ r2=bit32 .bxor(bit32 .band(Rf,fT),bit32 .band(Rf,Vd),bit32 .band(fT,Vd))
+local
+ qz=(PF+r2)%4294967296 kN=Sg Sg=RV RV=TY TY=(A0+HI)%4294967296 A0=Vd Vd=fT fT=Rf Rf=(HI+qz)%4294967296 
+end
+ Ny=(Ny+Rf)%4294967296 nG=(nG+fT)%4294967296 ja=(ja+Vd)%4294967296 id=(id+A0)%4294967296 ft=(ft+TY)%4294967296 B_=(B_+RV)%4294967296 Eq=(Eq+Sg)%4294967296 Lu=(Lu+kN)%4294967296 
+end
+ 
+return
+ string.pack( ">I4I4I4I4I4I4I4I4" ,Ny,nG,ja,id,ft,B_,Eq,Lu)
+end
+ 
+local
+ 
+function
+ b_(YJ)
+return
+(string.gsub(YJ, "." ,
+function
+(zl)
+return
+ string.format( "%02x" ,string.byte(zl))
+end
+))
+end
+ 
+local
+ 
+function
+ Ht(pG,XU)
+local
+ DY=#pG 
+local
+ Op=table.create(DY)for sE= 1 ,DY 
+do
+ if sE% 4096 == 0 
+then
+ Pj()
+end
+ Op[sE]=string.char(bit32 .bxor(string.byte(pG,sE),string.byte(XU,sE)))
+end
+ 
+return
+ table.concat(Op)
+end
+ 
+local
+ nJ=string.rep( "6" , 64 )
+local
+ no=string.rep( "\092" , 64 )
+local
+ 
+function
+ VM(_P,oX)if#_P> 64 
+then
+ _P=aZ(_P)
+end
+ 
+local
+ PE=_P..string.rep(string.char( 0 ), 64 -#_P)
+local
+ T0=aZ(Ht(PE,nJ)..oX)
+return
+ b_(aZ(Ht(PE,no)..T0))
+end
+ 
+local
+ 
+function
+ o7(cL,D3,fi)
+local
+ O9=math.ceil(fi/ 32 )- 1 
+local
+ qn={}for W1= 0 ,O9 
+do
+ table.insert(qn,aZ(cL..D3 ..W1))
+end
+ 
+return
+ string.sub(table.concat(qn), 1 ,fi)
+end
+ 
+local
+ 
+function
+ zB(cn)
+local
+ YQ=th:GenerateGUID(false)..tostring(jQ.UserId)..tostring(game.JobId)..tostring(os.clock())
+return
+ string.sub(b_(aZ(YQ)), 1 ,cn* 2 )
+end
+ 
+local
+ 
+function
+ Eo(XM,vc)
+local
+ bp=zB( 12 )
+local
+ ta=b_(Ht(vc,o7(XM,bp,#vc)))
+local
+ PI=string.sub(VM(XM,bp..ta), 1 , 32 )
+return
+ bp..PI..ta 
+end
+ 
+local
+ 
+function
+ v5(UU,Hd)if type(Hd)~= "string" or#Hd< 56 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ c_=string.sub(Hd, 1 , 24 )
+local
+ MW=string.sub(Hd, 25 , 56 )
+local
+ XD=string.sub(Hd, 57 )if string.sub(VM(UU,c_..XD), 1 , 32 )~=MW 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ Us=string.gsub(XD, "%x%x" ,
+function
+(o4)
+return
+ string.char(tonumber(o4, 16 ))
+end
+)
+local
+ W2,k8=pcall(th.JSONDecode,th,Ht(Us,o7(UU,c_,#Us)))if W2 
+then
+ 
+return
+ k8 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ rs={Offset= 0 ,Seq= 0 ,Token=nil,SessionKey=nil,BadKey=nil,CallBusy=false,PostedAt=nil,LastPostTryAt= 0 ,Signed=nil,Error=nil,OfflineStreak= 0 ,Tried={},RecentJobs={},FullMoonInterval=4,FullMoonScanning=false,NextRequestAt=0,RateError=nil,}
+local
+ xp={http= "Executor kh\195\180ng h\225\187\151 tr\225\187\163 HTTP request" ,offline= "\196\144ang k\225\186\191t n\225\187\145i l\225\186\161i m\195\161y ch\225\187\167 API Full Moon..." ,banned= "T\195\160i kho\225\186\163n \196\145ang b\225\187\139 t\225\186\161m kho\195\161 b\195\161o c\195\161o tr\195\170n Finder" ,ip= "M\225\186\161ng \196\145ang gi\225\187\155i h\225\186\161n l\198\176\225\187\163t Finder, \196\145\225\187\163i v\195\160i gi\195\162y..." ,slow= "Truy v\225\186\165n Finder nhanh, \196\145\225\187\163i h\225\187\147i nh\225\187\139p..." ,cool= "Truy v\225\186\165n Finder nhanh, \196\145\225\187\163i h\225\187\147i nh\225\187\139p..." ,poison= "\196\144ang \196\145\225\187\147ng b\225\187\153 x\195\161c th\225\187\177c phi\195\170n server v\225\187\155i Finder..." ,job= "\196\144ang l\195\160m m\225\187\155i phi\195\170n server v\225\187\155i Finder..." ,token= "\196\144ang c\225\186\165p l\225\186\161i phi\195\170n Finder..." ,seq= "\196\144ang \196\145\225\187\147ng b\225\187\153 l\225\186\161i th\225\187\169 t\225\187\177 phi\195\170n Finder..." ,hash= "\196\144ang \196\145\225\187\147ng b\225\187\153 l\225\186\161i ch\225\187\175 k\195\189 phi\195\170n Finder..." ,clock= "\196\144ang \196\145\225\187\147ng b\225\187\153 th\225\187\157i gian v\225\187\155i Finder..." ,}
+local
+ Bn=nil 
+local
+ cD=false 
+local
+ 
+function
+ Oh()if type(Bn)== "function" 
+then
+ 
+return
+ Bn 
+end
+ 
+local
+ el=(type(request)== "function" and request)or(type(http_request)== "function" and http_request)or(type(syn)== "table" and type(syn.request)== "function" and syn.request)or Sl()if type(el)~= "function" 
+then
+ 
+return
+ nil 
+end
+ if not cD 
+then
+ cD=true if type(isfunctionhooked)== "function" 
+then
+ 
+local
+ tq,pI=pcall(isfunctionhooked,el)if tq and pI==true 
+then
+ if type(restorefunction)== "function" 
+then
+ pcall(restorefunction,el)
+end
+ if type(clonefunction)== "function" 
+then
+ 
+local
+ WV,X7=pcall(clonefunction,el)if WV and type(X7)== "function" 
+then
+ Bn=X7 
+return
+ Bn 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ Bn=el 
+return
+ Bn 
+end
+ 
+local
+ 
+function
+ aX()
+local
+ sx=Sz[Cd]if type(sx)== "string" and sx~= "" 
+then
+ 
+return
+ sx 
+end
+ 
+return
+  "" 
+end
+ 
+local
+ 
+function
+ BQ(ZP,jW,xh)
+local
+ Ys=Oh()if not Ys 
+then
+ 
+return
+ nil, "http" 
+end
+ jW[PT]= "BF1" jW[ "Content-Type" ]= "text/plain" 
+local
+ hD={Url=ZP,Method= "POST" ,Headers=jW,Body=xh,}
+local
+ fN,AA=pcall(Ys,hD)if not fN or type(AA)~= "table" 
+then
+ 
+local
+ Pk=Sl()if type(Pk)== "function" and Pk~=Ys 
+then
+ Bn=Pk fN,AA=pcall(Pk,hD)
+end
+ 
+end
+ if not fN or type(AA)~= "table" or type(AA.Body)~= "string" or AA.Body== "" 
+then
+ 
+return
+ nil, "offline" 
+end
+ 
+local
+ Do,Dz=pcall(th.JSONDecode,th,AA.Body)if not Do or type(Dz)~= "table" 
+then
+ 
+return
+ nil, "offline" 
+end
+ if Dz.code== "clock" and tonumber(Dz.t)
+then
+ rs.Offset=tonumber(Dz.t)-DateTime.now().UnixTimestamp 
+end
+ 
+return
+ Dz,nil 
+end
+ 
+local
+ 
+function
+ HJ()
+local
+ Yr= "" if type(gethwid)== "function" 
+then
+ 
+local
+ G2,Bi=pcall(gethwid)if G2 and Bi~=nil 
+then
+ Yr=tostring(Bi)
+end
+ 
+end
+ 
+local
+ pn=aX()
+local
+ nx=(pn==rs.BadKey)and  "" or pn 
+local
+ io,f2=nil,nil for oP= 1 , 2 
+do
+ 
+local
+ fV=tostring(DateTime.now().UnixTimestamp+rs.Offset)
+local
+ jN=Eo(zZ,th:JSONEncode({u=tostring(jQ.UserId),p=tostring(game.PlaceId),j=game.JobId,n=zB( 16 ),k=nx,h=Yr,}))io,f2=BQ(yJ.. "/BF/Servers/Session" ,{[t2]=fV,[Tx]=VM(zZ, "S|" ..fV.. "|" ..jN),},jN)if not io 
+then
+ 
+return
+ nil,f2 or  "offline" 
+end
+ if io.code~= "clock" 
+then
+ break 
+end
+ if oP== 1 
+then
+ task.wait()
+end
+ 
+end
+ if not io 
+then
+ 
+return
+ nil,f2 or  "offline" 
+end
+ if io.code== "key" and nx~= "" 
+then
+ rs.BadKey=nx 
+return
+ HJ()
+end
+ if io.ok 
+then
+ 
+local
+ xV=v5(zZ,io.d)if type(xV)== "table" and type(xV.token)== "string" and type(xV.key)== "string" 
+then
+ rs.Token=xV.token rs.SessionKey=xV.key rs.Seq= 0 rs.PostedAt=nil 
+return
+ true,nil 
+end
+ 
+return
+ nil, "offline" 
+end
+ 
+return
+ nil,tostring(io.code or  "offline" )
+end
+ 
+local
+ 
+function
+ wP(c0,gg,uD,Hx)if not rs.Token or not rs.SessionKey 
+then
+ 
+local
+ YM,IT,a5=pcall(HJ)if not YM 
+then
+ rs.Error= "offline" 
+return
+ nil, "offline" 
+end
+ if not IT 
+then
+ rs.Error=tostring(a5 or  "offline" )
+return
+ nil,rs.Error 
+end
+ 
+end
+ rs.Seq=rs.Seq+ 1 
+local
+ je=rs.Token 
+local
+ Y8=rs.SessionKey 
+local
+ O8=rs.Seq 
+local
+ m7=gg and Eo(Y8,th:JSONEncode(gg))or  "" 
+local
+ NU=tostring(DateTime.now().UnixTimestamp+rs.Offset)
+local
+ pv=table.concat({ "POST" ,c0,NU,tostring(O8),tostring(uD or  "" ),b_(aZ(m7)),}, "|" )
+local
+ mM=VM(Y8,pv)
+local
+ OS=yJ..c0 .. "?token=" ..je.. "&hash=" ..mM..(uD and( "&server=" ..tostring(uD))or  "" )
+local
+ wf,d0=BQ(OS,{[t2]=NU,[dq]=tostring(O8)},m7)if not wf 
+then
+ rs.Error=tostring(d0 or  "offline" )
+return
+ nil,rs.Error 
+end
+ 
+local
+ Y6=(wf.code== "token" or wf.code== "seq" or wf.code== "hash" )if Y6 and rs.Token==je 
+then
+ rs.Token=nil 
+end
+ if(not wf.ok)and(not Hx)and(Y6 or wf.code== "clock" )
+then
+ 
+return
+ wP(c0,gg,uD,true)
+end
+ if wf.ok 
+then
+ rs.Error=nil 
+return
+ v5(Y8,wf.d)or{},nil 
+end
+ if wf.code~= "gone" and wf.code~= "premium" 
+then
+ rs.Error=tostring(wf.code or  "offline" )
+end
+ 
+return
+ nil,tostring(wf.code or  "offline" )
+end
+ 
+local
+ 
+function
+ ij(kM,vv,He)
+local
+ Gw=os.clock()while rs.CallBusy and(os.clock()-Gw<15.0)
+do
+ task.wait(0.05)
+end
+ -- Never overlap signed requests or reuse the same session sequence concurrently.
+ if rs.CallBusy then return nil,"busy" end
+ if os.clock()<rs.NextRequestAt then return nil,rs.RateError or "cool" end
+ rs.CallBusy=true
+local
+ eR,Ar,fh=pcall(wP,kM,vv,He,false)rs.CallBusy=false
+ if fh=="slow" or fh=="cool" or fh=="ip" then
+  rs.RateError=fh
+  rs.NextRequestAt=os.clock()+(fh=="ip" and 15 or 10)
+ end
+ if not eR 
+then
+ rs.Error= "offline" 
+return
+ nil, "offline" 
+end
+ 
+return
+ Ar,fh 
+end
+ 
+local
+ 
+function
+ cu()
+local
+ jp=tonumber(string.match(tostring(workspace:GetAttribute( "MAP" )), "%d" ))if jp 
+then
+ 
+return
+ jp 
+end
+ 
+local
+ mF=ZR()if mF== "Sea1" 
+then
+ 
+return
+  1 
+elseif
+ mF== "Sea2" 
+then
+ 
+return
+  2 
+elseif
+ mF== "Sea3" 
+then
+ 
+return
+  3 
+end
+ 
+return
+  0 
+end
+ 
+local
+ Sy={{Api= "Cake Prince" ,Names={[ "Cake Prince" ]=true}},{Api= "rip_indra" ,Names={[ "rip_indra" ]=true,[ "rip_indra True Form" ]=true}},{Api= "Dough King" ,Names={[ "Dough King" ]=true}},{Api= "Cursed Captain" ,Names={[ "Cursed Captain" ]=true}},{Api= "Soul Reaper" ,Names={[ "Soul Reaper" ]=true}},{Api= "Darkbeard" ,Names={[ "Darkbeard" ]=true}},{Api= "Tyrant" ,Names={[ "Tyrant of the Skies" ]=true}},{Api= "Elite Hunter" ,Names={[ "Urban" ]=true,[ "Deandre" ]=true,[ "Diablo" ]=true}},}
+local
+ M5={MysticIsland= "Mirage Island" ,KitsuneIsland= "Kitsune Island" ,PrehistoricIsland= "Prehistoric" ,}
+local
+ C8=Vector3 .new(- 5541 , 314 ,- 2961 )
+local
+ 
+function
+ pT(IN)for BU,_4 in ipairs({workspace:FindFirstChild( "Enemies" ),Wu})
+do
+ if _4 
+then
+ for f9,Tp in ipairs(_4:GetChildren())
+do
+ if IN[Tp.Name]and wz(Tp)
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ Q4()for C0,lR in ipairs({workspace:FindFirstChild( "Enemies" ),Wu})
+do
+ if lR 
+then
+ for Pe,wH in ipairs(lR:GetChildren())
+do
+ 
+local
+ jy,dK,vN=wz(wH)if jy and vN and(vN.Position-C8).Magnitude< 1000 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ PU()
+local
+ Dp={}for pq,eI in ipairs(workspace:GetChildren())
+do
+ if string.match(eI.Name, "Fruit%s*$" )
+then
+ 
+local
+ dJ=eI:IsA( "Tool" )or(eI:IsA( "Model" )and eI:FindFirstChildOfClass( "Humanoid" )==nil)
+local
+ Xb=dJ and eI:FindFirstChild( "Handle" )if Xb and Xb:IsA( "BasePart" )
+then
+ 
+local
+ hn=string.match(eI.Name, "^(.-)%s*Fruit%s*$" )or  "" 
+local
+ DW=eI:GetAttribute( "OriginalName" )if type(DW)== "string" and DW~= "" 
+then
+ 
+local
+ JK=string.match(DW, ":%s*(.+)$" )if JK 
+then
+ hn=JK 
+else
+ 
+local
+ hq=string.sub(DW, 1 ,math.floor(#DW/ 2 ))if DW==(hq.. "-" ..hq)
+then
+ hn=hq 
+else
+ hn=string.match(DW, "^(.-)%-" )or DW 
+end
+ 
+end
+ 
+end
+ table.insert(Dp,(hn~= "" and hn)or  "Fruit" )
+end
+ 
+end
+ 
+end
+ 
+return
+ Dp 
+end
+ 
+local
+ 
+function
+ rS()
+local
+ D0={}
+local
+ Kq=cu()
+local
+ 
+function
+ ly(WW,Rt)table.insert(D0,{n=WW,s=Rt or  "Alive" ,z=Kq,})
+end
+ for kc,GK in ipairs(Sy)
+do
+ if pT(GK.Names)
+then
+ ly(GK.Api, "Alive" )
+end
+ 
+end
+ 
+local
+ m0=workspace:FindFirstChild( "Map" )if m0 
+then
+ for GW,ke in pairs(M5)
+do
+ if m0:FindFirstChild(GW)
+then
+ ly(ke, "Alive" )
+end
+ 
+end
+ 
+end
+ 
+local
+ M_=Mo:FindFirstChildOfClass( "Sky" )if M_ 
+then
+ 
+local
+ wL=tostring(M_.MoonTextureId)
+local
+ iZ=Mo.ClockTime if string.find(wL, "9709149431" , 1 ,true)and(iZ>= 18 or iZ< 5 )
+then
+ ly( "Full Moon" , "Alive" )
+end
+ if string.find(wL, "9709149052" , 1 ,true)
+then
+ ly( "Near Full Moon" , "Alive" )
+end
+ 
+end
+ if Kq== 3 and Q4()
+then
+ ly( "Pirate Raid" , "Alive" )
+end
+ 
+local
+ as=PU()if#as> 0 
+then
+ 
+local
+ M4=string.sub(string.gsub(table.concat(as, ", " ), "[^%w ',&%.%-]" , "" ), 1 , 60 )ly( "Fruit" ,(M4~= "" and M4)or  "Alive" )
+end
+ 
+return
+ D0 
+end
+ 
+local
+ 
+function
+ Rv(_N)
+local
+ __={}for N2,Go in ipairs(_N)
+do
+ table.insert(__,tostring(Go.n).. "=" ..tostring(Go.s))
+end
+ table.sort(__)
+return
+ table.concat(__, "," )
+end
+ 
+local
+ 
+function
+ de(um,la)if game.JobId== "" or Vv()or not FK(game.JobId)
+then
+ 
+return
+ false 
+end
+ 
+local
+ W4=os.clock()
+ if W4<rs.NextRequestAt then return false end
+local
+ H0=la and rs.FullMoonInterval or 12.0 if rs.LastPostTryAt>0 and(W4-rs.LastPostTryAt)<H0
+then
+
+return
+ rs.PostedAt~=nil 
+end
+ rs.LastPostTryAt=W4 um=um or rS()
+local
+ PP=ij( "/BF/Servers" ,{j=game.JobId,pl=#WF:GetPlayers(),mx=WF.MaxPlayers,b=um,})if PP 
+then
+ rs.PostedAt=os.clock()rs.Signed=Rv(um)
+return
+ true 
+end
+ 
+return
+ false 
+end
+ task.spawn(
+function
+()task.wait(rs.FullMoonInterval)while q4()
+do
+ if not Vv()and FK(game.JobId)and not rs.CallBusy and not rs.FullMoonScanning and xS.Phase~= "TRAINING" and xS.Phase~= "TRIAL_ACTIVE" and xS.Phase~= "PVP_FIGHT" 
+then
+ 
+local
+ T5,ym=pcall(rS)if T5 and type(ym)== "table" 
+then
+ 
+local
+ g5=Rv(ym)
+local
+ Z3=rs.PostedAt and(os.clock()-rs.PostedAt)or  999 if(g5~=rs.Signed and Z3>=rs.FullMoonInterval)or Z3>=30
+then
+ pcall(de,ym,true)
+end
+ 
+end
+ 
+end
+ task.wait(rs.FullMoonInterval)
+end
+ 
+end
+)
+local
+ 
+function
+ AT(BO)if type(BO)~= "table" or type(BO.list)~= "table" 
+then
+ 
+return
+ false 
+end
+ for eU,Z0 in ipairs(BO.list)
+do
+ if type(Z0)== "table" and Z0 .st==nil 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ qT(JF,mG,zI,hh)if type(JF)~= "table" or type(JF.s)~= "string" or type(JF.b)~= "string" 
+then
+ 
+return
+ nil 
+end
+ if string.lower(JF.b)~=string.lower(mG)
+then
+ 
+return
+ nil 
+end
+ 
+local
+ d4=tonumber(JF.z)or  0 if zI~= 0 and d4~= 0 and d4~=zI 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ n_=tonumber(JF.age)or  0 
+local
+ YS=tonumber(JF.ls)or  0 
+local
+ jc=tonumber(JF.pl)or  0 
+local
+ KN=math.max( 1 ,tonumber(JF.mx)or  12 )
+return
+{Ref=JF.s,Api=mG,Age=n_,Seen=YS,Players=jc,Max=KN,Sea=d4,First=(tonumber(hh)or  0 )-n_,ListedAt=os.clock(),}
+end
+ 
+local
+ 
+function
+ aD(IO)
+local
+ U9=Vv()if not U9 
+then
+ if IO=="Full Moon" then
+ -- Sync the report on the same cycle as Finder/List. Only upload on change
+ -- or heartbeat, keeping the signed session and request budget intact.
+ local events=rS()
+ local age=rs.PostedAt and (os.clock()-rs.PostedAt) or math.huge
+ if not rs.Token or not rs.PostedAt or (Rv(events)~=rs.Signed and age>=rs.FullMoonInterval) or age>=30 then
+  de(events,true)
+ end
+ elseif(not rs.Token)or(not rs.PostedAt)or((os.clock()-rs.PostedAt)>35) then
+  de(nil,true)
+ end
+ 
+end
+ 
+local
+ gp,NG=ij( "/BF/Servers/List" ,{q={IO}})if AT(gp)
+then
+ if U9 
+then
+ 
+return
+ nil, "vip_poison" 
+end
+ de(nil,true)gp,NG=ij( "/BF/Servers/List" ,{q={IO}})if AT(gp)
+then
+ 
+return
+ nil, "poison" 
+end
+ 
+end
+ if not gp 
+then
+ if U9 and(NG== "poison" or NG== "job" )
+then
+ 
+return
+ nil, "vip_poison" 
+end
+ 
+return
+ nil,NG 
+end
+ 
+local
+ xT={}
+local
+ qP={}
+local
+ WU=cu()
+local
+ ic=tonumber(gp.at)or  0 for Wt,dz in ipairs(type(gp.list)== "table" and gp.list or{})
+do
+ 
+local
+ Uh=qT(dz,IO,WU,ic)if Uh and not qP[Uh.Ref]
+then
+ qP[Uh.Ref]=true table.insert(xT,Uh)
+end
+ 
+end
+ table.sort(xT,
+function
+(CL,pV)
+local
+ Md=CL.Players>=CL.Max 
+local
+ xG=pV.Players>=pV.Max if Md==xG 
+then
+ 
+return
+ CL.Age<pV.Age 
+end
+ 
+return
+ xG 
+end
+)
+return
+ xT,nil 
+end
+ 
+local
+ 
+function
+ Tk(wY)
+local
+ AK=aD(wY.Api)if type(AK)~= "table" 
+then
+ 
+return
+ nil 
+end
+ for gV,iM in ipairs(AK)
+do
+ if math.abs((tonumber(iM.First)or  0 )-(tonumber(wY.First)or  0 ))<= 3 
+then
+ 
+return
+ iM 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ DJ(Pl,Tj)if type(Pl)~= "table" or type(Pl.Ref)~= "string" 
+then
+ 
+return
+ nil, "gone" 
+end
+ 
+local
+ Zg=Pl.Ref if Pl.ListedAt and((os.clock()-Pl.ListedAt)> 100 )
+then
+ 
+local
+ o_=Tk(Pl)if not o_ 
+then
+ 
+return
+ nil, "gone" 
+end
+ Zg=o_.Ref 
+end
+ 
+local
+ Es={s=Zg,u=tostring(jQ.UserId),pn=jQ.DisplayName,}
+local
+ zQ,sL=ij( "/BF/Servers/Join" ,Es,Zg)if zQ and type(zQ.j)== "string" and zQ.j~= "" 
+then
+ 
+return
+ zQ.j,sL 
+end
+ if sL== "premium" 
+then
+ if Tj==false 
+then
+ 
+return
+ nil, "new_wait" 
+end
+ 
+local
+ qZ=math.clamp( 11 -(tonumber(Pl.Age)or  0 ), 2 , 11 )for g4= 1 ,qZ 
+do
+ if not q4()
+then
+ break 
+end
+ task.wait( 1 )zQ,sL=ij( "/BF/Servers/Join" ,Es,Zg)if zQ and type(zQ.j)== "string" and zQ.j~= "" 
+then
+ 
+return
+ zQ.j,sL 
+end
+ if sL~= "premium" 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+return
+(zQ and type(zQ.j)== "string" and zQ.j~= "" and zQ.j)or nil,sL 
+end
+ 
+local
+ 
+function
+ rr(ZH,g1)if type(ZH)~= "table" 
+then
+ 
+return
+ false 
+end
+ if ZH.Max~= 12 or ZH.Players>=ZH.Max or ZH.Players>g1 
+then
+ 
+return
+ false 
+end
+ 
+local
+ v8=os.clock()for CG,cj in ipairs(rs.Tried)
+do
+ if cj.Api==ZH.Api and math.abs((tonumber(cj.First)or  0 )-(tonumber(ZH.First)or  0 ))<= 3 and v8<(tonumber(cj.Until)or  0 )
+then
+ 
+return
+ false 
+end
+ 
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ Hp(jl,Oo)if#rs.Tried> 150 
+then
+ table.clear(rs.Tried)
+end
+ table.insert(rs.Tried,{Api=jl.Api,First=jl.First,Until=os.clock()+(Oo or  300 ),})
+end
+ 
+local
+ 
+function
+ Nh(EW,dO,JU,Av)
+local
+ Q2,u8=aD(EW)if u8== "vip_poison" 
+then
+ 
+return
+  "escape_vip" ,u8 
+end
+ if not Q2 
+then
+ if u8== "http" 
+then
+ 
+return
+  "fallback_public" ,u8 
+end
+ if u8== "offline" 
+then
+ rs.OfflineStreak=rs.OfflineStreak+ 1 if rs.OfflineStreak>= 2 
+then
+ rs.Token=nil 
+end
+ 
+end
+ 
+return
+  "wait_finder" ,u8 or  "offline" 
+end
+ rs.OfflineStreak= 0 
+local
+ Fk={}
+local
+ dy={}for hO,t6 in ipairs(Q2)
+do
+ if rr(t6,dO)
+then
+ if(tonumber(t6 .Age)or  0 )>= 10 
+then
+ table.insert(Fk,t6)
+else
+ table.insert(dy,t6)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ rM(Xq,wI)
+local
+ TJ=tonumber(Xq.Seen)or  0 
+local
+ yD=tonumber(wI.Seen)or  0 
+local
+ C4=(TJ<= 90 )and  0 or((TJ<= 210 )and  1 or  2 )
+local
+ pN=(yD<= 90 )and  0 or((yD<= 210 )and  1 or  2 )if C4~=pN 
+then
+ 
+return
+ C4<pN 
+end
+ 
+local
+ V2=((tonumber(Xq.Players)or  12 )<=math.min(dO, 8 ))and  0 or  1 
+local
+ qy=((tonumber(wI.Players)or  12 )<=math.min(dO, 8 ))and  0 or  1 if V2~=qy 
+then
+ 
+return
+ V2<qy 
+end
+ 
+return
+(tonumber(Xq.Age)or  0 )<(tonumber(wI.Age)or  0 )
+end
+ table.sort(Fk,rM)table.sort(dy,rM)
+local lastJoinFailure = nil
+local
+ 
+function
+ _h(ao,P4,rc)for QW= 1 ,math.min(#ao,P4)
+do
+ if not q4()or game.JobId~=Av 
+then
+ 
+return
+ true 
+end
+ 
+local
+ di=ao[QW]if rc and EW~="Full Moon" and(tonumber(di.Age)or  0 )< 10 
+then
+ 
+local
+ yp=math.clamp( 10 -(tonumber(di.Age)or  0 ), 1 , 10 )cV(DO(string.format( "API %s: Server m\225\187\155i (<10s), \196\145\225\187\163i %ds t\225\187\177 \196\145\225\187\153ng v\195\160o (%d/12 ng\198\176\225\187\157i)..." ,EW,yp,di.Players),string.format( "Finder %s: Fresh server (<10s), waiting %ds (%d/12)..." ,EW,yp,di.Players)))
+end
+ 
+local
+ mv,Za=DJ(di,EW~="Full Moon" and rc or false)
+local
+ Xo=type(mv)== "string" and string.lower(mv)or  "" 
+local
+ vV=(Xo~= "" )and rs.RecentJobs[Xo]or nil if mv and FK(mv)and Xo~=string.lower(Av)and not(vV and(os.clock()-vV< 300 ))
+then
+ while q4()and fJ()
+do
+ task.wait(0.25)
+end
+ if not q4()or game.JobId~=Av 
+then
+ 
+return
+ true 
+end
+ cV(DO(string.format( "API %s: \196\144ang v\195\160o server %s | b\195\161o %ds tr\198\176\225\187\155c | %d/%d ng\198\176\225\187\157i..." ,EW,string.sub(mv, 1 , 8 ),tonumber(di.Seen)or  0 ,di.Players,di.Max),string.format( "Finder %s: Joining %s | seen %ds ago | %d/%d players..." ,EW,string.sub(mv, 1 , 8 ),tonumber(di.Seen)or  0 ,di.Players,di.Max)))rs.RecentJobs[Xo]=os.clock()Qr(Oy,{jobId=mv,api=EW,at=os.time(),})if JU(mv,game.PlaceId)
+then
+ 
+return
+ true 
+end
+ Qr(Oy,{jobId= "" ,api= "" ,at= 0 })Hp(di, 300 )
+ lastJoinFailure = "teleport_failed"
+ warn("[Lootora Finder] " .. EW .. ": teleport failed or timed out (" .. string.sub(mv,1,8) .. ")")
+elseif
+ Za== "gone" or Za== "same" or Za== "joined" or Xo==string.lower(Av)
+then
+ Hp(di, 300 )
+elseif Za and Za ~= "new_wait" then
+ lastJoinFailure = tostring(Za)
+ warn("[Lootora Finder] " .. EW .. ": Join API returned " .. lastJoinFailure)
+ if EW=="Full Moon" and (Za=="slow" or Za=="cool" or Za=="ip" or Za=="offline" or Za=="busy") then return false end
+end
+ 
+end
+ 
+return
+ false 
+end
+ if _h(Fk, 8 ,false)
+then
+ 
+return
+  "hopped" ,nil 
+end
+ if EW=="Full Moon" and (lastJoinFailure=="slow" or lastJoinFailure=="cool" or lastJoinFailure=="ip" or lastJoinFailure=="offline" or lastJoinFailure=="busy") then return "wait_finder",lastJoinFailure end
+ if _h(dy, 4 ,true)
+then
+ 
+return
+  "hopped" ,nil 
+end
+ 
+if lastJoinFailure then return "wait_finder", lastJoinFailure end
+return
+  "empty_match" ,tostring(#Q2)
+end
+ kB=
+function
+(uK,L0,va,hR)
+local
+ bd=math.min(tonumber(L0)or f7,f7)
+local
+ Aq=math.min(bd, 9 )
+local
+ tp=(va==true)
+local
+ cA=(type(hR)== "string" and hR~= "" )and hR or(tp and  "Full Moon" or nil)if cA 
+then
+ cV(DO( "API Finder: \196\144ang t\195\172m & hop \196\145\195\186ng Server " ..cA.. " (\226\137\16410 ng\198\176\225\187\157i)..." , "Finder API: Searching & hopping " ..cA.. " server (<=10)..." ))
+else
+ cV(DO( "\196\144ang \196\145\225\187\149i sang Server th\198\176\225\187\157ng \226\137\16410 ng\198\176\225\187\157i: " , "Hopping to regular server (<=10): " )..tostring(uK or  "" ))
+end
+ Cb( "HOPPING" ,false)
+local
+ y2=game.JobId 
+local
+ 
+function
+ P8(Fb,ew)if not q4()or game.JobId~=y2 
+then
+ 
+return
+ true 
+end
+ if type(Sz.__LootoraClearTpLock)== "function" and not fJ()
+then
+ kI()
+end
+ 
+local
+ Ku=os.clock()if not Hq(Fb,ew or game.PlaceId,false)
+then
+ 
+return
+ false 
+end
+ 
+local
+ w6= 0 while q4()and game.JobId==y2 and(w6<18 or fJ())and w6<28 
+do
+ if(tonumber(Sz.__LootoraLastTpFailAt)or  0 )>Ku 
+then
+ break 
+end
+ task.wait(0.25)w6=os.clock()-Ku 
+end
+ 
+return
+ game.JobId~=y2 
+end
+ if cA and ZR()== "Sea3" 
+then
+ 
+local
+ zL=(cA== "Full Moon" )and(not Vv())and Rl()for ji= 1 , 3 
+do
+ if not q4()or game.JobId~=y2 
+then
+ 
+return
+ 
+end
+ if ji> 1 and not Vv()and#WF:GetPlayers()<=_M 
+then
+ if cA== "Full Moon" and not zL and Rl()
+then
+ 
+return
+ 
+elseif
+ cA== "Mirage Island" and mj(workspace, "Map" , "MysticIsland" )~=nil 
+then
+ 
+return
+ 
+end
+ 
+end
+ if cA== "Full Moon" 
+then
+ 
+local
+ TR=n4()if TR and TR.isVipServer~=true and not Z7[TR.jobId]
+then
+ Qr(Oy,{jobId=TR.jobId,api= "Full Moon" ,at=os.time(),})if P8(TR.jobId,tonumber(TR.placeId)or game.PlaceId)
+then
+ 
+return
+ 
+end
+ Qr(Oy,{jobId= "" ,api= "" ,at= 0 })
+end
+ 
+end
+ 
+local
+ eH,SQ
+ local scanStart=os.clock()
+ eH,SQ=Nh(cA,bd,P8,y2)
+ if eH== "hopped" or not q4()or game.JobId~=y2 
+then
+ 
+return
+ 
+elseif
+ eH== "escape_vip" 
+then
+ cV(DO( "\196\144ang \225\187\159 Server VIP: chuy\225\187\131n sang Server th\198\176\225\187\157ng \196\145\225\187\131 l\225\186\165y API " ..cA.. " ch\195\173nh x\195\161c..." , "In VIP server: moving to regular public server to authenticate Finder API..." ))tp=false break 
+elseif
+ eH== "fallback_public" 
+then
+ break 
+else
+ 
+local
+ Ue=(cA=="Full Moon") and rs.FullMoonInterval or 5.5 if eH== "empty_match" 
+then
+ 
+local
+ Gt=tonumber(SQ)or  0 if Gt> 0 
+then
+ cV(DO(string.format( "API %s: \196\144ang c\195\179 %d server (\196\145\225\187\129u >%d ng\198\176\225\187\157i ho\225\186\183c v\225\187\171a th\225\187\173), \196\145\225\187\163i %gs qu\195\169t l\225\186\161i..." ,cA,Gt,bd,Ue),string.format( "Finder %s: %d listed servers full/tried, retrying in %gs..." ,cA,Gt,Ue)))
+else
+ cV(DO(string.format( "API %s: Ch\198\176a c\195\179 server %s ph\195\185 h\225\187\163p, \196\145ang \196\145\225\187\163i Finder qu\195\169t m\225\187\155i..." ,cA,cA),string.format( "Finder %s: Waiting for matching %s server..." ,cA,cA)))
+end
+ 
+else
+ 
+local
+ hU=tostring(SQ or  "offline" )if hU== "poison" or hU== "job" 
+then
+ pcall(de,nil,true)Ue=math.max(Ue,5.5)
+elseif
+ hU== "slow" or hU== "cool" or hU=="ip"
+then
+ Ue=math.max(hU=="ip" and 15 or 10,rs.NextRequestAt-os.clock()) 
+end
+ 
+local
+ BC=(hU=="teleport_failed" and "Teleport failed / timeout - retrying") or xp[hU]or( "Finder (" ..hU.. "), \196\145ang th\225\187\173 l\225\186\161i..." )cV(DO( "API " ..cA.. ": " ..BC, "Finder " ..cA.. ": " ..hU.. ", retrying..." ))
+end
+ -- Finder cadence is start-to-start when healthy; honor server backoff.
+ if cA=="Full Moon" and eH=="empty_match" then
+  task.wait(math.max(0.25,Ue-(os.clock()-scanStart)))
+ else
+  task.wait(Ue)
+ end
+end
+
+end
+ if cA and not Vv()and rs.Error~= "http" 
+then
+ 
+return
+ 
+end
+ 
+end
+ for oL= 1 , 2 
+do
+ if not q4()or game.JobId~=y2 
+then
+ 
+return
+ 
+end
+ 
+local
+ z5=VT(bd,tp)table.sort(z5,
+function
+(sn,Eh)
+local
+ eQ=(sn.fromBrowser==true)and  0 or  1 
+local
+ kP=(Eh.fromBrowser==true)and  0 or  1 if eQ~=kP 
+then
+ 
+return
+ eQ<kP 
+end
+ if tp 
+then
+ 
+local
+ pd=(sn.players>= 5 and sn.players<=Aq)and  0 or((sn.players>= 3 and sn.players<=Aq)and  1 or  2 )
+local
+ T2=(Eh.players>= 5 and Eh.players<=Aq)and  0 or((Eh.players>= 3 and Eh.players<=Aq)and  1 or  2 )if pd~=T2 
+then
+ 
+return
+ pd<T2 
+end
+ 
+return
+(sn.rand or  0 )<(Eh.rand or  0 )
+end
+ 
+local
+ ka=(sn.players>= 2 and sn.players<=math.min(bd, 7 ))and  0 or  1 
+local
+ Ps=(Eh.players>= 2 and Eh.players<=math.min(bd, 7 ))and  0 or  1 if ka~=Ps 
+then
+ 
+return
+ ka<Ps 
+end
+ 
+return
+ sn.players<Eh.players 
+end
+)
+local
+ ir={}for v7,QS in ipairs(z5)
+do
+ if QS.players<=bd and not Z7[QS.jobId]
+then
+ table.insert(ir,QS)if#ir>= 8 
+then
+ break 
+end
+ 
+end
+ 
+end
+ if#ir== 0 and#z5> 0 
+then
+ table.clear(Z7)Z7[y2]=os.time()Qr(PY,Z7)for pr,SK in ipairs(z5)
+do
+ if SK.players<=bd and SK.jobId~=y2 
+then
+ table.insert(ir,SK)if#ir>= 6 
+then
+ break 
+end
+ 
+end
+ 
+end
+ 
+end
+ for e_,VP in ipairs(ir)
+do
+ if not q4()or game.JobId~=y2 
+then
+ 
+return
+ 
+end
+ while q4()and fJ()
+do
+ task.wait(0.25)
+end
+ if not q4()or game.JobId~=y2 
+then
+ 
+return
+ 
+end
+ cV(DO(string.format( "\196\144ang \196\145\225\187\149i sang Server th\198\176\225\187\157ng (%d/12 ng\198\176\225\187\157i, th\225\187\173 #%d)..." ,VP.players,e_),string.format( "Hopping to regular server (%d/12 players, try #%d)..." ,VP.players,e_)))if P8(VP.jobId,game.PlaceId)
+then
+ 
+return
+ 
+end
+ 
+end
+ if oL== 1 and q4()and game.JobId==y2 
+then
+ table.clear(Z7)Z7[y2]=os.time()Qr(PY,Z7)task.wait(0.8)
+end
+ 
+end
+ task.wait(1.5)
+end
+
+-- Keep one Full Moon search owner for the entire hop, including waits.
+-- The background reporter resumes when the search returns or raises an error.
+local runFinderHop=kB
+kB=function(reason,limit,moon,event)
+ local full=(event=="Full Moon") or ((event==nil or event=="") and moon==true)
+ if not full then return runFinderHop(reason,limit,moon,event) end
+ if rs.FullMoonScanning then return end
+ rs.FullMoonScanning=true
+ local ok,err=pcall(runFinderHop,reason,limit,moon,event)
+ rs.FullMoonScanning=false
+ if not ok then warn("[Lootora Finder] "..tostring(err)) end
+end
+
+end
+ 
+local
+ RI=false 
+local
+ Dg,Uy 
+do
+ 
+local
+ vg={ "Halloween26Gacha" , "ZiolesGacha" }
+local
+ YT=setmetatable({},{__mode= "k" })
+local
+ j8=false 
+local
+ 
+function
+ qg(kx)if not kx or not kx:IsA( "Tool" )
+then
+ 
+return
+ false 
+end
+ if kx:FindFirstChild( "EatRemote" ,true)~=nil 
+then
+ 
+return
+ true 
+end
+ if kx.ToolTip== "Blox Fruit" or kx:GetAttribute( "WeaponType" )== "Blox Fruit" 
+then
+ 
+return
+ false 
+end
+ 
+return
+ string.match(kx.Name, "%sFruit$" )~=nil 
+end
+ Dg=
+function
+()
+local
+ hE={}for uh,aR in ipairs({jQ.Character,jQ:FindFirstChildOfClass( "Backpack" )})
+do
+ if aR 
+then
+ for a9,Jg in ipairs(aR:GetChildren())
+do
+ if qg(Jg)
+then
+ table.insert(hE,Jg)
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ hE 
+end
+ 
+local
+ 
+function
+ Rx(lZ)if not lZ or not lZ.Parent or YT[lZ]or RI 
+then
+ 
+return
+ false 
+end
+ 
+local
+ ep=lZ:GetAttribute( "OriginalName" )if type(ep)~= "string" or ep== "" 
+then
+ 
+local
+ h1=os.clock()while(type(ep)~= "string" or ep== "" )and os.clock()-h1<0.4 
+do
+ task.wait(0.1)ep=lZ:GetAttribute( "OriginalName" )
+end
+ 
+end
+ if type(ep)~= "string" or ep== "" 
+then
+ 
+local
+ nD=(lZ.Name:gsub( "%s*Fruit%s*$" , "" ))if nD~= "" 
+then
+ ep=nD.. "-" ..nD 
+end
+ 
+end
+ if type(ep)== "string" and ep~= "" 
+then
+ 
+local
+ FC=Iu( "StoreFruit" ,ep,lZ)if FC==true 
+then
+ W6 .At= 0 
+return
+ true 
+else
+ YT[lZ]=true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ o8()
+local
+ co=Wu:FindFirstChild( "Controllers" )
+local
+ lW=co and co:FindFirstChild( "UI" )
+local
+ f_=lW and lW:FindFirstChild( "Spinner" )
+local
+ zJ=f_ and f_:FindFirstChild( "SpinnerUtil" )
+local
+ MR=Xa(f_)
+local
+ Cu=Xa(zJ)if type(MR)~= "table" or type(MR.IsOpen)~= "function" 
+then
+ task.wait(1.2)
+return
+ 
+end
+ 
+local
+ wc=os.clock()while not MR:IsOpen()and os.clock()-wc< 8 
+do
+ task.wait(0.2)
+end
+ if MR:IsOpen()
+then
+ 
+local
+ LD=os.clock()while MR:IsOpen()and os.clock()-LD< 45 
+do
+ 
+local
+ dE,wr=pcall(
+function
+()
+return
+ Cu.Window.Navigation.Frame:FindFirstChild( "CloseButton" )
+end
+)if dE and wr and wr.Visible 
+then
+ break 
+end
+ task.wait(0.2)
+end
+ if MR:IsOpen()and type(MR.Close)== "function" 
+then
+ pcall(MR.Close,MR)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ HH(OJ)OJ=math.max( 0 ,math.floor(tonumber(OJ)or  0 ))
+local
+ VZ=math.floor(OJ/ 3600 )
+local
+ H7=math.floor((OJ% 3600 )/ 60 )
+local
+ IB=OJ% 60 if VZ> 0 
+then
+ 
+return
+ string.format( "%dh %02dm %02ds" ,VZ,H7,IB)
+elseif
+ H7> 0 
+then
+ 
+return
+ string.format( "%dm %02ds" ,H7,IB)
+end
+ 
+return
+ string.format( "%ds" ,IB)
+end
+ Uy=
+function
+(xY)if j8 
+then
+ 
+return
+  10 
+end
+ j8=true 
+local
+ wa= 60 
+local
+ Bf,m_=pcall(
+function
+()
+local
+ Yh={}for I5,Z_ in ipairs(Dg())
+do
+ Yh[Z_]=true 
+end
+ 
+local
+ j2=mj(Wu, "Controllers" , "GachaClient" )
+local
+ tl=Xa(j2)if type(tl)== "table" and type(tl.PurchaseGachaAsync)== "function" 
+then
+ 
+local
+ hZ=nil 
+local
+ RW=false for aj,oT in ipairs(vg)
+do
+ 
+local
+ fm=false if type(tl.CheckGachaAsync)== "function" 
+then
+ 
+local
+ sR,hm=pcall(tl.CheckGachaAsync,oT, "Blox Fruit Gacha" )if sR and type(hm)== "table" 
+then
+ 
+local
+ OU=hm.Cooldown or{}
+local
+ zx=hm.Price or{}if OU.RequirementMet and zx.RequirementMet 
+then
+ fm=true 
+elseif
+ not OU.RequirementMet 
+then
+ 
+local
+ dA=(type(OU.TimeEnds)== "number" )and math.max( 0 ,math.floor(OU.TimeEnds-os.time()))or  60 wa=math.min(wa,math.clamp(dA, 10 , 60 ))if oT== "ZiolesGacha" or not hZ 
+then
+ hZ=DO( "\196\144ang h\225\187\147i chi\195\170u Random tr\195\161i (" ..HH(dA).. ")" , "Random Fruit cooldown (" ..HH(dA).. ")" )
+end
+ 
+elseif
+ not zx.RequirementMet 
+then
+ wa=math.min(wa, 20 )if oT== "ZiolesGacha" or not hZ 
+then
+ 
+local
+ OM=tostring(zx.Value or  "?" )
+local
+ Iq=tostring(zx.DisplayName or  "Beli" )hZ=DO( "Ch\198\176a \196\145\225\187\167 " ..Iq.. " \196\145\225\187\131 Random (" ..OM.. ")" , "Not enough " ..Iq.. " (" ..OM.. ")" )
+end
+ 
+end
+ 
+elseif
+ xY and oT== "ZiolesGacha" 
+then
+ fm=true 
+end
+ 
+else
+ fm=true 
+end
+ if fm 
+then
+ if xY 
+then
+ cV(DO( "\196\144ang quay Random Tr\195\161i \195\129c Qu\225\187\183..." , "Rolling Blox Fruit Gacha..." ))
+end
+ 
+local
+ nc,gm,On=pcall(tl.PurchaseGachaAsync,oT)if nc and gm 
+then
+ RW=true wa= 15 pcall(o8)
+local
+ fR={}for Vn,E9 in ipairs(Dg())
+do
+ if not Yh[E9]
+then
+ table.insert(fR,E9 .Name)if ry.Fruit and ry.Fruit.Store and not RI 
+then
+ Rx(E9)
+end
+ 
+end
+ 
+end
+ 
+local
+ HG=(#fR> 0 )and table.concat(fR, ", " )or DO( "Tr\195\161i m\225\187\155i" , "New Fruit" )cV(DO( "\196\144\195\163 Random \196\145\198\176\225\187\163c: " ..HG.. "!" , "Rolled Fruit: " ..HG.. "!" ))break 
+elseif
+ xY and oT== "ZiolesGacha" 
+then
+ 
+local
+ V7=(type(On)== "table" and On.ErrorMessage)or tostring(On or  "Cooldown / Beli" )hZ=DO( "Kh\195\180ng th\225\187\131 Random l\195\186c n\195\160y: " , "Gacha refused: " )..tostring(V7)
+end
+ 
+end
+ 
+end
+ if not RW and xY and hZ 
+then
+ cV(hZ)
+end
+ 
+else
+ 
+local
+ B5=Iu( "Cousin" , "Buy" )
+local
+ Hz={}for Fy,t0 in ipairs(Dg())
+do
+ if not Yh[t0]
+then
+ table.insert(Hz,t0 .Name)if ry.Fruit and ry.Fruit.Store and not RI 
+then
+ Rx(t0)
+end
+ 
+end
+ 
+end
+ if#Hz> 0 
+then
+ cV(DO( "\196\144\195\163 Random \196\145\198\176\225\187\163c: " ..table.concat(Hz, ", " ).. "!" , "Rolled: " ..table.concat(Hz, ", " ).. "!" ))
+elseif
+ xY 
+then
+ cV(DO( "K\225\186\191t qu\225\186\163 Random: " ..tostring(B5 or  "\196\144ang h\225\187\147i chi\195\170u / Thi\225\186\191u Beli" ), "Random result: " ..tostring(B5 or  "Cooldown" )))
+end
+ 
+end
+ 
+end
+)if not Bf and xY 
+then
+ cV(DO( "L\225\187\151i Random tr\195\161i: " , "Gacha error: " )..tostring(m_))
+end
+ j8=false 
+return
+ wa 
+end
+ task.spawn(
+function
+()
+local
+ S5= 0 while q4()
+do
+ if type(ry.Fruit)== "table" 
+then
+ if ry.Fruit.Random and os.clock()>=S5 
+then
+ 
+local
+ lv=Uy(false)S5=os.clock()+(tonumber(lv)or  30 )
+end
+ if ry.Fruit.Store and not RI 
+then
+ for uX,Gb in ipairs(Dg())
+do
+ Rx(Gb)
+end
+ 
+end
+ 
+end
+ task.wait( 2 )
+end
+ 
+end
+)
+end
+ 
+local
+ Ds={Human=Vector3 .new(29236.645,14890.664,-206.42139),Mink=Vector3 .new(29021.082,14890.664,-379.87592),Fishman=Vector3 .new(28224.113,14890.664,-211.6206),Skypiea=Vector3 .new(28968.242,14919.313,234.31606),Cyborg=Vector3 .new(28492.775,14895.664,-422.77484),Ghoul=Vector3 .new(28673.205,14890.365,454.80374),}
+local
+ ts={Human=Vector3 .new(10044.15,10019.37,89.04),Ghoul=Vector3 .new(-11693.02,10011.22,85.4),}
+local
+ AB=Vector3 .new(28700.875,14889.656,-154.111)
+local
+ lV=Vector3 .new(25029.346,-4.25,12478.964)
+local
+ _F=Vector3 .new( 28750 , 14900 , 0 )
+local
+ _p=Vector3 .new(28575.182,14936.628,72.31637)
+local
+ Q6=Vector3 .new(3032.78,2280.85,-7325.48)
+local
+ yW=Vector3 .new( 3740 , 0 ,- 8032 )
+local
+ Wl=Vector3 .new(- 1992 , 125 ,- 73 )
+local
+ x_=Vector3 .new(-2777.6, 73 ,-3571.4)
+local
+ OO=Vector3 .new(- 355 , 73 , 295 )
+local
+ fL={ "Last Resort" , "Agility" , "Water Body" , "Heavenly Blood" , "Energy Core" , "Heightened Senses" ,}
+local
+ rp={ "Trial of the Machine" , "Trial of Speed" , "Trial of Strength" , "Trial of Water" , "Trial of the King" , "Trial of Carnage" , "Trial of Flames" ,}task.spawn(
+function
+()
+local
+ SO=jQ:WaitForChild( "PlayerGui" , 20 )
+local
+ wd=SO and SO:WaitForChild( "Notifications" , 20 )
+local
+ NB=wd and wd:WaitForChild( "NotificationStack" , 20 )if not NB 
+then
+ 
+return
+ 
+end
+ 
+local
+ bz=setmetatable({},{__mode= "k" })
+local
+ bc=setmetatable({},{__mode= "k" })
+local
+ 
+function
+ nu(lw)if not lw or not lw:IsA( "TextLabel" )or bz[lw]
+then
+ 
+return
+ 
+end
+ bz[lw]=true 
+local
+ 
+function
+ u3()if not lw.Visible 
+then
+ 
+return
+ 
+end
+ 
+local
+ lf=(lw.Text:gsub( "<[^>]*>" , "" ):gsub( "&lt;" , "<" ):gsub( "&gt;" , ">" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))if lf== "" or bc[lw]==lf 
+then
+ 
+return
+ 
+end
+ bc[lw]=lf 
+local
+ ba=tonumber(lf)
+local
+ Fn=jQ.Character 
+local
+ pE=Fn and Fn:FindFirstChild( "HumanoidRootPart" )
+local
+ qX=pE~=nil and(pE.Position-_F).Magnitude< 1200 if(ba and ba>= 1 and ba<= 10 and math.floor(ba)==ba and qX)or lf== "GO!" or string.find(lf, "^<Trial of" )
+then
+ xS.CountAt=os.clock()
+return
+ 
+end
+ if lf== "FIGHT!" or lf== "CHI\225\186\190N \196\144\225\186\164U!" 
+then
+ xS.DoneAt=nil xS.PvpFightSignalAt=os.clock()
+return
+ 
+end
+ 
+local
+ CA=string.lower(lf)if string.find(CA, "completed your trial" , 1 ,true)or string.find(CA, "all trials have been completed" , 1 ,true)or string.find(CA, "ho\195\160n th\195\160nh th\225\187\173 th\195\161ch" , 1 ,true)
+then
+ xS.DoneAt=os.clock()uT()
+elseif
+ string.find(CA, "failed a trial" , 1 ,true)or string.find(CA, "th\225\186\165t b\225\186\161i th\225\187\173 th\195\161ch" , 1 ,true)
+then
+ xS.DoneAt=nil xS.CountAt= 0 xS.FailAt=os.clock()uT()
+elseif
+ string.find(CA, "full moon ends" , 1 ,true)or string.find(CA, "tr\196\131ng tr\195\178n k\225\186\191t th\195\186c" , 1 ,true)
+then
+ xS.MoonEndAt=os.clock()
+elseif
+ string.find(CA, "more training" , 1 ,true)or string.find(CA, "need to train" , 1 ,true)or string.find(CA, "training session" , 1 ,true)or string.find(CA, "luy\225\187\135n t\225\186\173p th\195\170m" , 1 ,true)
+then
+ xS.DoorNeedTrainAt=os.clock()
+elseif
+ string.find(CA, "ancient clock" , 1 ,true)or string.find(CA, "place the gear" , 1 ,true)or string.find(CA, "\196\145\225\187\147ng h\225\187\147 c\225\187\149" , 1 ,true)
+then
+ xS.DoorNeedClockAt=os.clock()
+elseif
+ string.find(CA, "pull the lever" , 1 ,true)or string.find(CA, "remain sealed" , 1 ,true)or string.find(CA, "c\225\186\167n g\225\186\161t" , 1 ,true)
+then
+ xS.LeverPulled=false xS.LeverVerifiedJobId= "" 
+end
+ 
+end
+local
+ cT,cV2,cA cT=lw:GetPropertyChangedSignal( "Text" ):Connect(u3)cV2=lw:GetPropertyChangedSignal( "Visible" ):Connect(
+function
+()task.delay(0.08,u3)
+end
+)cA=lw.AncestryChanged:Connect(
+function
+(_,pr)if not pr or not q4()
+then
+ if cT 
+then
+ cT:Disconnect()cT=nil 
+end
+ if cV2 
+then
+ cV2:Disconnect()cV2=nil 
+end
+ if cA 
+then
+ cA:Disconnect()cA=nil 
+end
+ 
+end
+ 
+end
+)u3()
+end
+ 
+local
+ 
+function
+ G5(Ud)if not Ud 
+then
+ 
+return
+ 
+end
+ if Ud:IsA( "TextLabel" )
+then
+ nu(Ud)
+end
+ for Xs,jC in ipairs(Ud:GetDescendants())
+do
+ if jC:IsA( "TextLabel" )
+then
+ nu(jC)
+end
+ 
+end
+ 
+end
+ for CY,BZ in ipairs(NB:GetChildren())
+do
+ G5(BZ)
+end
+ OG(NB.ChildAdded:Connect(G5))OG(NB.DescendantAdded:Connect(
+function
+(xX)if xX:IsA( "TextLabel" )
+then
+ nu(xX)
+end
+ 
+end
+))
+end
+)
+local
+ qi,j7,VF,bi,hl,v_,A7 
+do
+ 
+local
+ y_=l3(UO)or{}
+local
+ e8={}
+local
+ ZT=false j7=
+function
+(Jz)
+local
+ me=tostring(Jz or GE( "Race" )or  "" )if me== "" 
+then
+ 
+return
+ 
+end
+ if y_[me]~=true 
+then
+ y_[me]=true Qr(UO,y_)
+end
+ 
+end
+ 
+local
+ 
+function
+ C7()
+local
+ MK={jQ.Character,jQ:FindFirstChildOfClass( "Backpack" ),jQ:FindFirstChild( "StarterGear" ),}for MO,uc in ipairs(MK)
+do
+ if uc 
+then
+ for Uk,xQ in ipairs(fL)
+do
+ 
+local
+ cF=uc:FindFirstChild(xQ)if cF and cF:IsA( "Tool" )
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ Mg()
+local
+ Wm=jQ.Character if Wm and(Wm:FindFirstChild( "RaceEnergy" )or Wm:FindFirstChild( "RaceTransformed" ))
+then
+ 
+return
+ true 
+end
+ if Vf( "Awakening" )
+then
+ 
+return
+ true 
+end
+ 
+local
+ tz=jQ:FindFirstChild( "StarterGear" )if tz and tz:FindFirstChild( "Awakening" )
+then
+ 
+return
+ true 
+end
+ if(tonumber(xS.CurrentTier)or  0 )>= 1 or(tonumber(xS.RaceLevel)or  0 )>= 1 or(tonumber(xS.GearCount)or  0 )>= 1 
+then
+ 
+return
+ true 
+end
+ if xS.UpgradeCode~=nil and xS.UpgradeCode~= 9 
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ qi=
+function
+()
+local
+ iP=tostring(GE( "Race" )or  "" )if iP== "Draco" 
+then
+ 
+return
+ true 
+end
+ if iP~= "" and y_[iP]==true 
+then
+ 
+return
+ true 
+end
+ if C7()or Mg()
+then
+ j7(iP)
+return
+ true 
+end
+ 
+local
+ aF=l3(UO)if type(aF)== "table" 
+then
+ for Yy,GY in pairs(aF)
+do
+ if GY==true 
+then
+ y_[Yy]=true 
+end
+ 
+end
+ if iP~= "" and y_[iP]==true 
+then
+ 
+return
+ true 
+end
+ 
+end
+ if not jQ.Team 
+then
+ ow(ry.Team,false)
+end
+ 
+local
+ t3=iP~= "" and iP or  "__pending" 
+local
+ ou=e8[t3]and 0.8 or 2.6 
+local
+ tD=os.clock()
+local
+ bR=false while q4()and(os.clock()-tD)<ou 
+do
+ iP=tostring(GE( "Race" )or iP)if iP~= "" and y_[iP]==true 
+then
+ 
+return
+ true 
+end
+ if C7()or Mg()
+then
+ j7(iP)
+return
+ true 
+end
+ if not bR and jQ:FindFirstChild( "Data" )and Wu:FindFirstChild( "Remotes" )
+then
+ bR=true 
+local
+ Qw=ZR()if Qw== "Sea3" 
+then
+ 
+local
+ ZW=tonumber((Iu( "UpgradeRace" , "Check" )))if ZW~=nil and ZW~= 9 
+then
+ xS.UpgradeCode=ZW xS.LeverPulled=true xS.TempleDoorOpen=true xS.LeverVerifiedInTemple=true Qr(iQ,{Done=true})j7(iP)
+return
+ true 
+end
+ 
+local
+ UG=Iu( "TempleClock" , "Check" )if type(UG)== "table" 
+then
+ 
+local
+ YN=tonumber(UG.RaceLevel)or  0 
+local
+ d8=type(UG.RaceDetails)== "table" and UG.RaceDetails or{}if YN>= 1 or UG.HadPoint==true or((tonumber(d8 .A)or  0 )+(tonumber(d8 .B)or  0 ))> 0 
+then
+ j7(iP)
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+local
+ hN=Iu( "Wenlocktoad" , "1" )if hN==- 2 
+then
+ j7(iP)
+return
+ true 
+end
+ 
+end
+ task.wait(0.25)
+end
+ if iP~= "" and Sp()
+then
+ e8[iP]=true 
+end
+ 
+return
+ false 
+end
+ v_=
+function
+()if ZT 
+then
+ 
+return
+ 
+end
+ 
+local
+ Jv=os.clock()
+local
+ j_=aE.. "/finder_expect_" ..tostring(jQ.Name).. ".json" 
+local
+ t9=l3(j_)
+local
+ vU=type(t9)== "table" and tostring(t9 .jobId or  "" )~= "" and string.lower(tostring(t9 .jobId))==string.lower(tostring(game.JobId))and t9 .api== "Full Moon" and math.abs(os.time()-(tonumber(t9 .at)or  0 ))< 120 
+local
+ sd=vU and 7.5 or 1.2 while q4()and(os.clock()-Jv)<sd 
+do
+ 
+local
+ my=Mo:FindFirstChildOfClass( "Sky" )
+local
+ jM=jQ:FindFirstChild( "Data" )~=nil 
+local
+ uJ=(jQ:GetAttribute( "LoadComplete" )==true)or(Sp()~=nil)or((os.clock()-Jv)>0.8)if my and tostring(my.MoonTextureId)~= "" and jM and uJ 
+then
+ if not vU 
+then
+ break 
+end
+ 
+local
+ k4=string.find(tostring(my.MoonTextureId), "9709149431" , 1 ,true)~=nil or Mo:GetAttribute( "MoonPhase" )== 5 
+local
+ N7=Mo.ClockTime if k4 and(N7>=17.0 or N7<4.65)
+then
+ break 
+end
+ 
+end
+ task.wait(0.3)
+end
+ if vU 
+then
+ Qr(j_,{jobId= "" ,api= "" ,at= 0 })
+end
+ ZT=true 
+end
+ VF=
+function
+()v_()
+local
+ HC=Mo:FindFirstChildOfClass( "Sky" )if HC and string.find(tostring(HC.MoonTextureId), "9709149431" , 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+return
+ Mo:GetAttribute( "MoonPhase" )== 5 
+end
+ bi=
+function
+()v_()
+local
+ AJ=Mo:FindFirstChildOfClass( "Sky" )if AJ and string.find(tostring(AJ.MoonTextureId), "9709149052" , 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+return
+ Mo:GetAttribute( "MoonPhase" )== 4 
+end
+ hl=
+function
+()v_()if xS.MoonEndAt and(os.clock()-xS.MoonEndAt< 180 )
+then
+ 
+return
+ false 
+end
+ if not VF()
+then
+ 
+return
+ false 
+end
+ 
+local
+ te=Mo.ClockTime 
+return
+(te>=17.0 or te<4.65)
+end
+ A7=
+function
+()
+local
+ ZB=Mo.ClockTime 
+local
+ l0=math.floor(ZB)
+local
+ Mh=math.floor((ZB-l0)* 60 )
+local
+ iu=VF()and  "Full Moon 5/5" or(bi()and  "4/5" or  "Th\198\176\225\187\157ng" )
+return
+ string.format( "%s %02d:%02d" ,iu,l0,Mh)
+end
+ 
+end
+ 
+local
+ 
+function
+ Xy()
+local
+ oy=mj(jQ, "PlayerGui" , "Main" , "TopHUDList" , "RaidTimer" )
+return
+ oy~=nil and oy.Visible 
+end
+ 
+local
+ 
+function
+ Td()
+local
+ kK,YA,cM=Sp()
+return
+ cM~=nil and(cM.Position-_F).Magnitude< 1200 
+end
+ 
+local
+ 
+function
+ rK()
+local
+ xE,ff,QN=Sp()if not QN 
+then
+ 
+return
+ false 
+end
+ if(QN.Position-lV).Magnitude< 2800 
+then
+ 
+return
+ true 
+end
+ 
+local
+ eg=mj(workspace, "_WorldOrigin" , "Locations" )if not eg 
+then
+ 
+return
+ false 
+end
+ for cY,SH in ipairs(eg:GetChildren())
+do
+ if SH:IsA( "BasePart" )and table.find(rp,SH.Name)
+then
+ 
+local
+ vX=(SH.Name== "Trial of Water" )and  2800 or  1500 if(SH.Position-QN.Position).Magnitude<vX 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ LT()
+local
+ uw=workspace:FindFirstChild( "Map" )if not uw 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ BD=uw:FindFirstChild( "Temple of Time" )if BD 
+then
+ 
+return
+ BD 
+end
+ for FI,AI in ipairs({Wu:FindFirstChild( "MapStash" ),Wu})
+do
+ 
+local
+ uy=AI and AI:FindFirstChild( "Temple of Time" )if uy and uy:IsA( "Model" )
+then
+ pcall(
+function
+()uy.Parent=uw 
+end
+)
+return
+ uy 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ G9()
+local
+ zU=mj(workspace, "Map" , "Temple of Time" )if not zU and Td()
+then
+ zU=LT()
+end
+ 
+return
+ zU and mj(zU, "FFABorder" , "Forcefield" )or nil 
+end
+ 
+local
+ 
+function
+ sj()if not Td()
+then
+ 
+return
+ false 
+end
+ 
+local
+ JG=G9()if JG and JG:IsA( "BasePart" )and JG.Transparency~= 1 and Xy()
+then
+ 
+return
+ true 
+end
+ if xS.PvpFightSignalAt and(os.clock()-xS.PvpFightSignalAt< 50 )and Xy()
+then
+ 
+local
+ rP,xu,RE=Sp()if RE and(RE.Position-AB).Magnitude< 340 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ cm(R3)
+local
+ w4=G9()if w4 and w4:IsA( "BasePart" )
+then
+ 
+return
+(R3-w4 .Position).Magnitude<(w4 .Size.Magnitude/ 2 )
+end
+ 
+return
+(R3-AB).Magnitude< 350 
+end
+ 
+local
+ 
+function
+ i6(ju)xS.LeverPulled=true xS.TempleDoorOpen=true if ju 
+then
+ xS.LeverVerifiedInTemple=true Qr(iQ,{Done=true})
+end
+ 
+end
+ 
+local
+ 
+function
+ eM(wo)if wo==nil or wo==false or wo== 0 or wo== "" or wo== "false" 
+then
+ 
+return
+ false 
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ zA()if ZR()~= "Sea3" 
+then
+ 
+return
+ false 
+end
+ 
+local
+ Z6=mj(workspace, "Map" , "Temple of Time" )or LT()
+local
+ UD=Z6 and mj(Z6, "Lever" , "Part" )if UD and UD:IsA( "BasePart" )
+then
+ 
+local
+ cX=UD.Position.Y if cX> 14920 and cX<14937.6 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ i7(a3)if not Td()
+then
+ 
+return
+ 
+end
+ 
+local
+ tU=tostring(game.JobId or  "" ).. ":" ..tostring(GE( "Race" )or  "" )if(not a3)and xS.LeverVerifiedJobId==tU and xS.LeverPulled 
+then
+ 
+return
+ 
+end
+ LT()if zA()
+then
+ xS.JustCollectedBlueGear=false xS.LeverVerifiedJobId=tU i6(true)
+return
+ 
+end
+ 
+local
+ uG=mj(workspace, "Map" , "Temple of Time" , "Lever" )if not uG 
+then
+ 
+return
+ 
+end
+ 
+local
+ rD=mj(uG, "Prompt" , "ProximityPrompt" )or uG:FindFirstChildWhichIsA( "ProximityPrompt" ,true)if rD and rD.Enabled 
+then
+ 
+local
+ kk=uG:FindFirstChild( "Part" )
+local
+ M2=(kk and kk:IsA( "BasePart" )and kk.Position)or _p if AX(M2,DO( "\196\144ang g\225\186\161t c\225\186\167n m\225\187\159 c\225\187\173a \196\145\195\161 \196\144\225\187\129n Th\225\187\157i Gian..." , "Pulling Temple of Time Lever..." ), 7 )
+then
+ if type(fireproximityprompt)== "function" 
+then
+ pcall(fireproximityprompt,rD, 1 )
+end
+ task.wait(1.2)if zA()or eM(Iu( "CheckTempleDoor" ))
+then
+ xS.JustCollectedBlueGear=false xS.LeverVerifiedJobId=tU i6(true)
+end
+ 
+end
+ 
+elseif
+ eM(Iu( "CheckTempleDoor" ))
+then
+ xS.LeverVerifiedJobId=tU i6(true)
+end
+ 
+end
+ 
+local
+ 
+function
+ hX()if Td()
+then
+ i7(false)
+return
+ true 
+end
+ LT()
+local
+ nY=mj(workspace, "NPCs" , "Mysterious Force" )
+local
+ zP=(nY and nY:GetPivot().Position)or Q6 
+local
+ Ec,ci,jo=Sp()if not jo 
+then
+ 
+return
+ false 
+end
+ if jo.Position.Y<=zP.Y- 300 
+then
+ 
+local
+ CM=Vector3 .new(zP.X, 0 ,zP.Z)
+local
+ RL=Vector3 .new(jo.Position.X, 0 ,jo.Position.Z)-CM 
+local
+ wT=(RL.Magnitude> 1 )and RL.Unit or(yW-CM).Unit 
+local
+ cT=CM+wT*(yW-CM).Magnitude if(Vector3 .new(jo.Position.X, 0 ,jo.Position.Z)-cT).Magnitude> 60 
+then
+ if not AX(cT+Vector3 .new( 0 , 60 , 0 ),DO( "Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..." , "Flying to Great Tree side..." ), 60 )
+then
+ 
+return
+ false 
+end
+ 
+end
+ if not AX(Vector3 .new(cT.X,zP.Y+ 50 ,cT.Z),DO( "Bay l\195\170n \196\145\225\187\137nh \196\144\225\186\161i Th\225\187\165..." , "Climbing Great Tree..." ), 35 )
+then
+ 
+return
+ false 
+end
+ 
+end
+ if not AX(zP,DO( "V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysterious Force)..." , "Entering Temple of Time..." ), 7 )
+then
+ 
+return
+ false 
+end
+ for LZ= 1 , 3 
+do
+ uT()LT()
+local
+ DZ=Iu( "RaceV4Progress" , "Teleport" )
+local
+ ZC=os.clock()+ 3 while os.clock()<ZC and not Td()
+do
+ task.wait(0.1)
+end
+ if Td()
+then
+ i7(false)
+return
+ true 
+end
+ 
+local
+ op=string.lower(tostring(type(DZ)== "table" and DZ[ 1 ]or DZ))if string.find(op, "strong force" , 1 ,true)or string.find(op, "come back later" , 1 ,true)
+then
+ cV(DO( "\196\144\225\187\129n \196\145ang v\198\176\225\187\155ng v\195\178ng Trial kh\195\161c, \196\145\225\187\163i ho\225\186\183c \196\145\225\187\149i server..." , "Temple busy (strong force)..." ))
+return
+ false, "busy" 
+end
+ AX(zP,nil, 7 )
+end
+ if Td()
+then
+ i7(false)
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ BR(ul)
+local
+ CT=Ds[ul]if not CT 
+then
+ 
+return
+ nil 
+end
+ LT()
+local
+ Fj=mj(workspace, "Map" , "Temple of Time" ,tostring(ul).. "Corridor" )
+local
+ zv=Fj and mj(Fj, "Door" , "Door" , "RightDoor" , "Union" )
+local
+ Yx=Fj and mj(Fj, "Door" , "Door" , "LeftDoor" , "Union" )if zv and zv:IsA( "BasePart" )and Yx and Yx:IsA( "BasePart" )
+then
+ 
+local
+ Yj=(zv.Position+Yx.Position)*0.5 
+local
+ FL=(Vector3 .new(Yj.X, 0 ,Yj.Z)-Vector3 .new(CT.X, 0 ,CT.Z)).Magnitude if FL< 9 
+then
+ 
+return
+ Vector3 .new(Yj.X,CT.Y,Yj.Z)
+end
+ 
+elseif
+ zv and zv:IsA( "BasePart" )
+then
+ 
+local
+ ne=(Vector3 .new(zv.Position.X, 0 ,zv.Position.Z)-Vector3 .new(CT.X, 0 ,CT.Z)).Magnitude if ne<6.5 
+then
+ 
+return
+ Vector3 .new(zv.Position.X,CT.Y,zv.Position.Z)
+end
+ 
+end
+ 
+return
+ CT 
+end
+ 
+local
+ 
+function
+ SZ(Qb)if not Qb or not Qb.Character 
+then
+ 
+return
+ false,nil 
+end
+ 
+local
+ WH,aU,gj=wz(Qb.Character)if not WH or not gj 
+then
+ 
+return
+ false,nil 
+end
+ if gj.AssemblyLinearVelocity.Magnitude> 20 
+then
+ 
+return
+ false,nil 
+end
+ 
+local
+ Tn=gj.Position 
+local
+ tw=mj(Qb, "Data" , "Race" )
+local
+ lH=tw and tostring(tw.Value)or  "" 
+local
+ zO=Ds[lH]if zO 
+then
+ if math.abs(Tn.Y-zO.Y)> 16 
+then
+ 
+return
+ false,lH 
+end
+ 
+local
+ ql=(Vector3 .new(Tn.X, 0 ,Tn.Z)-Vector3 .new(zO.X, 0 ,zO.Z)).Magnitude if ql<=12.5 
+then
+ 
+return
+ true,lH 
+end
+ 
+local
+ Ig=BR(lH)if Ig and(Tn-Ig).Magnitude<=12.5 
+then
+ 
+return
+ true,lH 
+end
+ 
+return
+ false,lH 
+end
+ if Qb~=jQ 
+then
+ for Jj,d6 in pairs(Ds)
+do
+ if math.abs(Tn.Y-d6 .Y)<= 14 
+then
+ 
+local
+ gq=(Vector3 .new(Tn.X, 0 ,Tn.Z)-Vector3 .new(d6 .X, 0 ,d6 .Z)).Magnitude if gq<=10.5 
+then
+ 
+return
+ true,Jj 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ false,nil 
+end
+ 
+local
+ tS 
+do
+ 
+local
+ fO=Vector3 .new(28700.875,14893.5,-154.111)
+local
+ pR=setmetatable({},{__mode= "k" })
+local
+ VO=setmetatable({},{__mode= "k" })
+local
+ _H=nil 
+local
+ Ab=- 1 
+local
+ BI= 0 
+local
+ bC= 0 
+local
+ vL= 0 
+local
+ 
+function
+ v9()if not VF()
+then
+ 
+return
+ false 
+end
+ if xS.MoonEndAt and(os.clock()-xS.MoonEndAt< 180 )
+then
+ 
+return
+ false 
+end
+ 
+local
+ L6=Mo.ClockTime 
+return
+(L6>=18.0 or L6<4.95)
+end
+ 
+local
+ 
+function
+ FM()
+local
+ Fl={}
+local
+ Xg=workspace:FindFirstChild( "_WorldOrigin" )if Xg 
+then
+ for rL,dv in ipairs(Xg:GetChildren())
+do
+ if dv.Name== "RaceAuraEffect" 
+then
+ 
+local
+ ux=dv:FindFirstChild( "Body" ,true)
+local
+ nh=ux and ux:FindFirstChild( "Weld" )if nh and(nh:IsA( "Weld" )or nh:IsA( "WeldConstraint" ))and nh.Part0 and nh.Part0 .Parent 
+then
+ Fl[nh.Part0 .Parent]=true 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ Jy=os.clock()for n7,eE in ipairs(WF:GetPlayers())
+do
+ 
+local
+ RZ=eE.Character 
+local
+ K6=(RZ~=nil and Fl[RZ]==true)if K6 
+then
+ if not pR[eE]
+then
+ pR[eE]=true VO[eE]=Jy 
+end
+ 
+else
+ pR[eE]=false 
+end
+ 
+end
+ 
+return
+ Fl 
+end
+ task.spawn(
+function
+()while q4()
+do
+ if ry.Enabled and Td()
+then
+ pcall(FM)task.wait(0.15)
+else
+ _H=nil bC= 0 task.wait(0.8)
+end
+ 
+end
+ 
+end
+)
+local
+ 
+function
+ Au(tg)if type(firetouchinterest)~= "function" 
+then
+ 
+return
+ 
+end
+ 
+local
+ J5,TI,J3=Sp()
+local
+ uF=mj(workspace, "Map" , "Temple of Time" ,tostring(tg).. "Corridor" , "Door" )if not J3 or not uF 
+then
+ 
+return
+ 
+end
+ pcall(
+function
+()for Mm,mm in ipairs(uF:GetDescendants())
+do
+ if mm:IsA( "TouchTransmitter" )and mm.Parent and mm.Parent:IsA( "BasePart" )
+then
+ firetouchinterest(J3,mm.Parent, 0 )firetouchinterest(J3,mm.Parent, 1 )
+end
+ 
+end
+ 
+end
+)
+end
+ 
+local
+ 
+function
+ mN()BI=os.clock()uj()task.wait(0.18)
+local
+ V1=FM()if jQ.Character and V1[jQ.Character]
+then
+ 
+return
+ true 
+end
+ uj()pcall(
+function
+()
+local
+ GX,zj=Sp()
+local
+ gd=jQ:FindFirstChildOfClass( "Backpack" )
+local
+ c8=nil for _v,Cy in ipairs(fL)
+do
+ c8=(GX and GX:FindFirstChild(Cy))or(gd and gd:FindFirstChild(Cy))if c8 and c8:IsA( "Tool" )
+then
+ break 
+else
+ c8=nil 
+end
+ 
+end
+ if c8 and GX and zj 
+then
+ 
+local
+ C_=GX:FindFirstChildOfClass( "Tool" )if c8 .Parent~=GX 
+then
+ pcall(zj.EquipTool,zj,c8)task.wait(0.08)
+end
+ pcall(c8 .Activate,c8)
+local
+ yZ=c8:FindFirstChildOfClass( "RemoteEvent" )if yZ 
+then
+ pcall(yZ.FireServer,yZ)
+end
+ if C_ and C_~=c8 and C_.Parent==gd 
+then
+ task.delay(0.12,
+function
+()if zj and zj.Parent and C_.Parent==gd 
+then
+ pcall(zj.EquipTool,zj,C_)
+end
+ 
+end
+)
+end
+ 
+end
+ 
+end
+)pcall(
+function
+()
+local
+ zq=game:GetService( "VirtualInputManager" )zq:SendKeyEvent(true,Enum.KeyCode.T,false,game)task.wait(0.05)zq:SendKeyEvent(false,Enum.KeyCode.T,false,game)
+end
+)task.wait(0.12)V1=FM()
+return
+(jQ.Character~=nil and V1[jQ.Character]==true)
+end
+ 
+local
+ 
+function
+ RT()
+local
+ n0={}for Tv,h6 in ipairs(WF:GetPlayers())
+do
+ if Py(h6)and h6 .Character 
+then
+ 
+local
+ AY=h6 .Character:FindFirstChild( "HumanoidRootPart" )if AY and(AY.Position-_F).Magnitude< 1200 
+then
+ 
+local
+ hp=mj(h6, "Data" , "Race" )
+local
+ Yn=hp and tostring(hp.Value)or  "" if Yn~= "" 
+then
+ if n0[Yn]
+then
+ 
+return
+ Yn 
+end
+ n0[Yn]=h6 .Name 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ tS=
+function
+(r5,TH,lD)
+local
+ ZE=BR(r5)if not ZE 
+then
+ cV(DO( "T\225\187\153c " ..tostring(r5).. " kh\195\180ng d\195\185ng c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian!" , "No Temple door for race " ..tostring(r5)))task.wait(2.5)
+return
+ false 
+end
+ 
+local
+ sp,sG,pA=Sp()if not pA 
+then
+ 
+return
+ false 
+end
+ 
+local
+ J2=(pA.Position-ZE).Magnitude if J2> 175 and(pA.Position-fO).Magnitude> 85 
+then
+ if not AX(fO,DO( "\196\144ang qua s\225\186\163nh gi\225\187\175a \196\144\225\187\129n Th\225\187\157i Gian t\225\187\155i h\195\160nh lang " ..r5 .. "..." , "Routing through Temple center to " ..r5 .. " Corridor..." ), 28 )
+then
+ 
+return
+ false 
+end
+ 
+end
+ 
+local
+ D9=TH and DO( "\196\144ang \196\145i v\195\160o s\195\161t c\225\187\173a T\225\187\153c " ..r5 .. "..." , "Moving to " ..r5 .. " Door..." )or DO( "Acc Help \196\145ang v\195\160o tr\225\187\177c s\195\161t c\225\187\173a T\225\187\153c " ..r5 .. "..." , "Helper moving to " ..r5 .. " Door..." )
+local
+ Sr,MN,El=Sp()if not El 
+then
+ 
+return
+ false 
+end
+ if(El.Position-ZE).Magnitude>2.8 
+then
+ if not AX(ZE,D9,2.2)
+then
+ 
+return
+ false 
+end
+ 
+else
+ uT()
+end
+ 
+local
+ Pg,fw,SC=Sp()if SC 
+then
+ 
+local
+ D8=mj(workspace, "Map" , "Temple of Time" ,tostring(r5).. "Corridor" , "Door" , "Door" , "RightDoor" , "Union" )if D8 and D8:IsA( "BasePart" )
+then
+ 
+local
+ j6=Vector3 .new(D8 .Position.X,SC.Position.Y,D8 .Position.Z)if(j6-SC.Position).Magnitude>0.6 
+then
+ SC.CFrame=CFrame.lookAt(SC.Position,j6)
+end
+ 
+end
+ Au(r5)
+end
+ FM()
+local
+ IZ={}
+local
+ T1={}
+local
+ Rd= 0 for CD,e1 in ipairs(WF:GetPlayers())
+do
+ 
+local
+ FA,hc=SZ(e1)if FA and hc and hc~= "" 
+then
+ table.insert(T1,e1)if not IZ[hc]
+then
+ IZ[hc]=e1 Rd=Rd+ 1 
+end
+ 
+end
+ 
+end
+ if not v9()
+then
+ _H=nil cV(DO( "\196\144\195\163 \196\145\225\187\169ng s\195\161t c\225\187\173a " ..r5 .. " (" ..tostring(Rd).. "/3 T\225\187\153c) \226\128\148 \196\144\225\187\163i 18:00 Tr\196\131ng Tr\195\178n m\225\187\141c (" ..A7().. ")..." , "Parked at " ..r5 .. " Door (" ..tostring(Rd).. "/3) \226\128\148 Waiting 18:00 Full Moon rise (" ..A7().. ")..." ))task.wait(0.25)
+return
+ true 
+end
+ if Rd< 3 
+then
+ _H=nil 
+local
+ Zk=RT()if Zk 
+then
+ cV(DO( "\226\154\160\239\184\143 B\225\187\139 tr\195\185ng t\225\187\153c (" ..Zk.. ") gi\225\187\175a c\195\161c Acc! Hi\225\187\135n m\225\187\155i c\195\179 " ..tostring(Rd).. "/3 t\225\187\153c kh\195\161c nhau tr\198\176\225\187\155c c\225\187\173a!" , "\226\154\160\239\184\143 Duplicate race (" ..Zk.. ") in team! Only " ..tostring(Rd).. "/3 distinct races at doors!" ))
+elseif
+ TH 
+then
+ cV(DO( "\196\144\195\163 \196\145\225\187\169ng s\195\161t c\225\187\173a " ..r5 .. " (" ..tostring(Rd).. "/3 T\225\187\153c) \226\128\148 \196\144\225\187\163i \196\145\225\187\167 2 Acc Help d\225\187\171ng h\225\186\179n t\225\186\161i c\225\187\173a..." , "Parked at " ..r5 .. " Door (" ..tostring(Rd).. "/3) \226\128\148 Waiting Helpers to park at doors..." ))
+else
+ cV(DO( "Acc Help \196\145\195\163 \196\145\225\187\169ng s\195\161t c\225\187\173a " ..r5 .. " (" ..tostring(Rd).. "/3 T\225\187\153c) \226\128\148 \196\144\225\187\163i \196\145\225\187\167 3 T\225\187\153c d\225\187\171ng t\225\186\161i c\225\187\173a..." , "Helper parked at " ..r5 .. " Door (" ..tostring(Rd).. "/3) \226\128\148 Waiting all 3 races..." ))
+end
+ task.wait(0.2)
+return
+ true 
+end
+ 
+local
+ Br=os.clock()if not _H 
+then
+ _H=Br 
+end
+ 
+local
+ z3=(pR[jQ]==true)
+local
+ bo= 0 
+local
+ ub=false 
+local
+ st= 0 for _Z,tr in ipairs(T1)
+do
+ 
+local
+ WX=(pR[tr]==true)
+local
+ DB=VO[tr]
+local
+ _L=DB and(Br-DB)or  999 if WX 
+then
+ bo=bo+ 1 if tr~=jQ and _L<=4.0 
+then
+ ub=true 
+end
+ 
+end
+ if _L>4.0 and _L<31.2 
+then
+ 
+local
+ K0=31.2-_L if K0>st 
+then
+ st=K0 
+end
+ 
+end
+ 
+end
+ if bo>= 3 and(Br-vL)> 12 
+then
+ vL=Br bC=bC+ 1 
+end
+ if bC>= 2 and(Br-vL)>4.5 and(not rK())and((Br-(xS.CountAt or  0 ))>= 10 )
+then
+ bC= 0 if lD 
+then
+ lD()
+end
+ 
+return
+ true 
+end
+ if z3 
+then
+ cV(DO( "\226\156\168 \196\144\195\163 b\225\186\173t T\225\187\153c V3 t\225\186\161i c\225\187\173a " ..r5 .. " (" ..tostring(bo).. "/3 V3 c\195\185ng s\195\161ng) \226\128\148 \196\144ang m\225\187\159 c\225\187\149ng Trial!" , "\226\156\168 V3 Active at " ..r5 .. " Door (" ..tostring(bo).. "/3 V3 active) \226\128\148 Opening Trial!" ))Au(r5)task.wait(0.18)
+return
+ true 
+end
+ if ub and(Br-BI>=1.2)
+then
+ cV(DO( "\226\154\161 \196\144\225\187\147ng \196\145\225\187\153i v\225\187\171a b\225\186\173t V3! K\195\173ch ho\225\186\161t ngay T\225\187\153c V3 t\225\186\161i c\225\187\173a " ..r5 .. " (3/3 T\225\187\153c)!" , "\226\154\161 Teammate V3 detected! Activating V3 immediately at " ..r5 .. " Door!" ))mN()Au(r5)
+return
+ true 
+end
+ if(Br-_H)<0.55 
+then
+ cV(DO( "\196\144\225\187\167 3/3 T\225\187\153c \196\145\195\163 d\225\187\171ng s\195\161t c\225\187\173a \226\128\148 Kh\195\179a v\225\187\139 tr\195\173 0.5s chu\225\186\169n b\225\187\139 \196\145\225\187\147ng lo\225\186\161t b\225\186\173t V3..." , "3/3 Races parked \226\128\148 Settling 0.5s for simultaneous V3..." ))task.wait(0.12)
+return
+ true 
+end
+ if st> 0 
+then
+ cV(DO(string.format( "\196\144\225\187\167 3/3 T\225\187\153c t\225\186\161i c\225\187\173a \226\128\148 \196\144\225\187\163i \196\145\225\187\147ng b\225\187\153 h\225\187\147i T\225\187\153c V3 (%.0fs) \196\145\225\187\131 3 Acc b\225\186\173t c\195\185ng l\195\186c!" ,math.ceil(st)),string.format( "3/3 Races at doors \226\128\148 Syncing V3 cooldown (%.0fs) to fire together!" ,math.ceil(st))))task.wait(0.2)
+return
+ true 
+end
+ 
+local
+ N8,I8=pcall(workspace.GetServerTimeNow,workspace)I8=(N8 and tonumber(I8))or os.time()
+local
+ PN=2.5 
+local
+ II=math.floor(I8/PN)
+local
+ Yq=I8-(II*PN)if Yq<=0.95 and Ab~=II and(Br-BI>=2.2)
+then
+ Ab=II cV(DO( "\240\159\148\165 \196\144\225\187\167 3/3 T\225\187\153c s\225\186\181n s\195\160ng! \196\144\225\187\147ng lo\225\186\161t b\225\186\173t T\225\187\153c V3 m\225\187\159 \225\186\163i Trial (" ..r5 .. ")!" , "\240\159\148\165 3/3 Races synced! Simultaneously activating V3 (" ..r5 .. ")!" ))mN()Au(r5)
+else
+ cV(DO( "\196\144\225\187\167 3/3 T\225\187\153c t\225\186\161i c\225\187\173a \226\128\148 \196\144ang b\225\186\175t nh\225\187\139p Server b\225\186\173t V3 \196\145\225\187\147ng lo\225\186\161t..." , "3/3 Races ready \226\128\148 Aligning server-clock V3 pulse..." ))task.wait(0.08)
+end
+ 
+return
+ true 
+end
+ 
+end
+ 
+local
+ o1={AAB= "Gear4" ,BBA= "Gear4" ,ABB= "Gear4 Gear2" ,BAB= "Gear4 Gear3" ,BAA= "Gear4 Gear2" ,ABA= "Gear4 Gear3" ,}
+local
+ 
+function
+ c9(QQ)if type(QQ)~= "table" or type(QQ.RaceDetails)~= "table" 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ ES=tonumber(QQ.RaceLevel)or  0 if ES< 2 
+then
+ 
+return
+  "Gear1" 
+end
+ if not QQ.HadPoint 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ g9=QQ.RaceDetails 
+local
+ il=(tonumber(g9 .A)or  0 )+(tonumber(g9 .B)or  0 )if il<= 2 
+then
+ 
+return
+  "Gear" ..tostring(il+ 2 )
+end
+ 
+local
+ TG=g9 .Gears or{}
+local
+ bY=o1[tostring(TG[ 1 ])..tostring(TG[ 2 ])..tostring(TG[ 3 ])]or  "" for dg,Cj in ipairs({ "Gear2" , "Gear3" , "Gear4" })
+do
+ if not string.find(bY,Cj, 1 ,true)
+then
+ 
+return
+ Cj 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ aO 
+do
+ 
+local
+ NX=false 
+local
+ uQ= 0 
+local
+ Cl= "" 
+local
+ 
+function
+ _V()if Vf( "Awakening" )~=nil 
+then
+ 
+return
+ true 
+end
+ 
+local
+ Vr=jQ.Character if Vr and(Vr:FindFirstChild( "RaceEnergy" )~=nil or Vr:FindFirstChild( "RaceTransformed" )~=nil)
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ pf(xD)if type(xD)~= "table" 
+then
+ 
+return
+ false 
+end
+ if(tonumber(xD.RaceLevel)or  0 )>= 1 or xD.HadPoint==true 
+then
+ 
+return
+ true 
+end
+ if xD.Unlocked==true or xD.DoorOpen==true or xD.Pulled==true 
+then
+ 
+return
+ true 
+end
+ 
+local
+ Zm=xD.RaceDetails if type(Zm)== "table" 
+then
+ if((tonumber(Zm.A)or  0 )+(tonumber(Zm.B)or  0 ))> 0 
+then
+ 
+return
+ true 
+end
+ if type(Zm.Gears)== "table" and next(Zm.Gears)~=nil 
+then
+ 
+return
+ true 
+end
+ 
+end
+ for ZY,TU in pairs(xD)
+do
+ if type(TU)== "table" and TU~=Zm 
+then
+ if(tonumber(TU.RaceLevel)or  0 )>= 1 or((tonumber(TU.A)or  0 )+(tonumber(TU.B)or  0 ))> 0 
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ aO=
+function
+(lx)if NX 
+then
+ if not lx 
+then
+ 
+return
+ 
+end
+ 
+local
+ Sk=os.clock()+2.5 while NX and os.clock()<Sk 
+do
+ task.wait(0.08)
+end
+ if NX 
+then
+ 
+return
+ 
+end
+ 
+end
+ if not jQ:FindFirstChild( "Data" )or not Wu:FindFirstChild( "Remotes" )
+then
+ 
+return
+ 
+end
+ NX=true pcall(
+function
+()if(l3(iQ)or{}).Done==true 
+then
+ i6(false)
+end
+ if _V()
+then
+ i6(true)
+end
+ 
+local
+ WK=tostring(GE( "Race" )or  "" )if WK~= "" and Cl~= "" and WK~=Cl 
+then
+ xS.CurrentTier= 0 xS.GearCount= 0 xS.RaceLevel= 0 xS.UpgradeCode=nil xS.UpgradeCount= 0 xS.UpgradePrice= 0 
+end
+ if WK~= "" 
+then
+ Cl=WK 
+end
+ 
+local
+ BE=ZR()
+local
+ tK,BV=nil,nil if BE== "Sea3" 
+then
+ if not xS.LeverPulled and zA()
+then
+ i6(true)
+end
+ 
+local
+ IU=Iu( "TempleClock" , "Check" )if type(IU)== "table" 
+then
+ 
+local
+ oH=type(IU.RaceDetails)== "table" and IU.RaceDetails or{}
+local
+ yf=tonumber(IU.RaceLevel)or  0 if pf(IU)
+then
+ i6(true)
+end
+ if lx and IU.HadPoint and type(IU.RaceDetails)== "table" 
+then
+ 
+local
+ k9=c9(IU)if k9 
+then
+ 
+local
+ QG=AW[k9]or  "Omega" 
+local
+ p4=QG cV(DO( "\196\144ang g\225\186\175n Gear " , "Spending Gear " )..k9 .. " (" ..QG.. ")..." )Iu( "TempleClock" , "SpendPoint" ,k9,QG)IU=Iu( "TempleClock" , "Check" )or IU if type(IU)== "table" and IU.HadPoint and c9(IU)==k9 
+then
+ 
+local
+ AZ=(QG== "Alpha" )and  "Omega" or  "Alpha" p4=AZ Iu( "TempleClock" , "SpendPoint" ,k9,AZ)IU=Iu( "TempleClock" , "Check" )or IU 
+end
+ if type(IU)== "table" and(not IU.HadPoint or c9(IU)~=k9)
+then
+ tK,BV=k9,p4 
+end
+ 
+end
+ 
+end
+ oH=(type(IU)== "table" and type(IU.RaceDetails)== "table" and IU.RaceDetails)or oH yf=(type(IU)== "table" and tonumber(IU.RaceLevel))or yf xS.RaceLevel=yf 
+local
+ cg=(yf>= 2 )and  1 or  0 xS.GearCount=math.min(cg+(tonumber(oH.A)or  0 )+(tonumber(oH.B)or  0 ), 4 )if type(oH.Gears)== "table" and#oH.Gears> 0 
+then
+ 
+local
+ mz={}for Gv= 1 ,#oH.Gears 
+do
+ if oH.Gears[Gv]~=nil and tostring(oH.Gears[Gv])~= "" 
+then
+ table.insert(mz,tostring(oH.Gears[Gv]))
+end
+ 
+end
+ if#mz> 0 
+then
+ xS.GearDetailText=table.concat(mz, "-" )
+end
+ 
+elseif
+((tonumber(oH.A)or  0 )+(tonumber(oH.B)or  0 ))> 0 
+then
+ xS.GearDetailText= "A:" ..tostring(tonumber(oH.A)or  0 ).. "/B:" ..tostring(tonumber(oH.B)or  0 )
+else
+ xS.GearDetailText=tostring(ry.Main.Gear or  "A-B-A" )
+end
+ 
+end
+ 
+local
+ R8,Gl,XP=Iu( "UpgradeRace" , "Check" )
+ if xS.Phase~="TRAINING" or tonumber(R8)~=nil then
+ xS.UpgradeCode=tonumber(R8)xS.UpgradeCount=tonumber(Gl)or  0 xS.UpgradePrice=tonumber(XP)or  0
+ end
+ if xS.UpgradeCode~=nil and xS.UpgradeCode~= 9 
+then
+ i6(true)
+end
+ if(tonumber(xS.RaceLevel)or  0 )>= 1 or(tonumber(xS.GearCount)or  0 )>= 1 
+then
+ j7(GE( "Race" ))
+end
+ 
+end
+ if not xS.LeverPulled 
+then
+ 
+local
+ _X=Iu( "CheckTempleDoor" )if eM(_X)
+then
+ xS.TempleDoorOpen=true if not xS.JustCollectedBlueGear 
+then
+ i6(true)
+end
+ 
+elseif
+ BE== "Sea3" and(os.clock()-uQ>= 15 )
+then
+ uQ=os.clock()
+local
+ _C=Iu( "GetTempleDoorState" )if _C==true or _C== 1 or(type(_C)== "table" and(_C.Open==true or _C.Unlocked==true or _C[ 1 ]==true))
+then
+ xS.TempleDoorOpen=true if not xS.JustCollectedBlueGear 
+then
+ i6(true)
+end
+ 
+elseif
+ eM(Iu( "CheckTempleDoor" ))or zA()
+then
+ xS.TempleDoorOpen=true if not xS.JustCollectedBlueGear 
+then
+ i6(true)
+end
+ 
+end
+ 
+end
+ 
+end
+ if xS.UpgradeCode== 5 and xS.GearCount>= 4 
+then
+ xS.CurrentTier= 6 
+elseif
+ xS.GearCount>= 4 and((xS.UpgradeCode== 8 and(tonumber(xS.UpgradeCount)or  0 )>= 2 )or xS.UpgradeCode== 7 or(xS.CurrentTier>= 5 and xS.UpgradeCode~=nil and xS.UpgradeCode~= 9 ))
+then
+ xS.CurrentTier= 5 
+elseif
+ xS.GearCount> 0 
+then
+ xS.CurrentTier=xS.GearCount 
+elseif
+(tonumber(xS.RaceLevel)or  0 )>= 1 or(xS.UpgradeCode~=nil and xS.UpgradeCode~= 9 )or _V()
+then
+ xS.CurrentTier=math.max(xS.CurrentTier, 1 )
+elseif
+ BE== "Sea3" 
+then
+ xS.CurrentTier= 0 
+end
+ if BE== "Sea3" 
+then
+ 
+local
+ lB=tostring(GE( "Race" )or  "" )if lB~= "" 
+then
+ xS.BaselineTierByRace=xS.BaselineTierByRace or{}if xS.BaselineTierByRace[lB]==nil 
+then
+ xS.BaselineTierByRace[lB]=xS.CurrentTier 
+elseif
+ xS.BaselineTierByRace[lB]== 0 and xS.CurrentTier>= 1 
+then
+ xS.BaselineTierByRace[lB]=xS.CurrentTier tJ( "\240\159\140\159 \196\144\195\163 M\225\187\159 Kho\195\161 Th\225\187\169c T\225\187\137nh T\225\187\153c V4 (Tier 1)!" , "\196\144\195\163 ho\195\160n th\195\160nh \225\186\163i Trial & v\195\178ng PvP \196\145\225\186\167u ti\195\170n, m\225\187\159 kho\195\161 th\225\187\169c t\225\187\137nh **" ..lB.. " V4**." , 15844367 , "v4_tier1_" ..lB)
+end
+ if tK 
+then
+ 
+local
+ ef=math.clamp(tonumber(ry.Main and ry.Main.Tier)or  6 , 1 , 6 )
+local
+ Fv=(xS.UpgradeCode== 5 and xS.GearCount>= 4 )or(xS.CurrentTier>=ef)if not Fv 
+then
+ 
+local
+ iN=(xS.GearCount>= 4 )and  " \196\144\195\163 g\225\186\175n \196\145\225\187\167 **4/4 Gear**, chuy\225\187\131n sang Train n\195\162ng Max Tier cu\225\187\145i!" or  "" tJ( "\226\154\153\239\184\143 \196\144\195\163 M\225\187\159 Kho\195\161 & G\225\186\175n Xong Gear M\225\187\155i (" ..tostring(xS.GearCount).. "/4)!" , "\196\144\195\163 ho\195\160n th\195\160nh Trial/PvP v\195\160 g\225\186\175n **" ..tostring(tK).. " (" ..tostring(BV).. ")** theo c\225\186\165u h\195\172nh `" ..tostring(ry.Main.Gear).. "`." ..iN, 5814783 , "gear_" ..lB.. "_" ..tostring(tK))
+end
+ 
+end
+ 
+end
+ 
+end
+ xS.StatusSynced=true 
+end
+)NX=false 
+end
+ 
+end
+ 
+local
+ 
+function
+ vy()aO(true)
+end
+ 
+local
+ 
+function
+ Y2(PB)for lM,e5 in ipairs(PB:GetDescendants())
+do
+ if e5:IsA( "MeshPart" )and e5 .Transparency< 1 
+then
+ if e5 .Name== "Part" or string.find(e5 .MeshId, "10153114969" , 1 ,true)
+then
+ 
+return
+ e5 
+end
+ 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ BN(nA)for Od,Ip in ipairs(nA:GetDescendants())
+do
+ if Ip:IsA( "MeshPart" )and string.find(Ip.MeshId, "6745037796" , 1 ,true)
+then
+ 
+return
+ Ip 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ uA()if ZR()~= "Sea3" 
+then
+ cV(DO( "\196\144ang qua Sea 3 \196\145\225\187\131 ki\225\187\131m tra / G\225\186\161t C\225\186\167n..." , "Traveling to Sea 3 for Lever..." ))HZ( "Sea3" )task.wait( 10 )
+return
+ 
+end
+ aO(true)if xS.LeverPulled and not xS.JustCollectedBlueGear 
+then
+ 
+return
+ 
+end
+ if eM(Iu( "CheckTempleDoor" ))or zA()
+then
+ xS.TempleDoorOpen=true if zA()and not xS.JustCollectedBlueGear 
+then
+ i6(true)cV(DO( "\196\144\195\163 x\195\161c nh\225\186\173n C\225\186\167n G\225\186\161t \196\144\225\187\129n Th\225\187\157i Gian \196\145\195\163 m\225\187\159 s\225\186\181n!" , "Confirmed Temple Lever already pulled!" ))
+return
+ 
+end
+ if hX()
+then
+ if zA()and not xS.JustCollectedBlueGear 
+then
+ i6(true)cV(DO( "\196\144\195\163 x\195\161c nh\225\186\173n C\225\186\167n G\225\186\161t \196\144\225\187\129n Th\225\187\157i Gian \196\145\195\163 m\225\187\159 s\225\186\181n!" , "Confirmed Temple Lever already pulled!" ))
+return
+ 
+end
+ 
+local
+ yX=mj(workspace, "Map" , "Temple of Time" , "Lever" )
+local
+ HP=yX and(mj(yX, "Prompt" , "ProximityPrompt" )or yX:FindFirstChildWhichIsA( "ProximityPrompt" ,true))if HP and HP.Enabled 
+then
+ 
+local
+ vf=yX:FindFirstChild( "Part" )
+local
+ SE=(vf and vf:IsA( "BasePart" )and vf.Position)or _p if AX(SE,DO( "\196\144ang bay t\225\187\155i G\225\186\161t C\225\186\167n \196\144\225\187\129n Th\225\187\157i Gian..." , "Moving to Temple Lever..." ), 7 )
+then
+ if type(fireproximityprompt)== "function" 
+then
+ pcall(fireproximityprompt,HP, 1 )
+end
+ task.wait( 2 )xS.JustCollectedBlueGear=false i6(true)tJ( "\240\159\148\147 \196\144\195\163 G\225\186\161t C\225\186\167n \196\144\225\187\129n Th\225\187\157i Gian!" , "T\195\160i kho\225\186\163n \196\145\195\163 m\225\187\159 c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian v\195\160 g\225\186\161t c\225\186\167n ho\195\160n t\225\186\165t." , 3447003 , "lever_pulled" )cV(DO( "\196\144\195\163 G\225\186\161t C\225\186\167n xong! Chuy\225\187\131n sang Trial / Train V4..." , "Lever Pulled! Moving to Trial..." ))
+end
+ 
+else
+ xS.JustCollectedBlueGear=false i6(true)cV(DO( "\196\144\195\163 m\225\187\159 c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian & G\225\186\161t C\225\186\167n t\225\187\171 tr\198\176\225\187\155c! Chuy\225\187\131n sang Trial / Train V4..." , "Temple Lever already pulled! Moving to Trial..." ))
+end
+ 
+end
+ 
+return
+ 
+end
+ 
+local
+ OE=Iu( "RaceV4Progress" , "Check" )if OE== 1 or OE== 2 or OE== 3 
+then
+ if not mE( "Mirror Fractal" )or not mE( "Valkyrie Helm" )
+then
+ BT(true)
+end
+ if not mE( "Mirror Fractal" )or not mE( "Valkyrie Helm" )
+then
+ cV(DO( "Thi\225\186\191u Mirror Fractal ho\225\186\183c Valkyrie Helm \196\145\225\187\131 m\225\187\159 phong \225\186\165n \196\144\225\187\129n Th\225\187\157i Gian!" , "Missing Mirror Fractal or Valkyrie Helm!" ))task.wait( 5 )
+return
+ 
+end
+ Cb( "PULL_LEVER" ,false)if OE== 1 
+then
+ cV(DO( "B\225\186\175t \196\145\225\186\167u nhi\225\187\135m v\225\187\165 \196\144\225\187\129n Th\225\187\157i Gian (Sealed King)..." , "Starting Race V4 Temple quest..." ))Iu( "RaceV4Progress" , "Begin" )task.wait( 1 )
+return
+ 
+elseif
+ OE== 2 
+then
+ cV(DO( "V\195\160o \196\144\225\187\129n Th\225\187\157i Gian l\225\186\167n \196\145\225\186\167u..." , "Entering Temple of Time..." ))hX()task.wait( 1 )
+return
+ 
+elseif
+ OE== 3 
+then
+ cV(DO( "N\195\179i chuy\225\187\135n ho\195\160n t\225\186\165t m\225\187\159 phong \225\186\165n..." , "Continuing RaceV4Progress..." ))Iu( "RaceV4Progress" , "Continue" )task.wait( 1 )
+return
+ 
+end
+ 
+end
+ if OE== 4 and not xS.CheckedInsideTempleOnce 
+then
+ xS.CheckedInsideTempleOnce=true cV(DO( "\196\144ang v\195\160o \196\144\225\187\129n Th\225\187\157i Gian ki\225\187\131m tra tr\225\186\161ng th\195\161i C\225\186\167n G\225\186\161t..." , "Entering Temple of Time to verify Lever state..." ))if hX()
+then
+ task.wait(0.8)Iu( "GetTempleDoorState" )if zA()or eM(Iu( "CheckTempleDoor" ))
+then
+ xS.JustCollectedBlueGear=false i6(true)cV(DO( "\196\144\195\163 x\195\161c nh\225\186\173n \196\144\225\187\129n Th\225\187\157i Gian \196\145\195\163 g\225\186\161t c\225\186\167n t\225\187\171 tr\198\176\225\187\155c!" , "Confirmed Temple Lever already pulled!" ))
+return
+ 
+end
+ 
+end
+ 
+end
+ if not mE( "Mirror Fractal" )
+then
+ BT(true)if not mE( "Mirror Fractal" )
+then
+ cV(DO( "Thi\225\186\191u Mirror Fractal \196\145\225\187\131 c\225\187\153ng h\198\176\225\187\159ng B\195\161nh R\196\131ng Xanh tr\195\170n \196\144\225\186\163o Mirage!" , "Missing Mirror Fractal for Mirage Blue Gear!" ))task.wait( 5 )
+return
+ 
+end
+ 
+end
+ Cb( "PULL_LEVER" ,false)
+local
+ aV=mj(workspace, "Map" , "MysticIsland" )if not aV 
+then
+ 
+local
+ vD=aE.. "/finder_expect_" ..tostring(jQ.Name).. ".json" 
+local
+ uB=l3(vD)if type(uB)== "table" and tostring(uB.jobId or  "" )~= "" and string.lower(tostring(uB.jobId))==string.lower(tostring(game.JobId))and uB.api== "Mirage Island" and math.abs(os.time()-(tonumber(uB.at)or  0 ))< 120 
+then
+ cV(DO( "\196\144\195\163 v\195\160o Server c\195\179 \196\144\225\186\163o Mirage! \196\144ang \196\145\225\187\163i t\225\186\163i Map MysticIsland..." , "Arrived in Mirage server! Waiting for MysticIsland map..." ))
+local
+ jm=os.clock()while q4()and not aV and(os.clock()-jm)<8.0 
+do
+ task.wait(0.4)aV=mj(workspace, "Map" , "MysticIsland" )
+end
+ Qr(vD,{jobId= "" ,api= "" ,at= 0 })
+end
+ 
+end
+ if not aV 
+then
+ kB(DO( "T\195\172m \196\144\225\186\163o B\195\173 \225\186\168n (Mirage Island) l\225\186\165y B\195\161nh R\196\131ng Xanh" , "Finding Mirage Island for Blue Gear" ), 9 ,true, "Mirage Island" )
+return
+ 
+end
+ 
+local
+ A9=Y2(aV)if A9 
+then
+ if AX(A9 .Position,DO( "\196\144ang nh\225\186\183t B\195\161nh R\196\131ng Xanh (Blue Gear)!" , "Collecting Blue Gear!" ), 4 )
+then
+ 
+local
+ mw,iY,hT=Sp()if hT and type(firetouchinterest)== "function" 
+then
+ pcall(firetouchinterest,hT,A9, 0 )task.wait()pcall(firetouchinterest,hT,A9, 1 )
+end
+ task.wait( 2 )if not A9 .Parent or A9 .Transparency>= 1 
+then
+ xS.JustCollectedBlueGear=true Iu( "GetTempleDoorState" )tJ( "\240\159\146\160 \196\144\195\163 Nh\225\186\183t Xong B\195\161nh R\196\131ng Xanh!" , "\196\144\195\163 c\225\187\153ng h\198\176\225\187\159ng Tr\196\131ng tr\195\170n \196\144\225\186\163o Mirage v\195\160 nh\225\186\183t th\195\160nh c\195\180ng **Blue Gear**." , 3447003 , "blue_gear_collected" )
+else
+ xS.JustCollectedBlueGear=true Iu( "GetTempleDoorState" )
+end
+ 
+end
+ 
+return
+ 
+end
+ 
+local
+ w0=BN(aV)if w0 
+then
+ 
+local
+ BF=(w0 .CFrame*CFrame.new( 0 ,211.88, 0 )).Position if AX(BF,DO( "\196\144ang l\195\170n \196\145\225\187\137nh Mirage nh\195\172n Tr\196\131ng..." , "Moving to Mirage Peak..." ), 9 )
+then
+ if Mo.ClockTime> 6 and Mo.ClockTime< 18 
+then
+ cV(DO( "\196\144ang \196\145\225\187\163i tr\225\187\157i t\225\187\145i tr\195\170n \196\145\225\186\163o Mirage..." , "Waiting for Night on Mirage..." ))task.wait( 3 )
+return
+ 
+end
+ 
+local
+ gA,aP,Yo=Sp()
+local
+ av=workspace.CurrentCamera if Yo and av 
+then
+ uT()
+local
+ vC=Mo:GetMoonDirection()Yo.CFrame=CFrame.lookAt(Yo.Position,Yo.Position+vC)av.CFrame=CFrame.lookAt(av.CFrame.Position,av.CFrame.Position+vC)cV(DO( "\196\144ang nh\195\172n Tr\196\131ng & b\225\186\173t T\225\187\153c V3 c\225\187\153ng h\198\176\225\187\159ng..." , "Looking at Moon & activating V3..." ))uj()task.wait(2.5)Iu( "GetTempleDoorState" )
+end
+ 
+end
+ 
+return
+ 
+end
+ AX(aV:GetPivot().Position+Vector3 .new( 0 , 280 , 0 ),DO( "\196\144ang bay t\225\187\155i \196\144\225\186\163o Mirage..." , "Flying to Mirage Island..." ), 150 )
+end
+ 
+local
+ Y1={{Name= "Diamond" ,Pos=Vector3 .new(-1576.71,198.59,13.72)},{Name= "Jeremy" ,Pos=Vector3 .new(2006.92,448.95,853.98)},{Name= "Orbitus" ,Pos=Vector3 .new(-2172.73,103.32,-4015.02)},}
+local
+ zi={}
+local
+ 
+function
+ q3(Sq,_y,skipMob)
+local
+ vb=workspace:FindFirstChild( "Enemies" )if not vb 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ Xn,Kh=nil,math.huge 
+local
+ fx,Qt,Hh=Sp()
+local
+ ov=_y or(Hh and Hh.Position)or nil for rY,Tr in ipairs(vb:GetChildren())
+do
+ if Sq[Tr.Name] and (not skipMob or not skipMob(Tr))
+then
+ 
+local
+ X4,rk,gQ=wz(Tr)if X4 and gQ and gQ.Position.Y>- 250 
+then
+ if not ov 
+then
+ 
+return
+ Tr 
+end
+ 
+local
+ zT=(gQ.Position-ov).Magnitude if zT<Kh 
+then
+ Kh=zT Xn=Tr 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ Xn 
+end
+ 
+local
+ 
+function
+ pu(R0)
+local
+ du=q3(R0)if du 
+then
+ 
+return
+ du 
+end
+ for cO,eD in ipairs(Wu:GetChildren())
+do
+ if R0[eD.Name]and wz(eD)
+then
+ 
+return
+ eD 
+end
+ 
+end
+ 
+return
+ nil 
+end
+ 
+local
+ 
+function
+ XJ(bh)
+local
+ nP=mj(workspace, "_WorldOrigin" , "EnemySpawns" )if not nP 
+then
+ 
+return
+ nil 
+end
+ 
+local
+ SL,UM,j4=Sp()
+local
+ X9,Du=nil,math.huge for Gr,LC in ipairs(nP:GetChildren())
+do
+ 
+local
+ _l=(LC.Name:gsub( "%s*%[Lv%.?%s*%d+%]%s*" , "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))if bh[LC.Name]or bh[_l]
+then
+ 
+local
+ e2=LC:IsA( "BasePart" )and LC.Position or LC:GetPivot().Position 
+local
+ Ws=j4 and(e2-j4 .Position).Magnitude or  0 if Ws<Du 
+then
+ Du=Ws X9=e2 
+end
+ 
+end
+ 
+end
+ 
+return
+ X9 
+end
+ 
+-- Track actual attempted targets, across the existing five-second farm slices.
+local farmGhost=setmetatable({}, {__mode="k"})
+local function skipGhost(mob)
+    local record=farmGhost[mob]
+    if not record or not record.untilAt then return false end
+    local hum=mob:FindFirstChildOfClass("Humanoid")
+    if not hum or hum.Health<=0 or hum.Health<record.health or os.clock()>=record.untilAt then
+        farmGhost[mob]=nil
+        return false
+    end
+    return true
+end
+local function noteFarmAttempt(mob,health)
+    if not mob or not health or health<=0 then return false end
+    local now=os.clock()
+    local record=farmGhost[mob]
+    if not record or record.untilAt or health<record.health or now-record.last>2.5 then
+        farmGhost[mob]={health=health,first=now,last=now,attempts=1}
+        return false
+    end
+    record.health=health
+    record.last=now
+    record.attempts=record.attempts+1
+    if now-record.first>=7 and record.attempts>=10 then
+        record.untilAt=now+15
+        return true
+    end
+    return false
+end
+-- Fixed train group: no replacement members until this group is exhausted.
+local trainGroup={members={},center=nil,character=nil,boss=false}
+function trainGroup:prepare(center,boss)
+    local character=Sp()
+    if self.center~=center or self.character~=character or self.boss~=boss then
+        self.members={}
+        self.center,self.character,self.boss=center,character,boss
+    end
+    local enemies=workspace:FindFirstChild("Enemies")
+    for mob in pairs(self.members) do
+        local alive,_,root=wz(mob)
+        if not enemies or mob.Parent~=enemies or not alive or not root or root.Position.Y<=-250 or skipGhost(mob) then
+            self.members[mob]=nil
+        end
+    end
+    return next(self.members)~=nil
+end
+function trainGroup:collect(anchor,names)
+    local alive,_,root=wz(anchor)
+    local enemies=workspace:FindFirstChild("Enemies")
+    if not alive or not root or not enemies or anchor.Parent~=enemies then return false end
+    self.members={[anchor]=true}
+    local candidates={}
+    for _,mob in ipairs(enemies:GetChildren()) do
+        if mob~=anchor and names[mob.Name] and not skipGhost(mob) and not WF:GetPlayerFromCharacter(mob) then
+            local ok,_,part=wz(mob)
+            if ok and part and part.Position.Y>-250 then
+                local distance=(part.Position-root.Position).Magnitude
+                if distance<310 then candidates[#candidates+1]={mob=mob,distance=distance} end
+            end
+        end
+    end
+    table.sort(candidates,function(a,b) return a.distance<b.distance end)
+    for i=1,math.min(3,#candidates) do self.members[candidates[i].mob]=true end
+    return true
+end
+local function X5(po,sz,Fe,Zf,trainAttack)
+local farmOffset=Vector3.new(0,25,0)
+local
+ T_={}for OC,Gn in ipairs(po)
+do
+ T_[Gn]=true 
+end
+ 
+local
+ yj
+local filter=skipGhost
+local groupBoss=trainAttack and (T_["Dough King"] or T_["Cake Prince"]) and true or false
+local groupActive=trainAttack and trainGroup:prepare(sz,groupBoss)
+if groupActive then
+    -- A quest can change between slices; finish the original group first.
+    T_={}
+    for mob in pairs(trainGroup.members) do T_[mob.Name]=true end
+    filter=function(mob) return not trainGroup.members[mob] or skipGhost(mob) end
+end
+ yj=q3(T_,nil,filter)if not yj
+then
+ if groupActive then uT() task.wait(0.2) return false end
+ if q3(T_) then task.wait(0.3) return false end
+local
+ yO=nil for b5,YH in ipairs(Wu:GetChildren())
+do
+ if T_[YH.Name]
+then
+ 
+local
+ sO,UC,CJ=wz(YH)if sO and CJ 
+then
+ yO=CJ.Position break 
+end
+ 
+end
+ 
+end
+ 
+local
+ Yt=yO or XJ(T_)or sz if Yt 
+then
+ p9(Yt+farmOffset,Fe, 8 ,nil,Zf,false)
+end
+ yj=q3(T_,nil,skipGhost)if not yj 
+then
+ if trainAttack then uT() end
+return
+ false 
+end
+ 
+end
+ 
+if trainAttack then
+    if not next(trainGroup.members) and not trainGroup:collect(yj,T_) then return false end
+    filter=function(mob) return not trainGroup.members[mob] or skipGhost(mob) end
+end
+local
+ BW,LU,OR=wz(yj)if not BW or not OR 
+then
+ 
+return
+ false 
+end
+ 
+local
+ nF=OR.Position+farmOffset
+local
+ zc,mD,MC=Sp()if MC and((MC.Position-nF).Magnitude> 45 or math.abs(MC.Position.Y-nF.Y)> 8 )
+then
+ if not p9(nF,Fe, 6 ,nil,Zf,false)
+then
+ 
+return
+ false 
+end
+ 
+else
+ p9(nF,nil, 6 ,nil,Zf,true)
+end
+ if Fe 
+then
+ cV(Fe)
+end
+ 
+local
+ t8=os.clock()
+ local cachedGroup=nil
+ local nextGroupUpdate=0
+ local trainCharacter=trainAttack and jQ.Character or nil
+ local tfValue=trainCharacter and trainCharacter:FindFirstChild("RaceTransformed")
+ local wasTransformed=tfValue and tfValue.Value==true or false
+ while q4()and ry.Enabled and not fJ()and(os.clock()-t8)<5.0 
+do
+ if trainAttack then
+     local currentTf=trainCharacter and trainCharacter:FindFirstChild("RaceTransformed")
+     if jQ.Character~=trainCharacter or ((currentTf and currentTf.Value==true or false)~=wasTransformed) then
+         uT()
+         break
+     end
+ end
+ if Zf and Zf()
+then
+ if trainAttack then uT() end
+ break 
+end
+ 
+local
+ Ov,eL,YE=wz(yj)if not Ov or not YE or YE.Position.Y<=- 250 or not yj:IsDescendantOf(workspace) or (trainAttack and filter(yj))
+then
+ break 
+end
+ 
+local
+ Zh,BG,tj=Sp()if not Zh or not tj 
+then
+ if trainAttack then uT() end
+ break 
+end
+ 
+local
+ hW=YE.Position+farmOffset if(tj.Position-hW).Magnitude> 75 
+then
+ local arrived=p9(hW,Fe, 6 ,nil,Zf,false)
+ if trainAttack and not arrived then uT() break end
+else
+ p9(hW,nil, 4 ,nil,Zf,true)if(tj.Position-hW).Magnitude<= 18 
+then
+ if not trainAttack then
+ tj.AssemblyLinearVelocity=Vector3 .zero tj.AssemblyAngularVelocity=Vector3 .zero tj.CFrame=CFrame.new(hW)
+ end
+end
+ 
+local
+ bb
+ if trainAttack then xS.TrainDiagStage="group_physics" end
+ if trainAttack then
+    if not cachedGroup or os.clock()>=nextGroupUpdate then
+        cachedGroup=hw(YE.Position,T_,310,nil,nil,filter,trainGroup.members)
+        nextGroupUpdate=os.clock()+0.5
+    end
+    bb=cachedGroup
+ else
+    bb=hw(YE.Position,T_,310,nil,nil,filter,nil)
+ end
+if trainAttack then
+    local hitMob,hitHealth
+    if (tj.Position-hW).Magnitude<=18 then hitMob,hitHealth=trainAttack(yj,bb) end
+    if noteFarmAttempt(hitMob,hitHealth) then
+        trainGroup.members[hitMob]=nil
+        cachedGroup=nil
+        if hitMob==yj then break end
+    end
+else
+    Pi(yj,bb)
+    if (tj.Position-hW).Magnitude<=18 and eL and noteFarmAttempt(yj,eL.Health) then break end
+end
+end
+ task.wait(trainAttack and 0.25 or 0.12)
+end
+ if trainAttack then uT() end
+ 
+return
+ true 
+end
+ 
+local
+ xy=setmetatable({},{__mode= "k" })
+local
+ Je=nil 
+local
+ 
+function
+ EN(gx)
+local
+ iw=os.clock()
+local
+ M0,kz=nil,math.huge 
+local
+ bU=Bh:GetTagged( "_ChestTagged" )if#bU== 0 
+then
+ 
+local
+ ac=workspace:FindFirstChild( "ChestModels" )if ac 
+then
+ bU=ac:GetDescendants()
+else
+ 
+local
+ T3=workspace:FindFirstChild( "Map" )bU=T3 and T3:GetDescendants()or{}
+end
+ 
+end
+ for f0,tV in ipairs(bU)
+do
+ 
+local
+ iO=nil if tV:IsA( "BasePart" )
+then
+ if string.find(tV.Name, "Chest" , 1 ,true)or Bh:HasTag(tV, "_ChestTagged" )
+then
+ iO=tV 
+end
+ 
+elseif
+ tV:IsA( "Model" )and string.find(tV.Name, "Chest" , 1 ,true)
+then
+ iO=tV.PrimaryPart or tV:FindFirstChildWhichIsA( "BasePart" )
+end
+ if iO and iO.Parent and iO.Transparency< 1 
+then
+ 
+local
+ fz=xy[iO]if not fz or(iw-fz> 30 )
+then
+ 
+local
+ IE=(iO.Position-gx).Magnitude if IE<kz 
+then
+ M0,kz=iO,IE 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+return
+ M0 
+end
+ 
+local
+ 
+function
+ hk()if ZR()~= "Sea2" 
+then
+ cV(DO( "\196\144ang qua Sea 2 \196\145\225\187\131 n\195\162ng T\225\187\153c V2 / V3..." , "Traveling to Sea 2 for Race V2/V3..." ))HZ( "Sea2" )task.wait( 10 )
+return
+ 
+end
+ Cb( "UPGRADE_V2_V3" ,false)
+local
+ RU=mj(jQ, "Data" , "Race" , "Evolved" )
+local
+ D1=(not RU)and Iu( "Alchemist" , "1" )or- 2 if not RU and D1~=- 2 
+then
+ if D1== 0 
+then
+ if AX(x_,DO( "Nh\225\186\173n nhi\225\187\135m v\225\187\165 T\225\187\153c V2 (Alchemist)..." , "Taking Race V2 quest..." ), 8 )
+then
+ Iu( "Alchemist" , "2" )
+end
+ 
+return
+ 
+elseif
+ D1== 2 
+then
+ if AX(x_,DO( "Tr\225\186\163 nhi\225\187\135m v\225\187\165 l\195\170n T\225\187\153c V2..." , "Completing Race V2..." ), 8 )
+then
+ Iu( "Alchemist" , "3" )task.wait(0.6)
+local
+ _1=tostring(GE( "Race" )or  "" )if mj(jQ, "Data" , "Race" , "Evolved" )or Iu( "Alchemist" , "1" )==- 2 
+then
+ tJ( "\226\156\133 \196\144\195\163 N\195\162ng C\225\186\165p Xong T\225\187\153c V2!" , "\196\144\195\163 ho\195\160n th\195\160nh nhi\225\187\135m v\225\187\165 Alchemist v\195\160 l\195\170n **" .._1 .. " V2**." , 3066993 , "v2_" .._1)
+end
+ 
+end
+ 
+return
+ 
+elseif
+ D1== 1 
+then
+ 
+local
+ yL=workspace:FindFirstChild( "Flower2" )
+local
+ k7=workspace:FindFirstChild( "Flower1" )if not Vf( "Flower 2" )and yL and yL.Transparency< 1 
+then
+ AX(yL.Position,DO( "\196\144ang nh\225\186\183t Hoa \196\144\225\187\143 (Flower 2)..." , "Picking Flower 2..." ), 3 )
+return
+ 
+end
+ if not Vf( "Flower 3" )
+then
+ X5({ "Swan Pirate" },Vector3 .new(967.17,72.97,1180.76),DO( "\196\144ang \196\145\195\161nh Swan Pirate l\225\186\165y Hoa V\195\160ng..." , "Farming Flower 3..." ))
+return
+ 
+end
+ if not Vf( "Flower 1" )
+then
+ if k7 and k7 .Transparency< 1 
+then
+ AX(k7 .Position,DO( "\196\144ang nh\225\186\183t Hoa Xanh (Flower 1)..." , "Picking Flower 1..." ), 3 )
+else
+ AX(Vector3 .new(- 382 , 73 , 290 ),DO( "\196\144\225\187\163i ban \196\145\195\170m \196\145\225\187\131 m\225\187\141c Hoa Xanh (Flower 1)..." , "Waiting Night for Flower 1..." ), 20 )task.wait( 3 )
+end
+ 
+return
+ 
+end
+ 
+return
+ 
+else
+ 
+local
+ aQ=Iu( "BartiloQuestProgress" )if type(aQ)== "table" and not aQ.DidPlates 
+then
+ if aQ.KilledSpring 
+then
+ 
+local
+ _S=mj(workspace, "Map" , "Dressrosa" , "BartiloPlates" )if _S 
+then
+ for h7= 1 , 8 
+do
+ 
+local
+ Iy=_S:FindFirstChild( "Plate" ..h7)if Iy 
+then
+ AX(Iy:GetPivot().Position,DO( "Gi\225\186\171m \195\180 Bartilo " ..h7 .. "/8..." , "Stepping Bartilo plate " ..h7), 3 )task.wait(0.25)
+end
+ 
+end
+ 
+else
+ AX(Vector3 .new(-1837.7, 11 ,1667.96),DO( "Bay t\225\187\155i khu \195\180 ch\225\187\175 Bartilo..." , "Moving to Bartilo Plates..." ), 25 )
+end
+ 
+elseif
+ aQ.KilledBandits 
+then
+ X5({ "Jeremy" },Vector3 .new(2006.92,448.95,853.98),DO( "\196\144ang h\225\186\161 Boss Jeremy (Bartilo)..." , "Killing Jeremy..." ))
+else
+ if AX(Vector3 .new(-461.5,72.3,300.3),DO( "Nh\225\186\173n nhi\225\187\135m v\225\187\165 Bartilo..." , "Taking Bartilo quest..." ), 9 )
+then
+ Iu( "StartQuest" , "BartiloQuest" , 1 )
+end
+ X5({ "Swan Pirate" },Vector3 .new(967.17,72.97,1180.76),DO( "\196\144\195\161nh 50 Swan Pirate (Bartilo)..." , "Farming Swan Pirates..." ))
+end
+ 
+return
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ Sa=tostring(GE( "Race" )or  "" )
+local
+ KO=Iu( "Wenlocktoad" , "1" )if KO==- 2 
+then
+ j7(Sa)
+return
+ 
+elseif
+ KO== 0 
+then
+ table.clear(zi)if AX(Wl,DO( "Nh\225\186\173n nhi\225\187\135m v\225\187\165 T\225\187\153c V3 (Arowe)..." , "Taking Race V3 quest (Arowe)..." ), 8 )
+then
+ Iu( "Wenlocktoad" , "2" )
+end
+ 
+return
+ 
+elseif
+ KO== 2 
+then
+ RI=false if AX(Wl,DO( "Tr\225\186\163 nhi\225\187\135m v\225\187\165 m\225\187\159 kho\195\161 T\225\187\153c V3!" , "Unlocking Race V3!" ), 8 )
+then
+ Iu( "Wenlocktoad" , "3" )task.wait(0.6)if Iu( "Wenlocktoad" , "1" )==- 2 
+then
+ j7(Sa)tJ( "\226\154\161 \196\144\195\163 M\225\187\159 Kho\195\161 Xong T\225\187\153c V3!" , "\196\144\195\163 ho\195\160n th\195\160nh nhi\225\187\135m v\225\187\165 Arowe v\195\160 m\225\187\159 kho\195\161 **" ..Sa.. " V3**." , 3447003 , "v3_" ..Sa)
+end
+ 
+end
+ 
+return
+ 
+elseif
+ KO== 1 
+then
+ 
+local
+ D5=tostring(GE( "Race" )or  "" )if D5== "Human" 
+then
+ for lG,Kp in ipairs(Y1)
+do
+ if not zi[Kp.Name]and pu({[Kp.Name]=true})
+then
+ Je=nil X5({Kp.Name},Kp.Pos,DO( "Nhi\225\187\135m v\225\187\165 Human V3: H\225\186\161 " ..Kp.Name, "Human V3: Killing " ..Kp.Name))if not pu({[Kp.Name]=true})
+then
+ zi[Kp.Name]=true 
+end
+ 
+return
+ 
+end
+ 
+end
+ Je=Je or os.clock()if r1== "MAIN" and(os.clock()-Je>= 10 )
+then
+ Je=nil kB(DO( "Human V3: T\195\172m server c\195\179 Boss Diamond / Jeremy / Orbitus" , "Human V3: Finding boss server" ), 9 )
+return
+ 
+end
+ cV(DO( "\196\144ang \196\145\225\187\163i Boss Diamond / Jeremy / Orbitus h\225\187\147i sinh..." , "Waiting Human V3 bosses..." ))task.wait( 3 )
+elseif
+ D5== "Mink" 
+then
+ 
+local
+ qd,s0,MY=Sp()if MY 
+then
+ 
+local
+ GO=EN(MY.Position)if GO and AX(GO.Position,DO( "Nhi\225\187\135m v\225\187\165 Mink V3: Nh\225\186\183t R\198\176\198\161ng..." , "Mink V3: Collecting Chests..." ), 3 )
+then
+ xy[GO]=os.clock()
+local
+ tN,Yu,LH=Sp()if LH and type(firetouchinterest)== "function" 
+then
+ pcall(firetouchinterest,LH,GO, 0 )task.wait()pcall(firetouchinterest,LH,GO, 1 )
+end
+ task.wait(0.15)
+elseif
+ r1== "MAIN" 
+then
+ kB(DO( "Mink V3: \196\144\225\187\149i server nh\225\186\183t th\195\170m R\198\176\198\161ng" , "Mink V3: Hopping for more chests" ), 9 )
+end
+ 
+end
+ 
+elseif
+ D5== "Cyborg" 
+then
+ RI=true 
+local
+ Qp=Dg()[ 1 ]if not Qp 
+then
+ for GP,dH in pairs(BT(true))
+do
+ if dH.Type== "Blox Fruit" or dH.Type== "PhysicalMoveset" 
+then
+ Iu( "LoadFruit" ,GP)task.wait( 1 )break 
+end
+ 
+end
+ 
+else
+ LY(Qp)if AX(Wl,DO( "\196\144ang n\225\187\153p Tr\195\161i \195\129c Qu\225\187\183 cho Arowe (Cyborg V3)..." , "Delivering fruit to Arowe..." ), 8 )
+then
+ Iu( "Wenlocktoad" , "3" )RI=false task.wait(0.6)if Iu( "Wenlocktoad" , "1" )==- 2 
+then
+ j7(D5)tJ( "\226\154\161 \196\144\195\163 M\225\187\159 Kho\195\161 Xong T\225\187\153c V3!" , "\196\144\195\163 n\225\187\153p Tr\195\161i \195\129c Qu\225\187\183 cho Arowe v\195\160 m\225\187\159 kho\195\161 **" ..tostring(D5).. " V3**." , 3447003 , "v3_" ..tostring(D5))
+end
+ 
+end
+ 
+end
+ 
+elseif
+ D5== "Ghoul" and r1== "MAIN" and ry.HelpGhoulV3 
+then
+ 
+local
+ vH=WO( 2 )
+local
+ lX=#vH 
+local
+ D4=math.max( 0 ,math.min( 2 ,#bT)-lX)
+local
+ xc=math.max( 1 ,#WF:GetPlayers()-lX)if(Vv()and D4> 0 )or xc>_M or(D4> 0 and(WF.MaxPlayers-#WF:GetPlayers())<D4)
+then
+ kB(DO( "Ghoul V3: \196\144\225\187\149i sang Server th\198\176\225\187\157ng \226\137\16410 ng\198\176\225\187\157i cho 2 Acc ph\225\187\165 v\195\160o" , "Ghoul V3: Hopping to regular server <=10 for Helpers" ), 9 )
+return
+ 
+end
+ Cb( "GHOUL_V3_HELP" ,true,{ghoulSpot={OO.X,OO.Y,OO.Z},})Iu( "EnablePvp" )
+local
+ Vi=nil for ap,cI in ipairs(vH)
+do
+ if cI and cI.Character 
+then
+ 
+local
+ Og,ZA,F8=wz(cI.Character)if Og and F8 and cI:GetAttribute( "InSafeZone" )~=true and(F8 .Position-OO).Magnitude< 250 
+then
+ Vi=cI break 
+end
+ 
+end
+ 
+end
+ if Vi and Vi.Character 
+then
+ 
+local
+ WJ,sB,yE=wz(Vi.Character)if yE 
+then
+ cV(DO( "Ghoul V3: \196\144ang h\225\186\161 Acc Help " ..Vi.Name.. "..." , "Ghoul V3: Killing helper " ..Vi.Name))
+local
+ oM,Rm,TF=Sp()if TF and(TF.Position-yE.Position).Magnitude> 35 
+then
+ AX(yE.Position+Vector3 .new( 0 , 6 , 0 ),nil, 12 )
+else
+ uT()if TF 
+then
+ TF.CFrame=CFrame.new(yE.Position+Vector3 .new( 0 , 5 , 4 ),yE.Position)
+end
+ Pi(Vi.Character,{})
+end
+ 
+end
+ 
+else
+ AX(OO,DO( "Ghoul V3: \196\144ang \196\145\225\187\163i 2 Acc Help v\195\160o Sea 2 h\225\187\151 tr\225\187\163..." , "Ghoul V3: Waiting for 2 Helpers at Rose..." ), 9 )
+end
+ 
+elseif
+ D5== "Ghoul" 
+then
+ Iu( "EnablePvp" )
+local
+ qD=nil for I7,A_ in ipairs(WF:GetPlayers())
+do
+ if A_~=jQ and not Py(A_)and A_.Character and A_:GetAttribute( "InSafeZone" )~=true and A_:GetAttribute( "PvpDisabled" )~=true 
+then
+ 
+local
+ b6=jQ.Team and A_.Team==jQ.Team and jQ.Team.Name== "Marines" if not b6 and wz(A_.Character)
+then
+ qD=A_ break 
+end
+ 
+end
+ 
+end
+ if qD and qD.Character 
+then
+ 
+local
+ wN,hP,P3=wz(qD.Character)
+local
+ Vq,r8,lT=Sp()if P3 and lT 
+then
+ if(lT.Position-P3 .Position).Magnitude> 40 
+then
+ AX(P3 .Position+Vector3 .new( 0 , 6 , 0 ),DO( "Ghoul V3: \196\144ang h\225\186\161 " ..qD.Name, "Ghoul V3: Killing " ..qD.Name), 14 )
+else
+ uT()lT.CFrame=CFrame.new(P3 .Position+Vector3 .new( 0 , 6 , 4 ),P3 .Position)Pi(qD.Character,{})
+end
+ 
+end
+ 
+elseif
+ r1== "MAIN" 
+then
+ kB(DO( "Ghoul V3: T\195\172m server c\195\179 ng\198\176\225\187\157i ch\198\161i b\225\186\173t PvP" , "Ghoul V3: Finding PvP server" ), 9 )
+else
+ cV(DO( "Ghoul V3: \196\144ang t\195\172m m\225\187\165c ti\195\170u PvP ngo\195\160i SafeZone..." , "Ghoul V3: Waiting PvP target..." ))task.wait( 2 )
+end
+ 
+elseif
+ D5== "Fishman" 
+then
+ 
+local
+ xm,OF,mb=Sp()
+local
+ yS=mb and Vector3 .new(mb.Position.X, 0 ,mb.Position.Z)or Vector3 .zero 
+local
+ y4,Qm,rt=fX(nil,yS,DO( "Fishman V3: \196\144ang xoay v\195\178ng 4 v\197\169 kh\195\173 & spam chi\195\170u h\225\186\161 Sea Beast..." , "Fishman V3: Spamming 4-weapon skills on Sea Beast..." ),nil)if y4 
+then
+ 
+return
+ 
+elseif
+ Qm== "submerged" and rt 
+then
+ p9(Vector3 .new(rt.X, 85 ,rt.Z),DO( "Fishman V3: Sea Beast \196\145ang l\225\186\183n s\195\162u, \196\145\225\187\163i tr\225\187\147i l\195\170n..." , "Fishman V3: Sea Beast submerged, waiting..." ), 18 )
+else
+ 
+local
+ DK={Vector3 .new(- 2500 , 65 , 9000 ),Vector3 .new( 3500 , 65 , 15000 ),Vector3 .new(- 7550 , 65 ,- 5200 ),Vector3 .new(- 9200 , 65 ,- 6800 ),}xS.SeaSpotIdx=((xS.SeaSpotIdx or  0 )%#DK)+ 1 AX(DK[xS.SeaSpotIdx],DO( "Fishman V3: Bay ra bi\225\187\131n t\195\172m Sea Beast..." , "Fishman V3: Searching Sea Beast..." ), 45 )task.wait(1.5)
+end
+ 
+elseif
+ D5== "Skypiea" 
+then
+ Iu( "EnablePvp" )
+local
+ _z=nil for I2,Bd in ipairs(WF:GetPlayers())
+do
+ if Bd~=jQ and Bd.Character and Bd:GetAttribute( "InSafeZone" )~=true and Bd:GetAttribute( "PvpDisabled" )~=true 
+then
+ 
+local
+ xl=mj(Bd, "Data" , "Race" )
+local
+ T7=jQ.Team and Bd.Team==jQ.Team and jQ.Team.Name== "Marines" if xl and xl.Value== "Skypiea" and not T7 and wz(Bd.Character)
+then
+ _z=Bd break 
+end
+ 
+end
+ 
+end
+ if _z and _z.Character 
+then
+ 
+local
+ WG,YC,Oc=wz(_z.Character)
+local
+ NZ,nH,gC=Sp()if Oc and gC 
+then
+ if(gC.Position-Oc.Position).Magnitude> 40 
+then
+ AX(Oc.Position+Vector3 .new( 0 , 6 , 0 ),DO( "Skypiea V3: \196\144ang h\225\186\161 " .._z.Name, "Skypiea V3: Killing " .._z.Name), 14 )
+else
+ uT()gC.CFrame=CFrame.new(Oc.Position+Vector3 .new( 0 , 6 , 4 ),Oc.Position)Pi(_z.Character,{})
+end
+ 
+end
+ 
+else
+ kB(DO( "Skypiea V3: T\195\172m server c\195\179 ng\198\176\225\187\157i ch\198\161i T\225\187\153c Skypiea" , "Skypiea V3: Finding Skypiea player" ), 9 )
+end
+ 
+else
+ cV(DO( "\196\144ang l\195\160m nhi\225\187\135m v\225\187\165 V3 cho t\225\187\153c " ..D5 .. "..." , "Running V3 task for " ..D5))task.wait( 2 )
+end
+ 
+end
+ 
+end
+ 
+local
+ wG,fQ 
+do
+ 
+local
+ E_= 0 
+local
+ HR= 0 
+local
+ fk= 0 
+local
+ bZ=setmetatable({},{__mode= "k" })
+local
+ Va=nil 
+local
+ BH= 0 
+local
+ y8= 0 
+local
+ 
+function
+ tC(Re)if not Re 
+then
+ 
+return
+ 
+end
+ 
+local
+ bM=Re:FindFirstChild( "Stun" )if bM and bM:IsA( "NumberValue" )and bM.Value~= 0 
+then
+ bM.Value= 0 
+end
+ 
+local
+ AN=Re:FindFirstChild( "Busy" )if AN and AN:IsA( "BoolValue" )and AN.Value 
+then
+ AN.Value=false 
+end
+ 
+end
+ 
+local
+ 
+function
+ PO(UP)tC(UP)OA()
+local
+ bs=os.clock()if(bs-HR)>=1.2 
+then
+ HR=bs uj()
+end
+ if(bs-E_)>=3.2 
+then
+ E_=bs pcall(
+function
+()if type(getrenv)== "function" 
+then
+ 
+local
+ Xv=getrenv()._G and getrenv()._G.OM if type(Xv)== "table" and not Xv.active and type(Xv.setActive)== "function" 
+then
+ Xv:setActive(true)
+end
+ 
+end
+ 
+end
+)
+local
+ Ax=mj(Wu, "Remotes" , "CommE" )if Ax 
+then
+ pcall(Ax.FireServer,Ax, "Ken" ,true)
+end
+ 
+end
+ 
+end
+ 
+local
+ 
+function
+ Ac()
+return
+ rK()or(Xy()and not Td())
+end
+ wG=
+function
+(Qo)
+local
+ mh,Yi,EH=Sp()if not mh or not Yi or not EH 
+then
+ 
+return
+ 
+end
+ PO(mh)
+local
+ C9=mj(workspace, "_WorldOrigin" , "Locations" )
+local
+ Ye=os.clock()if ts[Qo]
+then
+ wm()
+local
+ cZ=(Qo== "Human" )and  "Trial of Strength" or  "Trial of Carnage" 
+local
+ KC=C9 and C9:FindFirstChild(cZ)
+local
+ zK=(KC and KC:IsA( "BasePart" )and KC.Position)or ts[Qo]
+local
+ nU=Yi.Health/math.max(Yi.MaxHealth, 1 )if nU<0.38 
+then
+ fk=math.max(fk,Ye+3.0)
+end
+ if Ye<fk and nU<0.72 
+then
+ 
+local
+ lu=Ye*2.4 
+local
+ zo=zK+Vector3 .new(math.cos(lu)* 24 , 92 ,math.sin(lu)* 24 )p9(zo,DO( "Trial " ..Qo.. ": \196\144ang l\198\161 l\225\187\173ng h\225\187\147i m\195\161u an to\195\160n (" ..math.floor(nU* 100 ).. "% HP)..." , "Trial: Safe air regen..." ), 12 ,nil,
+function
+()
+return
+ not Ac()
+end
+)
+return
+ 
+end
+ 
+local
+ Ty=workspace:FindFirstChild( "Enemies" )
+local
+ Ly=nil 
+local
+ ZI=nil 
+local
+ pt= 1400 if Ty 
+then
+ for qM,pg in ipairs(Ty:GetChildren())
+do
+ 
+local
+ mo,wK,Bs=wz(pg)if mo and wK and Bs and Bs.Position.Y>- 250 
+then
+ 
+local
+ ki=(Bs.Position-zK).Magnitude 
+local
+ c5=(Bs.Position-EH.Position).Magnitude 
+local
+ qW=math.min(ki,c5)if qW< 1400 
+then
+ 
+local
+ XV=bZ[pg]if XV and Ye<XV 
+then
+ if not ZI 
+then
+ ZI=pg 
+end
+ 
+elseif
+ qW<pt 
+then
+ pt=qW Ly=pg 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ Ly=Ly or ZI if Ly 
+then
+ 
+local
+ YD,hr,hx=wz(Ly)
+local
+ qf,bl,GN=Sp()if YD and hr and hx and GN 
+then
+ if Va~=Ly 
+then
+ Va=Ly BH=hr.Health y8=Ye 
+elseif
+ hr.Health<BH 
+then
+ BH=hr.Health y8=Ye 
+elseif
+(Ye-y8)>3.4 and(GN.Position-hx.Position).Magnitude< 65 
+then
+ bZ[Ly]=Ye+12.0 Va=nil 
+end
+ 
+local
+ Gm=Ye*3.2 
+local
+ Cw=hx.Position+Vector3 .new(math.cos(Gm)* 7 , 25 ,math.sin(Gm)* 7 )if(GN.Position-Cw).Magnitude> 52 
+then
+ p9(Cw,DO( "Trial " ..Qo.. ": \196\144ang \195\161p s\195\161t di\225\187\135t qu\195\161i / Boss..." , "Trial: Engaging mobs..." ), 18 ,nil,
+function
+()
+return
+ not Ac()
+end
+)
+else
+ p9(Cw,DO( "Trial " ..Qo.. ": \196\144ang di\225\187\135t qu\195\161i an to\195\160n tr\195\170n kh\195\180ng..." , "Trial: Clearing mobs safely..." ), 30 )
+local
+ eA=hw(hx.Position,nil, 340 ,zK, 900 )Pi(Ly,eA)
+end
+ 
+end
+ 
+else
+ 
+local
+ mC=zK+Vector3 .new( 0 , 40 , 0 )p9(mC,DO( "Trial " ..Qo.. ": Treo tr\195\170n kh\195\180ng \196\145\225\187\163i \196\145\225\187\163t qu\195\161i ti\225\186\191p theo..." , "Trial: Hovering for next wave..." ), 16 ,nil,
+function
+()
+return
+ not Ac()
+end
+)
+end
+ 
+return
+ 
+end
+ if Qo== "Cyborg" 
+then
+ 
+local
+ I4=mj(workspace, "Map" , "CyborgTrial" )
+local
+ xe=I4 and I4:FindFirstChild( "Roof" ,true)
+local
+ SA=C9 and C9:FindFirstChild( "Trial of the Machine" )
+local
+ aa=(xe and xe:IsA( "BasePart" )and(xe.Position+Vector3 .new( 0 , 88 , 0 )))or(I4 and(I4:GetPivot().Position+Vector3 .new( 0 , 105 , 0 )))or(SA and SA:IsA( "BasePart" )and(SA.Position+Vector3 .new( 0 , 118 , 0 )))or Vector3 .new(EH.Position.X,math.max(EH.Position.Y+ 95 , 10110 ),EH.Position.Z)
+local
+ tB=Ye*1.35 
+local
+ YP=aa+Vector3 .new(math.cos(tB)* 6 , 0 ,math.sin(tB)* 6 )p9(YP,DO( "Trial Cyborg: \196\144ang kho\195\161 l\198\161 l\225\187\173ng tr\195\170n cao n\195\169 bom an to\195\160n 100%..." , "Trial Cyborg: Locked high above roof dodging bombs..." ), 10 ,nil,
+function
+()
+return
+ not Ac()
+end
+)
+return
+ 
+end
+ if Qo== "Skypiea" 
+then
+ 
+local
+ ar=mj(workspace, "Map" , "SkyTrial" )
+local
+ S3=mj(workspace, "Map" , "SkyTrial" , "Model" , "FinishPart" )or(ar and ar:FindFirstChild( "FinishPart" ,true))if S3 and S3:IsA( "BasePart" )
+then
+ 
+local
+ d5=S3 .Position+Vector3 .new( 0 ,2.2, 0 )if p9(d5,DO( "Trial Skypiea: \196\144ang bay kh\195\180ng tr\225\187\141ng l\225\187\177c t\225\187\155i \196\145\195\173ch..." , "Trial Skypiea: Flying zero-G to FinishPart..." ),4.5,nil,
+function
+()
+return
+ not Ac()
+end
+)
+then
+ 
+local
+ WN,xC,eS=Sp()if eS and type(firetouchinterest)== "function" 
+then
+ pcall(firetouchinterest,eS,S3, 0 )task.wait()pcall(firetouchinterest,eS,S3, 1 )
+end
+ 
+end
+ 
+else
+ 
+local
+ Fo=C9 and C9:FindFirstChild( "Trial of the King" )
+local
+ xx=(Fo and Fo:IsA( "BasePart" )and(Fo.Position+Vector3 .new( 0 , 25 , 0 )))or Vector3 .new(EH.Position.X,math.max(EH.Position.Y, 10020 ),EH.Position.Z)p9(xx,DO( "Trial Skypiea: Gi\225\187\175 kh\195\180ng tr\225\187\141ng l\225\187\177c \196\145\225\187\163i t\225\186\163i \196\145\195\173ch..." , "Trial Skypiea: Holding air for FinishPart..." ), 8 )
+end
+ 
+return
+ 
+end
+ if Qo== "Mink" 
+then
+ 
+local
+ ZS=C9 and C9:FindFirstChild( "Trial of Speed" )
+local
+ So=(ZS and ZS:IsA( "BasePart" )and ZS.Position)or EH.Position 
+local
+ cG=mj(workspace, "Map" , "MinkTrial" )
+local
+ Pu=(cG and cG:FindFirstChild( "FinishPart" ,true))if not(Pu and Pu:IsA( "BasePart" ))
+then
+ 
+local
+ hS=workspace:FindFirstChild( "StartPoint" )or(cG and cG:FindFirstChild( "StartPoint" ,true))if hS and hS:IsA( "BasePart" )and(hS.Position-So).Magnitude< 1600 
+then
+ Pu=hS 
+end
+ 
+end
+ if not(Pu and Pu:IsA( "BasePart" ))
+then
+ 
+local
+ nI=mj(workspace, "Map" , "MinkTrial" , "Ceiling" )or(cG and cG:FindFirstChild( "Ceiling" ,true))if nI and nI:IsA( "BasePart" )
+then
+ Pu=nI 
+end
+ 
+end
+ if Pu and Pu:IsA( "BasePart" )
+then
+ 
+local
+ Xu=(Pu.Name== "Ceiling" )
+local
+ Ey=Xu and Vector3 .new( 0 ,- 5 , 0 )or Vector3 .new( 0 , 2 , 0 )if p9(Pu.Position+Ey,DO( "Trial Mink: \196\144ang l\198\176\225\187\155t xuy\195\170n m\195\170 cung t\225\187\155i \196\145\195\173ch..." , "Trial Mink: Moving zero-G to maze goal..." ),4.5,nil,
+function
+()
+return
+ not Ac()
+end
+)and not Xu 
+then
+ 
+local
+ FY,sU,jX=Sp()if jX and type(firetouchinterest)== "function" 
+then
+ pcall(firetouchinterest,jX,Pu, 0 )task.wait()pcall(firetouchinterest,jX,Pu, 1 )
+end
+ 
+end
+ 
+else
+ p9(So+Vector3 .new( 0 , 8 , 0 ),DO( "Trial Mink: \196\144ang \196\145\225\187\163i t\225\186\163i \196\145i\225\187\131m \196\145\195\173ch m\195\170 cung..." , "Trial Mink: Waiting maze goal..." ), 8 )
+end
+ 
+return
+ 
+end
+ if Qo== "Fishman" 
+then
+ wm()
+local
+ ho=C9 and C9:FindFirstChild( "Trial of Water" )
+local
+ sP=(ho and ho:IsA( "BasePart" )and Vector3 .new(ho.Position.X,lV.Y,ho.Position.Z))or lV 
+local
+ F4,H2,KM=fX(nil,sP,DO( "Trial Fishman: \196\144ang xoay v\195\178ng 4 v\197\169 kh\195\173 & spam chi\195\170u di\225\187\135t Sea Beast..." , "Trial Fishman: Rotating 4 weapons & spamming skills on Sea Beast..." ),
+function
+()
+return
+ not Ac()
+end
+)if F4 
+then
+ 
+return
+ 
+end
+ 
+local
+ jF=(H2== "submerged" and KM)and Vector3 .new(KM.X,lV.Y+ 84 ,KM.Z)or Vector3 .new(sP.X,lV.Y+ 84 ,sP.Z)
+local
+ zC=(H2== "submerged" )and DO( "Trial Fishman: Sea Beast \196\145ang l\225\186\183n s\195\162u, \196\145\225\187\163i tr\225\187\147i l\195\170n m\225\186\183t n\198\176\225\187\155c..." , "Trial Fishman: Sea Beast submerged, waiting resurface..." )or DO( "Trial Fishman: \196\144ang \196\145\225\187\163i Sea Beast xu\225\186\165t hi\225\187\135n..." , "Trial Fishman: Waiting for Sea Beast spawn..." )p9(jF,zC, 15 ,nil,
+function
+()
+return
+ not Ac()
+end
+)
+end
+ 
+end
+ 
+local
+ Cn= 0 fQ=
+function
+()Cb( "PVP_FIGHT" ,true)
+local
+ Sv,bG,F1=Sp()if not Sv or not F1 
+then
+ 
+return
+ 
+end
+ PO(Sv)wm()if(os.clock()-Cn)>=4.0 
+then
+ Cn=os.clock()task.spawn(Iu, "EnablePvp" )
+end
+ 
+local
+ My=G9()
+local
+ Q7=(My and My:IsA( "BasePart" )and My.Position)or AB 
+local
+ aT=(My and My:IsA( "BasePart" )and(My.Size.Magnitude/ 2 ))or  175 
+local
+ mY,C1=nil,math.huge 
+local
+ SW,Ea=nil,math.huge for vr,Hj in ipairs(WF:GetPlayers())
+do
+ if Hj~=jQ and Hj.Character and not Hj.Character:FindFirstChildOfClass( "ForceField" )
+then
+ 
+local
+ N_,AE,Yz=wz(Hj.Character)if N_ and AE and Yz and cm(Yz.Position)
+then
+ 
+local
+ sI=kS(bT,Hj.Name,Hj.DisplayName)
+local
+ XQ=kS(ua,Hj.Name,Hj.DisplayName)
+local
+ Kz=(not sI)and(not XQ)
+local
+ j9=AE.Health/math.max(AE.MaxHealth, 1 )
+local
+ s_=((Yz.Position-F1 .Position).Magnitude/ 2000 )
+local
+ TX=j9+s_ if Kz 
+then
+ if TX<C1 
+then
+ C1=TX mY=Hj 
+end
+ 
+elseif
+(not sI)or not(ry.Help and ry.Help.Reset)
+then
+ if TX<Ea 
+then
+ Ea=TX SW=Hj 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+local
+ m6=mY or SW 
+local
+ Nd=(mY~=nil)if m6 and m6 .Character 
+then
+ JZ(m6,Nd,Q7,aT,
+function
+()
+return
+ not sj()
+end
+)
+return
+ 
+end
+ uT()cV(DO( "V\195\178ng PvP: \196\144ang \196\145\225\187\163i 2 Acc Help Reset / ho\195\160n t\225\186\165t v\195\178ng \196\145\225\186\165u..." , "PvP Arena: Waiting Helpers reset / round end..." ))
+end
+ 
+end
+ 
+local
+ hd 
+do
+ 
+local
+ eO=Vector3 .new(- 9515 , 172 , 5785 )
+local
+ l9=Vector3 .new(- 2077 , 70 ,- 12320 )
+local
+ yt=Vector3 .new(-5075.509,314.515,-3150.022)
+local
+ I1={bone={Label= "Bone" ,Islands={ "Haunted Castle" },Center=eO,AllMobs={ "Posessed Mummy" , "Demonic Soul" , "Living Zombie" , "Reborn Skeleton" },QuestSet={HauntedQuest1=true,HauntedQuest2=true},Quests={{Quest= "HauntedQuest2" ,Index= 2 ,Mob= "Posessed Mummy" ,LevelReq= 2050 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest2" ,Index= 1 ,Mob= "Demonic Soul" ,LevelReq= 2025 ,Giver= "Haunted Castle Quest Giver 2" ,Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest= "HauntedQuest1" ,Index= 2 ,Mob= "Living Zombie" ,LevelReq= 2000 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},{Quest= "HauntedQuest1" ,Index= 1 ,Mob= "Reborn Skeleton" ,LevelReq= 1975 ,Giver= "Haunted Castle Quest Giver 1" ,Fallback=Vector3 .new(-9479.2,141.2,5566.1)},},},cake={Label= "Cake" ,Islands={ "CakeLoaf" , "Sea of Treats" , "Chocolate" , "Candy" , "IceCream" , "Peanut" },Center=l9,AllMobs={ "Head Baker" , "Baking Staff" , "Cake Guard" , "Cookie Crafter" },QuestSet={CakeQuest1=true,CakeQuest2=true},Quests={{Quest= "CakeQuest2" ,Index= 2 ,Mob= "Head Baker" ,LevelReq= 2275 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest2" ,Index= 1 ,Mob= "Baking Staff" ,LevelReq= 2250 ,Giver= "Cake Quest Giver 2" ,Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest= "CakeQuest1" ,Index= 2 ,Mob= "Cake Guard" ,LevelReq= 2225 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},{Quest= "CakeQuest1" ,Index= 1 ,Mob= "Cookie Crafter" ,LevelReq= 2200 ,Giver= "Cake Quest Giver 1" ,Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},},},}
+local
+ _d= 0 
+local
+ vI= 0 
+local
+ Bm= 0 
+local
+ xf={}
+local
+ vt= 0
+-- Reuse the original attack path, not the alternate tool RemoteEvent.
+local function trainOldAttack(target,groupMobs)
+    local hum=target and target:FindFirstChildOfClass("Humanoid")
+    if not hum or hum.Health<=0 then return end
+    -- Hard cap for training only, shared across targets and farm slices.
+    local now=os.clock()
+    if now-(xS.TrainLastAttackAt or -math.huge)<0.20 then return end
+    xS.TrainLastAttackAt=now
+    xS.TrainDiagStage="old_attack"
+    local health=hum.Health
+    local hit=Pi(target,groupMobs)
+    xS.TrainDiagStage="attack_returned"
+    if hit then return target,health end
+end
+local
+ 
+function
+ hC()
+local
+ sT,vF,Hg=Sp()if not Hg 
+then
+ 
+return
+ false 
+end
+ for nZ,EM in ipairs(WF:GetPlayers())
+do
+ if not Py(EM)and EM.Character 
+then
+ 
+local
+ Vp=EM.Character:FindFirstChild( "HumanoidRootPart" )if Vp and(Vp.Position-Hg.Position).Magnitude<= 500 
+then
+ 
+return
+ true,EM.Name 
+end
+ 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ CP()
+local
+ b4,_w=pcall(
+function
+()
+local
+ dc=Xa(mj(Wu, "GuideModule" , "GuideData" ))
+return
+ dc and type(dc.Data)== "table" and dc.Data.QuestData or nil 
+end
+)if b4 and type(_w)== "table" and type(_w.InternalQuestName)== "string" and _w.InternalQuestName~= "" 
+then
+ 
+local
+ RX= "" if type(_w.Info)== "table" 
+then
+ if type(_w.Info.Task)== "table" 
+then
+ for Hw in pairs(_w.Info.Task)
+do
+ if type(Hw)== "string" and Hw~= "" 
+then
+ RX=Hw break 
+end
+ 
+end
+ 
+end
+ if RX== "" 
+then
+ RX=tostring(_w.Info.Name or  "" )
+end
+ 
+end
+ 
+return
+ true,_w.InternalQuestName,RX 
+end
+ 
+local
+ kt=mj(jQ, "PlayerGui" , "Main" , "Quest" )if kt and kt.Visible 
+then
+ 
+local
+ Il=mj(kt, "Container" , "QuestTitle" , "Title" )or kt:FindFirstChild( "Title" ,true)
+local
+ px=(Il and Il:IsA( "TextLabel" ))and tostring(Il.Text or  "" )or  "" 
+return
+ true,nil,px 
+end
+ 
+return
+ false,nil, "" 
+end
+ 
+local
+ 
+function
+ ZZ(Yw,Nb)if type(Yw)~= "string" or Yw== "" or type(Nb)~= "string" or Nb== "" 
+then
+ 
+return
+ false 
+end
+ if Yw==Nb or string.find(Yw,Nb, 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+local
+ Rw=string.lower(Yw)
+local
+ i_=string.lower(Nb)if string.find(Rw,i_, 1 ,true)
+then
+ 
+return
+ true 
+end
+ if string.sub(i_,- 1 )== "y" 
+then
+ 
+local
+ zf=string.sub(i_, 1 ,- 2 ).. "ies" if string.find(Rw,zf, 1 ,true)
+then
+ 
+return
+ true 
+end
+ 
+end
+ 
+return
+ false 
+end
+ 
+local
+ Bj={}
+local
+ 
+function
+ z_(cz,nl,rm)for zE,iy in ipairs({workspace:FindFirstChild( "NPCs" ),Wu:FindFirstChild( "NPCs" )})
+do
+ 
+local
+ cq=iy and iy:FindFirstChild(cz)if cq 
+then
+ 
+local
+ jG,Lg=pcall(cq.GetPivot,cq)if jG and typeof(Lg)== "CFrame" 
+then
+ Bj[nl]=Lg.Position 
+return
+ Lg.Position 
+end
+ 
+end
+ 
+end
+ pcall(
+function
+()
+local
+ M9=Xa(Wu:FindFirstChild( "GuideModule" ))
+local
+ rQ=M9 and type(M9 .Data)== "table" and M9 .Data.NPCList if type(rQ)== "table" 
+then
+ for Q_,uo in pairs(rQ)
+do
+ if type(uo)== "table" and typeof(uo.Position)== "Vector3" 
+then
+ if uo.InternalQuestName==nl or uo.NPCName==cz 
+then
+ Bj[nl]=uo.Position 
+end
+ 
+end
+ 
+end
+ 
+end
+ 
+end
+)
+return
+ Bj[nl]or rm 
+end
+ 
+ Bj._mAt=0 Bj._wasTf=false Bj._rM=
+function(QA,tP)
+    local now=os.clock()
+    local point=tP or (QA and QA.Center)
+    if Bj._streamBusy or typeof(point)~="Vector3" then return end
+    if Bj._streamPoint==point and now-(Bj._mAt or 0)<20 then return end
+    if now-(Bj._mAt or 0)<3 then return end
+    local _,_,root=Sp()
+    if QA and (not root or (root.Position-point).Magnitude>1400) then return end
+    Bj._mAt=now
+    Bj._streamPoint=point
+    pcall(function()
+        if jQ.ReplicationFocus~=nil then jQ.ReplicationFocus=nil end
+        local ps=jQ:FindFirstChild("PlayerScripts")
+        local lod=ps and ps:FindFirstChild("NewIslandLOD")
+        if lod and lod:IsA("LocalScript") and lod.Disabled then lod.Disabled=false end
+    end)
+    if type(jQ.RequestStreamAroundAsync)=="function" then
+        local ticket={}
+        Bj._streamBusy=ticket
+        ticket.thread=task.spawn(function()
+            pcall(jQ.RequestStreamAroundAsync,jQ,point,3)
+            if Bj._streamBusy==ticket then Bj._streamBusy=false end
+        end)
+        task.delay(12,function()
+            if Bj._streamBusy==ticket and type(task.cancel)=="function" then
+                if pcall(task.cancel,ticket.thread) then Bj._streamBusy=false end
+            end
+        end)
+    end
+    -- Do not move whole island models out of MapStash while training.
+end
+
+local
+ 
+function
+ dd()if not Td()
+then
+ 
+return
+ false 
+end
+ uT()cV(DO( "\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..." , "Exiting Temple of Time to mainland for V4 Training..." ))
+local
+ J0=Iu( "requestEntrance" ,yt)
+local
+ au,g3,fn=Sp()if typeof(J0)== "Vector3" and fn 
+then
+ fn.CFrame=CFrame.new(J0)
+end
+ task.wait(1.0)pcall(jQ.RemoveTag,jQ, "Teleporting" )Bj._mAt= 0 Bj._rM(nil,yt)if Td()and g3 and g3 .Health> 0 
+then
+ g3 .Health= 0 task.wait(4.2)
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ Ts()
+local
+ o9=Sp()if not o9 
+then
+ 
+return
+ true 
+end
+ 
+local
+ TQ=o9:FindFirstChild( "RaceEnergy" )
+local
+ Ei=o9:FindFirstChild( "RaceTransformed" )if TQ and TQ.Value>= 1 and(not Ei or not Ei.Value)and(os.clock()-_d> 4 )
+then
+ 
+return
+ true 
+end
+ if ry.HopNear and(not Ei or not Ei.Value)and hC()
+then
+ 
+return
+ true 
+end
+ 
+return
+ false 
+end
+ 
+local
+ 
+function
+ iT(QA)
+local
+ VR=tonumber(GE( "Level" ))or  2600 
+local
+ go,Pv,jZ=CP()if go 
+then
+ 
+local
+ Or=nil if not Pv or QA.QuestSet[Pv]
+then
+ for lr,S7 in ipairs(QA.Quests)
+do
+ if ZZ(jZ,S7 .Mob)
+then
+ Or=S7 .Mob break 
+end
+ 
+end
+ 
+end
+ if Or 
+then
+ 
+return
+ Or,false 
+end
+ Iu( "AbandonQuest" )task.wait(0.35)
+end
+ if os.clock()<vt 
+then
+ 
+return
+ nil,false 
+end
+ 
+local
+ EU=nil for bF,se in ipairs(QA.Quests)
+do
+ if VR>=se.LevelReq and q3({[se.Mob]=true})
+then
+ EU=se break 
+end
+ 
+end
+ if not EU 
+then
+ for mn,iv in ipairs(QA.Quests)
+do
+ if VR>=iv.LevelReq 
+then
+ EU=iv break 
+end
+ 
+end
+ 
+end
+ if not EU 
+then
+ vt=os.clock()+ 60 
+return
+ nil,false 
+end
+ 
+local
+ Vj,ku,zd=Sp()if zd and(zd.Position-QA.Center).Magnitude> 1400 
+then
+ AX(QA.Center+Vector3 .new( 0 , 35 , 0 ),DO( "\196\144ang bay t\225\187\155i b\195\163i Train V4 (" ..QA.Label.. ")..." , "Flying to " ..QA.Label.. " area..." ), 60 )
+end
+ 
+local
+ Az=z_(EU.Giver,EU.Quest,EU.Fallback)if p9(Az+Vector3 .new( 0 , 5 , 0 ),DO( "\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 " ..EU.Mob.. " (" ..QA.Label.. ")..." , "Taking " ..EU.Mob.. " quest..." ), 7 ,nil,nil,false)
+then
+ task.wait(0.2)Iu( "StartQuest" ,EU.Quest,EU.Index)task.wait(0.3)
+local
+ y9=CP()
+local
+ KG=EU.Quest..tostring(EU.Index)if y9 
+then
+ xf[KG]= 0 
+return
+ EU.Mob,true 
+else
+ xf[KG]=(xf[KG]or  0 )+ 1 if xf[KG]>= 3 
+then
+ xf[KG]= 0 vt=os.clock()+ 45 
+end
+ 
+end
+ 
+end
+ 
+return
+ EU.Mob,false 
+end
+ hd=
+function
+()if ZR()~= "Sea3" 
+then
+ cV(DO( "\196\144ang qua Sea 3 \196\145\225\187\131 Train T\225\187\153c V4..." , "Traveling to Sea 3 for V4 Training..." ))HZ( "Sea3" )task.wait( 10 )
+return
+ 
+end
+ if xS.Phase~="TRAINING" then Cb("TRAINING",false) end
+ xS.TrainDiagStage="train_check"
+ if dd()
+then
+ 
+return
+ 
+end
+local
+ uk=Sp()
+local
+ Yb=uk and uk:FindFirstChild( "RaceTransformed" )and uk.RaceTransformed.Value==true if Yb 
+then
+ if not Bj._wasTf then
+    Bj._wasTf=true xS.TrainDiagStage="v4_started" uT() task.wait(1.8) return
+ end
+elseif
+ Bj._wasTf 
+then
+ Bj._wasTf=false xS.TrainDiagStage="v4_ended" uT() task.wait(1.2) vy() return
+end
+ if ry.HopNear and not Yb 
+then
+ 
+local
+ UR,Tg=hC()if UR 
+then
+ kB(DO( "C\195\179 ng\198\176\225\187\157i l\225\186\161 g\225\186\167n <500 studs (" ..tostring(Tg).. ")" , "Player within 500 studs (" ..tostring(Tg).. ")" ), 9 ,false)
+return
+ 
+end
+ 
+end
+ if(xS.UpgradeCode== 2 or xS.UpgradeCode== 4 or xS.UpgradeCode== 7 )
+then
+ 
+local
+ X2=tonumber(GE( "Fragments" ))or  0 if X2>=(xS.UpgradePrice or  0 )
+then
+ 
+local
+ qJ=xS.UpgradeCode 
+local
+ H_=xS.UpgradePrice or  0 cV(DO( "\196\144ang mua n\195\162ng c\225\186\165p V4 (" ..tostring(H_).. " Fragments)..." , "Buying V4 Upgrade..." ))Iu( "UpgradeRace" , "Buy" )task.wait( 1 )vy()if xS.UpgradeCode~=qJ 
+then
+ 
+local
+ cQ=math.clamp(tonumber(ry.Main and ry.Main.Tier)or  6 , 1 , 6 )
+local
+ cK=(xS.UpgradeCode== 5 and xS.GearCount>= 4 )or(xS.CurrentTier>=cQ)if not cK 
+then
+ 
+local
+ An=tostring(GE( "Race" )or  "" )tJ( "\240\159\148\165 \196\144\195\163 Train Xong & Mua N\195\162ng C\225\186\165p V4!" , "\196\144\195\163 ho\195\160n th\195\160nh l\198\176\225\187\163t luy\225\187\135n t\225\187\153c v\195\160 mua n\195\162ng c\225\186\165p (" ..tostring(H_).. " Frag) cho **" ..An.. "** \226\128\148 s\225\186\181n s\195\160ng b\198\176\225\187\155c ti\225\186\191p theo!" , 15105570 , "train_buy_" ..An.. "_" ..tostring(qJ).. "_t" ..tostring(xS.CurrentTier))
+end
+ 
+end
+ 
+return
+ 
+end
+ 
+end
+ 
+local
+ AQ=Sp()if AQ 
+then
+ 
+local
+ bk=AQ:FindFirstChild( "RaceEnergy" )
+local
+ tt=AQ:FindFirstChild( "RaceTransformed" )if bk and bk.Value>= 1 and(not tt or not tt.Value)and(os.clock()-_d> 4 )
+then
+ _d=os.clock()cV(DO( "Thanh n\225\187\153 \196\145\225\186\167y! \196\144ang b\225\186\173t th\225\187\169c t\225\187\137nh T\225\187\153c V4 \196\145\225\187\131 t\195\173nh l\198\176\225\187\163t Train..." , "Activating Race V4 Awakening!" ))uT()
+ xS.TrainDiagStage="v4_activation"
+ wm()
+ local deadline=os.clock()+1.8
+ repeat task.wait(0.1) until not q4() or not ry.Enabled or jQ.Character~=AQ or (tt and tt.Value==true) or os.clock()>=deadline
+ task.wait(1.2)
+ return
+end
+ 
+end
+ 
+local
+ KW=(string.lower(tostring(ry.trainingAreas or  "Bone" ))== "cake" )
+local
+ JP=KW and I1 .cake or I1 .bone
+ -- Let Roblox stream naturally during the farm; keep the exit-temple streaming path.
+ if Bj._lastTrainArea~=JP then
+     Bj._lastTrainArea=JP
+     Bj._mAt=0
+ end
+ if trainGroup:prepare(JP.Center,trainGroup.boss) then
+    local names,seen={},{}
+    for mob in pairs(trainGroup.members) do
+        if not seen[mob.Name] then seen[mob.Name]=true names[#names+1]=mob.Name end
+    end
+    X5(names,JP.Center,DO("Train V4: group 4", "Training V4: finishing group"),Ts,trainOldAttack)
+    return
+ end
+ if KW 
+then
+ 
+local
+ WC=pu({[ "Dough King" ]=true,[ "Cake Prince" ]=true})if WC 
+then
+ X5({WC.Name},l9,DO( "Train V4 (Cake): \196\144ang h\225\186\161 " ..WC.Name.. " l\225\186\165y 1.000 Frag..." , "Killing " ..WC.Name),Ts,trainOldAttack)
+return
+ 
+end
+ if os.clock()-Bm> 12 
+then
+ Bm=os.clock()
+local
+ PD=tostring(Iu( "CakePrinceSpawner" ,true)or  "" )if string.find(PD, "open the portal" , 1 ,true)or tonumber(string.match(PD, "(%d+)" ))== 0 
+then
+ Iu( "CakePrinceSpawner" )
+end
+ 
+end
+ 
+else
+ 
+local
+ b9=(xS.UpgradeCode== 2 or xS.UpgradeCode== 4 or xS.UpgradeCode== 7 )and((tonumber(GE( "Fragments" ))or  0 )<(xS.UpgradePrice or  0 ))if b9 and os.clock()-vI> 15 and H3( "Bones" )>= 50 
+then
+ vI=os.clock()Iu( "Bones" , "Buy" , 1 , 1 )
+end
+ 
+end
+ 
+local
+ iV=iT(JP)if iV and q3({[iV]=true})
+then
+ X5({iV},JP.Center,DO( "\196\144ang Train V4 (" ..JP.Label.. "): \196\144\195\161nh " ..iV.. "..." , "Training V4 (" ..JP.Label.. "): " ..iV),Ts,trainOldAttack)
+else
+ X5(JP.AllMobs,JP.Center,DO( "\196\144ang Train V4 & c\195\160y n\225\187\153 khu " ..JP.Label.. "..." , "Training V4 at " ..JP.Label.. "..." ),Ts,trainOldAttack)
+end
+ 
+end
+ 
+end
+ 
+local
+ Fh= 0 
+local
+ jq= 0 
+local
+ 
+function
+ QC(pj)pj=type(pj)== "table" and pj or(l3(Bt)or{})if hs(ua)
+then
+ 
+return
+ pj[DS(jQ.Name)]==true 
+end
+ for dw,NN in ipairs(ua)
+do
+ 
+local
+ MQ=DS(NN)if MQ~= "" and not pj[MQ]
+then
+ 
+return
+ false 
+end
+ 
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ NM()if#ua<= 1 
+then
+ 
+return
+ true 
+end
+ 
+local
+ Nw=l3(Bt)or{}for Dd,QE in ipairs(ua)
+do
+ 
+local
+ Pa=DS(QE)if not Nw[Pa]
+then
+ 
+return
+ Pa==DS(jQ.Name)or Pa==DS(jQ.DisplayName)
+end
+ 
+end
+ 
+return
+ true 
+end
+ 
+local
+ 
+function
+ dj()if#bT== 0 
+then
+ 
+return
+  0 , 0 
+end
+ 
+local
+ MX=math.min( 2 ,#bT)
+local
+ mH=#WO(MX)
+return
+ math.max( 0 ,MX-mH),mH 
+end
+ 
+local
+ 
+function
+ lK()if not NM()
+then
+ cV(DO( "\196\144ang \196\145\225\187\163i Acc Main tr\198\176\225\187\155c trong danh s\195\161ch ho\195\160n t\225\186\165t Tier..." , "Waiting for earlier Main.Account to finish..." ))task.wait( 3 )
+return
+ 
+end
+ if not jQ.Team 
+then
+ cV(DO( "\196\144ang t\225\187\177 ch\225\187\141n \196\145\225\187\153i " ..ry.Team.. "..." , "Selecting team " ..ry.Team.. "..." ))ow(ry.Team,false)if not jQ.Team 
+then
+ task.wait(0.35)
+return
+ 
+end
+ 
+end
+ if not jQ:FindFirstChild( "Data" )or not Sp()
+then
+ cV(DO( "\196\144\195\163 v\195\160o \196\145\225\187\153i " ..tostring(jQ.Team.Name).. ", \196\145ang \196\145\225\187\163i nh\195\162n v\225\186\173t spawn..." , "Team joined, waiting for character spawn..." ))task.wait(0.35)
+return
+ 
+end
+ if string.find(tostring(xS.Status), "v\195\160o \196\145\225\187\153i" , 1 ,true)or string.find(tostring(xS.Status), "ch\225\187\141n \196\145\225\187\153i" , 1 ,true)or string.find(tostring(xS.Status), "Joining team" , 1 ,true)or string.find(tostring(xS.Status), "Selecting team" , 1 ,true)
+then
+ cV(DO( "\196\144\195\163 v\195\160o \196\145\225\187\153i " ..tostring(jQ.Team.Name).. " \226\128\148 \196\144ang ki\225\187\131m tra ti\225\186\191n \196\145\225\187\153 T\225\187\153c V4..." , "Team ready \226\128\148 Checking Race V4 progress..." ))
+end
+ 
+local
+ u2=l3(z0)or{}if u2 .Active==true and(math.abs(os.time()-(tonumber(u2 .UpdatedAt)or  0 ))< 600 )
+then
+ if ZR()== "Sea3" and(not Vv())and hl()and#WF:GetPlayers()<=_M 
+then
+ Qr(z0,{Active=false})cV(DO( "\196\144\195\163 v\195\160o \196\145\195\186ng Server th\198\176\225\187\157ng Full Moon (\226\137\16410 ng\198\176\225\187\157i)! (" ..A7().. ")" , "Arrived in regular Full Moon server (<=10 players)!" ))
+elseif
+ ZR()== "Sea3" 
+then
+ kB(DO( "T\195\172m Server th\198\176\225\187\157ng Full Moon (" ..A7().. ")" , "Finding regular Full Moon server" ), 9 ,true)
+return
+ 
+else
+ Qr(z0,{Active=false})
+end
+ 
+end
+ if not qi()
+then
+ if ry.AutoUpgradeRace 
+then
+ hk()
+else
+ cV(DO( "Ch\198\176a c\195\179 T\225\187\153c V3 (h\195\163y b\225\186\173t AutoUpgradeRace)!" , "Missing Race V3 (enable AutoUpgradeRace)!" ))task.wait( 3 )
+end
+ 
+return
+ 
+end
+ 
+local
+ gn=tostring(GE( "Race" )or  "" )if gn== "Draco" 
+then
+ uT()cV(DO( "T\225\187\153c Draco n\195\162ng V4 t\225\186\161i \196\144\225\186\163o Ti\225\187\129n S\225\187\173 (kh\195\180ng d\195\185ng \196\144\225\187\129n Th\225\187\157i Gian)!" , "Draco upgrades V4 at Prehistoric Island!" ))task.wait( 4 )
+return
+ 
+end
+ if ZR()~= "Sea3" 
+then
+ cV(DO( "\196\144\195\163 c\195\179 V3! \196\144ang qua Sea 3..." , "Race V3 ready! Traveling to Sea 3..." ))Cb( "HOPPING" ,false)HZ( "Sea3" )task.wait( 10 )
+return
+ 
+end
+ 
+local
+ Om=sj()or rK()or(Xy()and not Td())
+local
+ fhWait=(xS.Phase== "TRAINING" )and  14 or  4 if(not Om)and(os.clock()-Fh>fhWait)
+then
+ Fh=os.clock()vy()
+end
+ if not xS.LeverPulled 
+then
+ if ry.AutoUpgradeRace 
+then
+ uA()
+else
+ cV(DO( "Ch\198\176a G\225\186\161t C\225\186\167n \196\144\225\187\129n Th\225\187\157i Gian (b\225\186\173t AutoUpgradeRace)!" , "Temple Lever not pulled!" ))task.wait( 3 )
+end
+ 
+return
+ 
+end
+ 
+local
+ r_=math.clamp(tonumber(ry.Main and ry.Main.Tier)or  6 , 1 , 6 )
+local
+ c7=(xS.UpgradeCode== 5 and xS.GearCount>= 4 )or(xS.StatusSynced and xS.CurrentTier>=r_)if c7 
+then
+ vy()
+local
+ IP=l3(Bt)or{}
+local
+ l5=DS(jQ.Name)
+local
+ a6=DS(jQ.DisplayName)
+local
+ HE=l5 .. ":" ..DS(gn)IP[l5]=true if a6~= "" 
+then
+ IP[a6]=true 
+end
+ IP[HE]=true Qr(Bt,IP)
+local
+ Nk=tostring(xS.GearDetailText or ry.Main.Gear or  "A-B-A" )tJ( "\240\159\143\134 \196\144\195\163 Up Full Gear T\225\187\153c V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!" , "T\195\160i kho\225\186\163n **" ..jQ.Name.. "** \196\145\195\163 n\195\162ng **Full Gear** (**" ..tostring(xS.GearCount).. "/4 Gear** \226\128\162 `" ..Nk.. "` \226\128\162 **Tier V4 " ..tostring(xS.CurrentTier).. "/" ..tostring(r_).. "**) cho t\225\187\153c **" ..tostring(gn).. "**!\010\240\159\155\145 Script \196\145\195\163 **t\225\187\177 \196\145\225\187\153ng d\225\187\171ng** ho\195\160n t\225\186\165t." , 3066993 , "full_gear_" ..l5 .. "_" ..DS(gn).. "_t" ..tostring(r_))
+local
+ Pp=QC(IP)uT()Qr(z0,{Active=false})
+local
+ pl=DO( "\240\159\143\134 \196\144\195\131 UP FULL GEAR " ..tostring(gn).. " V4 (" ..tostring(xS.GearCount).. "/4 Gear \226\128\162 Tier " ..tostring(xS.CurrentTier).. "/" ..tostring(r_).. ") \226\128\148 \196\144\195\131 T\225\187\176 \196\144\225\187\152NG D\225\187\170NG!" , "\240\159\143\134 FULL GEAR " ..tostring(gn).. " V4 (" ..tostring(xS.GearCount).. "/4 Gears \226\128\162 Tier " ..tostring(xS.CurrentTier).. "/" ..tostring(r_).. ") \226\128\148 AUTO STOPPED!" )xS.CompletedStopMsg=pl xS.AutoStoppedByFullGear=true xS.AutoStoppedAtRace=tostring(gn or  "" )ry._AutoStoppedMain={Active=true,Race=tostring(gn or  "" ),}cV(pl)Cb( "DONE" ,false,{allMainsDone=Pp,fullGearStop=true,completedRace=gn,})ry.Enabled=false Mt.EnableKaitunToggle.Set(false,false)Qr(pX,ry)x1(false)
+return
+ 
+end
+ 
+local
+ H5=tostring(GE( "Race" )or  "" )if sj()
+then
+ xS.TrialStarted=false xS.DoneAt=nil fQ()Fh= 0 
+return
+ 
+end
+ if rK()or(Xy()and not Td())
+then
+ xS.TrialStarted=true Cb( "TRIAL_ACTIVE" ,true)wG(H5)
+return
+ 
+end
+ if xS.DoneAt and os.clock()-xS.DoneAt< 75 and Td()
+then
+ if os.clock()-Fh>2.2 
+then
+ Fh=os.clock()vy()if xS.UpgradeCode~=nil and xS.UpgradeCode~= 0 
+then
+ xS.DoneAt=nil 
+return
+ 
+end
+ 
+end
+ uT()Cb( "PVP_FIGHT" ,true)cV(DO( "\196\144\195\163 xong \225\186\163i Trial! \196\144ang \196\145\225\187\163i m\225\187\159 v\195\178ng PvP..." , "Trial complete! Waiting for PvP round..." ))task.wait(0.4)
+return
+ 
+end
+ if xS.DoorNeedClockAt and(os.clock()-xS.DoorNeedClockAt< 12 )
+then
+ xS.DoorNeedClockAt=nil vy()
+end
+ if xS.DoorNeedTrainAt and(os.clock()-xS.DoorNeedTrainAt< 15 )
+then
+ xS.DoorNeedTrainAt=nil vy()if xS.UpgradeCode==nil or xS.UpgradeCode== 0 
+then
+ xS.UpgradeCode= 1 
+end
+ 
+end
+ if xS.CountAt and(os.clock()-xS.CountAt< 15 )and Td()
+then
+ Cb( "TRIAL_ACTIVE" ,true)
+local
+ rU=BR(H5)
+local
+ B1,h3,_T=Sp()if rU and _T and(_T.Position-rU).Magnitude>3.5 
+then
+ AX(rU,DO( "\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, kh\195\179a s\195\161t c\225\187\173a " ..H5 .. "..." , "Countdown active, locking at " ..H5 .. " Door..." ),2.0)
+else
+ uT()cV(DO( "\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..." , "Trial countdown active, holding at door..." ))task.wait(0.2)
+end
+ 
+return
+ 
+end
+ if xS.UpgradeCode==nil 
+then
+ vy()
+end
+ 
+local
+ li=(xS.UpgradeCode== 0 )if not li and xS.UpgradeCode==nil and xS.GearCount== 0 
+then
+ 
+local
+ LV=tonumber((Iu( "UpgradeRace" , "Check" )))xS.UpgradeCode=LV li=(LV== 0 )or(LV==nil and xS.LeverPulled==true)
+end
+ if not li 
+then
+ hd()
+return
+ 
+end
+ if not ry.AutoTrial 
+then
+ cV(DO( "\196\144\195\163 s\225\186\181n s\195\160ng v\195\160o Trial (AutoTrial \196\145ang t\225\186\175t)..." , "Ready for Trial (AutoTrial is false)..." ))task.wait( 2 )
+return
+ 
+end
+ 
+local
+ cP=#WO()
+local
+ ls=(#bT> 0 )and math.min( 2 ,#bT)or  2 
+local
+ Uz=math.max( 0 ,ls-cP)
+local
+ bv=WF.MaxPlayers-#WF:GetPlayers()if Vv()and Uz> 0 
+then
+ kB(DO( "\196\144ang \225\187\159 Server VIP, \196\145\225\187\149i sang Server th\198\176\225\187\157ng Full Moon \226\137\16410 ng\198\176\225\187\157i cho 2 Acc ph\225\187\165 v\195\160o" , "In VIP server, hopping to regular Full Moon server" ), 9 ,true)
+return
+ 
+end
+ 
+local
+ ei=math.max( 1 ,#WF:GetPlayers()-cP)if not hl()
+then
+ if ry.HopFullMoon~=false 
+then
+ kB(DO( "T\195\172m server Full Moon (" ..A7().. " -> Full Moon \226\137\16410 ng\198\176\225\187\157i)" , "Finding Full Moon server (<=10 players)" ), 9 ,true)
+else
+ Cb( "WAIT_FULL_MOON" ,false)cV(DO( "\196\144ang \196\145\225\187\163i tr\196\131ng tr\195\178n (Full Moon) trong server n\195\160y (" ..A7().. ")..." , "Waiting for Full Moon in current server..." ))task.wait( 3 )
+end
+ 
+return
+ 
+end
+ 
+local
+ ai=xS.CountAt and((os.clock()-xS.CountAt)< 15 )
+local
+ Xw=(Uz> 0 )and(bv<Uz)
+local
+ iA=ei>_M if(Xw or(iA and cP<ls))and(not xS.TrialStarted)and(not ai)
+then
+ if ry.HopFullMoon~=false 
+then
+ kB(DO( "Server Full Moon qu\195\161 \196\145\195\180ng (" ..tostring(ei).. " ng\198\176\225\187\157i l\225\186\161, tr\225\187\145ng " ..tostring(bv).. " slot), \196\145\225\187\149i server Full Moon \226\137\16410 ng\198\176\225\187\157i cho Acc Help v\195\160o" , "Full Moon server crowded, hopping Full Moon <=10" ), 9 ,true)
+else
+ Cb( "WAIT_SLOT_FULL_MOON" ,false)cV(DO( "Server Full Moon \196\145ang qu\195\161 10 ng\198\176\225\187\157i (" ..tostring(ei).. "/10, tr\225\187\145ng " ..tostring(bv).. " slot), \196\145\225\187\163i tr\225\187\145ng slot \196\145\225\187\131 g\225\187\141i Acc Help..." , "Full Moon server >10 players, waiting for free slot..." ))task.wait(2.5)
+end
+ 
+return
+ 
+end
+ Cb( "TRIAL_WAIT_TEAM" ,true)
+local
+ cf,Wd=hX()if not cf 
+then
+ if Wd== "busy" and ry.HopFullMoon~=false and cP== 0 
+then
+ kB(DO( "\196\144\225\187\129n Th\225\187\157i Gian \196\145ang b\225\186\173n, \196\145\225\187\149i server Full Moon kh\195\161c" , "Temple busy, hopping Full Moon" ), 9 ,true)
+end
+ task.wait( 1 )
+return
+ 
+end
+ tS(H5,true,
+function
+()i7(true)vy()
+end
+)
+end
+ 
+local
+ 
+function
+ i9()if not jQ.Team 
+then
+ cV(DO( "Acc Help \196\145ang t\225\187\177 ch\225\187\141n \196\145\225\187\153i " ..ry.Team.. "..." , "Helper selecting team " ..ry.Team.. "..." ))ow(ry.Team,false)if not jQ.Team 
+then
+ task.wait(0.35)
+return
+ 
+end
+ 
+end
+ if not jQ:FindFirstChild( "Data" )or not Sp()
+then
+ cV(DO( "Acc Help \196\145\195\163 v\195\160o \196\145\225\187\153i " ..tostring(jQ.Team.Name).. ", \196\145ang \196\145\225\187\163i nh\195\162n v\225\186\173t spawn..." , "Helper joined team, waiting for character spawn..." ))task.wait(0.35)
+return
+ 
+end
+ if string.find(tostring(xS.Status), "v\195\160o \196\145\225\187\153i" , 1 ,true)or string.find(tostring(xS.Status), "ch\225\187\141n \196\145\225\187\153i" , 1 ,true)or string.find(tostring(xS.Status), "Joining team" , 1 ,true)or string.find(tostring(xS.Status), "Selecting team" , 1 ,true)
+then
+ cV(DO( "Acc Help \196\145\195\163 v\195\160o \196\145\225\187\153i \226\128\148 \196\144ang k\225\186\191t n\225\187\145i t\195\173n hi\225\187\135u Acc Main..." , "Helper ready \226\128\148 Connecting to Main signal..." ))
+end
+ if ZR()== "Sea3" and hl()
+then
+ DA()
+end
+ 
+local
+ sN,Vw=aA()if not Vw or(type(sN)== "table" and sN.allowHelpJoin~=true and sN.allowGhoulJoin~=true)
+then
+ pcall(Zr)sN,Vw=aA()
+end
+ -- HELP reset round: join permission is not a reliable indicator of Main's presence.
+ if ry.Help and ry.Help.Reset then
+  local now=os.clock()
+  local char,hum,root=Sp()
+  local payload=Vw and type(sN)=="table" and sN or nil
+  local phase=payload and payload.phase or nil
+  local main=AP()
+  local reportedJob=payload and tostring(payload.currentJobId or payload.jobId or "") or ""
+  local identityMatches=not main or not payload or (tonumber(payload.mainUserId)==main.UserId or (not tonumber(payload.mainUserId) and payload.mainName==main.Name))
+  local sameMain=identityMatches and (main~=nil or (reportedJob~="" and reportedJob==tostring(game.JobId)))
+  local inArena=root and Td() and (root.Position-AB).Magnitude<340
+  local fightAt=xS.PvpFightSignalAt or 0
+  local doneAt=xS.DoneAt or 0
+  local countdown=xS.CountAt or 0
+  local released=xS.HelpPvpReleasedAt or 0
+  local newRound=countdown>(xS.HelpPvpReleasedCountdown or 0) or (fightAt>released and inArena)
+  local suppressOld=released>0 and not newRound
+  local fightFresh=fightAt>0 and now-fightAt<50 and not suppressOld
+  local doneFresh=doneAt>0 and now-doneAt<75 and countdown<=doneAt and not suppressOld
+  local state=xS.HelpResetRound
+  if state then
+   uT()
+   if not state.Respawned then
+    if char and char~=state.Character and hum and hum.Health>0 then
+     state.Respawned=true
+     state.RespawnAt=now
+     xS.ResetDone=true
+    else
+     if char==state.Character and hum and hum.Health>0 and now-state.LastAttempt>=2 then
+      state.LastAttempt=now
+      pcall(function() hum.Health=0 end)
+     end
+     cV(DO("Help: Dang cho reset / hoi sinh...", "Helper: Waiting for reset / respawn..."))
+     task.wait(0.25)
+     return
+    end
+   end
+   -- TRAINING/DONE etc. deliberately have no join jobId. Match Main separately.
+   local updated=payload and tonumber(payload.updatedAt) or 0
+   local freshPhase=updated>0 and math.abs(os.time()-updated)<=45 and updated>=(state.StartedUtc or os.time())-2
+   local finishedPhase=phase=="TRAINING" or phase=="DONE" or phase=="WAIT_FULL_MOON" or phase=="WAIT_SLOT_FULL_MOON" or phase=="HOPPING" or phase=="RACE_SWITCHED"
+   local mainFinished=sameMain and freshPhase and finishedPhase
+   local nextCountdown=countdown>state.StartedAt and not inArena and not sj()
+   local mainRoot=main and main.Character and main.Character:FindFirstChild("HumanoidRootPart")
+   local mainHum=main and main.Character and main.Character:FindFirstChildOfClass("Humanoid")
+   -- Fallback when the relay still reports PVP_FIGHT: verify Main has left the arena.
+   if mainRoot and mainHum and mainHum.Health>0 and (mainRoot.Position-AB).Magnitude>450 and not inArena then
+    state.MainOutsideSince=state.MainOutsideSince or now
+   else
+    state.MainOutsideSince=nil
+   end
+   local mainLeft=state.MainOutsideSince and now-state.MainOutsideSince>=6
+   local lostMain=not main and not sameMain and not sj() and not inArena and now-state.RespawnAt>=75
+   if now-state.RespawnAt>=3 and (mainFinished or mainLeft or nextCountdown or lostMain) then
+    xS.HelpResetRound=nil
+    xS.ResetDone=false
+    xS.HelpPvpReleasedAt=now
+    xS.HelpPvpReleasedCountdown=countdown
+    xS.PvpFightSignalAt=nil
+    xS.DoneAt=nil
+    if not nextCountdown then xS.CountAt=0 end
+    suppressOld=true
+    cV(DO("Help: Main da ket thuc PvP, quay lai cho toc...", "Helper: Main finished PvP, returning to race door..."))
+   else
+    cV(DO("Help: Da reset, cho Main ket thuc vong PvP...", "Helper: Reset confirmed, waiting for Main to finish PvP..."))
+    task.wait(0.4)
+    return
+   end
+  elseif char and hum and not suppressOld and inArena and (sj() or fightFresh or (sameMain and phase=="PVP_FIGHT" and (Xy() or doneFresh))) then
+   uT()
+   xS.HelpResetRound={Character=char,StartedAt=now,StartedUtc=os.time(),LastAttempt=now,Respawned=false}
+   xS.ResetDone=false
+   cV(DO("Help: Xong Trial, dang reset nhan vat...", "Helper: Trial complete, resetting character..."))
+   pcall(function() hum.Health=0 end)
+   task.wait(0.25)
+   return
+  elseif char and Td() and not suppressOld and (doneFresh or (inArena and fightFresh)) then
+   uT()
+   cV(DO("Help: Xong Trial, cho tin hieu PvP de reset...", "Helper: Trial complete, waiting for PvP signal to reset..."))
+   task.wait(0.2)
+   return
+  end
+  xS.HelpIgnoreOldPvp=suppressOld
+ else
+  xS.HelpResetRound=nil
+  xS.ResetDone=false
+  xS.HelpIgnoreOldPvp=false
+  xS.HelpPvpReleasedAt=nil
+  xS.HelpPvpReleasedCountdown=nil
+ end
+ if hs(ua)and not Vw 
+then
+ uT()cV(DO( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
+return
+ 
+end
+ if Vw and type(sN)== "table" and sN.phase== "DONE" and sN.allMainsDone==true 
+then
+ 
+local
+ l4=tostring(sN.completedRace or sN.mainRace or  "" )
+local
+ Nz=tonumber(sN.seq)or  0 
+local
+ rI=AP()
+local
+ U3=rI and mj(rI, "Data" , "Race" )and tostring(rI.Data.Race.Value)or  "" 
+local
+ Ck=(U3~= "" and l4~= "" and DS(U3)~=DS(l4))
+local
+ j0=(Nz> 0 and xS.IgnoredDoneSeq==Nz)or(Nz== 0 and l4~= "" and xS.IgnoredDoneRace==DS(l4)and(os.clock()-(xS.LastHelpAutoWakeAt or  0 )< 25 ))if(not Ck)and(not j0)
+then
+ uT()
+local
+ wZ=DO( "\240\159\143\134 Acc Main (" ..tostring(sN.mainName or  "Main" ).. ") \196\145\195\163 Up Full Gear " ..tostring(l4~= "" and l4 or  "V4" ).. " \226\128\148 T\225\186\161m d\225\187\171ng ch\225\187\157 Main \196\145\225\187\149i t\225\187\153c m\225\187\155i!" , "\240\159\143\134 Main (" ..tostring(sN.mainName or  "Main" ).. ") reached Full Gear \226\128\148 Pausing until Main switches race!" )xS.CompletedStopMsg=wZ xS.AutoStoppedByFullGear=true ry._AutoStoppedHelp={Active=true,MainName=tostring(sN.mainName or  "" ),MainRace=l4,DoneSeq=Nz,}cV(wZ)ry.Enabled=false Mt.EnableKaitunToggle.Set(false,false)Qr(pX,ry)x1(false)
+return
+ 
+end
+ 
+end
+ 
+local
+ Bw=Vw and sN.phase== "GHOUL_V3_HELP" and ry.HelpGhoulV3 and(iq== 1 or iq== 2 )if ry.AutoUpgradeRace and not qi()and not Bw 
+then
+ hk()
+return
+ 
+end
+ 
+local
+ Me=AP()
+local
+ VB=tonumber(sN and(sN.nonHelperPlayers or sN.players))or  99 
+local
+ Pm=Vw and(sN.isVipServer~=true)and(sN.allowHelpJoin==true)and(sN.isFullMoon==true)and(VB<=_M)and type(sN.jobId)== "string" and sN.jobId~= "" 
+local
+ ee=Bw and(sN.isVipServer~=true)and(sN.allowGhoulJoin==true)and(VB<=_M)and type(sN.jobId)== "string" and sN.jobId~= "" if Pm or ee 
+then
+ 
+local
+ Lz=ZR()
+local
+ Mz=(type(sN.sea)== "string" and sN.sea~= "" )and sN.sea or oe(sN.placeId)or  "Sea3" if Lz~=Mz 
+then
+ cV(DO( "Main \196\145\195\163 v\195\160o Full Moon \226\137\16410 ng\198\176\225\187\157i! \196\144ang qua " ..Mz.. " \196\145\225\187\131 Join theo..." , "Main in Full Moon <=10! Traveling to " ..Mz.. "..." ))HZ(Mz)task.wait( 8 )
+return
+ 
+end
+ if string.lower(tostring(game.JobId))~=string.lower(tostring(sN.jobId))
+then
+ if not fJ()and(os.clock()-jq>4.8)
+then
+ if iq== 2 and jq== 0 
+then
+ task.wait(0.55)
+end
+ if Hq(sN.jobId,sN.placeId,true)
+then
+ jq=os.clock()cV(DO( "\196\144\195\163 nh\225\186\173n l\225\187\135nh t\225\187\171 Main (" ..tostring(sN.mainName or  "Main" ).. ") t\225\186\161i Full Moon (" ..tostring(sN.nonHelperPlayers or sN.players or  "?" ).. "/12)! \196\144ang Join ngay (" ..string.sub(sN.jobId, 1 , 8 ).. ")..." , "Auto-joining Main's verified Full Moon (<=10) server (" ..string.sub(sN.jobId, 1 , 8 ).. ")..." ))
+end
+ 
+end
+ task.wait(1.0)
+return
+ 
+end
+ 
+elseif
+ not Me 
+then
+ uT()if ZR()== "Sea3" and hl()
+then
+ DA()
+end
+ if Vw 
+then
+ 
+local
+ fa=tostring(sN.mainName or ua[ 1 ]or  "Main" )
+local
+ IX=tostring(sN.phase or  "ONLINE" ).. " \226\128\162 " ..tostring(sN.moon or  "?" ).. " \226\128\162 " ..tostring(sN.nonHelperPlayers or sN.players or  "?" ).. "/12" cV(DO( "\226\156\133 \196\144\195\163 b\225\186\175t t\195\173n hi\225\187\135u " ..fa.. " (" ..IX.. ") \226\128\148 Ch\225\187\157 Main v\195\160o Full Moon \226\137\16410 ng\198\176\225\187\157i..." , "\226\156\133 Connected to " ..fa.. " (" ..IX.. ") \226\128\148 Waiting Full Moon <=10..." ))
+else
+ 
+local
+ y6=(#ua> 0 )and table.concat(ua, ", " )or(type(ry.SyncKey)== "string" and( "key:" ..ry.SyncKey)or  "?" )cV(DO( "\196\144ang d\195\178 t\195\173n hi\225\187\135u t\225\187\171 Main [" ..y6 .. "] (ki\225\187\131m tra t\195\170n Main.Account n\225\186\191u qu\195\161 15s)..." , "Scanning signal from Main [" ..y6 .. "]..." ))
+end
+ task.wait(1.8)
+return
+ 
+end
+ 
+local
+ eb=AP()
+local
+ lz=false 
+local
+ sW=false if eb and eb.Character 
+then
+ 
+local
+ Cs=eb.Character:FindFirstChild( "HumanoidRootPart" )if Cs 
+then
+ lz=(Cs.Position-_F).Magnitude< 1200 sW=(ZR()== "Sea2" )and((Cs.Position-OO).Magnitude< 300 )
+end
+ 
+end
+ if(Bw or(ry.HelpGhoulV3 and sW))and(iq== 1 or iq== 2 )
+then
+ 
+local
+ Ol=(eb and eb.Team and eb.Team.Name)or(sN and sN.mainTeam)or ry.Team 
+local
+ L8=(Ol== "Marines" )and  "Pirates" or  "Marines" if not jQ.Team or jQ.Team.Name~=L8 
+then
+ ow(L8,true)
+end
+ Iu( "EnablePvp" )
+local
+ Yf=OO if sN and type(sN.ghoulSpot)== "table" and#sN.ghoulSpot== 3 
+then
+ Yf=Vector3 .new(sN.ghoulSpot[ 1 ],sN.ghoulSpot[ 2 ],sN.ghoulSpot[ 3 ])
+end
+ AX(Yf,DO( "\196\144ang \196\145\225\187\169ng h\225\187\151 tr\225\187\163 Main l\195\160m nhi\225\187\135m v\225\187\165 Ghoul V3..." , "Assisting Main's Ghoul V3 quest..." ), 6 )
+return
+ 
+end
+ 
+local
+ ye=tostring(GE( "Race" )or  "" )if sj() and not xS.HelpIgnoreOldPvp
+then
+ uT()if ry.Help and ry.Help.Reset 
+then
+ -- PvP reset is handled by HelpResetRound above; never route to a race door here.
+ task.wait(0.2)
+
+else
+ 
+local
+ yy=false for L3,gZ in ipairs(WF:GetPlayers())
+do
+ if gZ~=jQ and gZ.Character 
+then
+ 
+local
+ DL,y1,bN=wz(gZ.Character)if DL and bN and cm(bN.Position)
+then
+ if(not kS(ua,gZ.Name,gZ.DisplayName))and(not kS(bT,gZ.Name,gZ.DisplayName))
+then
+ yy=true break 
+end
+ 
+end
+ 
+end
+ 
+end
+ if yy 
+then
+ p9(AB+Vector3 .new( 0 , 56 , 0 ),DO( "\196\144\225\187\163i Main spam chi\195\170u h\225\186\161 ng\198\176\225\187\157i l\225\186\161 trong s\195\162n PvP..." , "Waiting Main eliminate outsider in PvP..." ), 10 )
+else
+ AX(AB,DO( "\196\144\225\187\169ng y\195\170n gi\225\187\175a s\195\162n PvP cho Main k\225\186\191t li\225\187\133u..." , "Standing at PvP center for Main..." ), 6 )
+end
+ 
+end
+ 
+return
+ 
+else
+ xS.ResetDone=false 
+end
+ if rK()or(Xy()and not Td() and not xS.HelpIgnoreOldPvp)
+then
+ wG(ye)
+return
+ 
+end
+ if xS.CountAt and(os.clock()-xS.CountAt< 15 )and Td()
+then
+ 
+local
+ oF=BR(ye)
+local
+ LB,A5,CI=Sp()if oF and CI and(CI.Position-oF).Magnitude>3.5 
+then
+ AX(oF,DO( "\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, Acc Help kh\195\179a s\195\161t c\225\187\173a " ..ye.. "..." , "Countdown active, Helper locking at " ..ye.. " Door..." ),2.0)
+else
+ uT()cV(DO( "\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, Acc Help gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..." , "Trial countdown active, Helper holding at door..." ))task.wait(0.2)
+end
+ 
+return
+ 
+end
+ if ZR()~= "Sea3" 
+then
+ if not Vw or sN.sea== "Sea3" 
+then
+ cV(DO( "Acc Help \196\145ang qua Sea 3..." , "Helper traveling to Sea 3..." ))HZ( "Sea3" )task.wait( 8 )
+end
+ 
+return
+ 
+end
+ if(xS.DoorNeedClockAt and(os.clock()-xS.DoorNeedClockAt< 12 ))or(os.clock()-Fh> 12 )
+then
+ xS.DoorNeedClockAt=nil Fh=os.clock()vy()if(xS.UpgradeCode== 2 or xS.UpgradeCode== 4 or xS.UpgradeCode== 7 )
+then
+ 
+local
+ mr=tonumber(GE( "Fragments" ))or  0 if mr>=(xS.UpgradePrice or  0 )
+then
+ Iu( "UpgradeRace" , "Buy" )vy()
+end
+ 
+end
+ if not xS.LeverPulled and ry.AutoUpgradeRace 
+then
+ if eM(Iu( "CheckTempleDoor" ))or(tonumber((Iu( "RaceV4Progress" , "Check" )))or  0 )>= 1 
+then
+ uA()
+return
+ 
+end
+ 
+end
+ 
+end
+ if lz or(Vw and(sN.phase== "TRIAL_WAIT_TEAM" or sN.phase== "TRIAL_ACTIVE" or sN.phase== "PVP_FIGHT" or hl()or Td()))
+then
+ if hX()
+then
+ tS(ye,false,
+function
+()i7(true)vy()if(xS.UpgradeCode== 2 or xS.UpgradeCode== 4 or xS.UpgradeCode== 7 )
+then
+ 
+local
+ oQ=tonumber(GE( "Fragments" ))or  0 if oQ>=(xS.UpgradePrice or  0 )
+then
+ Iu( "UpgradeRace" , "Buy" )vy()
+end
+ 
+end
+ 
+end
+)
+end
+ 
+else
+ uT()
+local
+ NY=(Vw and sN.mainName)or(eb and eb.Name)or  "Main" 
+local
+ cw=(Vw and sN.phase)or  "In Server" cV(DO( "\196\144\195\163 \225\187\159 c\195\185ng server v\225\187\155i " ..NY.. " (" ..cw.. "), ch\225\187\157 l\225\187\135nh Trial..." , "In Main's server (" ..cw.. "), standing by..." ))task.wait(1.5)
+end
+ 
+end
+ KP.JoinJobId=
+function
+(uE)
+local
+ KI=(tostring(uE or  "" ):gsub( "^%s+" , "" ):gsub( "%s+$" , "" ))
+local
+ oU=game.PlaceId if KI== "" 
+then
+ 
+local
+ gO,aq=aA()if aq and type(gO)== "table" and gO.isVipServer~=true and type(gO.jobId)== "string" and gO.jobId~= "" 
+then
+ KI=gO.jobId oU=tonumber(gO.placeId)or game.PlaceId 
+else
+ cV(DO( "H\195\163y nh\225\186\173p JobId Server th\198\176\225\187\157ng h\225\187\163p l\225\187\135 tr\198\176\225\187\155c khi b\225\186\165m V\195\160o m\195\161y ch\225\187\167!" , "Paste a valid public JobId first!" ))
+return
+ 
+end
+ 
+end
+ if KI~= "" and KI~=game.JobId 
+then
+ cV(DO( "\196\144ang v\195\160o m\195\161y ch\225\187\167 th\198\176\225\187\157ng " ..string.sub(KI, 1 , 8 ).. "..." , "Joining regular server " ..string.sub(KI, 1 , 8 ).. "..." ))Hq(KI,oU,false)
+end
+ 
+end
+ KP.Rejoin=
+function
+()if fJ()
+then
+ 
+return
+ 
+end
+ if Vv()
+then
+ cV(DO( "\196\144ang \225\187\159 Server VIP, chuy\225\187\131n sang Server th\198\176\225\187\157ng \226\137\16410 ng\198\176\225\187\157i..." , "In VIP server, hopping to regular public server..." ))task.spawn(kB,DO( "R\225\187\157i Server VIP sang Server th\198\176\225\187\157ng" , "Leaving VIP to regular server" ), 9 ,false)
+return
+ 
+end
+ uT()kI()cV(DO( "\196\144ang v\195\160o l\225\186\161i m\195\161y ch\225\187\167 th\198\176\225\187\157ng hi\225\187\135n t\225\186\161i..." , "Rejoining current regular server..." ))
+local
+ rG=game.JobId 
+local
+ Rc=ZR()
+local
+ zG=Wu:FindFirstChild( "__ServerBrowser" )or Wu:WaitForChild( "__ServerBrowser" , 4 )if zG 
+then
+ task.spawn(
+function
+()
+local
+ Lo=os.clock()
+local
+ mL,KK=pcall(zG.InvokeServer,zG, "teleport" ,rG)if(not mL or KK==false)and q4()and not fJ()
+then
+ task.wait(1.0)if q4()and not fJ()and(tonumber(Sz.__LootoraLastTpFailAt)or  0 )<=Lo 
+then
+ kI()
+local
+ WE,JE=pcall(zG.InvokeServer,zG, "teleport" ,rG)if not WE or JE==false 
+then
+ kB(DO( "M\195\161y ch\225\187\167 c\197\169 \196\145\195\163 \196\145\195\179ng, \196\145\225\187\149i sang Server th\198\176\225\187\157ng m\225\187\155i" , "Old server closed, hopping to new regular server" ), 9 ,false)
+end
+ 
+end
+ 
+return
+ 
+end
+ task.wait(7.5)if q4()and not fJ()
+then
+ kB(DO( "V\195\160o l\225\186\161i qu\195\161 h\225\186\161n, \196\145\225\187\149i sang Server th\198\176\225\187\157ng m\225\187\155i" , "Rejoin timed out, hopping to regular server" ), 9 ,false)
+end
+ 
+end
+)
+elseif
+ Rc== "Sea1" 
+then
+ pcall(sY.TeleportToPlaceInstance,sY,game.PlaceId,rG,jQ)
+end
+ 
+end
+ 
+do
+ 
+local
+ I9=false KP.HopFullMoonNow=
+function
+()if fJ()or I9 
+then
+ 
+return
+ 
+end
+ task.spawn(
+function
+()if ZR()== "Sea3" and(not Vv())and hl()and#WF:GetPlayers()<=_M 
+then
+ Qr(z0,{Active=false})cV(DO( "Server th\198\176\225\187\157ng hi\225\187\135n t\225\186\161i \196\144\195\131 L\195\128 Full Moon (\226\137\16410 ng\198\176\225\187\157i)! (" ..A7().. ")" , "Current regular server IS already Full Moon (<=10 players)!" ))
+return
+ 
+end
+ I9=true 
+local
+ U7=game.JobId Qr(z0,{Active=true,UpdatedAt=os.time()})for CR= 1 , 10 
+do
+ if not q4()or game.JobId~=U7 
+then
+ break 
+end
+ if ZR()== "Sea3" and(not Vv())and hl()and#WF:GetPlayers()<=_M 
+then
+ Qr(z0,{Active=false})break 
+end
+ kB(DO( "Ch\225\187\167 \196\145\225\187\153ng t\195\172m \196\145\195\186ng Server Full Moon (\226\137\16410 ng\198\176\225\187\157i)" , "Manual Hop verified Full Moon (<=10 players)" ), 9 ,true)if not xS.Paused or game.JobId~=U7 
+then
+ break 
+end
+ task.wait(1.0)
+end
+ I9=false 
+end
+)
+end
+ 
+end
+ KP.RandomFruitNow=
+function
+()Uy(true)
+end
+ KP.BuyGhoul=
+function
+()cV(DO( "\196\144ang ki\225\187\131m tra / \196\145\225\187\149i sang T\225\187\153c Qu\225\187\183 (Ghoul)..." , "Buying / switching to Ghoul Race..." ))Iu( "Ectoplasm" , "BuyCheck" , 4 )Iu( "Ectoplasm" , "Buy" , 4 )Iu( "Ectoplasm" , "Change" , 4 )task.wait(0.5)aO(false)if tostring(GE( "Race" )or  "" )== "Ghoul" 
+then
+ cV(DO( "\196\144\195\163 \196\145\225\187\149i sang T\225\187\153c Qu\225\187\183 (Ghoul) th\195\160nh c\195\180ng!" , "Switched to Ghoul Race!" ))
+else
+ cV(DO( "Ch\198\176a th\225\187\131 \196\145\225\187\149i sang Ghoul (c\225\186\167n m\225\187\159 kho\195\161 \225\187\159 Sea 2 + 100 Ectoplasm)!" , "Cannot switch to Ghoul (need Sea 2 unlock + Ectoplasm)!" ))
+end
+ 
+end
+ KP.BuyCyborg=
+function
+()cV(DO( "\196\144ang mua / \196\145\225\187\149i sang T\225\187\153c Cyborg (2.500 Frag)..." , "Buying / switching to Cyborg Race..." ))Iu( "CyborgTrainer" , "Check" )Iu( "CyborgTrainer" , "Buy" )task.wait(0.5)aO(false)if tostring(GE( "Race" )or  "" )== "Cyborg" 
+then
+ cV(DO( "\196\144\195\163 \196\145\225\187\149i sang T\225\187\153c Cyborg th\195\160nh c\195\180ng!" , "Switched to Cyborg Race!" ))
+else
+ cV(DO( "Ch\198\176a th\225\187\131 \196\145\225\187\149i sang Cyborg (c\225\186\167n m\225\187\159 kho\195\161 \225\187\159 Sea 2 + 2.500 Fragment)!" , "Cannot switch to Cyborg (need Sea 2 unlock + 2,500 Frag)!" ))
+end
+ 
+end
+ 
+local
+ 
+function
+ _2()
+local
+ Qh=tostring(GE( "Race" )or  "" )if Qh== "Draco" or xS.UpgradeCode== 9 
+then
+ 
+return
+ DO( "Draco" , "Draco" )
+end
+ if xS.LeverPulled 
+then
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t \226\156\147" , "Pulled \226\156\147" )
+end
+ if not xS.StatusSynced 
+then
+ 
+return
+ DO( "\196\144ang ki\225\187\131m tra..." , "Checking..." )
+end
+ if ZR()~= "Sea3" 
+then
+ 
+return
+ DO( "Qua Sea 3 ki\225\187\131m tra" , "Sync in Sea 3" )
+end
+ 
+return
+ DO( "Ch\198\176a g\225\186\161t" , "Not pulled" )
+end
+ 
+local
+ 
+function
+ PW()
+local
+ Nf=tostring(GE( "Race" )or  "" )
+local
+ Tl=xS.UpgradeCode 
+local
+ Vs=tonumber(xS.UpgradeCount)or  0 
+local
+ qu=tonumber(xS.UpgradePrice)or  0 if Nf== "Draco" or Tl== 9 
+then
+ 
+return
+ DO( "T\225\187\153c Draco n\195\162ng c\225\186\165p t\225\186\161i \196\144\225\186\163o Ti\225\187\129n S\225\187\173 (kh\195\180ng d\195\185ng c\225\186\167n g\225\186\161t \196\144\225\187\129n Th\225\187\157i Gian)." , "Draco upgrades at Prehistoric Island (no Temple lever)." )
+end
+ if not xS.LeverPulled 
+then
+ if not xS.StatusSynced 
+then
+ 
+return
+ DO( "\196\144ang \196\145\225\187\147ng b\225\187\153 tr\225\186\161ng th\195\161i G\225\186\161t C\225\186\167n & ti\225\186\191n \196\145\225\187\153 V4..." , "Syncing Temple Lever & V4 status..." )
+end
+ if ZR()~= "Sea3" 
+then
+ 
+return
+ DO( "\196\144ang \225\187\159 " ..ZR().. " \226\128\148 qua Sea 3 \196\145\225\187\131 \196\145\225\187\147ng b\225\187\153 tr\225\186\161ng th\195\161i G\225\186\161t C\225\186\167n & \196\144\225\187\129n Th\225\187\157i Gian." , "In " ..ZR().. " \226\128\148 enter Sea 3 to sync Temple Lever & V4 status." )
+end
+ 
+return
+ DO( "Ch\198\176a m\225\187\159 c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian / ch\198\176a g\225\186\161t c\225\186\167n." , "Temple door locked / lever not pulled yet." )
+end
+ if Tl== 0 
+then
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 \196\144\195\163 s\225\186\181n s\195\160ng cho \225\186\163i th\225\187\173 th\195\161ch (Trial) ti\225\186\191p theo." , "Lever pulled \226\156\147 \226\128\162 Ready for the next trial." )
+elseif
+ Tl== 1 or Tl== 3 
+then
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\225\186\167n b\225\186\173t th\225\187\169c t\225\187\137nh V4 luy\225\187\135n t\225\186\173p th\195\170m." , "Lever pulled \226\156\147 \226\128\162 Need to transform and train V4 further." )
+elseif
+ Tl== 2 or Tl== 4 or Tl== 7 
+then
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 S\225\186\181n s\195\160ng mua n\195\162ng c\225\186\165p (" ..tostring(qu).. " Fragment)." , "Lever pulled \226\156\147 \226\128\162 Ready to buy upgrade (" ..tostring(qu).. " Fragments)." )
+elseif
+ Tl== 5 
+then
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 \196\144\195\163 ho\195\160n th\195\160nh t\225\187\145i \196\145a m\225\187\141i c\225\186\165p n\195\162ng t\225\187\153c V4!" , "Lever pulled \226\156\147 \226\128\162 Race V4 is 100% maxed out!" )
+elseif
+ Tl== 6 
+then
+ 
+local
+ sl=math.clamp(Vs- 2 , 0 , 3 )
+local
+ bI=math.max( 0 , 3 -sl)
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\195\178n " ..tostring(bI).. " l\198\176\225\187\163t luy\225\187\135n t\225\186\173p (" ..tostring(sl).. "/3)." , "Lever pulled \226\156\147 \226\128\162 " ..tostring(bI).. " training sessions left (" ..tostring(sl).. "/3)." )
+elseif
+ Tl== 8 
+then
+ 
+local
+ ad=math.max( 0 , 10 -Vs)
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\195\178n " ..tostring(ad).. " l\198\176\225\187\163t luy\225\187\135n t\225\186\173p cu\225\187\145i." , "Lever pulled \226\156\147 \226\128\162 " ..tostring(ad).. " final training sessions left." )
+end
+ 
+return
+ DO( "\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 S\225\186\181n s\195\160ng v\195\160o \225\186\163i Trial \196\145\225\186\167u ti\195\170n m\225\187\159 kho\195\161 V4." , "Lever pulled \226\156\147 \226\128\162 Ready for first Trial to unlock V4." )
+end
+ 
+local
+ 
+function
+ h2(GC)GC=math.max( 0 ,math.floor(GC))
+local
+ rR=math.floor(GC/ 3600 )
+local
+ FR=math.floor((GC% 3600 )/ 60 )
+local
+ rO=GC% 60 
+return
+ string.format( "%02dh %02dm %02ds" ,rR,FR,rO)
+end
+ task.spawn(
+function
+()
+local
+ MF=false while q4()
+do
+ if xS.AutoReroll and xS.RerollTarget~= "" 
+then
+ 
+local
+ yV=tostring(GE( "Race" )or  "" )if yV==xS.RerollTarget 
+then
+ xS.AutoReroll=false xS.CompletedStopMsg=nil Mt.AutoRerollToggle.Set(false,false)aO(false)cV(DO( "\196\144\195\163 \196\145\225\187\149i th\195\160nh c\195\180ng sang t\225\187\153c " ..yV.. "!" , "Race is now " ..yV.. "!" ))if MF 
+then
+ MF=false tJ( "\240\159\167\172 \196\144\195\163 \196\144\225\187\149i T\225\187\153c Th\195\160nh C\195\180ng!" , "\196\144\195\163 random tr\195\186ng t\225\187\153c m\225\187\165c ti\195\170u **" ..yV.. "**." , 10181046 )
+end
+ 
+else
+ 
+local
+ dU=tonumber(GE( "Fragments" ))or  0 if dU>= 3000 
+then
+ MF=true cV(DO( "\196\144ang t\225\187\177 \196\145\225\187\149i t\225\187\153c (" ..yV.. " \226\134\146 " ..xS.RerollTarget.. ")..." , "Rerolling race to " ..xS.RerollTarget.. "..." ))Iu( "BlackbeardReward" , "Reroll" , "1" )Iu( "BlackbeardReward" , "Reroll" , "2" )task.wait(2.5)
+else
+ xS.AutoReroll=false Mt.AutoRerollToggle.Set(false,false)cV(DO( "Kh\195\180ng \196\145\225\187\167 3.000 Fragment \196\145\225\187\131 \196\145\225\187\149i t\225\187\153c!" , "Need 3,000 Fragments to reroll race!" ))
+end
+ 
+end
+ 
+end
+ task.wait(1.5)
+end
+ 
+end
+)task.spawn(
+function
+()aO(r1== "MAIN" and ry.Enabled)while q4()
+do
+ task.wait((xS.Phase== "TRAINING" and 18)or((xS.StatusSynced and xS.LeverPulled)and  6 or  2 ))if not q4()
+then
+ break 
+end
+ if xS.Phase~= "TRAINING" and not(sj()or rK()or(Xy()and not Td()))
+then
+ aO(r1== "MAIN" and ry.Enabled)
+end
+ 
+end
+ 
+end
+)task.spawn(
+function
+()while q4()
+do
+ pcall(
+function
+()
+local
+ Wb=tostring(GE( "Race" )or  "..." )
+local
+ St=(r1== "HELP" )and DO( "Acc ph\225\187\165 #" ..tostring(iq or  1 ), "Helper #" ..tostring(iq or  1 ))or DO( "Acc ch\195\173nh" , "Main Acc" )Mt.PillTitleLbl.Text=(r1== "HELP" )and( "Lootora Kaitun V4 v5.2 \226\128\162 Help #" ..tostring(iq or  1 ))or  "Lootora Kaitun V4 v5.2" 
+local
+ HQ=h2(os.clock()-U1)Mt.AccountInfoCard.SetValue(string.format( "%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4 (%s) | %s: %s\010%s" ,St,jQ.Name,DO( "T\225\187\153c" , "Race" ),Wb,xS.CurrentTier,xS.GearCount,tostring(ry.Main.Gear),DO( "C\225\186\167n g\225\186\161t" , "Lever" ),_2(),HQ))Mt.TrainerInfoCard.SetValue(PW())Mt.ServerJobCard.SetValue(tostring(game.JobId))if r1== "MAIN" 
+then
+ if xS.LastHudMainRace==nil and Wb~= "" and Wb~= "..." 
+then
+ xS.LastHudMainRace=Wb 
+elseif
+ Wb~= "" and Wb~= "..." and xS.LastHudMainRace~=Wb 
+then
+ xS.LastHudMainRace=Wb 
+local
+ Ti=l3(Bt)or{}Ti[DS(jQ.Name)]=nil if DS(jQ.DisplayName)~= "" 
+then
+ Ti[DS(jQ.DisplayName)]=nil 
+end
+ Qr(Bt,Ti)Cb(ry.Enabled and  "RACE_SWITCHED" or  "PAUSED" ,false,{allMainsDone=false,switchedToRace=Wb,})
+end
+ if not ry.Enabled and xS.Phase~= "PAUSED" and xS.Phase~= "DONE" 
+then
+ Cb( "PAUSED" ,false)
+elseif
+ ry.Enabled 
+then
+ 
+local
+ Xi=(xS.Phase== "INIT" or xS.Phase== "PAUSED" or xS.Phase== "" )and  "STARTING" or xS.Phase 
+local
+ _B=(Xi== "TRIAL_WAIT_TEAM" or Xi== "TRIAL_ACTIVE" or Xi== "PVP_FIGHT" or Xi== "GHOUL_V3_HELP" )Cb(Xi,_B,Xi== "GHOUL_V3_HELP" and{ghoulSpot={OO.X,OO.Y,OO.Z},}or nil)
+end
+ 
+end
+ 
+local
+ FD,O1,fv=aA()
+local
+ hj= "" 
+local
+ Dn= "" if r1== "MAIN" 
+then
+ 
+local
+ IH={}
+local
+ dF=WO()
+local
+ E2=#dF for dX,lF in ipairs(dF)
+do
+ table.insert(IH,lF.Name..(SZ(lF)and  " [C\225\187\173a]" or  " [Server]" ))
+end
+ if type(xS.RemoteHelpersBadge)== "string" and xS.RemoteHelpersBadge~= "" 
+then
+ table.insert(IH,xS.RemoteHelpersBadge)
+local
+ wb,zr=string.gsub(xS.RemoteHelpersBadge, "," , "," )E2=E2+zr+ 1 
+end
+ if E2> 0 
+then
+ hj= " | \240\159\147\161 \196\144\225\187\153i (" ..tostring(E2).. " Help): " ..table.concat(IH, ", " )Dn= " [\240\159\147\161" ..tostring(E2).. " Help]" 
+else
+ hj= " | \240\159\147\161 \196\144ang ph\195\161t t\195\173n hi\225\187\135u \196\145\225\187\153i (ch\225\187\157 2 Acc ph\225\187\165 b\225\186\173t script)..." 
+end
+ 
+elseif
+ O1 and type(FD)== "table" and FD.mainName 
+then
+ 
+local
+ Em=(type(FD.jobId)== "string" and FD.jobId~= "" and FD.jobId==game.JobId)or(AP()~=nil)
+local
+ eT=Em and DO( "C\195\185ng server" , "In server" )or((FD.allowHelpJoin==true and FD.isFullMoon==true)and DO( "\196\144ang Join Full Moon \226\137\16410" , "Joining Full Moon <=10" )or(FD.allowGhoulJoin==true and DO( "\196\144ang Join Ghoul V3" , "Joining Ghoul V3" )or DO( "\196\144\195\163 b\225\186\175t t\195\173n hi\225\187\135u \226\128\162 " ..tostring(FD.sea or  "Online" ), "Connected \226\128\162 " ..tostring(FD.sea or  "Online" ))))hj= " | \240\159\147\161 Main: " ..tostring(FD.mainName).. " (" ..eT..(fv and( "/" ..fv)or  "" ).. ")" Dn= " [\240\159\147\161" ..tostring(FD.mainName).. "]" 
+end
+ Mt.StatusInfoCard.SetValue(tostring(xS.Status)..hj)Mt.PillStatusLbl.Text=DO( "Tr\225\186\161ng th\195\161i : " , "Status : " )..tostring(xS.Status)..Dn Mt.EnableKaitunToggle.Set(ry.Enabled==true,false)
+end
+)task.wait( 1 )
+end
+ 
+end
+)
+-- Local-only diagnostic: no identifiers, credentials, or network transmission.
+if type(writefile)=="function" then
+    task.spawn(function()
+        while q4() do
+            if xS.Phase=="TRAINING" and ry.Enabled then
+                pcall(function()
+                    local ch=jQ.Character
+                    local tf=ch and ch:FindFirstChild("RaceTransformed")
+                    local text=string.format("version=TAB6\ntime=%d\narea=%s\nstage=%s\ntransformed=%s\n",os.time(),tostring(ry.trainingAreas),tostring(xS.TrainDiagStage or "unknown"),tostring(tf and tf.Value==true or false))
+                    writefile("LootoraTrainFreeze.log",text)
+                end)
+            end
+            task.wait(30)
+        end
+    end)
+end
+S1=
+function
+()uT()if cU 
+then
+ pcall(
+function
+()cU:Disconnect()
+end
+)cU=nil 
+end
+ for uR,zM in ipairs(ms)
+do
+ pcall(
+function
+()zM:Disconnect()
+end
+)
+end
+ table.clear(ms)if RK 
+then
+ pcall(RK.Destroy,RK)
+end
+ 
+end
+ Sz.__LootoraKaitunV4Cleanup=S1 _G.__LootoraKaitunV4Cleanup=S1 yw.__LootoraKaitunV4Cleanup=S1 task.spawn(
+function
+()while q4()
+do
+ if not ry.Enabled 
+then
+ uT()
+local
+ _Q=false if r1== "MAIN" 
+then
+ 
+local
+ ET=(xS.AutoStoppedByFullGear==true)or(type(ry._AutoStoppedMain)== "table" and ry._AutoStoppedMain.Active==true)
+local
+ s6=tostring(xS.AutoStoppedAtRace or(type(ry._AutoStoppedMain)== "table" and ry._AutoStoppedMain.Race)or  "" )
+local
+ XK=tostring(GE( "Race" )or  "" )if ET and s6~= "" and XK~= "" and DS(XK)~=DS(s6)
+then
+ 
+local
+ Af=l3(Bt)or{}Af[DS(jQ.Name)]=nil if DS(jQ.DisplayName)~= "" 
+then
+ Af[DS(jQ.DisplayName)]=nil 
+end
+ Qr(Bt,Af)xS.AutoStoppedByFullGear=false xS.AutoStoppedAtRace=nil ry._AutoStoppedMain=nil xS.CompletedStopMsg=nil xS.StatusSynced=false aO(false)ry.Enabled=true Mt.EnableKaitunToggle.Set(true,false)Qr(pX,ry)x1(false)Cb( "RACE_SWITCHED" ,false,{allMainsDone=false,switchedToRace=XK,})cV(DO( "\240\159\148\132 \196\144\195\163 \196\145\225\187\149i sang t\225\187\153c " ..XK.. "! T\225\187\177 \196\145\225\187\153ng b\225\186\173t l\225\186\161i Kaitun V4 & g\225\187\141i 2 Acc Help s\225\186\181n s\195\160ng..." , "\240\159\148\132 Switched to " ..XK.. "! Auto-resumed Kaitun V4 & woke Helpers..." ))_Q=true 
+end
+ 
+elseif
+ r1== "HELP" 
+then
+ 
+local
+ Wk=type(ry._AutoStoppedHelp)== "table" and ry._AutoStoppedHelp or nil 
+local
+ bg=(xS.AutoStoppedByFullGear==true)or(Wk and Wk.Active==true)if bg 
+then
+ 
+local
+ gU=tostring((Wk and Wk.MainRace)or  "" )
+local
+ IF=tonumber(Wk and Wk.DoneSeq)or  0 
+local
+ PQ,qv=aA()if not qv 
+then
+ pcall(Zr)PQ,qv=aA()
+end
+ 
+local
+ Wg=AP()
+local
+ fd=Wg and mj(Wg, "Data" , "Race" )and tostring(Wg.Data.Race.Value)or  "" 
+local
+ vq=(qv and type(PQ)== "table" and tostring(PQ.mainRace or  "" ))or  "" 
+local
+ dN=(fd~= "" and fd)or vq 
+local
+ Sh=(dN~= "" and gU~= "" and DS(dN)~=DS(gU))
+local
+ Uf=qv and type(PQ)== "table" and PQ.phase~= "DONE" and PQ.phase~= "PAUSED" and PQ.phase~= "FRIEND_ONLINE" and PQ.phase~= "IN_SERVER" and PQ.allMainsDone~=true if Sh or Uf 
+then
+ xS.IgnoredDoneSeq=IF xS.IgnoredDoneRace=DS(gU)xS.LastHelpAutoWakeAt=os.clock()xS.AutoStoppedByFullGear=false ry._AutoStoppedHelp=nil xS.CompletedStopMsg=nil ry.Enabled=true Mt.EnableKaitunToggle.Set(true,false)Qr(pX,ry)x1(false)
+local
+ _r=(dN~= "" and dN)or  "m\225\187\155i" cV(DO( "\240\159\148\132 Acc Main \196\145\195\163 \196\145\225\187\149i sang t\225\187\153c " ..tostring(_r).. "! \196\144\195\163 t\225\187\177 \196\145\225\187\153ng b\225\186\173t l\225\186\161i Acc Help s\225\186\181n s\195\160ng h\225\187\151 tr\225\187\163..." , "\240\159\148\132 Main switched to " ..tostring(_r).. "! Auto-enabled Helper..." ))_Q=true 
+end
+ 
+end
+ 
+end
+ if not _Q 
+then
+ cV(xS.CompletedStopMsg or DO( "\196\144ang t\225\186\161m d\225\187\171ng Kaitun V4" , "Paused Kaitun V4" ))task.wait( 1 )
+end
+ 
+elseif
+ r1== "IDLE" 
+then
+ uT()cV(DO( "T\195\160i kho\225\186\163n ch\198\176a \196\145i\225\187\129n trong Main.Account ho\225\186\183c Help.Account!" , "Account not in Main.Account or Help.Account!" ))task.wait( 3 )
+else
+ 
+local
+ Aj,i8=xpcall(
+function
+()if r1== "MAIN" 
+then
+ lK()
+else
+ i9()
+end
+ 
+end
+,
+function
+(err) if type(debug)=="table" and type(debug.traceback)=="function" 
+then
+ 
+return
+ debug.traceback(tostring(err),2) 
+end
+ 
+return
+ tostring(err) 
+end
+)if not Aj 
+then
+ warn( "[Lootora Kaitun V4 Error]" ,i8)
+ if xS.Phase=="TRAINING" then uT() end
+ task.wait( 1 )
+end
+ 
+end
+ 
+local
+ mp=ry.Enabled and(sj()or rK()or(Xy()and not Td())or(Td()and VF()))task.wait(xS.Phase=="TRAINING" and 0.25 or (mp and 0.05 or 0.15))
+end
+ 
+end
+)
