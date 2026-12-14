@@ -1,4 +1,4 @@
--- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense.
+-- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense + Sea 2 Cursed Ship portal + Boss Hop + Tyrant anti-ocean-fling.
 -- Built from LootoraHub; mob grouping (gom quái) and all existing features are 100% preserved.
 -- Run the entire contents of this file to use this fix.
 
@@ -3974,6 +3974,1105 @@ _lootoraReplace(42,string.sub([=[!  local function _settleAfterPortal(plr, WY, t
 ]=],2))
 _lootoraReplace(43,string.sub([=[!j5=function(nv,WY,qC,bM,gK)if c.IsInRaid and c.IsInRaid()then return false end if w.UsePortals~=false and c.FastBoundaryPortal and c.FastBoundaryPortal(nv,WY,qC,bM)then return true end local _eff,_needVvNow=nv,false if c.ResolveSurfaceFastTarget then _eff,_needVvNow=c.ResolveSurfaceFastTarget(nv,WY)end if _needVvNow then if w.UsePortals==false then if c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position))then if Vv(nv,WY,qC,bM)then return true end end else if Vv(nv,WY,qC,bM)then return true end end end if _eff and _eff.Y>-_K[318280]and WY.Position.Y>-_K[318280]then if w.UsePortals~=false and c.TryInstantRequestPortal and c.TryInstantRequestPortal(_eff,WY,bM,800)then return true end if w.UsePortalC~=false and c.PortalFruitWarp and c.PortalFruitWarp(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.SmartPortalTravel and c.SmartPortalTravel(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.WalkPortalTravel and c.WalkPortalTravel(_eff,WY,qC,bM,gK)then return true end end if w.UsePortals==false then if c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position))then if Vv(nv,WY,qC,bM)then return true end end else if Vv(nv,WY,qC,bM)then return true end if zY(nv,WY,qC,bM)then return true end end]=],2),string.sub([=[!j5=function(nv,WY,qC,bM,gK)if c.IsInRaid and c.IsInRaid()then return false end local _forceBound=(c.MirrorTarget and(c.MirrorTarget(nv)or c.MirrorTarget(WY.Position)))or(c.IsCursedShipBoundary and c.IsCursedShipBoundary(nv,WY.Position));if(w.UsePortals~=false or _forceBound)and c.FastBoundaryPortal and c.FastBoundaryPortal(nv,WY,qC,bM)then return true end local _eff,_needVvNow=nv,false if c.ResolveSurfaceFastTarget then _eff,_needVvNow=c.ResolveSurfaceFastTarget(nv,WY)end if _needVvNow then if(w.UsePortals~=false or _forceBound)and Vv(nv,WY,qC,bM)then return true end end if _eff and _eff.Y>-_K[318280]and WY.Position.Y>-_K[318280]then if w.UsePortals~=false and c.TryInstantRequestPortal and c.TryInstantRequestPortal(_eff,WY,bM,800)then return true end if w.UsePortalC~=false and c.PortalFruitWarp and c.PortalFruitWarp(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.SmartPortalTravel and c.SmartPortalTravel(_eff,WY,qC,bM,gK)then return true end if w.UsePortals~=false and c.WalkPortalTravel and c.WalkPortalTravel(_eff,WY,qC,bM,gK)then return true end end if w.UsePortals==false then if _forceBound and Vv(nv,WY,qC,bM)then return true end else if Vv(nv,WY,qC,bM)then return true end if zY(nv,WY,qC,bM)then return true end end]=],2))
 _lootoraReplace(44,string.sub([=[!elseif z8 then local _dZ=(z8-W7.Position).Magnitude if c.StreamAround and _dZ<1800 then c.StreamAround(z8)end]=],2),string.sub([=[!elseif z8 then local _dZ=(z8-W7.Position).Magnitude if _dZ>1100 and j5(z8,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dZ<1800 then c.StreamAround(z8)end]=],2))
+_lootoraReplace(45,string.sub([=[!local function _chp()
+  if(os.clock()-_ats)<1.5 then return end;
+  _itp=false;
+  if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+end;
+_ev.__LootoraMarkHop=_mhp;
+local _c1=_lp.OnTeleport:Connect(function(_st)
+  if _st==Enum.TeleportState.Failed then
+    if(os.clock()-_ats)<1.5 then _mhp();return end;
+    _itp=false;
+    if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+  else
+    _mhp()
+  end
+end);
+local _c2=_ts.TeleportInitFailed:Connect(function(_p,_r)
+  if _p and _p~=_lp then return end;
+  if _r==Enum.TeleportResult.IsTeleporting then _mhp();return end;
+  _itp=false;
+  if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+end);]=],2),string.sub([=[!local function _chp()
+  if(os.clock()-_ats)<20 then return end;
+  _itp=false;
+  if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+end;
+_ev.__LootoraMarkHop=_mhp;
+local _c1=_lp.OnTeleport:Connect(function(_st)
+  if _st==Enum.TeleportState.Failed then
+    if(os.clock()-_ats)<20 then _mhp();return end;
+    _itp=false;
+    if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+  else
+    _mhp()
+  end
+end);
+local _c2=_ts.TeleportInitFailed:Connect(function(_p,_r)
+  if _p and _p~=_lp then return end;
+  if _r==Enum.TeleportResult.IsTeleporting or _r==Enum.TeleportResult.Flooded or(os.clock()-_ats)<20 then _mhp();return end;
+  _itp=false;
+  if _hfs and _isf(_hsf)and _dlf then pcall(_dlf,_hsf)end
+end);]=],2))
+_lootoraReplace(46,string.sub([=[!    zitemspalescarf=true,
+    zitemsvalkyriehelm=true,
+  };]=],2),string.sub([=[!    zitemspalescarf=true,
+    zitemsvalkyriehelm=true,
+    zautokitsune=true,
+    zautokitsunefull=true,
+    zautofindkitsuneisland=true,
+    zautoshrine=true,
+    zautoazureember=true,
+    zautotradeember=true,
+    zautomirage=true,
+    zautoprehistoric=true,
+    zautovolcanicmagnet=true,
+    zautoblazeember=true,
+    zautoleviathan=true,
+    zautofindleviathan=true,
+    zstartmultileviathan=true,
+    zautotowheart=true,
+    zhuntautoraidships=true,
+    zautoraidships=true,
+    zhuntrough=true,
+    ztravelisland=true,
+  };]=],2))
+_lootoraReplace(47,string.sub([=[!Safe=function(Zw)local XR=os.clock()local fQ=#Wd.Hazards+0- -1 local uR=1 local Vv=-1 while true do local zY=fQ if fQ+Vv>=uR then fQ+=Vv local nv=zY+Vv if Wd.Hazards[nv].Until<XR then table.remove(Wd.Hazards,nv)end else break end end for zY,nv in Wd.Hazards do local WY,qC,bM,gK,uO if nv.Part then if nv.Part.Parent then WY=nv.Part.Position else WY=nv.Center end else WY=nv.Center end local v5=Vector3 .new(Zw.X-WY.X,0,Zw.Z-WY.Z)local ZI if nv.Kind==_K[318232]then local mf=v5 if mf.Magnitude<nv.Radius+6 then local NP if mf.Magnitude>0.5 then NP=mf.Unit else NP=Vector3 .new(1,0,0)end local IM=NP*(nv.Radius+15)return Vector3 .new(WY.X,Zw.Y,WY.Z)+IM end ZI=mf else ZI=v5 end local nx,Zd,Tk,kl,er if nv.Direction then nx=ZI:Dot(nv.Direction)else nx=0 end local c2,hO if nv.Direction then local mf=ZI-nv.Direction*nx local NP=nx c2=mf if not nv.Direction then continue end if not(NP>-6)then continue end hO=NP<nv.Length+6 else local mf=nx c2=Vector3 .zero if not nv.Direction then continue end if not(mf>-6)then continue end hO=mf<nv.Length+6 end if hO then local mf=c2 if mf.Magnitude<nv.Width/2+6 then local NP if mf.Magnitude>0.5 then NP=mf.Unit else NP=nv.Direction:Cross(Vector3 .new(0,1,0))end return Zw+NP*(nv.Width/2+15-mf.Magnitude)end continue end end return nil end,]=],2),string.sub([=[!Safe=function(Zw)
+  local XR=os.clock();
+  for _i=#Wd.Hazards,1,-1 do
+    if Wd.Hazards[_i].Until<XR then table.remove(Wd.Hazards,_i)end
+  end;
+  local _tyC=Vector3 .new(-16268.3,0,1390.8);
+  local _nearTy=(Vector3 .new(Zw.X,0,Zw.Z)-_tyC).Magnitude<520;
+  local function _clampDodge(_p)
+    if not _nearTy then
+      local _d=_p-Zw;
+      local _hd=Vector3 .new(_d.X,0,_d.Z);
+      if _hd.Magnitude>95 then
+        _p=Vector3 .new(Zw.X,math.max(_p.Y,Zw.Y+24),Zw.Z)+_hd.Unit*95
+      end;
+      return _p
+    end;
+    local _off=Vector3 .new(_p.X-_tyC.X,0,_p.Z-_tyC.Z);
+    if _off.Magnitude>130 or _p.X<-16415 then
+      if _off.Magnitude>0.5 then _off=_off.Unit*125 else _off=Vector3 .new(40,0,0)end;
+      return Vector3 .new(math.max(-16410,_tyC.X+_off.X),math.max(Zw.Y+34,188),_tyC.Z+_off.Z)
+    end;
+    return Vector3 .new(_p.X,math.max(_p.Y,Zw.Y+22,168),_p.Z)
+  end;
+  for _,nv in Wd.Hazards do
+    local WY=(nv.Part and nv.Part.Parent and nv.Part.Position)or nv.Center;
+    local v5=Vector3 .new(Zw.X-WY.X,0,Zw.Z-WY.Z);
+    if nv.Kind==_K[318232]then
+      if v5.Magnitude<nv.Radius+6 then
+        local NP=(v5.Magnitude>0.5)and v5.Unit or Vector3 .new(1,0,0);
+        return _clampDodge(Vector3 .new(WY.X,Zw.Y,WY.Z)+NP*(math.min(nv.Radius,80)+15))
+      end
+    elseif nv.Direction then
+      local nx=v5:Dot(nv.Direction);
+      if nx>-6 and nx<nv.Length+6 then
+        local mf=v5-nv.Direction*nx;
+        if mf.Magnitude<nv.Width/2+6 then
+          local NP=(mf.Magnitude>0.5)and mf.Unit or nv.Direction:Cross(Vector3 .new(0,1,0));
+          return _clampDodge(Zw+NP*(math.min(nv.Width/2,55)+15-mf.Magnitude))
+        end
+      end
+    end
+  end;
+  return nil
+end,]=],2))
+_lootoraReplace(48,string.sub([=[!c.GetActiveRoughEscape=function(_pos)
+  if not _pos then return nil,nil end;]=],2),string.sub([=[!c.IsInTikiTyrantZone=function(_p)
+  if q then return false end;
+  local _lpT=game:GetService(_K[312940]).LocalPlayer;
+  local _clT=string.lower(tostring((_lpT and _lpT:GetAttribute(_K[316594]))or""));
+  if string.find(_clT,"tiki",1,true)~=nil then return true end;
+  if _p and(Vector3 .new(_p.X,0,_p.Z)-Vector3 .new(-16268.3,0,1390.8)).Magnitude<1150 then return true end;
+  if _p and y and y(_K[317849])and(Vector3 .new(_p.X,0,_p.Z)-Vector3 .new(-16268.3,0,1390.8)).Magnitude<1650 then return true end;
+  return false
+end;
+c.GetActiveRoughEscape=function(_pos)
+  if not _pos then return nil,nil end;
+  if c.IsInTikiTyrantZone and c.IsInTikiTyrantZone(_pos)then c._roughLatch=nil;return nil,nil end;]=],2))
+_lootoraReplace(49,string.sub([=[!f.bossesBySea={Sea2={{Name=_K[317040],Route=_K[317040]},{Name=_K[312042],Route=_K[318722]},},Sea3={{Name=_K[315216],Route=_K[318364]},{Name=_K[312979],Route=_K[315231]},{Name=_K[318929],Route=_K[319291]},{Name=_K[317849],Route=_K[312179]},{Name=_K[311296],Route=_K[312925]},},}]=],2),string.sub([=[!f.bossesBySea={Sea1={{Name=_K[315177],Route=_K[315177]},{Name=_K[312648],Route=_K[312648]},{Name=_K[313179],Route=_K[313179]},{Name=_K[315101],Route=_K[315101]},{Name=_K[319299],Route=_K[319299]},{Name=_K[318231],Route=_K[318231]},{Name=_K[319413],Route=_K[319413]},{Name=_K[315592],Route=_K[315592]},{Name=_K[314923],Route=_K[314923]},{Name=_K[311926],Route=_K[311926]},{Name=_K[317086],Route=_K[317086]},{Name=_K[312558],Route=_K[312558]},{Name=_K[316427],Route=_K[316427]},{Name=_K[316902],Route=_K[316902]},{Name=_K[318616],Route=_K[318616]},},Sea2={{Name=_K[317040],Route=_K[317040]},{Name=_K[312042],Route=_K[318722]},{Name=_K[312134],Route=_K[312134]},{Name=_K[317835],Route=_K[317835]},{Name=_K[315761],Route=_K[315761]},{Name=_K[318236],Route=_K[318236]},{Name=_K[316146],Route=_K[316146]},{Name=_K[317885],Route=_K[317885]},{Name=_K[317374],Route=_K[317374]},{Name=_K[316396],Route=_K[316396]},},Sea3={{Name=_K[315216],Route=_K[318364]},{Name=_K[312979],Route=_K[315231]},{Name=_K[318929],Route=_K[319291]},{Name=_K[317849],Route=_K[312179]},{Name=_K[311296],Route=_K[312925]},{Name=_K[317313],Route=_K[317313]},{Name=_K[319144],Route=_K[319144]},{Name=_K[311467],Route=_K[311467]},{Name=_K[316725],Route=_K[316725]},{Name=_K[317632],Route=_K[317632]},{Name=_K[317626],Route=_K[317626]},{Name=_K[316583],Route=_K[316583]},},}]=],2))
+_lootoraReplace(50,string.sub([=[!end zj()G=function()c.SaveJson(_K[316082],{Mode=j,On=m,Weapon=i,OnlyM1Farm=w.OnlyM1Farm==true,WeakM1Spam=w.WeakM1Spam==true,ExtraFruitDamage=getgenv().__NuBfFruitShot~=nil,Mastery={Weapon=v.weapon,On=v.isOn,Health=v.healthPercent,Skills=v.skillKeys,Holds=v.holdSeconds,},Material={Name=z.selected,On=z.isOn},Halloween={On=A.isOn},})end H=function()c.SaveJson(_K[311617],{Boss=QG,On=cp~=nil,Seen=n})end c.AddServer=function(Zw,XR,fQ,uR,Vv)if type(fQ)==_K[318857]then if fQ==game.JobId then return end if XR[fQ]then return end if(uR or 0)>=(Vv or 12)then return end XR[fQ]=true table.insert(Zw,{jobId=fQ,age=math.huge,players=uR,name=nil})return end end c.ReadBrowserPage=function(Zw,XR)local fQ,uR=pcall(Zw.InvokeServer,Zw,XR)if fQ then local Vv=uR if type(Vv)==_K[315647]then if next(Vv)==nil then return end return Vv end return end end c.AddBrowserPage=function(Zw,XR,fQ)for uR,Vv in fQ do local zY=c.AddServer local nv=type(Vv)==_K[315647]local WY,qC,bM,gK,uO,v5 if nv then WY=zY qC=tonumber(Vv.Count)else WY=zY qC=nv end if not qC then qC=nil end WY(Zw,XR,uR,qC,12)end end c.ScanBrowser=function(Zw,XR,fQ)local uR={pending=_K[312266],done=false}local Vv=_K[312266]local zY=1 local nv=0+zY local WY=0+zY while true do task.delay(WY/_K[313043],function()local gK=uR.done local uO=not gK local v5 if gK then v5=uO else v5=c.ReadBrowserPage(Zw,WY)end uR.pending=uR.pending-1 if v5 then if uR.done then return end uR.done=true c.BrowserPage=WY c.AddBrowserPage(XR,fQ,v5)return end end)local bM=nv if nv+zY<=Vv then nv+=zY WY=bM+zY else break end end local qC=os.clock()while not uR.done and uR.pending>0 and os.clock()-qC<6 do task.wait(0.1)end uR.done=true end c.PublicServers=function(Zw,XR)local fQ,uR=pcall(function()return game:HttpGet(_K[317098]..game.PlaceId.._K[312479])end)local Vv=game:GetService(_K[317401])local zY=pcall local nv=Vv.JSONDecode local WY if fQ then WY=uR else WY=_K[317349]end local qC,bM=zY(nv,Vv,WY)if qC then local er=bM if type(er)==_K[315647]then if type(er.data)==_K[315647]then for c2,hO in er.data do if type(hO)==_K[315647]then local mf=tonumber local NP=hO.maxPlayers c.AddServer(Zw,XR,hO.id,tonumber(hO.playing),mf(NP))end end return end end end local gK=d local uO=(_K[313341]).format local v5=_K[313341]local ZI,nx,Zd,Tk if fQ then ZI=gK nx=uO Zd=v5 Tk=_K[311352]else local er=uR local c2=gK local hO=uO local mf=v5 local NP=tostring(er)ZI=c2 nx=hO Zd=mf Tk=NP end local kl=nx(Zd,Tk)ZI(kl)end I=function()local Zw=game:GetService(_K[317698]):FindFirstChild(_K[312242])local XR={}local fQ={}local uR=Zw and c.BrowserPage and c.ReadBrowserPage(Zw,c.BrowserPage)local Vv,zY if uR then Vv=XR zY=fQ c.AddBrowserPage(Vv,zY,uR)elseif Zw then c.ScanBrowser(Zw,XR,fQ)Vv=XR zY=fQ else Vv=XR zY=fQ end if#Vv==0 then d(_K[315426])c.PublicServers(Vv,zY)end local nv if#Vv==0 then nv=_K[318096]else nv=nil end return Vv,nv end local function Gy()return nil,_K[317758]end c.WaitFarm=function(Zw,XR)for fQ=1,XR do if getgenv().__NuBfFarm==Zw then task.wait(1)continue end return false end return true end c.PickServer=function(Zw,XR,fQ)local uR=Zw or{}for Vv,zY in uR do local nv=XR[zY.jobId]if nv then if os.time()-nv<_K[316424]then continue end if fQ(zY)then return zY end continue end if fQ(zY)then return zY end end return nil end c.Hop=function(Zw,XR,fQ)local uR=game:GetService(_K[317698]):FindFirstChild(_K[312242])if not uR then local Vv=c.Pause local zY=(_K[316715]):format(fQ)return Vv(5,nil,d,zY)end if getgenv and getgenv().__LootoraMarkHop then pcall(getgenv().__LootoraMarkHop)end;task.spawn(function()pcall(uR.InvokeServer,uR,_K[317455],XR)end)if c.WaitFarm(Zw,20)then local Vv=d local zY=(_K[318963]):format(fQ)Vv(zY)return end end c.HopNames={[_K[311296]]=_K[318733],Core=_K[316276]}TL=function(Zw,XR,fQ,uR)if uR then if not c.AllowHop then local gK=(_K[317031]):format(XR)fQ(gK)task.wait(2)return end end local Vv=getgenv().__NightZHub local zY=c.HopNames[XR]local nv,WY if zY then local gK=Vv nv=zY WY=gK else local gK=Vv nv=XR WY=gK end if WY then if WY.HopTo then if WY.HopTo({nv})then d((_K[316855]):format(XR),true)c.WaitFarm(Zw,20)return end end end local qC,bM=Gy(I3[XR])if getgenv().__NuBfFarm==Zw then if bM then local ZI,nx=I()if#ZI>0 then d((_K[317427]):format(bM,#ZI),true)qC=ZI bM=nil else local Zd=nx if Zd then bM=(_K[319473]):format(bM,Zd)end end end local gK=c.PickServer(qC,n,function()return true end)if gK then n[game.JobId]=os.time()n[gK.jobId]=os.time()H()d((_K[317826]):format(XR,gK.jobId,gK.age,tostring(gK.players),#qC),true)c.Hop(Zw,gK.jobId,_K[319208])return end local uO=bM local v5 if uO then v5=(_K[319013]):format(uO)else v5=(_K[315846]):format(XR)end fQ(v5)c.WaitFarm(Zw,5)return end end ]=],2),string.sub([=[!end;
+c.DecodeNightJob=zj();
+G=function()
+  c.SaveJson(_K[316082],{
+    Mode=j,On=m,Weapon=i,OnlyM1Farm=w.OnlyM1Farm==true,WeakM1Spam=w.WeakM1Spam==true,
+    ExtraFruitDamage=getgenv().__NuBfFruitShot~=nil,
+    Mastery={Weapon=v.weapon,On=v.isOn,Health=v.healthPercent,Skills=v.skillKeys,Holds=v.holdSeconds},
+    Material={Name=z.selected,On=z.isOn},
+    Halloween={On=A.isOn},
+  })
+end;
+H=function()
+  c.SaveJson(_K[311617],{Boss=QG,On=cp~=nil,Seen=n})
+end;
+c.TeleportToJob=function(_jobId,_label)
+  if type(_jobId)~=_K[318857]or #_jobId<16 then return false,_K[312915]end;
+  if _jobId==game.JobId and _label~="Rejoin"then return false,_K[317339]end;
+  local _now=os.clock();
+  if(c._tpInFlightUntil or 0)>_now then
+    if c._tpInFlightJob==_jobId then return true,nil end;
+    return false,"busy"
+  end;
+  if c._flushBeforeHop then pcall(c._flushBeforeHop)else pcall(H);pcall(G)end;
+  local _ev=(type(getgenv)==_K[317186]and getgenv())or _G;
+  if _ev and type(_ev.__LootoraMarkHop)==_K[317186]then pcall(_ev.__LootoraMarkHop)end;
+  if _ev and type(_ev.__LootoraQueueTeleport)==_K[317186]then pcall(_ev.__LootoraQueueTeleport,false)end;
+  local _pl=game:GetService(_K[312940]);
+  local _lp=_pl.LocalPlayer;
+  local _ts=game:GetService(_K[315817]);
+  local _started=false;
+  local _failWhy=nil;
+  local _cOn,_cFail;
+  if _lp and _lp.OnTeleport then
+    _cOn=_lp.OnTeleport:Connect(function(_st)
+      if _st==Enum.TeleportState.Started or _st==Enum.TeleportState.InProgress or _st==Enum.TeleportState.WaitingForServer then
+        _started=true
+      elseif _st==Enum.TeleportState.Failed then
+        _failWhy=_failWhy or "gone"
+      end
+    end)
+  end;
+  _cFail=_ts.TeleportInitFailed:Connect(function(_p,_res)
+    if _p and _lp and _p~=_lp then return end;
+    if _res==Enum.TeleportResult.IsTeleporting then
+      _started=true
+    elseif _res==Enum.TeleportResult.GameFull then
+      _failWhy="full"
+    elseif _res==Enum.TeleportResult.Flooded then
+      _failWhy="slow"
+    else
+      _failWhy="gone"
+    end
+  end);
+  local function _cleanup()
+    if _cOn then pcall(function()_cOn:Disconnect()end);_cOn=nil end;
+    if _cFail then pcall(function()_cFail:Disconnect()end);_cFail=nil end
+  end;
+  local _sb=game:GetService(_K[317698]):FindFirstChild(_K[312242]);
+  if _sb and _jobId~=game.JobId then
+    task.spawn(function()pcall(_sb.InvokeServer,_sb,_K[317455],_jobId)end);
+    local _t0=os.clock();
+    while not _started and not _failWhy and(os.clock()-_t0)<1.15 do
+      task.wait(0.08)
+    end;
+    if _started then
+      _cleanup();
+      c._tpInFlightJob=_jobId;
+      c._tpInFlightUntil=os.clock()+7;
+      return true,nil
+    end;
+    if _failWhy=="full"then
+      _cleanup();
+      return false,"full"
+    end
+  end;
+  _failWhy=nil;
+  if _ev and type(_ev.__LootoraMarkHop)==_K[317186]then pcall(_ev.__LootoraMarkHop)end;
+  local _okTp=pcall(function()
+    if _jobId==game.JobId then
+      _ts:TeleportToPlaceInstance(game.PlaceId,_jobId,_lp)
+    else
+      _ts:TeleportToPlaceInstance(game.PlaceId,_jobId,_lp)
+    end
+  end);
+  if _okTp then
+    local _t1=os.clock();
+    while not _started and not _failWhy and(os.clock()-_t1)<1.75 do
+      task.wait(0.08)
+    end;
+    if _started or not _failWhy then
+      _cleanup();
+      c._tpInFlightJob=_jobId;
+      c._tpInFlightUntil=os.clock()+7;
+      return true,nil
+    end
+  end;
+  _cleanup();
+  if _failWhy=="slow"then task.wait(0.6)end;
+  return false,(_failWhy or "gone")
+end;
+c.AddServer=function(Zw,XR,fQ,uR,Vv)
+  if type(fQ)==_K[318857]and fQ~=""then
+    if fQ==game.JobId or XR[fQ]then return end;
+    local _mx=tonumber(Vv)or 12;
+    local _pl=tonumber(uR)or 0;
+    if _pl>=_mx then return end;
+    XR[fQ]=true;
+    table.insert(Zw,{jobId=fQ,age=0,players=_pl,maxPlayers=_mx,name=nil})
+  end
+end;
+c.ReadBrowserPage=function(Zw,XR)
+  local fQ,uR=pcall(Zw.InvokeServer,Zw,XR);
+  if fQ and type(uR)==_K[315647]and next(uR)~=nil then
+    return uR
+  end
+end;
+c.AddBrowserPage=function(Zw,XR,fQ)
+  for uR,Vv in fQ do
+    local qC=(type(Vv)==_K[315647]and tonumber(Vv.Count))or nil;
+    c.AddServer(Zw,XR,uR,qC,12)
+  end
+end;
+c.ScanBrowser=function(Zw,XR,fQ)
+  local uR={pending=4,done=false};
+  for WY=1,4 do
+    task.spawn(function()
+      local v5=(not uR.done)and c.ReadBrowserPage(Zw,WY)or nil;
+      uR.pending=uR.pending-1;
+      if v5 and type(v5)==_K[315647]then
+        uR.done=true;
+        c.BrowserPage=WY;
+        c.AddBrowserPage(XR,fQ,v5)
+      end
+    end)
+  end;
+  local qC=os.clock();
+  while not uR.done and uR.pending>0 and(os.clock()-qC)<1.25 do
+    task.wait(0.08)
+  end;
+  uR.done=true
+end;
+c.SortServers=function(Zw)
+  table.sort(Zw,function(_a,_b)
+    local _ma=tonumber(_a.maxPlayers)or 12;
+    local _mb=tonumber(_b.maxPlayers)or 12;
+    local _pa=tonumber(_a.players)or 0;
+    local _pb=tonumber(_b.players)or 0;
+    local _sa=(_pa>=3 and _pa<=_ma-2)and 0 or((_pa>=1 and _pa<=_ma-2)and 1 or 2);
+    local _sb2=(_pb>=3 and _pb<=_mb-2)and 0 or((_pb>=1 and _pb<=_mb-2)and 1 or 2);
+    if _sa~=_sb2 then return _sa<_sb2 end;
+    return _pa<_pb
+  end)
+end;
+c.FetchUrlBody=function(_url)
+  local _snd=c.Sender and c.Sender()or nil;
+  if _snd then
+    local _ok,_res=pcall(_snd,{Url=_url,Method="GET"});
+    if _ok and type(_res)==_K[315647]and tonumber(_res.StatusCode)==200 and type(_res.Body)==_K[318857]and _res.Body~=""then
+      return true,_res.Body
+    end
+  end;
+  return pcall(function()return game:HttpGet(_url)end)
+end;
+c.PublicServers=function(Zw,XR)
+  local Vv=game:GetService(_K[317401]);
+  local _base="https://games.roblox.com/v1/games/"..tostring(game.PlaceId).."/servers/Public?excludeFullGames=true&limit=100&sortOrder=";
+  local _anyOk=false;
+  local _lastErr=nil;
+  for _,_ord in ipairs({"Asc","Desc"})do
+    local fQ,uR=c.FetchUrlBody(_base.._ord);
+    if fQ and type(uR)==_K[318857]then
+      local qC,bM=pcall(Vv.JSONDecode,Vv,uR);
+      if qC and type(bM)==_K[315647]and type(bM.data)==_K[315647]then
+        _anyOk=true;
+        for _,hO in ipairs(bM.data)do
+          if type(hO)==_K[315647]then
+            c.AddServer(Zw,XR,hO.id,tonumber(hO.playing),tonumber(hO.maxPlayers)or 12)
+          end
+        end
+      end
+    else
+      _lastErr=uR
+    end;
+    if #Zw>=35 then break end
+  end;
+  if #Zw>1 then c.SortServers(Zw)end;
+  if _anyOk then return end;
+  d((_K[313341]):format(tostring(_lastErr or _K[311352])))
+end;
+I=function()
+  local _now=os.clock();
+  if c._pubCache and #c._pubCache>4 and(_now-(c._pubCacheAt or 0))<8 then
+    local _cp={};
+    for _,_sv in ipairs(c._pubCache)do
+      if _sv.jobId~=game.JobId then table.insert(_cp,_sv)end
+    end;
+    if #_cp>0 then return _cp,nil end
+  end;
+  local XR={};
+  local fQ={};
+  c.PublicServers(XR,fQ);
+  if #XR<6 then
+    local Zw=game:GetService(_K[317698]):FindFirstChild(_K[312242]);
+    local uR=Zw and c.BrowserPage and c.ReadBrowserPage(Zw,c.BrowserPage);
+    if uR then
+      c.AddBrowserPage(XR,fQ,uR)
+    elseif Zw then
+      c.ScanBrowser(Zw,XR,fQ)
+    end;
+    if #XR>1 then c.SortServers(XR)end
+  end;
+  if #XR>0 then
+    c._pubCache=XR;
+    c._pubCacheAt=_now;
+    return XR,nil
+  end;
+  return XR,_K[318096]
+end;
+local function Gy()return nil,_K[317758]end;
+c.WaitFarm=function(Zw,XR)
+  for fQ=1,XR do
+    if getgenv().__NuBfFarm==Zw then task.wait(1);continue end;
+    return false
+  end;
+  return true
+end;
+c.PickServer=function(Zw,XR,fQ)
+  local uR=Zw or{};
+  local _nowT=os.time();
+  for _,zY in ipairs(uR)do
+    local nv=XR[zY.jobId];
+    if(not nv or(_nowT-nv)>=_K[316424])and fQ(zY)then
+      return zY
+    end
+  end;
+  local _oldest=nil;
+  local _oldestTs=math.huge;
+  for _,zY in ipairs(uR)do
+    if zY.jobId~=game.JobId and fQ(zY)then
+      local _ts2=tonumber(XR[zY.jobId])or 0;
+      if _ts2<_oldestTs then
+        _oldestTs=_ts2;
+        _oldest=zY
+      end
+    end
+  end;
+  if _oldest then
+    XR[_oldest.jobId]=nil;
+    return _oldest
+  end;
+  return nil
+end;
+c.Hop=function(Zw,XR,fQ)
+  local _ok,_why=c.TeleportToJob(XR,fQ or _K[319208]);
+  if _ok then
+    if c.WaitFarm(Zw,12)then
+      d((_K[318963]):format(fQ or _K[319208]))
+    end;
+    return true
+  end;
+  return false,_why
+end;
+c.HopNames={[_K[311296]]=_K[318733],Core=_K[316276]};
+TL=function(Zw,XR,fQ,uR)
+  if uR and not c.AllowHop then
+    fQ((_K[317031]):format(XR));
+    task.wait(2);
+    return
+  end;
+  local Vv=getgenv().__NightZHub;
+  local nv=c.HopNames[XR]or XR;
+  if Vv and Vv.HopTo then
+    if Vv.HopTo({nv})then
+      d((_K[316855]):format(XR),true);
+      c.WaitFarm(Zw,12);
+      return
+    end
+  end;
+  local qC,bM=Gy(I3[XR]);
+  if getgenv().__NuBfFarm==Zw then
+    if bM then
+      local ZI,nx=I();
+      if #ZI>0 then
+        d((_K[317427]):format(bM,#ZI),true);
+        qC=ZI;
+        bM=nil
+      elseif nx then
+        bM=(_K[319473]):format(bM,nx)
+      end
+    end;
+    for _try=1,5 do
+      if getgenv().__NuBfFarm~=Zw then return end;
+      local gK=c.PickServer(qC,n,function()return true end);
+      if not gK then break end;
+      n[game.JobId]=os.time();
+      n[gK.jobId]=os.time();
+      H();
+      d((_K[317826]):format(XR,gK.jobId,gK.age,tostring(gK.players),#qC),true);
+      if c.Hop(Zw,gK.jobId,_K[319208])then return end;
+      task.wait(0.25)
+    end;
+    fQ(bM and(_K[319013]):format(bM)or(_K[315846]):format(XR));
+    c.WaitFarm(Zw,4)
+  end
+end;]=],2))
+_lootoraReplace(51,string.sub([=[!c.KeepGlitchCheckOff=function(Zw)local XR=game:GetService(_K[315893])d(_K[318713])while getgenv().__NuBfGc==Zw do pcall(XR.UnbindFromRenderStep,XR,_K[312632])task.wait(1)end end]=],2),string.sub([=[!c.KeepGlitchCheckOff=function(Zw)
+  local XR=game:GetService(_K[315893]);
+  d(_K[318713]);
+  while getgenv().__NuBfGc==Zw do
+    if getgenv().__NuBfFarm~=nil or getgenv().__BFCustomTween~=nil or q then
+      pcall(XR.UnbindFromRenderStep,XR,_K[312632])
+    end;
+    task.wait(1)
+  end
+end;
+do
+  local _rsG=game:GetService(_K[315893]);
+  local _plG=game:GetService(_K[312940]);
+  local _evG=(type(getgenv)==_K[317186]and getgenv())or _G;
+  if _evG.__LootoraTyrantGuardConn then
+    pcall(function()_evG.__LootoraTyrantGuardConn:Disconnect()end)
+  end;
+  local _tyCenter=Vector3 .new(-16268.3,152.6,1390.8);
+  local _tyFlat=Vector3 .new(-16268.3,0,1390.8);
+  local _prevPos=nil;
+  _evG.__LootoraTyrantGuardConn=_rsG.Heartbeat:Connect(function()
+    if q or c.Sailing then _prevPos=nil;return end;
+    local _lp2=_plG.LocalPlayer;
+    local _ch2=_lp2 and _lp2.Character;
+    if not _ch2 then _prevPos=nil;return end;
+    local _hm2=_ch2:FindFirstChildOfClass(_K[318795]);
+    if not _hm2 or _hm2.Health<=0 or _hm2.SeatPart~=nil then _prevPos=nil;return end;
+    local _hrp2=_ch2:FindFirstChild("HumanoidRootPart");
+    if not _hrp2 then _prevPos=nil;return end;
+    local _p=_hrp2.Position;
+    local _hDist=(Vector3 .new(_p.X,0,_p.Z)-_tyFlat).Magnitude;
+    local _now2=os.clock();
+    local _recentSafe=c._tikiSafePos and((_now2-(c._tikiSafeAt or 0))<4.0);
+    if _hDist>950 and not _recentSafe then _prevPos=_p;return end;
+    local _vel=_hrp2.AssemblyLinearVelocity;
+    local _ang=_hrp2.AssemblyAngularVelocity;
+    local _spd=_vel.Magnitude;
+    if _hDist<430 and _p.X>-16455 and _p.Y>14 and _spd<160 then
+      c._tikiSafePos=_p;
+      c._tikiSafeAt=_now2;
+      _recentSafe=true
+    end;
+    local _idleManual=(_evG.__NuBfFarm==nil and _evG.__BFCustomTween==nil);
+    if _idleManual and(_hDist<620 or _recentSafe)then
+      for _,_chd in ipairs(_hrp2:GetChildren())do
+        if _chd:IsA("BodyVelocity")and _chd.Velocity.Magnitude>185 then
+          _chd.Velocity=_chd.Velocity.Unit*95
+        elseif _chd:IsA("LinearVelocity")and _chd.VectorVelocity.Magnitude>185 then
+          _chd.VectorVelocity=_chd.VectorVelocity.Unit*95
+        end
+      end
+    end;
+    local _cliffPush=(_p.X<-16375 and _vel.X<-130);
+    if _spd>220 or _ang.Magnitude>85 or _cliffPush then
+      local _vx=_cliffPush and math.max(_vel.X,-20)or _vel.X;
+      local _vz=_vel.Z;
+      local _vh=Vector3 .new(_vx,0,_vz);
+      if _vh.Magnitude>115 then
+        _vh=_vh.Unit*115
+      end;
+      _hrp2.AssemblyLinearVelocity=Vector3 .new(_vh.X,math.clamp(_vel.Y,-115,95),_vh.Z);
+      _hrp2.AssemblyAngularVelocity=Vector3 .zero
+    end;
+    if _idleManual and _recentSafe and c._tikiSafePos then
+      local _jump=_prevPos and((_p-_prevPos).Magnitude>125)or false;
+      local _tyAlive=(y and y(_K[317849])~=nil)or false;
+      local _outSea=(_p.X<-16530)or(_hDist>475 and _p.Y<85);
+      if _outSea and(_tyAlive or _jump)then
+        _hrp2.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp2.AssemblyAngularVelocity=Vector3 .zero;
+        _hrp2.CFrame=CFrame.new(c._tikiSafePos+Vector3 .new(0,5,0))
+      end
+    end;
+    _prevPos=_hrp2.Position
+  end)
+end]=],2))
+_lootoraReplace(52,string.sub([=[!local Uv Uv=function()return c.RunAndWait(function()return g(game:GetService(_K[317698]).Util.Realm).getCurrentSeaAsync()end,_K[317349])end]=],2),string.sub([=[!local Uv Uv=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 then return _K[315116]
+  elseif _pid==4442272183 then return _K[316018]
+  elseif _pid==7449423635 then return _K[317083]end;
+  local _mp=tostring(workspace:GetAttribute(_K[312476])or"");
+  local _sn=tonumber(string.match(_mp,_K[311461]));
+  if _sn==1 then return _K[315116]elseif _sn==2 then return _K[316018]elseif _sn==3 then return _K[317083]end;
+  local _done=false;
+  local _res=_K[317349];
+  task.spawn(function()
+    pcall(function()_res=g(game:GetService(_K[317698]).Util.Realm).getCurrentSeaAsync()end);
+    _done=true
+  end);
+  local _t0=os.clock();
+  while not _done and(os.clock()-_t0)<2.5 do task.wait(0.05)end;
+  return(_res~=""and _res)or _K[317083]
+end]=],2))
+_lootoraReplace(53,string.sub([=[!WaitBoss=function(sW,NB)for Wd,MP in NB do if I3[MP]then sW.Log(_K[317321]..MP)TL(sW.Token,MP,sW.Log,true)return fZ.Wait(sW,3)end end local Bd=cp.Spawn(NB[1])local wP,GL,ZP=fZ.GetBody()if Bd then local Wd=ZP if Wd then if(Wd.Position-Bd).Magnitude<_K[311393]then return cp.Stop(sW,NB[1].._K[315680])end end end sW.Log(_K[315117]..NB[1])if Bd then fZ.MoveTo(sW,Bd+Vector3 .new(0,_K[316517],0),NB[1],_K[319307])end fZ.Wait(sW,5)end,]=],2),string.sub([=[!WaitBoss=function(sW,NB)
+  local Bd=cp.Spawn(NB[1]);
+  local _,_,ZP=fZ.GetBody();
+  if Bd and ZP and(ZP.Position-Bd).Magnitude>=280 then
+    sW.Log(_K[315117]..NB[1]);
+    fZ.MoveTo(sW,Bd+Vector3 .new(0,_K[316517],0),NB[1],_K[319307]);
+    fZ.Wait(sW,1.2);
+    if cp.FindMob(NB)then return end
+  end;
+  if c.AllowHop then
+    local _bName=NB[1];
+    for _,MP in ipairs(NB)do
+      if I3[MP]then _bName=MP;break end
+    end;
+    sW.Log(_K[317321].._bName);
+    TL(sW.Token,_bName,sW.Log,true);
+    return fZ.Wait(sW,3)
+  end;
+  if Bd and ZP and(ZP.Position-Bd).Magnitude<_K[311393]then
+    return cp.Stop(sW,NB[1].._K[315680])
+  end;
+  sW.Log(_K[315117]..NB[1]);
+  fZ.Wait(sW,5)
+end,]=],2))
+_lootoraReplace(54,string.sub([=[!hY.Join=function(pV)local bJ=pE:FindFirstChild(_K[312242])if bJ then if getgenv and getgenv().__LootoraMarkHop then pcall(getgenv().__LootoraMarkHop)end;task.spawn(pcall,bJ.InvokeServer,bJ,_K[317455],pV)return true end return fZ.Notify(_K[313178],_K[315122])end hY.Burst=function()local pV if fZ.HopApi then pV=fZ.HopApi.Settings.Burst else pV=8 end return pV end hY.Hop=function(pV,bJ)if bJ then if fZ.HopTo then pV.Log(_K[317910]..bJ.._K[311722])if fZ.HopTo({bJ})then return fZ.Wait(pV,20)end pV.Log(_K[315154]..bJ.._K[319384])end end local KJ=os.time()local cp=hY.Burst()local QG,PA,An=I()local Iu=cp local FP=0 for B8,l6 in QG,PA,An do if FP<Iu then local Hw=n[l6 .jobId]local Zh,rw,wd,QV,zt if Hw then Zh=Hw else Zh=0 end if KJ-Zh>_K[316424]then if hY.Join(l6 .jobId)then task.wait(0.15)FP+=1 end else end end end local ES=FP if ES==0 then pV.Log(_K[317348])return fZ.Wait(pV,5)end n[game.JobId]=KJ H()pV.Log(_K[317910]..ES.._K[313334])fZ.Wait(pV,20)end ]=],2),string.sub([=[!hY.Join=function(pV,_lbl)
+  local _ok,_why=c.TeleportToJob(pV,_lbl or"Server");
+  if _ok then return true end;
+  if _lbl=="Rejoin"then fZ.Notify(_K[313178],_K[315122])end;
+  return false,_why
+end;
+hY.Burst=function()
+  return(fZ.HopApi and fZ.HopApi.Settings.Burst)or 8
+end;
+hY.Hop=function(pV,bJ)
+  if bJ and fZ.HopTo then
+    pV.Log(_K[317910]..bJ.._K[311722]);
+    if fZ.HopTo({bJ})then return fZ.Wait(pV,12)end;
+    pV.Log(_K[315154]..bJ.._K[319384])
+  end;
+  local KJ=os.time();
+  local QG=I();
+  for _try=1,math.min(#(QG or{}),math.max(hY.Burst(),5))do
+    if not fZ.IsActive(pV)then return end;
+    local _sv=c.PickServer(QG,n,function()return true end);
+    if not _sv then break end;
+    n[game.JobId]=KJ;
+    n[_sv.jobId]=KJ;
+    H();
+    pV.Log(_K[317910]..string.sub(_sv.jobId,1,8));
+    if hY.Join(_sv.jobId,"Hop")then
+      return fZ.Wait(pV,12)
+    end;
+    task.wait(0.2)
+  end;
+  pV.Log(_K[317348]);
+  return fZ.Wait(pV,4)
+end;]=],2))
+_lootoraReplace(55,string.sub([=[!rA.Camp=function(Hw,Zh,rw,wd,QV,zt)if Zh then if y(Zh)then return fZ.Kill(Hw,Zh,rw)end end Hw.Log(_K[315117]..QV)fZ.MoveTo(Hw,rw+Vector3 .new(0,zt or 0,0),wd,_K[311671])fZ.Wait(Hw,5)end]=],2),string.sub([=[!rA.Camp=function(Hw,Zh,rw,wd,QV,zt)
+  if Zh and y(Zh)then return fZ.Kill(Hw,Zh,rw)end;
+  Hw.Log(_K[315117]..QV);
+  fZ.MoveTo(Hw,rw+Vector3 .new(0,zt or 0,0),wd,_K[311671]);
+  fZ.Wait(Hw,1.5);
+  if Zh and y(Zh)then return fZ.Kill(Hw,Zh,rw)end;
+  if Zh==_K[312042]and c.AllowHop then
+    Hw.Log(_K[317321]..Zh);
+    TL(Hw.Token,Zh,Hw.Log,true);
+    return fZ.Wait(Hw,3)
+  end;
+  fZ.Wait(Hw,4)
+end]=],2))
+_lootoraReplace(56,string.sub([=[!rA.All=function(Hw)for rw,wd in rA.List do if rA.Up(wd)then return rA.RunReady(Hw,wd)end end local Zh=oR.FindAlive(oR.Data.Bosses[fZ.GetSea()]or{})if Zh then return fZ.Kill(Hw,Zh.Name)end Hw.Log(_K[318974])fZ.Wait(Hw,5)end]=],2),string.sub([=[!rA.All=function(Hw)
+  for _,wd in rA.List do
+    if rA.Up(wd)then return rA.RunReady(Hw,wd)end
+  end;
+  local Zh=oR.FindAlive(oR.Data.Bosses[fZ.GetSea()]or{});
+  if Zh then return fZ.Kill(Hw,Zh.Name)end;
+  if c.AllowHop then
+    fZ.Wait(Hw,1.5);
+    for _,wd in rA.List do
+      if rA.Up(wd)then return rA.RunReady(Hw,wd)end
+    end;
+    Zh=oR.FindAlive(oR.Data.Bosses[fZ.GetSea()]or{});
+    if Zh then return fZ.Kill(Hw,Zh.Name)end;
+    return oR.Hop(Hw)
+  end;
+  Hw.Log(_K[318974]);
+  fZ.Wait(Hw,5)
+end]=],2))
+_lootoraReplace(57,string.sub([=[!  if c._activateBringMobs then pcall(c._activateBringMobs)end;
+  PG.Last=PG.Signature();
+  PG.Loaded=true;
+  c.ConfigLoaded=true
+end]=],2),string.sub([=[!  if c._activateBringMobs then pcall(c._activateBringMobs)end;
+  if yj and yj.Flags then
+    local _hb=yj.Flags[_K[316561]];
+    if _hb and type(_hb.Value)==_K[315647]then
+      fZ.HopBosses=_hb.Value
+    end
+  end;
+  if fZ.HopApi and fZ.HopApi.Settings then
+    fZ.HopApi.Settings.Bosses=fZ.HopBosses or{}
+  end;
+  c._flushBeforeHop=function()
+    if PG and PG.Name and yj and yj.Save then
+      if PG.Read().Load~=false then
+        pcall(yj.Save,PG.Name);
+        if PG.Signature then PG.Last=PG.Signature()end
+      end
+    end;
+    if H then pcall(H)end;
+    if G then pcall(G)end
+  end;
+  PG.Last=PG.Signature();
+  PG.Loaded=true;
+  c.ConfigLoaded=true
+end]=],2))
+_lootoraReplace(58,string.sub([=[!local Pr=ku local bP=Cw local s_=Pr local U9=Bg local hY=pE or U9 local jm=hY and(D(hY)or hY:FindFirstChild(_K[312770]))or nil if jm and hY then pcall(c.DoFruitM1,fZ.GetCombat(),s_,hY,bP,jm,j5)return end return end]=],2),string.sub([=[!local Pr=ku local bP=Cw local s_=Pr local U9=((c.IsMobFarming and c.IsMobFarming())and Bg or nil)local hY=pE or U9 local jm=hY and(D(hY)or hY:FindFirstChild(_K[312770]))or nil if jm and hY then pcall(c.DoFruitM1,fZ.GetCombat(),s_,hY,bP,jm,j5)return end return end]=],2))
+_lootoraReplace(59,string.sub([=[!PickedBosses=function()local eZ=fZ.HopApi local Oq=fZ.HopBosses or{}local xY={}local vj,o0,Um if eZ then local pE=eZ.Data.Boss vj=Oq o0=xY Um=pE else vj=Oq o0=xY Um={}end for pE,Pr in Um do if table.find(vj,Pr.Name)then for bP,s_ in Pr.Names do table.insert(o0,s_)end end end return o0,vj end,RunHop=function(eZ,Oq)local xY,vj=Bg.PickedBosses()local o0=iN.FindAlive local Um=Oq.Bosses local pE,Pr,bP if Um then pE=vj Pr=o0 bP=Um else local U9=o0 bP=xY local hY=vj Pr=U9 pE=hY end local s_=Pr(bP)if s_ then if Oq.Quest then return iN.Elite(eZ,s_)end if table.find(iN.Data.Elites,s_.Name)then return iN.Elite(eZ,s_)end return fZ.Kill(eZ,s_.Name)end if not Oq.Bosses then if#pE==0 then return _K[312361]end end if c.AllowHop then if not Oq.Bosses then if fZ.HopTo then eZ.Log(_K[317910]..table.concat(pE,_K[319342]).._K[311722])if fZ.HopTo(pE)then return fZ.Wait(eZ,20)end end end iN.Hop(eZ,Oq.Route)return end return _K[312387]end,]=],2),string.sub([=[!PickedBosses=function()
+  local eZ=fZ.HopApi;
+  local Oq=fZ.HopBosses;
+  if(type(Oq)~=_K[315647]or #Oq==0)and yj and yj.Flags and yj.Flags[_K[316561]]and type(yj.Flags[_K[316561]].Value)==_K[315647]then
+    Oq=yj.Flags[_K[316561]].Value;
+    fZ.HopBosses=Oq
+  end;
+  Oq=Oq or{};
+  local xY={};
+  local Um=(eZ and eZ.Data and eZ.Data.Boss)or{};
+  for _,Pr in ipairs(Um)do
+    if table.find(Oq,Pr.Name)then
+      for _,s_ in ipairs(Pr.Names)do table.insert(xY,s_)end
+    end
+  end;
+  for _,_bn in ipairs(Oq)do
+    if type(_bn)==_K[318857]and not table.find(xY,_bn)and _bn~=_K[318733]and _bn~=_K[312917]and _bn~=_K[316276]then
+      table.insert(xY,_bn)
+    end
+  end;
+  return xY,Oq
+end,
+RunHop=function(eZ,Oq)
+  local xY,vj=Bg.PickedBosses();
+  local bP=Oq.Bosses or xY;
+  local s_=iN.FindAlive(bP);
+  if s_ then
+    if Oq.Quest or table.find(iN.Data.Elites,s_.Name)then return iN.Elite(eZ,s_)end;
+    return fZ.Kill(eZ,s_.Name)
+  end;
+  if not Oq.Bosses and #vj==0 then return _K[312361]end;
+  if c.AllowHop then
+    local _targets=Oq.Bosses and{Oq.Route or _K[312917]}or vj;
+    if fZ.HopTo and #_targets>0 then
+      eZ.Log(_K[317910]..table.concat(_targets,_K[319342]).._K[311722]);
+      if fZ.HopTo(_targets)then return fZ.Wait(eZ,12)end
+    end;
+    return iN.Hop(eZ,Oq.Route)
+  end;
+  return _K[312387]
+end,]=],2))
+_lootoraReplace(60,string.sub([=[!BoatTick=function()local eZ,Oq,vj=fZ.GetBody()local xY=Oq and Oq.SeatPart if xY and xY:IsA(_K[318908])then if vK.Speed then xY.MaxSpeed=vK.SpeedValue end if vK.Rough then Bg.Escape(xY)end elseif vK.Rough and not c.Sailing and not q and vj and c._roughLatch then]=],2),string.sub([=[!BoatTick=function()local eZ,Oq,vj=fZ.GetBody()local _inTiki=vj and c.IsInTikiTyrantZone and c.IsInTikiTyrantZone(vj.Position)or false;if _inTiki then c._roughLatch=nil end;local xY=Oq and Oq.SeatPart if xY and xY:IsA(_K[318908])then if vK.Speed then xY.MaxSpeed=vK.SpeedValue end if vK.Rough and not _inTiki then Bg.Escape(xY)end elseif vK.Rough and not _inTiki and not c.Sailing and not q and vj and c._roughLatch then]=],2))
+_lootoraReplace(61,string.sub([=[!fZ.Add(Bg.Ui.Hop,_K[318222],{Name=_K[318941],Vietnamese=_K[317947],Flag=_K[316561],Options={_K[312979],_K[315216],_K[318733],_K[318929],_K[317849],_K[312917],_K[317040],_K[312042],_K[317313],_K[316276],_K[312134],_K[312648],_K[313179],_K[315177],},Multi=true,Default={},Callback=function(eZ)fZ.HopBosses=eZ if fZ.HopApi then fZ.HopApi.Settings.Bosses=eZ end end,})]=],2),string.sub([=[!fZ.Add(Bg.Ui.Hop,_K[318222],{Name=_K[318941],Vietnamese=_K[317947],Flag=_K[316561],Options={_K[312979],_K[315216],_K[318733],_K[318929],_K[317849],_K[312917],_K[317040],_K[312042],_K[317313],_K[316276],_K[312134],_K[312648],_K[313179],_K[315177],_K[319144],_K[311467],_K[316725],_K[317632],_K[317626],_K[316583],_K[317835],_K[315761],_K[318236],_K[316146],_K[317885],_K[317374],_K[316396],_K[315101],_K[319299],_K[318231],_K[319413],_K[315592],},Multi=true,Default={},Callback=function(eZ)fZ.HopBosses=eZ if fZ.HopApi then fZ.HopApi.Settings.Bosses=eZ end end,})]=],2))
+_lootoraReplace(62,string.sub([=[!local vK={Base=_K[317349],Path=_K[311947],]=],2),string.sub([=[!local vK={Base=_K[318504],Path=_K[311947],]=],2))
+_lootoraReplace(63,string.sub([=[!{Name=_K[313179],Api=_K[313179],Names={_K[313179]}},{Name=_K[315177],Api=_K[315177],Names={_K[315177]}},},]=],2),string.sub([=[!{Name=_K[313179],Api=_K[313179],Names={_K[313179]}},{Name=_K[315177],Api=_K[315177],Names={_K[315177]}},{Name=_K[319144],Api=_K[319144],Names={_K[319144]}},{Name=_K[311467],Api=_K[311467],Names={_K[311467]}},{Name=_K[316725],Api=_K[316725],Names={_K[316725]}},{Name=_K[317632],Api=_K[317632],Names={_K[317632]}},{Name=_K[317626],Api=_K[317626],Names={_K[317626]}},{Name=_K[316583],Api=_K[316583],Names={_K[316583]}},{Name=_K[317835],Api=_K[317835],Names={_K[317835]}},{Name=_K[315761],Api=_K[315761],Names={_K[315761]}},{Name=_K[318236],Api=_K[318236],Names={_K[318236]}},{Name=_K[316146],Api=_K[316146],Names={_K[316146]}},{Name=_K[317885],Api=_K[317885],Names={_K[317885]}},{Name=_K[317374],Api=_K[317374],Names={_K[317374]}},{Name=_K[316396],Api=_K[316396],Names={_K[316396]}},{Name=_K[315101],Api=_K[315101],Names={_K[315101]}},{Name=_K[319299],Api=_K[319299],Names={_K[319299],_K[317185]}},{Name=_K[318231],Api=_K[318231],Names={_K[318231],_K[311532]}},{Name=_K[319413],Api=_K[319413],Names={_K[319413]}},{Name=_K[315592],Api=_K[315592],Names={_K[315592],_K[312326]}},},]=],2))
+_lootoraReplace(64,string.sub([=[!TL.Fetch=function(Oq,xY)
+  local _res={};
+  local _tgts=(type(Oq)=="table"and#Oq>0 and Oq)or{{Name="Server",Api="Server"}};
+  local _srvs,_sErr=I();
+  local _now=os.time();
+  for _idx,_sv in ipairs(_srvs or{})do
+    local _jid=_sv.jobId;
+    if type(_jid)=="string"and _jid~=""and _jid~=game.JobId and not Bg.Joined[_jid]and not TL.Fired(_jid)then
+      local _tg=_tgts[((_idx-1)%#_tgts)+1];
+      table.insert(_res,{
+        Target=_tg,
+        Ref=_jid,
+        JobId=_jid,
+        Detail="Public • "..string.sub(_jid,1,8),
+        Players=tonumber(_sv.players)or 0,
+        Max=tonumber(_sv.maxPlayers)or 12,
+        Age=0,
+        Seen=_now,
+        First=_now-#_res*5
+      })
+    end
+  end;
+  if xY=="p"then
+    table.sort(_res,function(_a,_b)return _a.Players<_b.Players end)
+  end;
+  if #_res==0 and _sErr then
+    vK.Error="offline";
+    return _res,"offline"
+  end;
+  vK.Error=nil;
+  return _res,nil
+end;
+TL.Resolve=function(Oq)return Oq,nil end;TL.ReadJson=function(Oq)local xY,vj=pcall(function()return B0:JSONDecode(readfile(Oq))end)local o0 if xY then o0=vj if type(o0)~=_K[315647]then o0={}end else o0={}end return o0 end TL.LoadJoined=function()for o0,Um in TL.ReadJson(vK.Path)do if os.time()-Um<_K[319112]then Bg.Joined[o0]=Um end end local Oq=game.JobId local xY=TL.ReadJson(vK.PendingPath)[Oq]local vj if type(xY)==_K[315647]then vj=tonumber(xY[1])else vj=tonumber(xY)end if vj then if os.time()-vj<_K[311393]then Bg.Joined[game.JobId]=os.time()local o0=vK local Um,pE if type(xY)==_K[315647]then local Pr=xY Um=o0 pE=Pr[2]else Um=o0 pE=nil end Um.Arrived=pE pcall(writefile,vK.Path,B0:JSONEncode(Bg.Joined))end end pcall(writefile,vK.PendingPath,_K[313129])end TL.Join=function(Oq,xY)local vj=f3:FindFirstChild(_K[312242])if not vj then return end Bg.Pending[Oq]={os.time(),xY}pcall(writefile,vK.PendingPath,B0:JSONEncode(Bg.Pending))vK.Status=_K[317910]..xY.._K[312142]..string.sub(Oq,1,8)d(_K[316995]..vK.Status)if getgenv and getgenv().__LootoraMarkHop then pcall(getgenv().__LootoraMarkHop)end;task.spawn(function()pcall(vj.InvokeServer,vj,_K[317455],Oq)end)end TL.JoinEntry=function(Oq,xY)
+  local vj=type(Oq)=="table"and(Oq.JobId or Oq.Ref)or nil;
+  if type(vj)~="string"or vj==""then return false,"gone"end;
+  if vj==game.JobId then return false,_K[317339]end;
+  if not xY then
+    if Bg.Joined[vj]or TL.Fired(vj)then return false,"joined"end
+  end;
+  TL.Join(vj,(Oq.Target and Oq.Target.Name)or"Server");
+  return true
+end;TL.Fired=function(Oq)local xY=Bg.Pending[Oq]local vj=xY~=nil local o0 if vj then local Um=xY[1]o0=os.time()-Um<_K[311393]else o0=vj end return o0 end TL.Open=function(Oq)if Oq.Players>=Oq.Max then return false end for xY,vj in vK.Tried do if vj.Name==Oq.Target.Name then if math.abs(vj.First-Oq.First)<=2 then local o0=vj.Until if os.clock()<o0 then return false end end end end return true end TL.Selected=function()local Oq={}for xY,vj in{{_K[319208],_K[316351],_K[318941]},{_K[316857],_K[315723],_K[317635]}}do local o0,Um,pE,Pr,bP if Wq.On[vj[2]]then o0=Bg[vj[1]]else o0={}end for s_,U9 in o0 do if table.find(vK[vj[3]],U9 .Name)then table.insert(Oq,U9)end end end return Oq end TL.Chosen=function()local Oq={}for xY,vj in{{_K[319208],_K[318941]},{_K[316857],_K[317635]}}do for o0,Um in Bg[vj[1]]do if table.find(vK[vj[2]],Um.Name)then table.insert(Oq,Um)end end end return Oq end TL.List=function()local Oq=TL.Chosen()if#Oq==0 then return yj.Notify({Title=_K[311881],Content=_K[318009]})end vK.Status=_K[317519]local xY,vj=TL.Fetch(Oq)local o0=xY local Um={}local pE=xY local Pr=vj for Ar,jm in o0 do if jm.Players<jm.Max then table.insert(Um,jm)end end table.sort(Um,function(Ar,jm)return Ar.Age<jm.Age end)vK.ListMap={}local bP={}local s_=0 local U9=math.min(#Um,_K[312266])+0 local hY=1 while true do local Ar=s_ if s_+hY<=U9 then local jm=s_+hY local bk=Ar+hY local vU=Um[bk]local rW=vU.Target.Name local oR,rA,Y4,nK,fy,pV,bJ if vU.Detail then local cp=U9 local QG=jm local PA=hY oR=vU rA=rW Y4=_K[317736]..vU.Detail.._K[316398]nK=QG fy=cp pV=PA else local cp=jm local QG=U9 local PA=hY oR=vU rA=rW Y4=_K[317349]nK=cp fy=QG pV=PA end local KJ=bk.._K[312469]..rA..Y4 .._K[314982]..oR.Players.._K[311971]..oR.Max.._K[314982]..oR.Age.._K[318433]bP[bk]=KJ vK.ListMap[KJ]=oR s_=nK U9=fy hY=pV else break end end local PM if vK.ListControl then vK.ListControl.SetValues(bP)local Ar=Pr if Ar then local jm=Ar return yj.Notify({Title=_K[311881],Content=TL.Why(jm)})end PM=bP else local Ar=Pr if Ar then return yj.Notify({Title=_K[311881],Content=TL.Why(Ar)})end PM=bP end vK.Status=#PM.._K[318611]yj.Notify({Title=_K[311881],Content=#PM.._K[311406]..#pE-#Um.._K[316268],})end TL.JoinPicked=function()local Oq=vK.ListMap and vK.ListMap[vK.Pick]if Oq then vK.Status=_K[313087]..Oq.Target.Name local xY,vj=TL.JoinEntry(Oq,true)if xY then return end local o0=vj local Um=yj.Notify local pE={Title=_K[311881]}local Pr,bP,s_ if o0==_K[312915]then Pr=Um bP=pE s_=_K[317746]else local U9=pE local hY=o0 local PM=Um bP=U9 Pr=PM if hY then s_=TL.Why(hY)else s_=_K[318381]end end bP.Content=s_ Pr(bP)return end return yj.Notify({Title=_K[311881],Content=_K[313092]})end TL.Step=function()local Oq=TL.Selected()if#Oq==0 then return end for vj,o0 in Oq do local Um=o0 .Names local pE,Pr,bP,s_,U9 if Um then pE=Um else pE=o0 .Island end pE=pE or o0 .Moon or o0 .Sword or o0 .Raid or o0 .Fruit local hY=not pE if j5 .Present(o0)then vK.Status=_K[312050]..o0 .Name return end if hY then if vK.Arrived==o0 .Name then vK.Status=_K[312050]..o0 .Name return end continue end end local xY={}for vj,o0 in TL.Fetch(Oq)do if TL.Open(o0)then table.insert(xY,o0)end end table.sort(xY,function(vj,o0)return vj.Age<o0 .Age end)if#xY>0 then vK.Status=_K[313087]..xY[1].Target.Name end if TL.JoinMany(xY)then task.wait(10)return end if vK.Error then if TL.Random()then task.wait(10)return end end vK.Status=_K[313262]end TL.JoinMany=function(Oq)local xY=0 local vj=0 local o0=0 local Um=math.min(#Oq,vK.Burst)if Um>0 then local Pr=vK.LimitUntil if os.clock()<Pr then TL.Fail(_K[316681])return false end end for Pr=1,Um do vj+=1 task.spawn(function()local bP,s_=TL.JoinEntry(Oq[Pr])local U9 if bP then U9=s_ xY+=1 table.insert(vK.Tried,{Name=Oq[Pr].Target.Name,First=Oq[Pr].First,Until=os.clock()+_K[311393]})else U9=s_ end if U9==_K[312915]then o0+=1 end vj-=1 end)task.wait(0.15)end local pE=os.clock()while vj>0 do if os.clock()-pE<12 then task.wait(0.1)continue end break end if xY>0 then fZ.Notify(_K[311881],_K[317910]..Oq[1].Target.Name.._K[315878]..xY.._K[317233])elseif Um>=2 then if o0==Um then vK.LimitUntil=os.clock()+_K[311393]TL.Fail(_K[316681])end end return xY>0 end TL.Random=function()local Oq={}for o0,Um in I()do if#Oq<vK.Burst then if not Bg.Joined[Um.jobId]then if not TL.Fired(Um.jobId)then table.insert(Oq,Um.jobId)end end end end for o0,Um in Oq do TL.Join(Um,_K[315543])task.wait(0.15)end if not Oq[1]then d(_K[313041])end local xY=fZ.Notify local vj if Oq[1]then vj=_K[317385]..#Oq.._K[317233]else vj=_K[315803]end xY(_K[311881],vj)return Oq[1]~=nil end TL.HopTo=function(Oq,xY)
+  local vj={};
+  local bP={};
+  for _,U9 in{_K[319208],_K[316857]}do
+    for _,PM in Bg[U9]do
+      if table.find(Oq,PM.Name)then table.insert(vj,PM)end
+    end
+  end;
+  local Um=TL.Fetch(vj);
+  for _,U9 in ipairs(Um or{})do
+    if TL.Open(U9)then table.insert(bP,U9)end
+  end;
+  table.sort(bP,function(s_,U9)
+    local hY=xY~=nil and s_.Players>xY;
+    if hY==(xY~=nil and U9 .Players>xY)then return s_.Age<U9 .Age end;
+    return hY
+  end);
+  if #bP>0 and TL.JoinMany(bP)then return true end;
+  return TL.Random()
+end;fZ.HopTo=TL.HopTo ]=],2),string.sub([=[!TL.PublicEntries=function(_tgts,xY)
+  local _res={};
+  local _list=(type(_tgts)==_K[315647]and #_tgts>0 and _tgts)or{{Name="Server",Api="Server"}};
+  local _srvs,_sErr=I();
+  local _now=os.time();
+  local function _collect(_ignoreJoined)
+    for _idx,_sv in ipairs(_srvs or{})do
+      local _jid=_sv.jobId;
+      if type(_jid)==_K[318857]and _jid~=""and _jid~=game.JobId and not TL.Fired(_jid)and(_ignoreJoined or not Bg.Joined[_jid])then
+        local _tg=_list[((_idx-1)%#_list)+1];
+        table.insert(_res,{
+          Target=_tg,
+          Ref=_jid,
+          JobId=_jid,
+          Detail="Public • "..string.sub(_jid,1,8),
+          Players=tonumber(_sv.players)or 0,
+          Max=tonumber(_sv.maxPlayers)or 12,
+          Age=0,
+          Seen=_now,
+          First=_now-#_res*5
+        })
+      end
+    end
+  end;
+  _collect(false);
+  if #_res==0 and _srvs and #_srvs>0 then
+    Bg.Joined={[game.JobId]=_now};
+    pcall(writefile,vK.Path,B0:JSONEncode(Bg.Joined));
+    _collect(true)
+  end;
+  if xY=="p"then
+    table.sort(_res,function(_a,_b)return _a.Players<_b.Players end)
+  end;
+  return _res,_sErr
+end;
+TL.Fetch=function(Oq,xY)
+  local _res={};
+  local _tgts=(type(Oq)==_K[315647]and #Oq>0 and Oq)or{};
+  local _apis={};
+  for _,_t in ipairs(_tgts)do
+    if type(_t)==_K[315647]and type(_t.Api)==_K[318857]and _t.Api~=""and _t.Api~="Server"then
+      if not table.find(_apis,_t.Api)then table.insert(_apis,_t.Api)end
+    end
+  end;
+  local _now=os.time();
+  if #_apis>0 and vK.Base~=""and os.clock()>=(vK.NightOffUntil or 0)and os.clock()>=(vK.LimitUntil or 0)then
+    if not vK.PostedAt or(os.clock()-vK.PostedAt)>120 then
+      pcall(TL.Post,nil,true)
+    end;
+    local _resp,_err=TL.Call(_K[312200],{b=_apis,s=xY},nil,nil,true);
+    if _resp and TL.Poisoned(_resp)then
+      if TL.Post(nil,true)then
+        _resp,_err=TL.Call(_K[312200],{b=_apis,s=xY},nil,nil,true)
+      end
+    end;
+    if type(_resp)==_K[315647]and type(_resp.list)==_K[315647]then
+      for _,_it in ipairs(_resp.list)do
+        if type(_it)==_K[315647]then
+          local _tg=TL.Match(tostring(_it.n or _it.b or""))or _tgts[1];
+          local _rawJ=_it.j or _it.job or _it.jobId;
+          local _decJ=nil;
+          if type(_rawJ)==_K[318857]then
+            if _rawJ:match(_K[311616])then
+              _decJ=_rawJ
+            elseif _rawJ:sub(1,9)==_K[311347]and c.DecodeNightJob then
+              _decJ=c.DecodeNightJob(_rawJ)
+            end
+          end;
+          local _ref=tostring(_it.id or _it.r or _it.ref or _it.server or _decJ or"");
+          if _tg and _ref~=""and _decJ~=game.JobId and(not _decJ or(not Bg.Joined[_decJ]and not TL.Fired(_decJ)))then
+            local _st=tonumber(_it.st)or _now;
+            local _ft=tonumber(_it.ft)or _st;
+            local _det=(type(_it.s)==_K[318857]and _it.s~=""and _it.s~=_K[317599])and _it.s or nil;
+            table.insert(_res,{
+              Target=_tg,
+              Ref=_ref,
+              JobId=_decJ,
+              Detail=_det,
+              Players=tonumber(_it.pl)or 0,
+              Max=tonumber(_it.mx)or 12,
+              Age=math.max(0,tonumber(_it.ag)or(_now-_ft)),
+              Seen=_st,
+              First=_ft
+            })
+          end
+        end
+      end;
+      if #_res>0 then
+        vK.Error=nil;
+        return _res,nil
+      end
+    elseif _err=="http"or _err=="offline"then
+      vK.NightOffUntil=os.clock()+45
+    end
+  end;
+  local _pub,_pErr=TL.PublicEntries(_tgts,xY);
+  if #_pub==0 and _pErr then
+    vK.Error="offline";
+    return _pub,"offline"
+  end;
+  vK.Error=nil;
+  return _pub,nil
+end;
+TL.Resolve=function(Oq)
+  if type(Oq)~=_K[318857]or Oq==""then return nil,_K[312915]end;
+  if Oq:match(_K[311616])then return Oq,nil end;
+  if Oq:sub(1,9)==_K[311347]and c.DecodeNightJob then
+    local _dj=c.DecodeNightJob(Oq);
+    if _dj then return _dj,nil end
+  end;
+  local _resp,_err=TL.Call(_K[315672],nil,tostring(Oq),nil,true);
+  if type(_resp)==_K[315647]then
+    local _rj=_resp.j or _resp.job or _resp.jobId or _resp.id;
+    if type(_rj)==_K[318857]then
+      if _rj:sub(1,9)==_K[311347]and c.DecodeNightJob then
+        _rj=c.DecodeNightJob(_rj)
+      end;
+      if type(_rj)==_K[318857]and _rj:match(_K[311616])then
+        table.insert(vK.Reveals,os.time());
+        return _rj,nil
+      end
+    end;
+    return nil,"job"
+  end;
+  return nil,(_err or _K[312915])
+end;
+TL.ReadJson=function(Oq)
+  local xY,vj=pcall(function()return B0:JSONDecode(readfile(Oq))end);
+  return(xY and type(vj)==_K[315647])and vj or{}
+end;
+TL.LoadJoined=function()
+  for o0,Um in TL.ReadJson(vK.Path)do
+    if os.time()-Um<_K[319112]then Bg.Joined[o0]=Um end
+  end;
+  local Oq=game.JobId;
+  local xY=TL.ReadJson(vK.PendingPath)[Oq];
+  local vj=(type(xY)==_K[315647])and tonumber(xY[1])or tonumber(xY);
+  if vj and(os.time()-vj)<_K[311393]then
+    Bg.Joined[game.JobId]=os.time();
+    vK.Arrived=(type(xY)==_K[315647])and xY[2]or nil;
+    pcall(writefile,vK.Path,B0:JSONEncode(Bg.Joined))
+  end;
+  pcall(writefile,vK.PendingPath,_K[313129])
+end;
+TL.Join=function(Oq,xY)
+  if type(Oq)~=_K[318857]or Oq==""then return false,_K[312915]end;
+  Bg.Pending[Oq]={os.time(),xY};
+  pcall(writefile,vK.PendingPath,B0:JSONEncode(Bg.Pending));
+  vK.Status=_K[317910]..tostring(xY or"Server").._K[312142]..string.sub(Oq,1,8);
+  d(_K[316995]..vK.Status);
+  local _ok,_why=c.TeleportToJob(Oq,xY or"Server");
+  if not _ok then
+    Bg.Pending[Oq]=nil;
+    if _why=="full"or _why=="gone"then
+      Bg.Joined[Oq]=os.time();
+      n[Oq]=os.time()
+    end;
+    return false,_why
+  end;
+  n[game.JobId]=os.time();
+  n[Oq]=os.time();
+  pcall(H);
+  return true,nil
+end;
+TL.JoinEntry=function(Oq,xY)
+  if type(Oq)~=_K[315647]then return false,_K[312915]end;
+  local vj=Oq.JobId;
+  if type(vj)~=_K[318857]or not vj:match(_K[311616])then
+    local _rErr;
+    vj,_rErr=TL.Resolve(Oq.Ref or vj);
+    if not vj then return false,(_rErr or _K[312915])end;
+    Oq.JobId=vj
+  end;
+  if vj==game.JobId then return false,_K[317339]end;
+  if not xY then
+    if Bg.Joined[vj]or TL.Fired(vj)then return false,"joined"end
+  end;
+  return TL.Join(vj,(Oq.Target and Oq.Target.Name)or"Server")
+end;
+TL.Fired=function(Oq)
+  local xY=Bg.Pending[Oq];
+  return xY~=nil and(os.time()-xY[1])<_K[311393]
+end;
+TL.Open=function(Oq)
+  if Oq.Players>=Oq.Max then return false end;
+  for _,vj in vK.Tried do
+    if vj.Name==Oq.Target.Name and math.abs(vj.First-Oq.First)<=2 and os.clock()<vj.Until then
+      return false
+    end
+  end;
+  return true
+end;
+TL.Selected=function()
+  if(#(vK.Bosses or{})==0)and fZ.HopBosses and #fZ.HopBosses>0 then
+    vK.Bosses=fZ.HopBosses
+  end;
+  local Oq={};
+  for _,vj in{{_K[319208],_K[316351],_K[318941]},{_K[316857],_K[315723],_K[317635]}}do
+    local o0=Wq.On[vj[2]]and Bg[vj[1]]or{};
+    for _,U9 in o0 do
+      if table.find(vK[vj[3]],U9.Name)then table.insert(Oq,U9)end
+    end
+  end;
+  return Oq
+end;
+TL.Chosen=function()
+  if(#(vK.Bosses or{})==0)and fZ.HopBosses and #fZ.HopBosses>0 then
+    vK.Bosses=fZ.HopBosses
+  end;
+  local Oq={};
+  for _,vj in{{_K[319208],_K[318941]},{_K[316857],_K[317635]}}do
+    for _,Um in Bg[vj[1]]do
+      if table.find(vK[vj[2]],Um.Name)then table.insert(Oq,Um)end
+    end
+  end;
+  return Oq
+end;
+TL.List=function()
+  local Oq=TL.Chosen();
+  if #Oq==0 then return yj.Notify({Title=_K[311881],Content=_K[318009]})end;
+  vK.Status=_K[317519];
+  local xY,vj=TL.Fetch(Oq);
+  local Um={};
+  for _,jm in ipairs(xY or{})do
+    if jm.Players<jm.Max then table.insert(Um,jm)end
+  end;
+  table.sort(Um,function(Ar,jm)return Ar.Age<jm.Age end);
+  vK.ListMap={};
+  local bP={};
+  for bk=1,math.min(#Um,_K[312266])do
+    local vU=Um[bk];
+    local Y4=vU.Detail and(_K[317736]..vU.Detail.._K[316398])or _K[317349];
+    local KJ=bk.._K[312469]..vU.Target.Name..Y4.._K[314982]..vU.Players.._K[311971]..vU.Max.._K[314982]..vU.Age.._K[318433];
+    bP[bk]=KJ;
+    vK.ListMap[KJ]=vU
+  end;
+  if vK.ListControl then vK.ListControl.SetValues(bP)end;
+  if vj then return yj.Notify({Title=_K[311881],Content=TL.Why(vj)})end;
+  vK.Status=#bP.._K[318611];
+  yj.Notify({Title=_K[311881],Content=#bP.._K[311406]..(#(xY or{})-#Um).._K[316268]})
+end;
+TL.JoinPicked=function()
+  local Oq=vK.ListMap and vK.ListMap[vK.Pick];
+  if Oq then
+    vK.Status=_K[313087]..Oq.Target.Name;
+    local xY,vj=TL.JoinEntry(Oq,true);
+    if xY then return end;
+    local s_=(vj==_K[312915]and _K[317746])or(vj and TL.Why(vj))or _K[318381];
+    return yj.Notify({Title=_K[311881],Content=s_})
+  end;
+  return yj.Notify({Title=_K[311881],Content=_K[313092]})
+end;
+TL.Step=function()
+  local Oq=TL.Selected();
+  if #Oq==0 then return end;
+  for _,o0 in ipairs(Oq)do
+    local pE=o0.Names or o0.Island or o0.Moon or o0.Sword or o0.Raid or o0.Fruit;
+    if j5.Present(o0)then
+      vK.Status=_K[312050]..o0.Name;
+      return
+    end;
+    if not pE and vK.Arrived==o0.Name then
+      vK.Status=_K[312050]..o0.Name;
+      return
+    end
+  end;
+  local xY={};
+  for _,o0 in ipairs(TL.Fetch(Oq)or{})do
+    if TL.Open(o0)then table.insert(xY,o0)end
+  end;
+  table.sort(xY,function(vj,o0)return vj.Age<o0.Age end);
+  if #xY>0 then
+    vK.Status=_K[313087]..xY[1].Target.Name;
+    if TL.JoinMany(xY)then task.wait(10);return end
+  end;
+  if TL.Random()then task.wait(10);return end;
+  vK.Status=_K[313262]
+end;
+TL.JoinMany=function(Oq)
+  local Um=math.min(#Oq,math.max(vK.Burst or 8,5));
+  if Um==0 then return false end;
+  local o0=0;
+  for Pr=1,Um do
+    local _ent=Oq[Pr];
+    local bP,s_=TL.JoinEntry(_ent);
+    if bP then
+      table.insert(vK.Tried,{Name=_ent.Target.Name,First=_ent.First,Until=os.clock()+_K[311393]});
+      fZ.Notify(_K[311881],_K[317910].._ent.Target.Name.._K[315878].."1".._K[317233]);
+      return true
+    end;
+    if s_==_K[312915]then
+      o0+=1
+    elseif s_==_K[316681]then
+      vK.LimitUntil=os.clock()+_K[311393];
+      break
+    end;
+    task.wait(0.15)
+  end;
+  if Um>=3 and o0==Um then
+    vK.LimitUntil=os.clock()+60
+  end;
+  return false
+end;
+TL.Random=function()
+  local _srvs=I();
+  local Oq={};
+  for _,Um in ipairs(_srvs or{})do
+    if not Bg.Joined[Um.jobId]and not TL.Fired(Um.jobId)then
+      table.insert(Oq,Um.jobId)
+    end
+  end;
+  if #Oq==0 and _srvs and #_srvs>0 then
+    Bg.Joined={[game.JobId]=os.time()};
+    pcall(writefile,vK.Path,B0:JSONEncode(Bg.Joined));
+    for _,Um in ipairs(_srvs)do
+      if Um.jobId~=game.JobId then table.insert(Oq,Um.jobId)end
+    end
+  end;
+  for _i=1,math.min(#Oq,math.max(vK.Burst or 8,5))do
+    if TL.Join(Oq[_i],_K[315543])then
+      fZ.Notify(_K[311881],_K[317385].."1".._K[317233]);
+      return true
+    end;
+    task.wait(0.18)
+  end;
+  d(_K[313041]);
+  fZ.Notify(_K[311881],_K[315803]);
+  return false
+end;
+TL.HopTo=function(Oq,xY)
+  local vj={};
+  local bP={};
+  for _,U9 in{_K[319208],_K[316857]}do
+    for _,PM in Bg[U9]do
+      if table.find(Oq,PM.Name)or(PM.Names and type(Oq)==_K[315647]and(function()
+        for _,_nm in ipairs(Oq)do if table.find(PM.Names,_nm)then return true end end;
+        return false
+      end)())then
+        if not table.find(vj,PM)then table.insert(vj,PM)end
+      end
+    end
+  end;
+  local Um=TL.Fetch(vj);
+  for _,U9 in ipairs(Um or{})do
+    if TL.Open(U9)then table.insert(bP,U9)end
+  end;
+  table.sort(bP,function(s_,U9)
+    local hY=xY~=nil and s_.Players>xY;
+    if hY==(xY~=nil and U9.Players>xY)then return s_.Age<U9.Age end;
+    return hY
+  end);
+  if #bP>0 and TL.JoinMany(bP)then return true end;
+  return TL.Random()
+end;
+fZ.HopTo=TL.HopTo;]=],2))
+_lootoraReplace(65,string.sub([=[!table.insert(yj.Connections,B0 .TeleportInitFailed:Connect(function()if Cw.Enabled then Cw.LastQueuedPayload=nil PG.Queued=false task.delay(0.5,function()xY(true)end)end end))]=],2),string.sub([=[!table.insert(yj.Connections,B0 .TeleportInitFailed:Connect(function(_pl,_res)if _res==Enum.TeleportResult.IsTeleporting then return end;if Cw.Enabled then Cw.LastQueuedPayload=nil PG.Queued=false task.delay(0.2,function()xY(true)end)end end))]=],2))
 
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
