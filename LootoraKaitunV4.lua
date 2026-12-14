@@ -1,10 +1,12 @@
--- Lootora Kaitun V4 | Build: 1798600001 | Anti-Tab-Freeze & Multi-Tab Stability Fix
+-- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
--- HelperResetRevision: 3 | Trial return detection, movement cancellation, confirmed respawn & anti-freeze.
+-- HelperResetRevision: 2 | Trial return detection, movement cancellation and confirmed respawn.
+-- AntiFreezeRevision: 1 | Bounded live caches, discovery and remote workers.
 local source=[========[
--- Lootora Kaitun V4 | Build: 1798600001 | Anti-Tab-Freeze & Multi-Tab Stability Fix
+-- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
--- HelperResetRevision: 3 | Trial return detection, movement cancellation, confirmed respawn & anti-freeze.
+-- HelperResetRevision: 2 | Trial return detection, movement cancellation and confirmed respawn.
+-- AntiFreezeRevision: 1 | Bounded live caches, discovery and remote workers.
 
 local Qs=(type(getgenv)== "function" and getgenv())or _G 
 local jx=(Qs.__LootoraFromTeleport==true)Qs.__LootoraFromTeleport=nil 
@@ -68,7 +70,7 @@ local sF=S1 .. "/done_mains.json"
 local q4=S1 .. "/joined_servers_" ..tostring(th.Name).. ".json" 
 local HS=S1 .. "/lever_" ..tostring(th.Name).. ".json" 
 local aE=S1 .. "/config_" ..tostring(th.Name).. ".json" 
-local HA=S1 .. "/vm_boot_help_reset_v3.lua" 
+local HA=S1 .. "/vm_boot_help_reset_antifreeze.lua" 
 local Bt=S1 .. "/loader_url.txt" 
 local PY=S1 .. "/v3_" ..tostring(th.Name).. ".json" 
 local iQ=S1 .. "/force_fm_" ..tostring(th.Name).. ".json" 
@@ -94,56 +96,26 @@ if not isfolder(S1)then pcall(makefolder,S1)
 end 
 end 
 end RJ()
-local o6,Qy do
-local _memCache={}
-local _rawCache={}
-local _sharedTtl={[OG]=1.2,[sF]=1.5}
-o6=function(zu)
-local now=os.clock()
-local ttl=_sharedTtl[zu]
-local hit=_memCache[zu]
-if hit and(ttl==nil or(now-hit.at)<ttl)then
-return hit.val
-end
-if type(isfile)== "function" and type(readfile)== "function" then
-local okExists,exists=pcall(isfile,zu)
-if okExists and exists then
+local function o6(zu)
+if type(isfile)== "function" and type(readfile)== "function" and isfile(zu)then 
 local b3,J1=pcall(readfile,zu)
-if b3 and type(J1)== "string" and J1~= "" then
-if hit and _rawCache[zu]==J1 then
-hit.at=now
-return hit.val
-end
+if b3 and type(J1)== "string" and J1~= "" then 
 local SY,P1=pcall(kQ.JSONDecode,kQ,J1)
-if SY and type(P1)== "table" then
-_rawCache[zu]=J1
-_memCache[zu]={val=P1,at=now}
-return P1
-end
-end
-elseif okExists and not exists then
-_rawCache[zu]=nil
-_memCache[zu]={val=nil,at=now}
-end
-end
-return hit and hit.val or nil
-end
-Qy=function(f4,es)
-local Ne,OY=pcall(kQ.JSONEncode,kQ,es)
-if not(Ne and type(OY)== "string")then
-return false
-end
-_memCache[f4]={val=es,at=os.clock()}
-if _rawCache[f4]==OY then
-return true
-end
-_rawCache[f4]=OY
+if SY and type(P1)== "table" then 
+return P1 
+end 
+end 
+end 
+return nil 
+end 
+local function Qy(f4,es)
 if type(writefile)== "function" then RJ()
-pcall(writefile,f4,OY)
-return true
-end
-return false
-end
+local Ne,OY=pcall(kQ.JSONEncode,kQ,es)
+if Ne and type(OY)== "string" then pcall(writefile,f4,OY)
+return true 
+end 
+end 
+return false 
 end 
 if not JW or type(Mo.config)~= "table" then 
 local xA=o6(aE)
@@ -203,55 +175,14 @@ end pB()Qr()
 end 
 end)
 local v3= 0 pJ=function()
-if MB== "HELP" then return end
 local ry=os.clock()
-if ry-v3< 20 then 
+if ry-v3< 18 then 
 return 
 end v3=ry 
-if type(sethiddenproperty)== "function" then pcall(sethiddenproperty,th, "SimulationRadius" , 480 )
-elseif type(setsimulationradius)== "function" then pcall(setsimulationradius, 480 , 520 )
+if type(sethiddenproperty)== "function" then pcall(sethiddenproperty,th, "SimulationRadius" , 3000 )
+elseif type(setsimulationradius)== "function" then pcall(setsimulationradius, 3000 , 3000 )
 end 
 end 
-local _keepOrigin={Locations=true,EnemySpawns=true,PlayerSpawns=true,SafeZones=true,LightingZones=true,RaceAuraEffect=true}
-task.spawn(function()
-while fg()and th.Parent do task.wait( 12 )
-if not fg()or not th.Parent then break end
-pcall(function()
-local wo=workspace:FindFirstChild( "_WorldOrigin" )
-if wo then
-local kids=wo:GetChildren()
-if #kids> 220 then
-local removed= 0
-for idx=#kids, 1 ,- 1 do
-local ch=kids[idx]
-if ch and not _keepOrigin[ch.Name]and not ch:IsA( "Folder" )then
-local nm=ch.Name
-if nm== "DamageCounter" or nm== "Foam" or nm== "SlashHit" or nm== "Sound" or nm== "HitEffect" or ch:IsA( "BasePart" )or ch:IsA( "Attachment" )then
-pcall(ch.Destroy,ch)
-removed=removed+ 1
-if removed>= 180 then break end
-end
-end
-end
-end
-end
-local pg=th:FindFirstChildOfClass( "PlayerGui" )
-local ns=pg and pg:FindFirstChild( "Notifications" )
-local st=ns and ns:FindFirstChild( "NotificationStack" )
-if st then
-local nKids=st:GetChildren()
-if #nKids> 35 then
-for idx= 1 ,#nKids- 20 do
-local item=nKids[idx]
-if item and not item:IsA( "UIListLayout" )and not item:IsA( "UIPadding" )then
-pcall(item.Destroy,item)
-end
-end
-end
-end
-end)
-end
-end)
 end 
 local function cp(DO,Zi)Zi=Zi or  0 
 local Pz=type(DO)
@@ -323,13 +254,12 @@ local function l6()
 local ae=(type(getgenv)== "function" and getgenv())or _G 
 return clearqueueonteleport or clear_teleport_queue or clearteleportqueue or(syn and syn.clear_queue_on_teleport)or(fluxus and fluxus.clear_queue_on_teleport)or(delta and delta.clear_queue_on_teleport)or(codex and codex.clear_queue_on_teleport)or ae.clearqueueonteleport or ae.clear_teleport_queue 
 end 
-local B3=table.concat({ "-- __LootoraKaitunV4Boot" , "repeat task.wait(0.2) until game:IsLoaded() and game:GetService('Players') and game:GetService('Players').LocalPlayer" , "local _env = (type(getgenv) == 'function' and getgenv()) or _G" , "local _lk = tostring(game.PlaceId) .. ':' .. tostring(game.JobId)" , "if _env.__LootoraKaitunBootKey == _lk and type(_env.__LootoraKaitunBootAt) == 'number' and (os.time() - _env.__LootoraKaitunBootAt) < 8 then return end" , "_env.__LootoraKaitunBootKey = _lk" , "_env.__LootoraKaitunBootAt = os.time()" , "_env.__LootoraFromTeleport = true" , "_env.config = %s" , "_env.LootoraKaitunV4Url = %q" , "local _ld = loadstring or load" , "local function _comp(s)" , "    if type(s) ~= 'string' or #s < 1000 then return nil, 0 end" , "    local ok, fn = pcall(_ld, s)" , "    if ok and type(fn) == 'function' then" , "        return fn, tonumber(string.match(s, 'Build:%%s*(%%d+)')) or 0" , "    end" , "    return nil, 0" , "end" , "local _cFn, _cBuild = nil, 0" , "if type(isfile) == 'function' and type(readfile) == 'function' and isfile(%q) then" , "    local okR, raw = pcall(readfile, %q)" , "    if okR then _cFn, _cBuild = _comp(raw) end" , "    if okR and _cFn and string.find(raw, 'HelperResetRevision: 3', 1, true) then _cFn(); return end" , "end" , "local _u = _env.LootoraKaitunV4Url" , "local _sep = string.find(_u, '?', 1, true) and '&' or '?'" , "local _req = (syn and syn.request) or (http and http.request) or (fluxus and fluxus.request) or http_request or request" , "local _maxT = _cFn and 2 or 6" , "for _t = 1, _maxT do" , "    local _fu = _u .. _sep .. 'v=' .. tostring(os.time()) .. '_' .. tostring(_t)" , "    local _ok, _src = pcall(game.HttpGet, game, _fu)" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) and type(_req) == 'function' then" , "        local rok, res = pcall(_req, { Url = _fu, Method = 'GET' })" , "        if rok and type(res) == 'table' and type(res.Body) == 'string' then _ok, _src = true, res.Body end" , "    end" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) then" , "        _ok, _src = pcall(game.HttpGet, game, _u)" , "    end" , "    if _ok then" , "        local _rFn, _rBuild = _comp(_src)" , "        if _rFn and (not _cFn or _rBuild > _cBuild) then _rFn(); return end" , "    end" , "    if _cFn and _t >= _maxT then _cFn(); return end" , "    task.wait(1.2)" , "end" , "if _cFn then _cFn() end" ,}, "\010" )
+local B3=table.concat({ "-- __LootoraKaitunV4Boot" , "repeat task.wait(0.2) until game:IsLoaded() and game:GetService('Players') and game:GetService('Players').LocalPlayer" , "local _env = (type(getgenv) == 'function' and getgenv()) or _G" , "local _lk = tostring(game.PlaceId) .. ':' .. tostring(game.JobId)" , "if _env.__LootoraKaitunBootKey == _lk and type(_env.__LootoraKaitunBootAt) == 'number' and (os.time() - _env.__LootoraKaitunBootAt) < 8 then return end" , "_env.__LootoraKaitunBootKey = _lk" , "_env.__LootoraKaitunBootAt = os.time()" , "_env.__LootoraFromTeleport = true" , "_env.config = %s" , "_env.LootoraKaitunV4Url = %q" , "local _ld = loadstring or load" , "local function _comp(s)" , "    if type(s) ~= 'string' or #s < 1000 then return nil, 0 end" , "    local ok, fn = pcall(_ld, s)" , "    if ok and type(fn) == 'function' then" , "        return fn, tonumber(string.match(s, 'Build:%%s*(%%d+)')) or 0" , "    end" , "    return nil, 0" , "end" , "local _cFn, _cBuild = nil, 0" , "if type(isfile) == 'function' and type(readfile) == 'function' and isfile(%q) then" , "    local okR, raw = pcall(readfile, %q)" , "    if okR then _cFn, _cBuild = _comp(raw) end" , "    if okR and _cFn and string.find(raw, 'AntiFreezeRevision: 1', 1, true) then _cFn(); return end" , "end" , "local _u = _env.LootoraKaitunV4Url" , "local _sep = string.find(_u, '?', 1, true) and '&' or '?'" , "local _req = (syn and syn.request) or (http and http.request) or (fluxus and fluxus.request) or http_request or request" , "local _maxT = _cFn and 2 or 6" , "for _t = 1, _maxT do" , "    local _fu = _u .. _sep .. 'v=' .. tostring(os.time()) .. '_' .. tostring(_t)" , "    local _ok, _src = pcall(game.HttpGet, game, _fu)" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) and type(_req) == 'function' then" , "        local rok, res = pcall(_req, { Url = _fu, Method = 'GET' })" , "        if rok and type(res) == 'table' and type(res.Body) == 'string' then _ok, _src = true, res.Body end" , "    end" , "    if not (_ok and type(_src) == 'string' and #_src > 1000) then" , "        _ok, _src = pcall(game.HttpGet, game, _u)" , "    end" , "    if _ok then" , "        local _rFn, _rBuild = _comp(_src)" , "        if _rFn and (not _cFn or _rBuild > _cBuild) then _rFn(); return end" , "    end" , "    if _cFn and _t >= _maxT then _cFn(); return end" , "    task.wait(1.2)" , "end" , "if _cFn then _cFn() end" ,}, "\010" )
 local function nv()
 local nm=P6()
 local pZ=string.format(B3,cp(l3),nm,HA,HA)Mo.__LootoraKaitunLoader=pZ 
 return pZ 
-end
-local function _jsNow(uI)Qy(aE,l3)
+end JS=function(uI)Qy(aE,l3)
 local x1=l6()
 if l3[ "Auto Load" ]==false then 
 if type(x1)== "function" then pcall(x1)
@@ -355,37 +285,18 @@ if hJ then rX.Armed=true rX.LastPayload=fJ
 return true 
 end 
 return false 
-end
-local _jsPending=false
-local _jsForce=false
-JS=function(uI,syncNow)
-if syncNow then
-return _jsNow(uI)
-end
-if uI then _jsForce=true end
-if _jsPending then return true end
-_jsPending=true
-task.defer(function()
-_jsPending=false
-if not fg()then return end
-local f=_jsForce
-_jsForce=false
-pcall(_jsNow,f)
-end)
-return true
-end
-kU=function()Mo.__LootoraKaitunBootKey=nil Mo.__LootoraKaitunBootAt=nil _jsNow(false)
+end kU=function()Mo.__LootoraKaitunBootKey=nil Mo.__LootoraKaitunBootAt=nil JS(false)
 end 
 local function YF()rX.Teleporting=false rX.Armed=false rX.LastPayload=nil task.delay(0.35,function()
-if fg()then _jsNow(true)
+if fg()then JS(true)
 end 
 end)
 end Mo.__LootoraClearTpLock=YF Mo.__LootoraQueueKaitunTeleport=JS task.defer(function()
-if fg()then _jsNow(true)
+if fg()then JS(true)
 end 
 end)YR(th.OnTeleport:Connect(function(h4)
 if h4==Enum.TeleportState.Started or h4==Enum.TeleportState.InProgress then Mo.__LootoraKaitunBootKey=nil Mo.__LootoraKaitunBootAt=nil rX.Teleporting=true rX.TeleportStartedAt=os.clock()Qy(aE,l3)
-if not rX.Armed then _jsNow(true)
+if not rX.Armed then JS(true)
 end 
 elseif h4==Enum.TeleportState.Failed then YF()
 end 
@@ -564,7 +475,10 @@ end
 if not xw then 
 local cV=th:FindFirstChildOfClass( "PlayerGui" )or th:WaitForChild( "PlayerGui" , 20 )gK(cV)
 end Z5(DN)
-end
+end task.spawn(function()
+while fg()do Z5(DN)task.wait(0.6)
+end pcall(lQ)
+end)
 local function tJ(Sl,U1,Mt)
 local yG=Instance.new(Sl)
 for tI,Fq in pairs(U1 or{})do yG[tI]=Fq 
@@ -602,8 +516,8 @@ if ID.UserInputType==Enum.UserInputType.MouseButton1 or ID.UserInputType==Enum.U
 if gN then 
 return 
 end gN=true ty=ID.Position Et=K_.Position Iv= 0 
-local WA=nil WA=ID.Changed:Connect(function()
-if ID.UserInputState==Enum.UserInputState.End or ID.UserInputState==Enum.UserInputState.Cancel then 
+local WA=nil WA=YR(ID.Changed:Connect(function()
+if ID.UserInputState==Enum.UserInputState.End then 
 if WA then pcall(function()WA:Disconnect()
 end)WA=nil 
 end 
@@ -614,7 +528,7 @@ end
 if jD and r6 and ty and Iv< 10 and(ID.Position-ty).Magnitude< 10 then r6()
 end 
 end 
-end)
+end))
 end 
 end))YR(Qc.InputChanged:Connect(function(GJ)
 if GJ.UserInputType==Enum.UserInputType.MouseMovement or GJ.UserInputType==Enum.UserInputType.Touch then Dv=GJ 
@@ -670,13 +584,9 @@ end))YR(ZM.MouseLeave:Connect(function()ZM.BackgroundTransparency= 1
 end))YR(ZM.MouseButton1Click:Connect(oC))
 return ZM 
 end sC( "\226\128\148" , 72 , 13 ,function()Mn.Visible=false 
-end)
-local _reflowCards=nil
-local _closeAllDropdowns=nil
-sC( "\226\150\161" , 40 , 13 ,function()IC=not IC 
+end)sC( "\226\150\161" , 40 , 13 ,function()IC=not IC 
 local sH=IC and gw or Cg D6:Create(Mn,TweenInfo.new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Size=UDim2 .fromOffset(sH.X,sH.Y),}):Play()V9()
-if _reflowCards then _reflowCards()end
-end)sC( "\226\156\149" , 8 , 13 ,function()if _closeAllDropdowns then _closeAllDropdowns()end Mn.Visible=false 
+end)sC( "\226\156\149" , 8 , 13 ,function()Mn.Visible=false 
 end)
 local BJ=tJ( "TextButton" ,{Name= "LootoraMenuToggleIcon" ,Position=UDim2 .fromOffset( 16 , 76 ),Size=UDim2 .fromOffset( 48 , 48 ),BackgroundColor3=Color3 .fromRGB( 10 , 13 , 24 ),BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=true,ZIndex= 40 ,},DN)Hu(BJ, 12 )
 local yk=fF(BJ,Color3 .fromRGB( 112 , 128 , 255 ),1.7,0.12)Fu(BJ, 41 , 12 )
@@ -686,11 +596,9 @@ if not fg()then pcall(lQ)
 return 
 end 
 local AH=os.clock()
-if(AH-wS)<0.18 then 
+if(AH-wS)<0.22 then 
 return 
-end wS=AH
-if Mn.Visible and _closeAllDropdowns then _closeAllDropdowns()end
-Mn.Visible=not Mn.Visible yk.Color=Mn.Visible and Color3 .fromRGB( 76 , 194 , 255 )or Color3 .fromRGB( 138 , 92 , 255 )
+end wS=AH Z5(DN)Mn.Visible=not Mn.Visible yk.Color=Mn.Visible and Color3 .fromRGB( 76 , 194 , 255 )or Color3 .fromRGB( 138 , 92 , 255 )
 end z6(BJ,BJ,Ev)
 local T8=tJ( "Frame" ,{Position=UDim2 .fromOffset( 8 , 42 ),Size=UDim2 .new( 0 , 156 , 1 ,- 50 ),BackgroundTransparency= 1 ,ZIndex= 16 ,},Mn)tJ( "UIListLayout" ,{Padding=UDim.new( 0 , 4 ),SortOrder=Enum.SortOrder.LayoutOrder,},T8)
 local mO=tJ( "Frame" ,{Position=UDim2 .fromOffset( 174 , 40 ),Size=UDim2 .new( 1 ,- 186 , 1 ,- 48 ),BackgroundTransparency= 1 ,ZIndex= 16 ,},Mn)
@@ -719,78 +627,29 @@ end
 local uz={}
 local VA={}
 local PH=nil 
-local _txSvc=game:GetService( "TextService" )
-local _cardResizers={}
-local _dropdownClosers={}
-_reflowCards=function()
-for _,fn in ipairs(_cardResizers)do pcall(fn)end
-end
-_closeAllDropdowns=function(exceptFn)
-for _,fn in ipairs(_dropdownClosers)do
-if fn~=exceptFn then pcall(fn)end
-end
-end
 local function eP(os,Xp,tk)table.insert(VA,{Label=os,Vi=Xp,En=tk})os.Text=le()and Xp or tk 
 end 
 local function UT(y7,Vx,EK,su,_D)
 local mg=tJ( "TextButton" ,{LayoutOrder=Vx,Size=UDim2 .new( 1 , 0 , 0 , 34 ),BackgroundColor3=Color3 .fromRGB( 45 , 50 , 62 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=false,ZIndex= 17 ,},T8)Hu(mg, 7 )
 local vS=tJ( "Frame" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=UDim2 .new( 0 , 2 ,0.5, 0 ),Size=UDim2 .fromOffset( 3 , 16 ),BackgroundColor3=UE,BorderSizePixel= 0 ,Visible=false,ZIndex= 19 ,},mg)Hu(vS, 2 )Vb(EK,mg)
 local kJ=tJ( "TextLabel" ,{Position=UDim2 .fromOffset( 34 , 0 ),Size=UDim2 .new( 1 ,- 38 , 1 , 0 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 12 ,TextColor3=Color3 .fromRGB( 186 , 194 , 210 ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex= 18 ,},mg)eP(kJ,su,_D)
-local YI=tJ( "ScrollingFrame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 1 ,- 34 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,ScrollBarThickness= 3 ,ScrollBarImageColor3=Color3 .fromRGB( 92 , 102 , 124 ),CanvasSize=UDim2 .fromOffset( 0 , 0 ),AutomaticCanvasSize=Enum.AutomaticSize.None,Visible=false,ZIndex= 17 ,},mO)
-local _yl=tJ( "UIListLayout" ,{Padding=UDim.new( 0 , 6 ),SortOrder=Enum.SortOrder.LayoutOrder,},YI)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 2 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 2 ),PaddingRight=UDim.new( 0 , 6 ),},YI)
-local function _syncCanvas()
-local h=_yl.AbsoluteContentSize.Y+ 16
-if YI.CanvasSize.Y.Offset~=h then YI.CanvasSize=UDim2 .fromOffset( 0 ,h)end
-end
-YR(_yl:GetPropertyChangedSignal( "AbsoluteContentSize" ):Connect(_syncCanvas))
-task.defer(_syncCanvas)
-local DU={Key=y7,Vi=su,En=_D,Btn=mg,Bar=vS,Label=kJ,Page=YI,Layout=_yl,SyncCanvas=_syncCanvas,NextOrder= 0 ,}uz[y7]=DU YR(mg.MouseButton1Click:Connect(function()
-if PH==y7 then return end
-_closeAllDropdowns()
-PH=y7 
+local YI=tJ( "ScrollingFrame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 1 ,- 34 ),BackgroundTransparency= 1 ,BorderSizePixel= 0 ,ScrollBarThickness= 3 ,ScrollBarImageColor3=Color3 .fromRGB( 92 , 102 , 124 ),CanvasSize=UDim2 .fromOffset( 0 , 0 ),AutomaticCanvasSize=Enum.AutomaticSize.Y,Visible=false,ZIndex= 17 ,},mO)tJ( "UIListLayout" ,{Padding=UDim.new( 0 , 6 ),SortOrder=Enum.SortOrder.LayoutOrder,},YI)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 2 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 2 ),PaddingRight=UDim.new( 0 , 6 ),},YI)
+local DU={Key=y7,Vi=su,En=_D,Btn=mg,Bar=vS,Label=kJ,Page=YI,NextOrder= 0 ,}uz[y7]=DU YR(mg.MouseButton1Click:Connect(function()PH=y7 
 for bu,cd in pairs(uz)do 
 local q0=(bu==y7)cd.Page.Visible=q0 cd.Bar.Visible=q0 cd.Btn.BackgroundTransparency=q0 and 0.28 or  1 cd.Label.TextColor3=q0 and Color3 .fromRGB( 246 , 248 , 255 )or Color3 .fromRGB( 182 , 190 , 206 )
-end vB.Text=le()and DU.Vi or DU.En
-_syncCanvas()
+end vB.Text=le()and DU.Vi or DU.En 
 end))
 return DU 
 end 
 local function s9(zb,rd)zb.NextOrder=zb.NextOrder+ 1 
-local tP=tJ( "Frame" ,{LayoutOrder=zb.NextOrder,Size=UDim2 .new( 1 , 0 , 0 ,rd or  46 ),BackgroundColor3=Color3 .fromRGB( 37 , 40 , 49 ),BackgroundTransparency=0.16,BorderSizePixel= 0 ,ZIndex= 18 ,},zb.Page)Hu(tP, 7 )fF(tP,Color3 .fromRGB( 78 , 85 , 102 ), 1 ,0.55)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 9 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 14 ),PaddingRight=UDim.new( 0 , 14 ),},tP)
+local tP=tJ( "Frame" ,{LayoutOrder=zb.NextOrder,Size=UDim2 .new( 1 , 0 , 0 ,rd or  46 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3 .fromRGB( 37 , 40 , 49 ),BackgroundTransparency=0.16,BorderSizePixel= 0 ,ZIndex= 18 ,},zb.Page)Hu(tP, 7 )fF(tP,Color3 .fromRGB( 78 , 85 , 102 ), 1 ,0.55)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 9 ),PaddingBottom=UDim.new( 0 , 9 ),PaddingLeft=UDim.new( 0 , 14 ),PaddingRight=UDim.new( 0 , 14 ),},tP)
 return tP 
 end 
 local function Nn(zm,UX,jU,oO)
-local initTxt=tostring(oO or  "..." )
-local uW=s9(zm, 56 )
+local uW=s9(zm, 54 )
 local Si=tJ( "TextLabel" ,{Size=UDim2 .new( 1 , 0 , 0 , 17 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamMedium,TextSize= 13 ,TextColor3=Color3 .fromRGB( 242 , 245 , 250 ),TextXAlignment=Enum.TextXAlignment.Left,ZIndex= 19 ,},uW)eP(Si,UX,jU)
-local WI=tJ( "TextLabel" ,{Position=UDim2 .fromOffset( 0 , 20 ),Size=UDim2 .new( 1 , 0 , 0 , 18 ),BackgroundTransparency= 1 ,Font=Enum.Font.Gotham,TextSize= 12 ,LineHeight=1.18,TextColor3=Color3 .fromRGB( 164 , 172 , 188 ),TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Text=initTxt,ZIndex= 19 ,},uW)
-local _lastTxt=initTxt
-local _lastH= 56
-local function _measureAndApply(force)
-local availW=(IC and  424 or  350 )
-local okB,b=pcall(_txSvc.GetTextSize,_txSvc,_lastTxt, 12 ,Enum.Font.Gotham,Vector2 .new(availW, 2000 ))
-local lines= 1
-if not okB or not b then
-for _ in string.gmatch(_lastTxt, "\010" )do lines=lines+ 1 end
-lines=math.max(lines,math.ceil(#_lastTxt/ 48 ))
-end
-local textH=(okB and b)and math.max( 16 ,math.ceil(b.Y*1.18)+ 2 )or(lines* 16 + 2 )
-local cardH=math.max( 56 , 38 +textH)
-if force or cardH~=_lastH then
-_lastH=cardH
-WI.Size=UDim2 .new( 1 , 0 , 0 ,textH)
-uW.Size=UDim2 .new( 1 , 0 , 0 ,cardH)
-if zm and zm.SyncCanvas then zm.SyncCanvas()end
-end
-end
-_measureAndApply(true)
-table.insert(_cardResizers,function()_measureAndApply(true)end)
-return{Card=uW,SetValue=function(WZ)
-local s=tostring(WZ or  "" )
-if s==_lastTxt then return end
-_lastTxt=s
-WI.Text=s
-_measureAndApply(false)
+local WI=tJ( "TextLabel" ,{Position=UDim2 .fromOffset( 0 , 20 ),Size=UDim2 .new( 1 , 0 , 0 , 16 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency= 1 ,Font=Enum.Font.Gotham,TextSize= 12 ,LineHeight=1.18,TextColor3=Color3 .fromRGB( 164 , 172 , 188 ),TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,Text=tostring(oO or  "..." ),ZIndex= 19 ,},uW)
+return{Card=uW,SetValue=function(WZ)WI.Text=tostring(WZ or  "" )
 end,}
 end 
 local function F2(P_,xq,jL,we,NR)
@@ -800,14 +659,7 @@ local HW=(we==true)
 local GI=tJ( "TextButton" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 , 0 ,0.5, 0 ),Size=UDim2 .fromOffset( 42 , 21 ),BackgroundColor3=HW and UE or Color3 .fromRGB( 30 , 33 , 41 ),BorderSizePixel= 0 ,Text= "" ,AutoButtonColor=false,ZIndex= 19 ,},LI)Hu(GI, 9 )
 local e0=fF(GI,Color3 .fromRGB( 142 , 150 , 168 ),1.2,HW and  1 or 0.25)
 local Ro=tJ( "Frame" ,{AnchorPoint=Vector2 .new( 0 ,0.5),Position=HW and UDim2 .new( 1 ,- 18 ,0.5, 0 )or UDim2 .new( 0 , 3 ,0.5, 0 ),Size=UDim2 .fromOffset( 15 , 15 ),BackgroundColor3=HW and Color3 .fromRGB( 14 , 18 , 26 )or Color3 .fromRGB( 190 , 197 , 212 ),BorderSizePixel= 0 ,ZIndex= 20 ,},GI)Hu(Ro, 8 )
-local function PA(Ub,xk)
-local nxt=(Ub==true)
-if HW==nxt then
-if xk and NR then task.spawn(NR,HW)end
-return
-end
-HW=nxt
-D6:Create(GI,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundColor3=HW and UE or Color3 .fromRGB( 30 , 33 , 41 ),}):Play()e0 .Transparency=HW and  1 or 0.25 D6:Create(Ro,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Position=HW and UDim2 .new( 1 ,- 18 ,0.5, 0 )or UDim2 .new( 0 , 3 ,0.5, 0 ),BackgroundColor3=HW and Color3 .fromRGB( 14 , 18 , 26 )or Color3 .fromRGB( 190 , 197 , 212 ),}):Play()
+local function PA(Ub,xk)HW=(Ub==true)D6:Create(GI,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{BackgroundColor3=HW and UE or Color3 .fromRGB( 30 , 33 , 41 ),}):Play()e0 .Transparency=HW and  1 or 0.25 D6:Create(Ro,TweenInfo.new(0.15,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Position=HW and UDim2 .new( 1 ,- 18 ,0.5, 0 )or UDim2 .new( 0 , 3 ,0.5, 0 ),BackgroundColor3=HW and Color3 .fromRGB( 14 , 18 , 26 )or Color3 .fromRGB( 190 , 197 , 212 ),}):Play()
 if xk and NR then task.spawn(NR,HW)
 end 
 end YR(GI.MouseButton1Click:Connect(function()PA(not HW,true)
@@ -848,33 +700,19 @@ local ZV=tJ( "TextButton" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .ne
 local K2=tostring(Zo or  "" )
 local K8=tJ( "TextLabel" ,{Position=UDim2 .fromOffset( 10 , 0 ),Size=UDim2 .new( 1 ,- 28 , 1 , 0 ),BackgroundTransparency= 1 ,Font=Enum.Font.Gotham,TextSize= 12 ,TextColor3=(K2~= "" )and Color3 .fromRGB( 238 , 242 , 250 )or Color3 .fromRGB( 160 , 168 , 184 ),TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,Text=(K2~= "" )and K2 or(le()and(CQ or  "Ch\225\187\141n..." )or(xa or  "Select..." )),ZIndex= 21 ,},ZV)
 local i2=tJ( "TextLabel" ,{AnchorPoint=Vector2 .new( 1 ,0.5),Position=UDim2 .new( 1 ,- 8 ,0.5, 0 ),Size=UDim2 .fromOffset( 16 , 16 ),BackgroundTransparency= 1 ,Font=Enum.Font.GothamBold,TextSize= 11 ,TextColor3=Color3 .fromRGB( 185 , 192 , 208 ),Text= "\226\140\132" ,ZIndex= 21 ,},ZV)
-local _ucH=(#at> 0 )and( 8 +#at* 26 +(#at- 1 )* 2 )or  8
-local Uc=tJ( "Frame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 0 ,_ucH),BackgroundColor3=Color3 .fromRGB( 29 , 32 , 40 ),BorderSizePixel= 0 ,Visible=false,ZIndex= 22 ,},J7)Hu(Uc, 6 )fF(Uc,Color3 .fromRGB( 78 , 86 , 104 ), 1 ,0.4)tJ( "UIListLayout" ,{Padding=UDim.new( 0 , 2 ),SortOrder=Enum.SortOrder.LayoutOrder,},Uc)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 4 ),PaddingBottom=UDim.new( 0 , 4 ),PaddingLeft=UDim.new( 0 , 4 ),PaddingRight=UDim.new( 0 , 4 ),},Uc)
+local Uc=tJ( "Frame" ,{Position=UDim2 .fromOffset( 0 , 34 ),Size=UDim2 .new( 1 , 0 , 0 , 0 ),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=Color3 .fromRGB( 29 , 32 , 40 ),BorderSizePixel= 0 ,Visible=false,ZIndex= 22 ,},J7)Hu(Uc, 6 )fF(Uc,Color3 .fromRGB( 78 , 86 , 104 ), 1 ,0.4)tJ( "UIListLayout" ,{Padding=UDim.new( 0 , 2 ),SortOrder=Enum.SortOrder.LayoutOrder,},Uc)tJ( "UIPadding" ,{PaddingTop=UDim.new( 0 , 4 ),PaddingBottom=UDim.new( 0 , 4 ),PaddingLeft=UDim.new( 0 , 4 ),PaddingRight=UDim.new( 0 , 4 ),},Uc)
 local RO=false 
 local er={}
-local function _setOpen(openState)
-if RO==openState then return end
-RO=openState
-Uc.Visible=RO
-J7.Size=UDim2 .new( 1 , 0 , 0 ,RO and( 52 +_ucH)or  46 )
-i2 .Text=RO and  "\226\140\131" or  "\226\140\132"
-if W5 and W5.SyncCanvas then W5.SyncCanvas()end
-end
-local function _closeSelf()_setOpen(false)end
-table.insert(_dropdownClosers,_closeSelf)
 local function Kd(mK,gB)K2=tostring(mK or  "" )K8 .Text=(K2~= "" )and K2 or(le()and(CQ or  "Ch\225\187\141n..." )or(xa or  "Select..." ))K8 .TextColor3=(K2~= "" )and Color3 .fromRGB( 238 , 242 , 250 )or Color3 .fromRGB( 160 , 168 , 184 )
 for vh,hA in pairs(er)do hA.BackgroundTransparency=(vh==K2)and 0.35 or  1 hA.TextColor3=(vh==K2)and UE or Color3 .fromRGB( 224 , 230 , 242 )
-end _setOpen(false)
+end RO=false Uc.Visible=false i2 .Text= "\226\140\132" 
 if gB and NC then task.spawn(NC,K2)
 end 
 end 
 for AD,qF in ipairs(at)do 
 local Xe=tJ( "TextButton" ,{LayoutOrder=AD,Size=UDim2 .new( 1 , 0 , 0 , 26 ),BackgroundColor3=Color3 .fromRGB( 52 , 58 , 74 ),BackgroundTransparency=(qF==K2)and 0.35 or  1 ,BorderSizePixel= 0 ,Font=Enum.Font.GothamMedium,TextSize= 12 ,TextColor3=(qF==K2)and UE or Color3 .fromRGB( 224 , 230 , 242 ),TextXAlignment=Enum.TextXAlignment.Left,Text= "   " ..tostring(qF),ZIndex= 23 ,},Uc)Hu(Xe, 5 )er[qF]=Xe YR(Xe.MouseButton1Click:Connect(function()Kd(qF,true)
 end))
-end YR(ZV.MouseButton1Click:Connect(function()
-local nxt=not RO
-if nxt then _closeAllDropdowns(_closeSelf)end
-_setOpen(nxt)
+end YR(ZV.MouseButton1Click:Connect(function()RO=not RO Uc.Visible=RO i2 .Text=RO and  "\226\140\131" or  "\226\140\132" 
 end))
 return{Set=Kd,RefreshPlaceholder=function()
 if K2== "" then K8 .Text=le()and(CQ or  "Ch\225\187\141n..." )or(xa or  "Select..." )
@@ -1000,7 +838,7 @@ end kS.WebhookStatus=VL( "\196\144\195\163 g\225\187\173i m\225\187\145c: " , "S
 else kS.WebhookStatus=VL( "L\225\187\151i g\225\187\173i th\195\180ng b\195\161o (ki\225\187\131m tra URL)" , "Send failed (check URL)" )
 end Dm.SetValue(kS.WebhookStatus)
 end)
-end ec.MainWindow=Mn ec.PillTitleLbl=R2 ec.PillStatusLbl=YK ec.AccountInfoCard=dn ec.TrainerInfoCard=hV ec.ServerJobCard=yA ec.StatusInfoCard=K9 ec.EnableKaitunToggle=m5 ec.AutoRerollToggle=XO 
+end ec.PillTitleLbl=R2 ec.PillStatusLbl=YK ec.AccountInfoCard=dn ec.TrainerInfoCard=hV ec.ServerJobCard=yA ec.StatusInfoCard=K9 ec.EnableKaitunToggle=m5 ec.AutoRerollToggle=XO 
 end 
 local function Zc(Xx,...)
 local Kj=Xx 
@@ -1047,28 +885,105 @@ end
 end 
 return nil 
 end 
-local function Te(...)
-if MB=="HELP" and select(1,...)=="RaceV4Progress" and select(2,...)=="Teleport"
-    and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return nil end
-local a0=zs:FindFirstChild( "Remotes" )
-local GM=a0 and a0:FindFirstChild( "CommF_" )
-if not GM then 
-return nil 
-end 
-local Jc=table.pack(...)
-local DP=nil 
-local w3=os.clock()task.spawn(function()
-if MB=="HELP" and Jc[1]=="RaceV4Progress" and Jc[2]=="Teleport"
-    and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then DP=table.pack(false,"helper round active") return end
-DP=table.pack(pcall(GM.InvokeServer,GM,table.unpack(Jc, 1 ,Jc.n)))
-end)
-while not DP and os.clock()-w3< 10 do task.wait(0.05)
-end 
-if DP and DP[ 1 ] and DP.n >= 2 then 
-return table.unpack(DP, 2 ,DP.n) 
-end 
-return nil 
-end 
+-- REMOTE_BROKER_V3_BEGIN
+local Te do
+    -- Timed-out callers leave the worker in this bounded list until it finishes.
+    -- No retry queue and no detached replacement workers are created on timeout.
+    local pending={}
+    local closed=false
+    local limit=8
+    kS.RemoteInvokeLimit=limit
+    kS.RemoteInvokePending=0
+
+    local function active()
+        return not closed and fg()
+    end
+    local function allowed(args)
+        if not active() then return false end
+        if MB=="HELP" and args[1]=="RaceV4Progress" and args[2]=="Teleport"
+            and type(kS.HelpTempleBlocked)=="function" then
+            local ok,blocked=pcall(kS.HelpTempleBlocked)
+            if not ok or blocked then return false end
+        end
+        return true
+    end
+    local function sameArgs(left,right)
+        if left.n~=right.n then return false end
+        for index=1,left.n do
+            if left[index]~=right[index] then return false end
+        end
+        return true
+    end
+    local function finish(job,result)
+        if job.Done then return end
+        job.Result=result
+        job.Done=true
+        for index=#pending,1,-1 do
+            if pending[index]==job then table.remove(pending,index) break end
+        end
+        kS.RemoteInvokePending=#pending
+    end
+    local function enqueue(remote,args)
+        if not remote or not allowed(args) then return nil end
+        for _,job in ipairs(pending) do
+            if job.Remote==remote and sameArgs(job.Args,args) then return job end
+        end
+        if #pending>=limit then return nil end
+        local job={Remote=remote,Args=args,Done=false}
+        pending[#pending+1]=job
+        kS.RemoteInvokePending=#pending
+        local ok,thread=pcall(task.spawn,function()
+            -- The helper can finish Trial after enqueue but before dispatch.
+            if not allowed(args) then finish(job,nil) return end
+            local result=table.pack(pcall(function()
+                return remote:InvokeServer(table.unpack(args,1,args.n))
+            end))
+            if not active() or job.Cancelled then result=nil end
+            finish(job,result)
+        end)
+        if not ok then
+            finish(job,nil)
+            return nil
+        end
+        job.Thread=thread
+        return job
+    end
+    kS.InvokeRemoteOnce=function(remote,...)
+        return enqueue(remote,table.pack(...))~=nil
+    end
+    Te=function(...)
+        local deadline=os.clock()+10
+        local args=table.pack(...)
+        local folder=zs:FindFirstChild("Remotes")
+        local remote=folder and folder:FindFirstChild("CommF_")
+        local job=enqueue(remote,args)
+        if not job then return nil end
+        while not job.Done and active() and os.clock()<deadline do
+            task.wait(0.05)
+        end
+        local result=job.Done and job.Result
+        if active() and result and result[1] and result.n>=2 then
+            return table.unpack(result,2,result.n)
+        end
+        return nil
+    end
+    -- Existing run cleanup calls Disconnect() on every YR-managed disposable.
+    YR({Disconnect=function()
+        if closed then return end
+        closed=true
+        for index=#pending,1,-1 do
+            local job=pending[index]
+            job.Cancelled=true
+            if type(task.cancel)=="function" and job.Thread then
+                local ok=pcall(task.cancel,job.Thread)
+                if ok then finish(job,nil) end
+            end
+        end
+        -- Without task.cancel, unfinished jobs retain their slots until return;
+        -- the closed broker rejects all further work and ignores old results.
+    end})
+end
+-- REMOTE_BROKER_V3_END
 local function _g()
 local Dk=game.PlaceId 
 if Dk== 2753915549 or Dk==85211729168715 then 
@@ -1254,26 +1169,48 @@ end
 local TL=nil 
 local m1,nb,OQ,Qa do 
 local gH={}
-local _gHSet=setmetatable({},{__mode= "k" })
+-- Only current, unique character parts belong in the per-frame collision list.
+local characterPartIndex={}
+local trackedCharacter=nil
+local partAddedConnection=nil
+local partRemovingConnection=nil
+local partCacheClosed=false
 local JH=nil 
 local Y3=nil 
 local kj=nil 
 local jj=l3 .TweenSpeed 
-local function _trackBodyPart(mE)
-if mE and mE:IsA( "BasePart" )and not _gHSet[mE]then
-if mE:FindFirstAncestorOfClass( "Tool" )==nil and mE:FindFirstAncestorOfClass( "Accessory" )==nil then
-_gHSet[mE]=true
-table.insert(gH,mE)
+local function trackCharacterPart(part)
+    if partCacheClosed or not trackedCharacter or characterPartIndex[part]
+        or not part:IsA("BasePart") or not part:IsDescendantOf(trackedCharacter) then return end
+    gH[#gH+1]=part
+    characterPartIndex[part]=#gH
 end
+local function untrackCharacterPart(part)
+    local index=characterPartIndex[part]
+    if not index then return end
+    local lastIndex=#gH
+    local lastPart=gH[lastIndex]
+    gH[index]=lastPart
+    gH[lastIndex]=nil
+    characterPartIndex[part]=nil
+    if lastPart~=part then characterPartIndex[lastPart]=index end
 end
+local function detachCharacterParts()
+    local added=partAddedConnection
+    local removing=partRemovingConnection
+    partAddedConnection=nil
+    partRemovingConnection=nil
+    trackedCharacter=nil
+    if added then pcall(added.Disconnect,added) end
+    if removing then pcall(removing.Disconnect,removing) end
+    table.clear(gH)
+    table.clear(characterPartIndex)
 end
-local function ZO(qq)table.clear(gH)table.clear(_gHSet)
-if not qq then 
-return 
-end 
-for nL,mE in ipairs(qq:GetDescendants())do _trackBodyPart(mE)
-end 
-end 
+local function ZO(qq)
+    if not qq then return end
+    -- Seed once per character; ongoing membership is event driven.
+    for _,part in ipairs(qq:GetDescendants()) do trackCharacterPart(part) end
+end
 local function OP(is,F5)
 if not is or not is.Parent then 
 return 
@@ -1301,16 +1238,32 @@ if Vf then pcall(Vf.Destroy,Vf)
 end 
 end 
 end 
+-- Register one lifetime disposer; respawns replace only these two connections.
+TL=YR({Disconnect=function()
+    if partCacheClosed then return end
+    partCacheClosed=true
+    detachCharacterParts()
+end})
 local function CN(GU)
-if TL then pcall(function()TL:Disconnect()
-end)TL=nil 
-end ZO(GU)
-if GU then TL=GU.DescendantAdded:Connect(_trackBodyPart)
-end 
-end 
+    if partCacheClosed or not fg() or GU~=th.Character then return end
+    detachCharacterParts()
+    if not GU then return end
+    trackedCharacter=GU
+    partAddedConnection=GU.DescendantAdded:Connect(function(part)
+        if not partCacheClosed and fg() and trackedCharacter==GU and th.Character==GU then
+            trackCharacterPart(part)
+        end
+    end)
+    partRemovingConnection=GU.DescendantRemoving:Connect(function(part)
+        if not partCacheClosed and trackedCharacter==GU then untrackCharacterPart(part) end
+    end)
+    ZO(GU)
+end
 if th.Character then CN(th.Character)
-end YR(th.CharacterAdded:Connect(function(OK)task.wait(0.2)CN(OK)
-end))m1=function()JH=nil Y3=nil kj=nil 
+end YR(th.CharacterAdded:Connect(function(OK)
+    task.wait(0.2)
+    if not partCacheClosed and fg() and th.Character==OK then CN(OK) end
+end))m1=function()JH=nil Y3=nil kj=nil kS.HelpMoveOwnerCharacter=nil kS.HelpMoveOwnerEpoch=nil 
 local x2=th.Character 
 if x2 then 
 local eV=x2:FindFirstChild( "HumanoidRootPart" )
@@ -1329,25 +1282,20 @@ return false
 end m1()kU()Te(Sj)
 return true 
 end YR(ii.Stepped:Connect(function(w1,Mx)
-if MB=="HELP" and kS.HelpMoveBlocked then
-    if kS.HelpMoveBlocked(JH or Y3) or (kS.HelpMoveOwnerCharacter and kS.HelpMoveOwnerCharacter~=th.Character)
-        or ((JH or Y3) and kS.HelpMoveOwnerEpoch~=(kS.HelpMoveEpoch or 0)) then m1() return end
+local M6=JH or Y3
+if not fg() or not l3.Enabled or not M6 or k3() then return end
+if MB=="HELP" then
+    if (kS.HelpFrameBlocked and kS.HelpFrameBlocked(M6))
+        or (kS.HelpMoveOwnerCharacter and kS.HelpMoveOwnerCharacter~=th.Character)
+        or kS.HelpMoveOwnerEpoch~=(kS.HelpMoveEpoch or 0) then m1() return end
 end
-local M6=JH or Y3 
-if not fg()or not l3 .Enabled or not M6 or k3()then 
-return 
-end 
 local Xt,A2,nK=xK()
 if not Xt or not A2 or not nK then 
 return 
 end OP(nK,true)
-for YG=#gH, 1 ,- 1 do 
+for YG= 1 ,#gH do 
 local C2=gH[YG]
-if not C2 or not C2 .Parent or not C2:IsDescendantOf(Xt)then
-if C2 then _gHSet[C2]=nil end
-gH[YG]=gH[#gH]
-gH[#gH]=nil
-elseif C2 .CanCollide then C2 .CanCollide=false 
+if C2 and C2 .Parent and C2 .CanCollide then C2 .CanCollide=false 
 end 
 end 
 if A2 .Sit then A2 .Sit=false 
@@ -1443,11 +1391,16 @@ return wA~=nil and(wA.Position-MM).Magnitude<=MS
 end 
 end 
 local b2,Hc,HU,L4,O7,nS,Ih,sw do 
-local Db={Combo= 0 ,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt= 0 ,}
+-- COMBAT_DISCOVERY_FREEZE_FIX_BEGIN
+local Db={Combo=0,CombatUtil=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},
+    HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt=0,
+    NextResolveAt=0,ResolveBusy=false,DiscoveryGeneration=0,
+    GcScanBusy=false,NextGcScanAt=0,GcRetryDelay=4,GcCursor=1,}
 local function zY(kR)
 if type(kR)~= "table" then 
 return 
 end 
+if #Db.MouseMods>=4 then return end
 for Cz,_A in ipairs(Db.MouseMods)do 
 if rawequal(_A,kR)then 
 return 
@@ -1488,70 +1441,147 @@ if#yn== 0 then qm(MT(Ni))
 end 
 return yn 
 end 
-local function ON()
-local LQ=zs:FindFirstChild( "Modules" )
-if LQ and not Db.CombatUtil then Db.CombatUtil=MT(LQ:FindFirstChild( "CombatUtil" ))
-end 
-if not(type(Db.GlobalMod)== "table" and type(Db.GlobalMod.casFunc)== "function" )then 
-local Js=zs:FindFirstChild( "Global" )
-for kL,QU in ipairs(fl(Js))do 
-if not Db.GlobalMod then Db.GlobalMod=QU 
-end 
-if type(QU.casFunc)== "function" then Db.GlobalMod=QU break 
-end 
-end 
-end 
-if#Db.MouseMods== 0 then 
-local Lx=zs:FindFirstChild( "Mouse" )
-for oj,iH in ipairs(fl(Lx))do zY(iH)
-end 
-end 
-local J6=not(type(Db.GlobalMod)== "table" and type(Db.GlobalMod.casFunc)== "function" )
-local En=(#Db.MouseMods== 0 )
-Db.GcScans=Db.GcScans or  0
-if(J6 or En)and Db.GcScans< 1 and type(getgc)== "function" and(os.clock()-Db.LastGcScanAt)>= 25 then Db.LastGcScanAt=os.clock()Db.GcScans=Db.GcScans+ 1 pcall(function()
-for ca,Lh in ipairs(getgc(true))do 
-if type(Lh)== "table" then 
-if J6 and type(rawget(Lh, "casFunc" ))== "function" then Db.GlobalMod=Lh J6=false 
-end 
-if En and typeof(rawget(Lh, "Hit" ))== "CFrame" and(rawget(Lh, "UnitRay" )~=nil or type(getmetatable(Lh))== "table" )then zY(Lh)En=(#Db.MouseMods== 0 )
-end 
-if not J6 and not En then break end
-end 
-end 
-end)
-end 
-local iE=LQ and LQ:FindFirstChild( "Net" )
-if not iE then 
-return 
-end 
-local u5=MT(iE)
-if u5 and type(u5 .RemoteEvent)== "function" then 
-if not Db.RegisterAttack then 
-local gG,Ew=pcall(function()
-return u5:RemoteEvent( "RegisterAttack" ,true)
-end)
-if gG and Ew then Db.RegisterAttack=Ew 
-end 
-end 
-if not Db.RegisterHit then 
-local bL,i0=pcall(function()
-return u5:RemoteEvent( "RegisterHit" ,true)
-end)
-if bL and i0 then Db.RegisterHit=i0 
-end 
-end 
-end Db.RegisterAttack=Db.RegisterAttack or iE:FindFirstChild( "RE/RegisterAttack" )Db.RegisterHit=Db.RegisterHit or iE:FindFirstChild( "RE/RegisterHit" )
-if Db.HitSender==nil then Db.HitSender=false pcall(function()
-if Db.GlobalMod and type(Db.GlobalMod.SendHitsToServer)== "function" then Db.HitSender=Db.GlobalMod.SendHitsToServer 
-return 
-end 
-local b7=getsenv or getmenv 
-if type(b7)== "function" then Db.HitSender=b7(iE)._G.SendHitsToServer or false 
-end 
-end)
-end 
-end 
+-- Direct module resolution is shared by attacks and skills. Heap discovery is
+-- optional skill-aim setup; ordinary M1 farming must never enumerate getgc().
+local function aimMouseReady()
+    for _,mouse in ipairs(Db.MouseMods) do
+        local ok,hit=pcall(function() return mouse.Hit end)
+        if ok and typeof(hit)=="CFrame" then return true end
+    end
+    return false
+end
+local function aimReady()
+    return type(Db.GlobalMod)=="table" and type(Db.GlobalMod.casFunc)=="function"
+        and aimMouseReady()
+end
+local function scanAimDependencies()
+    local now=os.clock()
+    if not fg() or not l3.Enabled or type(getgc)~="function" or Db.GcScanBusy
+        or now<Db.NextGcScanAt or aimReady() then return end
+    Db.GcScanBusy=true
+    Db.LastGcScanAt=now
+    Db.NextGcScanAt=now+Db.GcRetryDelay
+    local generation=Db.DiscoveryGeneration
+    task.spawn(function()
+        -- task.spawn starts immediately; yield before the native heap snapshot.
+        task.wait()
+        local ok,err=pcall(function()
+            if not fg() or not l3.Enabled or generation~=Db.DiscoveryGeneration or aimReady() then return end
+            local heap=getgc(true)
+            if type(heap)~="table" then return end
+            local count=#heap
+            if count==0 then return end
+            local cursor=((Db.GcCursor-1)%count)+1
+            local budget=math.min(count,4096)
+            local mouseReady=aimMouseReady()
+            for visited=1,budget do
+                if not fg() or not l3.Enabled or generation~=Db.DiscoveryGeneration then break end
+                local item=heap[cursor]
+                if type(item)=="table" then
+                    if not(type(Db.GlobalMod)=="table" and type(Db.GlobalMod.casFunc)=="function")
+                        and type(rawget(item,"casFunc"))=="function" then Db.GlobalMod=item end
+                    if not mouseReady and typeof(rawget(item,"Hit"))=="CFrame"
+                        and (rawget(item,"UnitRay")~=nil or type(getmetatable(item))=="table") then
+                        zY(item)
+                        mouseReady=aimMouseReady()
+                    end
+                end
+                cursor=(cursor%count)+1
+                Db.GcCursor=cursor
+                if mouseReady and type(Db.GlobalMod)=="table" and type(Db.GlobalMod.casFunc)=="function" then break end
+                if visited%128==0 and visited<budget then task.wait() end
+            end
+            heap=nil
+        end)
+        Db.GcScanBusy=false
+        if generation==Db.DiscoveryGeneration then
+            if aimReady() then Db.GcRetryDelay=4
+            else Db.GcRetryDelay=math.min(Db.GcRetryDelay*2,60) end
+            Db.NextGcScanAt=os.clock()+Db.GcRetryDelay
+            Db.GcScanError=not ok and tostring(err) or nil
+        end
+    end)
+end
+local function ON(wantAim)
+    local now=os.clock()
+    if not Db.ResolveBusy and now>=Db.NextResolveAt then
+        Db.ResolveBusy=true
+        Db.NextResolveAt=now+1
+        local ok,err=pcall(function()
+            local modules=zs:FindFirstChild("Modules")
+            local combat=modules and modules:FindFirstChild("CombatUtil")
+            local global=zs:FindFirstChild("Global")
+            local mouse=zs:FindFirstChild("Mouse")
+            local net=modules and modules:FindFirstChild("Net")
+            local changed=false
+            if combat~=Db.CombatInstance then
+                Db.CombatInstance=combat Db.CombatUtil=nil changed=true
+            end
+            if global~=Db.GlobalInstance then
+                Db.GlobalInstance=global Db.GlobalResolved=false Db.GlobalMod=nil changed=true
+            end
+            if mouse~=Db.MouseInstance then
+                Db.MouseInstance=mouse Db.MouseResolved=false
+                Db.MouseMods={} Db.MouseMod=nil changed=true
+            end
+            if net~=Db.NetInstance then
+                Db.NetInstance=net Db.NetModule=nil Db.RegisterAttack=nil Db.RegisterHit=nil
+                Db.HitSender=nil Db.NetEnvChecked=false changed=true
+            end
+            if changed then
+                Db.DiscoveryGeneration=Db.DiscoveryGeneration+1
+                Db.GcCursor=1 Db.GcRetryDelay=4 Db.NextGcScanAt=0
+            end
+            if combat and not Db.CombatUtil then Db.CombatUtil=MT(combat) end
+            if global and not Db.GlobalResolved then
+                local variants=fl(global)
+                Db.GlobalResolved=#variants>0
+                for _,candidate in ipairs(variants) do
+                    if not Db.GlobalMod then Db.GlobalMod=candidate end
+                    if type(candidate.casFunc)=="function" then Db.GlobalMod=candidate break end
+                end
+            end
+            if mouse and not Db.MouseResolved then
+                local variants=fl(mouse)
+                Db.MouseResolved=#variants>0
+                for _,candidate in ipairs(variants) do zY(candidate) end
+            end
+            if net then
+                -- require() returns a cached export, but repeatedly entering it (and
+                -- executor environment fallbacks) on every hit is unnecessary.
+                if not Db.NetModule then Db.NetModule=MT(net) end
+                local network=Db.NetModule
+                if type(network)=="table" and type(network.RemoteEvent)=="function" then
+                    if not Db.RegisterAttack then
+                        local found,value=pcall(network.RemoteEvent,network,"RegisterAttack",true)
+                        if found and value then Db.RegisterAttack=value end
+                    end
+                    if not Db.RegisterHit then
+                        local found,value=pcall(network.RemoteEvent,network,"RegisterHit",true)
+                        if found and value then Db.RegisterHit=value end
+                    end
+                end
+                Db.RegisterAttack=Db.RegisterAttack or net:FindFirstChild("RE/RegisterAttack")
+                Db.RegisterHit=Db.RegisterHit or net:FindFirstChild("RE/RegisterHit")
+                if type(Db.GlobalMod)=="table" and type(Db.GlobalMod.SendHitsToServer)=="function" then
+                    Db.HitSender=Db.GlobalMod.SendHitsToServer
+                elseif not Db.NetEnvChecked then
+                    Db.NetEnvChecked=true Db.HitSender=false
+                    local reader=getsenv or getmenv
+                    if type(reader)=="function" then
+                        local read,env=pcall(reader,net)
+                        if read and type(env)=="table" and type(env._G)=="table"
+                            and type(env._G.SendHitsToServer)=="function" then Db.HitSender=env._G.SendHitsToServer end
+                    end
+                end
+            end
+        end)
+        Db.ResolveBusy=false
+        Db.ResolveError=not ok and tostring(err) or nil
+    end
+    if wantAim then scanAimDependencies() end
+end
+-- COMBAT_DISCOVERY_FREEZE_FIX_END
 local function y0(D7)
 if not D7 then 
 return nil 
@@ -1658,9 +1688,8 @@ return false
 end am=os.clock()
 local C5=Eb( "Awakening" )
 local t4=C5 and C5:FindFirstChild( "RemoteFunction" )
-if t4 then task.spawn(function()pcall(t4 .InvokeServer,t4,true)
-end)
-return true 
+if t4 then
+return kS.InvokeRemoteOnce(t4,true)
 end pcall(function()
 local UV=game:GetService( "VirtualInputManager" )UV:SendKeyEvent(true,Enum.KeyCode.Y,false,game)task.wait(0.06)UV:SendKeyEvent(false,Enum.KeyCode.Y,false,game)
 end)
@@ -1736,12 +1765,9 @@ local N5= 0
 local T6= 0 
 local RA= 0 
 local u_= "LootoraSkillAim" 
-local Im=(type(Mo.__LootoraSkillAimState)== "table" and Mo.__LootoraSkillAimState)or{Installed=false,Active=false,CF=CFrame.new(),Part=nil,PlayerMouse=nil,OldIndex=nil,}
-Mo.__LootoraSkillAimState=Im
-Im.Active=false
+local Im={Installed=false,Active=false,CF=CFrame.new(),Part=nil,PlayerMouse=nil,OldIndex=nil,}
 local function Sw()
 if Im.Installed then 
-if not Im.PlayerMouse then pcall(function()Im.PlayerMouse=th:GetMouse()end)end
 return 
 end Im.Installed=true 
 if type(hookmetamethod)== "function" and type(checkcaller)== "function" then pcall(function()
@@ -1753,12 +1779,11 @@ local eY=(type(newcclosure)== "function" )and newcclosure or function(z7)
 return z7 
 end 
 local B0 B0=hookmetamethod(game, "__index" ,eY(function(self,cH)
-local st=Mo.__LootoraSkillAimState
-if st and st.Active and rawequal(self,st.PlayerMouse)and not checkcaller()then 
+if Im.Active and rawequal(self,Im.PlayerMouse)and not checkcaller()then 
 if cH== "Hit" then 
-return st.CF 
-elseif cH== "Target" and st.Part then 
-return st.Part 
+return Im.CF 
+elseif cH== "Target" and Im.Part then 
+return Im.Part 
 end 
 end 
 return B0(self,cH)
@@ -1916,12 +1941,6 @@ local function P2(CK,fP)
 if not CK or not CK.Parent or not CK.Visible then 
 return false, 0 , 0 
 end 
-if ec.MainWindow and ec.MainWindow.Visible then
-return false, 0 , 0
-end
-if sY.KeyboardEnabled and not sY.TouchEnabled then
-return false, 0 , 0
-end
 local JM=CK.AbsoluteSize 
 if JM.X<= 4 or JM.Y<= 4 then 
 return false, 0 , 0 
@@ -1939,16 +1958,25 @@ return true,Wj,Ms
 end 
 return false, 0 , 0 
 end 
-local function No(kT,s4,lb,yd,Fw)ON()Sw()
+local function No(kT,s4,lb,yd,Fw)ON(true)Sw()
+if Im.Cleanup then Im.Cleanup() end
+local aimEpoch=(Im.Epoch or 0)+1
+Im.Epoch=aimEpoch
+local aimValues={}
+local aimAdded=nil
+local aimRemoving=nil
+local aimClosed=false
+local function addAimValue(value)
+    if value:IsA("Vector3Value") or value:IsA("CFrameValue") then
+        aimValues[value]=true
+    end
+end
+if yd and yd.Parent then
+    aimAdded=yd.DescendantAdded:Connect(addAimValue)
+    aimRemoving=yd.DescendantRemoving:Connect(function(value) aimValues[value]=nil end)
+    for _,value in ipairs(yd:GetDescendants()) do addAimValue(value) end
+end
 local XC={}Im.CF=kT Im.Part=lb Im.Active=true 
-local _mpVals={}
-if yd and yd.Parent then pcall(function()
-for c4,N4 in ipairs(yd:GetDescendants())do
-if N4 .Name== "MousePos" and(N4:IsA( "Vector3Value" )or N4:IsA( "CFrameValue" ))then
-table.insert(_mpVals,N4)
-end
-end
-end)end
 for Ss,Ao in ipairs(Db.MouseMods)do 
 if type(Ao)== "table" then pcall(function()Ao.Hit=kT 
 if lb then Ao.Target=lb 
@@ -1976,7 +2004,24 @@ end)
 end 
 end 
 end 
+local function closeAim()
+    if aimClosed then return end
+    aimClosed=true
+    if aimAdded then aimAdded:Disconnect() aimAdded=nil end
+    if aimRemoving then aimRemoving:Disconnect() aimRemoving=nil end
+    table.clear(aimValues)
+    for _,restore in ipairs(XC) do pcall(restore) end
+    table.clear(XC)
+    if Im.Epoch==aimEpoch then
+        Im.Active=false
+        Im.Cleanup=nil
+        pcall(function() ii:UnbindFromRenderStep(u_) end)
+    end
+end
+Im.Cleanup=closeAim
 local function nM()
+if aimClosed then return end
+if not fg() or not l3.Enabled or Im.Epoch~=aimEpoch then closeAim() return end
 local ri=Im.CF 
 local tO=ri.Position 
 for mI,v4 in ipairs(Db.MouseMods)do 
@@ -1984,14 +2029,15 @@ if type(v4)== "table" then pcall(function()v4 .Hit=ri
 end)
 end 
 end 
-for c4= 1 ,#_mpVals do
-local N4=_mpVals[c4]
-if N4 and N4 .Parent then
-if N4:IsA( "Vector3Value" )then N4 .Value=tO
-elseif N4:IsA( "CFrameValue" )then N4 .Value=ri
+if yd and yd.Parent then
+for value in pairs(aimValues) do
+    if value.Parent and value.Name=="MousePos" then
+        pcall(function()
+            if value:IsA("Vector3Value") then value.Value=tO else value.Value=ri end
+        end)
+    elseif not value.Parent then aimValues[value]=nil end
 end
-end
-end
+end 
 local Ib=workspace.CurrentCamera 
 if Ib and(Ib.CFrame.Position-tO).Magnitude>1.5 then pcall(function()Ib.CFrame=CFrame.lookAt(Ib.CFrame.Position,tO)
 end)
@@ -2000,17 +2046,20 @@ end nM()pcall(function()ii:UnbindFromRenderStep(u_)
 end)pcall(function()ii:BindToRenderStep(u_,Enum.RenderPriority.First.Value,nM)
 end)
 return function(wg,hG)
+if aimClosed or Im.Epoch~=aimEpoch then return end
 if wg then Im.CF=wg 
 if hG then Im.Part=hG 
 end nM()
 return 
-end Im.Active=false pcall(function()ii:UnbindFromRenderStep(u_)
-end)
-for ky,Ce in ipairs(XC)do pcall(Ce)
-end table.clear(XC)
-end 
-end 
-local function af(YV,xn,fc,iD,KQ,k0)ON()
+end closeAim()
+end
+end
+YR({Disconnect=function()
+    if Im.Cleanup then Im.Cleanup() end
+    Im.Active=false
+    pcall(function() ii:UnbindFromRenderStep(u_) end)
+end})
+local function af(YV,xn,fc,iD,KQ,k0)ON(true)
 local ll,nf,Ks=xK()
 if not ll or not nf or not Ks then 
 return false 
@@ -2154,9 +2203,8 @@ return true
 end 
 if Cm(KY)== "Fruit" and(os.clock()-xI>=0.42)then 
 local ez=xU:FindFirstChildOfClass( "RemoteFunction" )
-if ez then xI=os.clock()task.spawn(function()pcall(ez.InvokeServer,ez, "TAP" )
-end)
-return true 
+if ez then xI=os.clock()
+return kS.InvokeRemoteOnce(ez,"TAP")
 end 
 end 
 return false 
@@ -2719,17 +2767,7 @@ local tZ=tonumber(Gz)or 0.28
 local s1=os.clock()-Rj 
 if s1<tZ then task.wait(tZ-s1)
 end Rj=os.clock()
-local args=table.pack(...)
-local res=nil
-local started=os.clock()
-task.spawn(function()
-res=table.pack(pcall(P0 .InvokeServer,P0,table.unpack(args, 1 ,args.n)))
-end)
-while not res and(os.clock()-started)<6.0 do task.wait(0.05)end
-if res then
-return table.unpack(res, 1 ,res.n)
-end
-return false,nil
+return pcall(P0 .InvokeServer,P0,...)
 end 
 local function gM(Kb)
 local r4,iU=pcall(Ct.GetErrorCode,Ct)
@@ -2790,23 +2828,13 @@ if gM(E7)then pcall(function()ah.Visible=false
 end)pcall(Ct.ClearError,Ct)pH()
 end 
 end 
-local _seenPrompts=setmetatable({},{__mode= "k" })
 local function TW(Jw)
-if not Jw or Jw.Name~= "ErrorPrompt" or _seenPrompts[Jw]then 
+if not Jw or Jw.Name~= "ErrorPrompt" then 
 return 
-end _seenPrompts[Jw]=true
-task.defer(MJ,Jw)pcall(function()
-local cVis,cAnc
-cVis=Jw:GetPropertyChangedSignal( "Visible" ):Connect(function()
-if not fg()then if cVis then cVis:Disconnect()end if cAnc then cAnc:Disconnect()end return end
-if Jw.Visible then task.defer(MJ,Jw)end
-end)
-cAnc=Jw.AncestryChanged:Connect(function(_,par)
-if not par or not fg()then
-if cVis then cVis:Disconnect()cVis=nil end
-if cAnc then cAnc:Disconnect()cAnc=nil end
-end
-end)
+end task.defer(MJ,Jw)pcall(function()YR(Jw:GetPropertyChangedSignal( "Visible" ):Connect(function()
+if fg()and Jw.Visible then task.defer(MJ,Jw)
+end 
+end))
 end)
 end task.spawn(function()
 local Sd,mk=pcall(game.GetService,game, "CoreGui" )
@@ -3331,7 +3359,12 @@ end
 end 
 return nil 
 end j3=function()
-local MV=o6(OG)
+local syncNow=os.clock()
+if syncNow>=(_q.NextLocalReadAt or 0) then
+    _q.NextLocalReadAt=syncNow+0.4
+    _q.LocalStateSnapshot=o6(OG)
+end
+local MV=_q.LocalStateSnapshot
 if MG(MV)then 
 local pP=math.abs(vd()-(tonumber(MV.updatedAt)or  0 ))
 if pP< 85 and MV.isVipServer~=true then 
@@ -3384,12 +3417,15 @@ if type(It)== "table" then
 for GS,aL in pairs(It)do GG[GS]=aL 
 end 
 end kS.Phase=ht
-local OZ=table.concat({tostring(GG.jobId),tostring(GG.placeId),tostring(GG.sea),tostring(GG.phase),tostring(GG.allowHelpJoin),tostring(GG.allowGhoulJoin),tostring(GG.isFullMoon),tostring(GG.isVipServer),tostring(GG.nonHelperPlayers),tostring(GG.mainTeam),tostring(GG.mainRace),}, "|" )
-local nowClk=os.clock()
-if OZ~=_q.LastDiskSig or type(It)== "table" or(nowClk-(_q.LastDiskAt or -99))>=4.5 then
-_q.LastDiskSig=OZ
-_q.LastDiskAt=nowClk
-Qy(OG,GG)
+local OZ=table.concat({tostring(GG.jobId),tostring(GG.placeId),tostring(GG.sea),tostring(GG.phase),tostring(GG.allowHelpJoin),tostring(GG.allowGhoulJoin),tostring(GG.isFullMoon),tostring(GG.isVipServer),tostring(GG.nonHelperPlayers),tostring(GG.mainTeam),}, "|" )
+local localStateSig=OZ.."|"..tostring(GG.mainRace).."|"..tostring(GG.tier).."|"..tostring(GG.gears)
+local localStateNow=os.clock()
+if It~=nil or localStateSig~=_q.LastLocalStateSig or localStateNow-(_q.LastLocalStateWriteAt or -1)>=1 then
+    Qy(OG,GG)
+    _q.LastLocalStateSig=localStateSig
+    _q.LastLocalStateWriteAt=localStateNow
+    _q.LocalStateSnapshot=GG
+    _q.NextLocalReadAt=localStateNow+0.4
 end
 local IK=(OZ~=_q.PendingSig)or(OZ~=_q.LastSentSig)_q.PendingPayload=GG _q.PendingSig=OZ 
 if IK then task.spawn(fj)
@@ -4465,25 +4501,8 @@ elseif string.find(GK, "more training" , 1 ,true)or string.find(GK, "need to tra
 elseif string.find(GK, "ancient clock" , 1 ,true)or string.find(GK, "place the gear" , 1 ,true)or string.find(GK, "\196\145\225\187\147ng h\225\187\147 c\225\187\149" , 1 ,true)then kS.DoorNeedClockAt=os.clock()
 elseif string.find(GK, "pull the lever" , 1 ,true)or string.find(GK, "remain sealed" , 1 ,true)or string.find(GK, "c\225\186\167n g\225\186\161t" , 1 ,true)then kS.LeverPulled=false kS.LeverVerifiedJobId= "" 
 end 
-end
-local c1,c2,c3
-local function _drop()
-if c1 then c1:Disconnect()c1=nil end
-if c2 then c2:Disconnect()c2=nil end
-if c3 then c3:Disconnect()c3=nil end
-end
-c1=rS:GetPropertyChangedSignal( "Text" ):Connect(function()
-if not fg()then _drop()return end
-D0()
-end)
-c2=rS:GetPropertyChangedSignal( "Visible" ):Connect(function()
-if not fg()then _drop()return end
-task.delay(0.08,function()if fg()and rS.Parent then D0()end end)
-end)
-c3=rS.AncestryChanged:Connect(function(_,par)
-if not par or not fg()then _drop()end
-end)
-D0()
+end YR(rS:GetPropertyChangedSignal( "Text" ):Connect(D0))YR(rS:GetPropertyChangedSignal( "Visible" ):Connect(function()task.delay(0.08,D0)
+end))D0()
 end 
 local function m0(GW)
 if not GW then 
@@ -4682,7 +4701,7 @@ end
 end 
 return false 
 end 
-local function CG(forceRestore)
+local function CG()
 local cj=workspace:FindFirstChild( "Map" )
 if not cj then 
 return nil 
@@ -4693,10 +4712,8 @@ return Hp
 end 
 for jl,Oo in ipairs({zs:FindFirstChild( "MapStash" ),zs})do 
 local Nh=Oo and Oo:FindFirstChild( "Temple of Time" )
-if Nh and Nh:IsA( "Model" )then
-if forceRestore==true or Tj()then
-pcall(function()Nh.Parent=cj end)
-end
+if Nh and Nh:IsA( "Model" )then pcall(function()Nh.Parent=cj 
+end)
 return Nh 
 end 
 end 
@@ -4787,8 +4804,7 @@ local function yp()
 if MB=="HELP" and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then m1() return false end
 if Tj()then qy(false)
 return true 
-end
-pcall(function()if th.ReplicationFocus~=nil then th.ReplicationFocus=nil end end)
+end CG()
 local mv=Zc(workspace, "NPCs" , "Mysterious Force" )
 local Za=(mv and mv:GetPivot().Position)or jy 
 local Xo,vV,uK=xK()
@@ -4812,7 +4828,7 @@ end
 if not OQ(Za,VL( "V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysterious Force)..." , "Entering Temple of Time..." ), 7 )then 
 return false 
 end 
-for Aq= 1 , 3 do m1()CG(true)task.spawn(function()pcall(th.RequestStreamAroundAsync,th,Pe, 2 )end)
+for Aq= 1 , 3 do m1()CG()
 if MB=="HELP" and kS.HelpTempleBlocked and kS.HelpTempleBlocked() then return false end
 local tp=Te( "RaceV4Progress" , "Teleport" )
 local cA=os.clock()+ 3 
@@ -5396,6 +5412,8 @@ end
 return 
 end OQ(d8:GetPivot().Position+Vector3 .new( 0 , 280 , 0 ),VL( "\196\144ang bay t\225\187\155i \196\144\225\186\163o Mirage..." , "Flying to Mirage Island..." ), 150 )
 end 
+local ZB={{Name= "Diamond" ,Pos=Vector3 .new(-1576.71,198.59,13.72)},{Name= "Jeremy" ,Pos=Vector3 .new(2006.92,448.95,853.98)},{Name= "Orbitus" ,Pos=Vector3 .new(-2172.73,103.32,-4015.02)},}
+local l0={}
 local function Mh(iu,Xy)
 local oy=workspace:FindFirstChild( "Enemies" )
 if not oy then 
@@ -5501,9 +5519,6 @@ end task.wait(0.12)
 end 
 return true 
 end 
-local Jj do
-local ZB={{Name= "Diamond" ,Pos=Vector3 .new(-1576.71,198.59,13.72)},{Name= "Jeremy" ,Pos=Vector3 .new(2006.92,448.95,853.98)},{Name= "Orbitus" ,Pos=Vector3 .new(-2172.73,103.32,-4015.02)},}
-local l0={}
 local Yx=setmetatable({},{__mode= "k" })
 local Yj=nil 
 local function FL(ne)
@@ -5511,15 +5526,10 @@ local SZ=os.clock()
 local Qb,WH=nil,math.huge 
 local aU=Wu:GetTagged( "_ChestTagged" )
 if#aU== 0 then 
-local gj=workspace:FindFirstChild( "ChestModels" )or workspace:FindFirstChild( "Chests" )
-if gj then aU=gj:GetChildren()
-else
-aU={}
-for _,ch in ipairs(workspace:GetChildren())do
-if(ch:IsA( "BasePart" )or ch:IsA( "Model" ))and string.find(ch.Name, "Chest" , 1 ,true)then
-table.insert(aU,ch)
-end
-end
+local gj=workspace:FindFirstChild( "ChestModels" )
+if gj then aU=gj:GetDescendants()
+else 
+local Tn=workspace:FindFirstChild( "Map" )aU=Tn and Tn:GetDescendants()or{}
 end 
 end 
 for tw,lH in ipairs(aU)do 
@@ -5540,7 +5550,7 @@ end
 end 
 return Qb 
 end 
-Jj=function()
+local function Jj()
 if _g()~= "Sea2" then Le(VL( "\196\144ang qua Sea 2 \196\145\225\187\131 n\195\162ng T\225\187\153c V2 / V3..." , "Traveling to Sea 2 for Race V2/V3..." ))nb( "Sea2" )task.wait( 10 )
 return 
 end V5( "UPGRADE_V2_V3" ,false)
@@ -5728,7 +5738,6 @@ end
 else Le(VL( "\196\144ang l\195\160m nhi\225\187\135m v\225\187\165 V3 cho t\225\187\153c " ..v9 .. "..." , "Running V3 task for " ..v9))task.wait( 2 )
 end 
 end 
-end
 end 
 local T1,Rd do 
 local CD= 0 
@@ -6048,7 +6057,7 @@ end
 local function mD()
 if not Tj()then 
 return false 
-end m1()pcall(function()if th.ReplicationFocus~=nil then th.ReplicationFocus=nil end end)task.spawn(function()pcall(th.RequestStreamAroundAsync,th,X4, 2 )end)Le(VL( "\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..." , "Exiting Temple of Time to mainland for V4 Training..." ))pcall(th.AddTag,th, "Teleporting" )
+end m1()Le(VL( "\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..." , "Exiting Temple of Time to mainland for V4 Training..." ))pcall(th.AddTag,th, "Teleporting" )
 local MC=Te( "requestEntrance" ,X4)
 local t8,Ov,eL=xK()
 if typeof(MC)== "Vector3" and eL then eL.CFrame=CFrame.new(MC)
@@ -6403,6 +6412,7 @@ do
         state.TrialCandidateAt=nil
         state.Main=nil
         state.MainValid=false
+        state.FrameMainBusy=false
         state.DoorMain=nextMain
         state.DoorCharacter=nextMain and nextMain.Character or nil
         kS.ResetDone=false
@@ -6461,6 +6471,10 @@ do
         state.DoorCharacter=nil
         return false
     end
+    local function refreshFrameState()
+        local phase=sameServerMain() and state.Main.phase
+        state.FrameMainBusy=(phase=="TRIAL_ACTIVE" or phase=="PVP_FIGHT") and not physicalNextRound()
+    end
     local function participantsReturned()
         local main=aC()
         local mc,mh,mr=characterParts(main)
@@ -6494,6 +6508,7 @@ do
     kS.HelpSetMain=function(payload,valid)
         state.Main=payload
         state.MainValid=valid==true
+        refreshFrameState()
     end
     kS.HelpMarkTrial=function()
         if not enabled() or state.Stage~="IDLE" then return end
@@ -6512,6 +6527,7 @@ do
         local now=os.clock()
         if not force and now-state.LastPoll<0.1 then return end
         state.LastPoll=now
+        refreshFrameState()
         local char,hum,root=characterParts(th)
         local ready=alive(char,hum,root)
         local temple=ready and inTemple(root)
@@ -6657,6 +6673,13 @@ do
         local phase=sameServerMain() and state.Main.phase
         return phase=="TRIAL_ACTIVE" or phase=="PVP_FIGHT"
     end
+    kS.HelpFrameBlocked=function(destination)
+        -- No tree scans, reset calls, disk access or state transitions in Stepped.
+        if MB~="HELP" or not l3.Enabled or not(l3.Help and l3.Help.Reset~=false) then return false end
+        if state.Stage~="IDLE" and state.Stage~="TRIAL" then return true end
+        return destination~=nil and (destination-Pe).Magnitude<1200
+            and (state.Stage~="IDLE" or state.FrameMainBusy==true)
+    end
     kS.HelpMoveBlocked=function(destination)
         if not enabled() then return false end
         if kS.HelpTrialInterrupt() then return true end
@@ -6740,7 +6763,7 @@ if not th.Team then BT(l3 .Team)
 end
 if _g()== "Sea3" and N2()then fe()
 end
-if not gC or(type(nH)== "table" and nH.allowHelpJoin~=true and nH.allowGhoulJoin~=true)then task.spawn(Rr)nH,gC=j3()
+if not gC or(type(nH)== "table" and nH.allowHelpJoin~=true and nH.allowGhoulJoin~=true)then pcall(Rr)nH,gC=j3()
 end
 if kS.HelpTrialGuard(nH,gC) then return end
 if hQ(Iz)and not gC then m1()Le(VL( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
@@ -7019,44 +7042,11 @@ end
 if not(JU()or zQ()or(DJ()and not Tj()))then bc(MB== "MAIN" and l3 .Enabled)
 end 
 end 
-end)do
-local _lastPillTitle=""
-local _lastPillStatus=""
-local function _refreshHudCards(nI)
-local Xu=(MB== "HELP" )and VL( "Acc ph\225\187\165 #" ..tostring(v1 or  1 ), "Helper #" ..tostring(v1 or  1 ))or VL( "Acc ch\195\173nh" , "Main Acc" )
-local Ey=eS(os.clock()-J4)
-ec.AccountInfoCard.SetValue(string.format( "%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4 (%s) | %s: %s\010%s" ,Xu,th.Name,VL( "T\225\187\153c" , "Race" ),nI,kS.CurrentTier,kS.GearCount,tostring(l3 .Main.Gear),VL( "C\225\186\167n g\225\186\161t" , "Lever" ),xe(),Ey))
-ec.TrainerInfoCard.SetValue(aa())
-ec.ServerJobCard.SetValue(tostring(game.JobId))
-local jX,ho,sP=j3()
-local F4= "" 
-if MB== "MAIN" then 
-local H2={}
-for KM,jF in ipairs(wE())do table.insert(H2,jF.Name..(SQ(jF)and  " [C\225\187\173a]" or  " [Server]" ))
-end 
-if#H2> 0 then F4= " | Help: " ..table.concat(H2, ", " )
-end 
-elseif ho and type(jX)== "table" and jX.mainName then 
-local zC=(type(jX.jobId)== "string" and jX.jobId~= "" and jX.jobId==game.JobId)or(aC()~=nil)
-local Cn=zC and VL( "C\195\185ng server" , "In server" )or((jX.allowHelpJoin==true and jX.isFullMoon==true)and VL( "\196\144ang Join Full Moon \226\137\16410" , "Joining Full Moon <=10" )or(jX.allowGhoulJoin==true and VL( "\196\144ang Join Ghoul V3" , "Joining Ghoul V3" )or VL( "Ch\225\187\157 Full Moon \226\137\16410" , "Waiting Full Moon <=10" )))F4= " | Main: " ..tostring(jX.mainName).. " (" ..Cn..(sP and( "/" ..sP)or  "" ).. ")" 
-end
-ec.StatusInfoCard.SetValue(tostring(kS.Status)..F4)
-ec.EnableKaitunToggle.Set(l3 .Enabled==true,false)
-end
-if ec.MainWindow then
-YR(ec.MainWindow:GetPropertyChangedSignal( "Visible" ):Connect(function()
-if fg()and ec.MainWindow.Visible then
-pcall(_refreshHudCards,tostring(tb( "Race" )or  "..." ))
-end
-end))
-end
-task.spawn(function()
+end)task.spawn(function()
 while fg()do pcall(function()
 local nI=tostring(tb( "Race" )or  "..." )
-local pTitle=(MB== "HELP" )and( "Lootora Kaitun V4 \226\128\162 Help #" ..tostring(v1 or  1 ))or  "Lootora Kaitun V4"
-if pTitle~=_lastPillTitle then _lastPillTitle=pTitle ec.PillTitleLbl.Text=pTitle end
-local pStat=VL( "Tr\225\186\161ng th\195\161i : " , "Status : " )..tostring(kS.Status)
-if pStat~=_lastPillStatus then _lastPillStatus=pStat ec.PillStatusLbl.Text=pStat end
+local Xu=(MB== "HELP" )and VL( "Acc ph\225\187\165 #" ..tostring(v1 or  1 ), "Helper #" ..tostring(v1 or  1 ))or VL( "Acc ch\195\173nh" , "Main Acc" )ec.PillTitleLbl.Text=(MB== "HELP" )and( "Lootora Kaitun V4 \226\128\162 Help #" ..tostring(v1 or  1 ))or  "Lootora Kaitun V4" 
+local Ey=eS(os.clock()-J4)ec.AccountInfoCard.SetValue(string.format( "%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4 (%s) | %s: %s\010%s" ,Xu,th.Name,VL( "T\225\187\153c" , "Race" ),nI,kS.CurrentTier,kS.GearCount,tostring(l3 .Main.Gear),VL( "C\225\186\167n g\225\186\161t" , "Lever" ),xe(),Ey))ec.TrainerInfoCard.SetValue(aa())ec.ServerJobCard.SetValue(tostring(game.JobId))
 if MB== "MAIN" then 
 if kS.LastHudMainRace==nil and nI~= "" and nI~= "..." then kS.LastHudMainRace=nI 
 elseif nI~= "" and nI~= "..." and kS.LastHudMainRace~=nI then kS.LastHudMainRace=nI 
@@ -7069,15 +7059,25 @@ elseif l3 .Enabled and kS.Phase~= "INIT" and kS.Phase~= "HOPPING" and kS.Phase~=
 local sU=(kS.Phase== "TRIAL_WAIT_TEAM" or kS.Phase== "TRIAL_ACTIVE" or kS.Phase== "PVP_FIGHT" or kS.Phase== "GHOUL_V3_HELP" )V5(kS.Phase,sU,kS.Phase== "GHOUL_V3_HELP" and{ghoulSpot={Dp.X,Dp.Y,Dp.Z},}or nil)
 end 
 end 
-if not ec.MainWindow or ec.MainWindow.Visible then
-_refreshHudCards(nI)
-end
+local jX,ho,sP=j3()
+local F4= "" 
+if MB== "MAIN" then 
+local H2={}
+for KM,jF in ipairs(wE())do table.insert(H2,jF.Name..(SQ(jF)and  " [C\225\187\173a]" or  " [Server]" ))
+end 
+if#H2> 0 then F4= " | Help: " ..table.concat(H2, ", " )
+end 
+elseif ho and type(jX)== "table" and jX.mainName then 
+local zC=(type(jX.jobId)== "string" and jX.jobId~= "" and jX.jobId==game.JobId)or(aC()~=nil)
+local Cn=zC and VL( "C\195\185ng server" , "In server" )or((jX.allowHelpJoin==true and jX.isFullMoon==true)and VL( "\196\144ang Join Full Moon \226\137\16410" , "Joining Full Moon <=10" )or(jX.allowGhoulJoin==true and VL( "\196\144ang Join Ghoul V3" , "Joining Ghoul V3" )or VL( "Ch\225\187\157 Full Moon \226\137\16410" , "Waiting Full Moon <=10" )))F4= " | Main: " ..tostring(jX.mainName).. " (" ..Cn..(sP and( "/" ..sP)or  "" ).. ")" 
+end ec.StatusInfoCard.SetValue(tostring(kS.Status)..F4)ec.PillStatusLbl.Text=VL( "Tr\225\186\161ng th\195\161i : " , "Status : " )..tostring(kS.Status)ec.EnableKaitunToggle.Set(l3 .Enabled==true,false)
 end)task.wait( 1 )
 end 
-end)
-end lQ=function()m1()
-if type(Mo.__LootoraSkillAimState)== "table" then Mo.__LootoraSkillAimState.Active=false end
-pcall(function()ii:UnbindFromRenderStep( "LootoraSkillAim" )end)
+end)lQ=function()
+for _,env in ipairs({Mo,_G,Bh}) do
+    if env.__LootoraKaitunV4Token==bj then env.__LootoraKaitunV4Token=nil end
+end
+m1()
 if TL then pcall(function()TL:Disconnect()
 end)TL=nil 
 end 
@@ -7106,7 +7106,7 @@ if SW then
 local Ea=tostring((C1 and C1 .MainRace)or  "" )
 local vr=tonumber(C1 and C1 .DoneSeq)or  0 
 local Hj,N_=j3()
-if not N_ then task.spawn(Rr)Hj,N_=j3()
+if not N_ then pcall(Rr)Hj,N_=j3()
 end 
 local AE=aC()
 local Yz=AE and Zc(AE, "Data" , "Race" )and tostring(AE.Data.Race.Value)or  "" 
@@ -7154,21 +7154,10 @@ end
 end)
 ]========]
 if type(writefile)=="function" then
- local _bootPath="LootoraKaitunV4/vm_boot_help_reset_v3.lua"
- local _same=false
- if type(isfile)=="function" and type(readfile)=="function" then
-  local okE,ex=pcall(isfile,_bootPath)
-  if okE and ex then
-   local okR,old=pcall(readfile,_bootPath)
-   _same=(okR and old==source)
-  end
- end
- if not _same then
-  if type(makefolder)=="function" then pcall(makefolder,"LootoraKaitunV4") end
-  pcall(writefile,_bootPath,source)
- end
+ if type(makefolder)=="function" then pcall(makefolder,"LootoraKaitunV4") end
+ pcall(writefile,"LootoraKaitunV4/vm_boot_help_reset_antifreeze.lua",source)
 end
 local compile=loadstring or load
-local fn,err=compile(source,"@LootoraKaitunV4_HelpReset_V3")
+local fn,err=compile(source,"@LootoraKaitunV4_HelpReset_AntiFreeze")
 if not fn then error(err) end
 return fn()
