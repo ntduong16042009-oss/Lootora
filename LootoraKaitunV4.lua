@@ -1,8 +1,10 @@
 -- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
+-- Helper Trial reset latch / respawn guard (based on V4(9)).
 local source=[========[
 -- Lootora Kaitun V4 | Build: 1797082187 | Local fix based on LootoraKaitunV4(8).lua
 -- NightHub Full Moon protocol verified; client warnings and empty remote return fixed.
+-- Helper Trial reset latch / respawn guard (based on V4(9)).
 
 local Qs=(type(getgenv)== "function" and getgenv())or _G 
 local jx=(Qs.__LootoraFromTeleport==true)Qs.__LootoraFromTeleport=nil 
@@ -1191,6 +1193,7 @@ if kj and(kj-w_).Magnitude>1.5 then nK.CFrame=CFrame.lookAt(w_,kj)
 else nK.CFrame=CFrame.new(w_)
 end 
 end))OQ=function(ko,Jf,lc,f1)
+if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
 if k3()then m1()
 return false 
 end Y3=nil kj=nil lc=lc or  8 jj=math.clamp(tonumber(l3 .TweenSpeed)or  200 , 50 , 200 )
@@ -1205,7 +1208,7 @@ return true
 end JH=ko 
 local ti=os.clock()+ 140 
 while fg()and l3 .Enabled and not k3()and os.clock()<ti do 
-if f1 and f1()then m1()
+if (MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt()) or (f1 and f1()) then m1()
 return false 
 end 
 local ow,F0,h5=xK()
@@ -1218,6 +1221,7 @@ end task.wait(0.06)
 end m1()
 return false 
 end Qa=function(MM,zH,MS,lA,ze,Y_)
+if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
 if k3()then m1()
 return false 
 end MS=MS or  8 jj=math.clamp(tonumber(l3 .TweenSpeed)or  200 , 50 , 200 )
@@ -1232,7 +1236,8 @@ return true
 end 
 local HZ=os.clock()+ 18 
 while fg()and l3 .Enabled and not k3()and os.clock()<HZ do 
-if ze and ze()then 
+if (MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt()) or (ze and ze()) then 
+m1()
 return false 
 end 
 local AX,p9,Ut=xK()
@@ -4553,9 +4558,12 @@ if not OQ(Za,VL( "V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysteri
 return false 
 end 
 for Aq= 1 , 3 do m1()CG()
+if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then return false end
 local tp=Te( "RaceV4Progress" , "Teleport" )
 local cA=os.clock()+ 3 
-while os.clock()<cA and not Tj()do task.wait(0.1)
+while os.clock()<cA and not Tj()do
+if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
+task.wait(0.1)
 end 
 if Tj()then qy(false)
 return true 
@@ -4737,6 +4745,7 @@ end
 end 
 return nil 
 end pd=function(I5,Z_,j2)
+if not Z_ and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then m1() return false end
 local tl=P8(I5)
 if not tl then Le(VL( "T\225\187\153c " ..tostring(I5).. " kh\195\180ng d\195\185ng c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian!" , "No Temple door for race " ..tostring(I5)))task.wait(2.5)
 return false 
@@ -5495,6 +5504,7 @@ end
 end 
 end 
 local function N8()
+if MB=="HELP" and kS.HelpTrialInterrupt and kS.HelpTrialInterrupt() then return false end
 return zQ()or(DJ()and not Tj())
 end T1=function(I8)
 local PN,II,Yq=xK()
@@ -6064,12 +6074,102 @@ return
 end pd(lT,true,function()qy(true)Mg()
 end)
 end 
+-- HELP only: latch the completed round across death/respawn and stale Main sync.
+kS.HelpTrialInterrupt=function()
+    if MB~="HELP" or not(l3.Help and l3.Help.Reset) then return false end
+    if kS.HelpRound then return true end
+    local now=os.clock()
+    local used=kS.HelpConsumedAt or -1
+    local done=kS.DoneAt and kS.DoneAt>used and now-kS.DoneAt<90
+    local fight=kS.PvpFightSignalAt and kS.PvpFightSignalAt>used and now-kS.PvpFightSignalAt<50
+    return done or JU() or (fight and Tj())
+end
+kS.HelpTrialGuard=function(nH,gC)
+    if not(l3.Help and l3.Help.Reset) then
+        kS.HelpRound=nil kS.HelpAwaitNextTrial=nil kS.ResetDone=false
+        return false
+    end
+    local now=os.clock()
+    local r=kS.HelpRound
+    local char,hum,root=xK()
+    local main=aC()
+    local mainRoot=main and main.Character and main.Character:FindFirstChild("HumanoidRootPart")
+    local mainAtArena=mainRoot and (mainRoot.Position-C0).Magnitude<350
+    local phase=gC and nH and nH.phase or nil
+    local mainPvp=phase=="PVP_FIGHT"
+    local localFight=JU() or (kS.PvpFightSignalAt and kS.PvpFightSignalAt>(kS.HelpConsumedAt or -1)
+        and now-kS.PvpFightSignalAt<50 and root and Tj() and (root.Position-C0).Magnitude<350)
+    if not r then
+        if not kS.HelpTrialInterrupt() then return false end
+        r={Started=now,Wall=vd(),Character=th.Character,Stage="WAIT_PVP",Attempts=0}
+        kS.HelpRound=r kS.ResetDone=false
+    end
+    m1()
+    local fresh=gC and nH and tonumber(nH.updatedAt) and tonumber(nH.updatedAt)>r.Wall
+    if mainPvp and fresh then r.SawMainPvp=true end
+    local nextPhase=fresh and (phase=="TRAINING" or phase=="DONE" or phase=="HOPPING"
+        or phase=="WAIT_FULL_MOON" or phase=="WAIT_SLOT_FULL_MOON" or phase=="RACE_SWITCHED"
+        or phase=="PULL_LEVER" or phase=="UPGRADE_V2_V3" or phase=="GHOUL_V3_HELP"
+        or (phase=="TRIAL_WAIT_TEAM" and (r.SawMainPvp or r.Stage=="WAIT_MAIN")))
+    local function finish()
+        if r.Stage=="WAIT_MAIN" and not (nextPhase and phase=="TRIAL_WAIT_TEAM") then
+            kS.HelpAwaitNextTrial={Wall=vd(),At=os.clock()}
+        end
+        kS.HelpConsumedAt=os.clock()
+        kS.HelpRound=nil kS.ResetDone=false kS.DoneAt=nil kS.CountAt=0
+        kS.PvpFightSignalAt=nil kS.TrialStarted=false
+    end
+    -- Never reset the newly spawned character, even if old PvP signals remain.
+    if r.Character and char and char~=r.Character then
+        r.Stage="WAIT_MAIN" r.RespawnAt=r.RespawnAt or now
+        kS.ResetDone=true
+    end
+    if r.Stage=="WAIT_PVP" then
+        if localFight then
+            r.Stage="RESETTING" r.ResetAt=now r.Character=r.Character or th.Character
+        elseif (kS.FailAt and kS.FailAt>=r.Started) or (nextPhase and not mainAtArena and not DJ())
+            or (now-r.Started>100 and not mainAtArena and not DJ() and not mainPvp) then
+            finish() return false
+        else
+            Le(VL("Help: Xong Trial, dang cho mo PvP...", "Helper: Trial completed, waiting for PvP..."))
+            task.wait(0.25) return true
+        end
+    end
+    if r.Stage=="RESETTING" then
+        local original=r.Character
+        local oldHum=original and original:FindFirstChildOfClass("Humanoid")
+        if original and th.Character==original and oldHum and r.Attempts<3 and now>=(r.NextTry or 0) then
+            r.Attempts=r.Attempts+1 r.NextTry=now+((r.Attempts==1) and 3 or 5)
+            pcall(function() oldHum.Health=0 end)
+            if r.Attempts>1 then
+                pcall(function() oldHum:ChangeState(Enum.HumanoidStateType.Dead) end)
+                pcall(function() original:BreakJoints() end)
+            end
+        end
+        Le(VL("Help: Dang reset, cho nhan vat hoi sinh...", "Helper: Resetting, waiting for respawn..."))
+        task.wait(0.3) return true
+    end
+    -- Respawn is confirmed. Block all temple/door/upgrade routes until Main is out of PvP.
+    if not mainAtArena and not localFight and not DJ() then
+        r.ClearSince=r.ClearSince or now
+    else
+        r.ClearSince=nil
+    end
+    if r.ClearSince and now-r.RespawnAt>=3 and ((nextPhase and now-r.ClearSince>=2)
+        or (now-r.ClearSince>=12 and (not mainPvp or not main)) or (now-r.ClearSince>=25)) then
+        finish() return false
+    end
+    Le(VL("Help: Da reset, cho Main xong PvP...", "Helper: Respawned, waiting for Main to finish PvP..."))
+    task.wait(0.4) return true
+end
 local function NZ()
-if not th.Team then BT(l3 .Team)
-end 
-if _g()== "Sea3" and N2()then fe()
-end 
 local nH,gC=j3()
+if kS.HelpTrialGuard(nH,gC) then return end
+if not xK() then m1() task.wait(0.3) return end
+if not th.Team then BT(l3 .Team)
+end
+if _g()== "Sea3" and N2()then fe()
+end
 if not gC or(type(nH)== "table" and nH.allowHelpJoin~=true and nH.allowGhoulJoin~=true)then pcall(Rr)nH,gC=j3()
 end 
 if hQ(Iz)and not gC then m1()Le(VL( "H\195\163y \196\145i\225\187\129n \196\145\195\186ng t\195\170n Acc Main v\195\160o Main.Account (ho\225\186\183c ch\225\187\157 Main ph\195\161t t\195\173n hi\225\187\135u nh\195\179m)..." , "Fill Main's username in Main.Account!" ))task.wait(2.5)
@@ -6141,13 +6241,8 @@ if th.Team and th.Team.Name~=l3 .Team then BT(l3 .Team)
 end 
 local EH=tostring(tb( "Race" )or  "" )
 if JU()then m1()
-if l3 .Help and l3 .Help.Reset then 
-if not kS.ResetDone then 
-local C9,Ye=xK()
-if Ye and Ye.Health> 0 then kS.ResetDone=true Le(VL( "Xong \225\186\163i Trial! T\225\187\177 Reset nh\195\162n v\225\186\173t nh\198\176\225\187\157ng Main th\225\186\175ng PvP!" , "Trial complete! Resetting for Main!" ))Ye.Health= 0 task.wait( 3 )
-return 
-end 
-end 
+if l3 .Help and l3 .Help.Reset then
+kS.HelpTrialGuard(nH,gC)
 else 
 local cZ=false 
 for KC,zK in ipairs(C3:GetPlayers())do 
@@ -6164,8 +6259,8 @@ else OQ(C0,VL( "\196\144\225\187\169ng y\195\170n gi\225\187\175a s\195\162n PvP
 end 
 end 
 return 
-else kS.ResetDone=false 
 end 
+if kS.HelpTrialGuard(nH,gC) then return end
 if zQ()or(DJ()and not Tj())then T1(EH)
 return 
 end 
@@ -6182,6 +6277,14 @@ if not gC or nH.sea== "Sea3" then Le(VL( "Acc Help \196\145ang qua Sea 3..." , "
 end 
 return 
 end 
+if kS.HelpAwaitNextTrial then
+local hold=kS.HelpAwaitNextTrial
+local freshNext=gC and nH and nH.phase=="TRIAL_WAIT_TEAM" and (tonumber(nH.updatedAt) or 0)>=hold.Wall
+local localNext=bs and (not gC or nH.phase=="IN_SERVER" or nH.phase=="FRIEND_ONLINE") and os.clock()-hold.At>=3 and SQ(bs)
+if freshNext or localNext then kS.HelpAwaitNextTrial=nil
+else m1() Le(VL("Help: Da reset, cho Trial tiep theo cua Main...", "Helper: Respawned, waiting for Main's next Trial...")) task.wait(0.5) return
+end
+end
 if(kS.DoorNeedClockAt and(os.clock()-kS.DoorNeedClockAt< 12 ))or(os.clock()-Qp> 12 )then kS.DoorNeedClockAt=nil Qp=os.clock()Mg()
 if(kS.UpgradeCode== 2 or kS.UpgradeCode== 4 or kS.UpgradeCode== 7 )then 
 local qM=tonumber(tb( "Fragments" ))or  0 
