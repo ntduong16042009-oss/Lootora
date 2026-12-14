@@ -5074,6 +5074,1051 @@ end;
 fZ.HopTo=TL.HopTo;]=],2))
 _lootoraReplace(65,string.sub([=[!table.insert(yj.Connections,B0 .TeleportInitFailed:Connect(function()if Cw.Enabled then Cw.LastQueuedPayload=nil PG.Queued=false task.delay(0.5,function()xY(true)end)end end))]=],2),string.sub([=[!table.insert(yj.Connections,B0 .TeleportInitFailed:Connect(function(_pl,_res)if _res==Enum.TeleportResult.IsTeleporting then return end;if Cw.Enabled then Cw.LastQueuedPayload=nil PG.Queued=false task.delay(0.2,function()xY(true)end)end end))]=],2))
 
+_lootoraReplace(66,string.sub([=[!UnfreezeBody=function()
+  if type(h)=="function"then pcall(h,nil)end;
+  if type(getgenv)=="function"then
+    local _gv=getgenv();
+    local _tw=_gv and _gv.__BFCustomTween;
+    if type(_tw)=="table"and type(_tw.Stop)=="function"then
+      pcall(_tw.Stop,_tw)
+    end
+  end;
+  local _lp=game:GetService("Players").LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  if not _chr then return end;
+  local _hrp=_chr:FindFirstChild("HumanoidRootPart");
+  if _hrp then
+    if _hrp.Anchored then _hrp.Anchored=false end;
+    for _,_ch in ipairs(_hrp:GetChildren())do
+      if _ch.Name=="BFCT_LinearVelocity"or _ch.Name=="BFCT_AlignOrientation"or _ch.Name=="BFCT_Attachment"then
+        pcall(_ch.Destroy,_ch)
+      end
+    end
+  end;
+  local _hm=_chr:FindFirstChildOfClass("Humanoid");
+  if _hm then
+    if _hm.SeatPart then _hm.Sit=false end;
+    if _hm.PlatformStand then _hm.PlatformStand=false end;
+    if not _hm.AutoRotate then _hm.AutoRotate=true end;
+    for _,_st in ipairs({
+      Enum.HumanoidStateType.Freefall,
+      Enum.HumanoidStateType.FallingDown,
+      Enum.HumanoidStateType.Ragdoll,
+      Enum.HumanoidStateType.Swimming,
+      Enum.HumanoidStateType.Seated,
+      Enum.HumanoidStateType.Jumping,
+      Enum.HumanoidStateType.Running,
+      Enum.HumanoidStateType.GettingUp,
+      Enum.HumanoidStateType.Landed,
+    })do
+      pcall(_hm.SetStateEnabled,_hm,_st,true)
+    end
+  end
+end,]=],2),string.sub([=[!IsAwakeningUiOpen=function()
+  local _lp=game:GetService("Players").LocalPlayer;
+  local _pg=_lp and _lp:FindFirstChildOfClass("PlayerGui");
+  if not _pg then return false end;
+  local _pop=_pg:FindFirstChild("Popups");
+  local _atUi=_pop and _pop:FindFirstChild("AwakeningTogglerUI");
+  if _atUi and _atUi:IsA("LayerCollector")and _atUi.Enabled then
+    local _fr=_atUi:FindFirstChild("AwakeningToggler");
+    if not _fr or _fr.Visible then return true end
+  end;
+  for _,_gn in ipairs({"Main","Main (minimal)"})do
+    local _mn=_pg:FindFirstChild(_gn);
+    local _at=_mn and _mn:FindFirstChild("AwakeningToggler");
+    if _at and _at:IsA("GuiObject")and _at.Visible then return true end
+  end;
+  local _nearAwkNpc=false;
+  local _chr=_lp.Character;
+  local _hrp=_chr and _chr:FindFirstChild("HumanoidRootPart");
+  if _hrp then
+    local _npcs=workspace:FindFirstChild("NPCs");
+    if _npcs then
+      for _,_nm in ipairs({"Mysterious Entity","Awakening Expert","Ancient One"})do
+        local _ent=_npcs:FindFirstChild(_nm);
+        if _ent then
+          local _ok,_pv=pcall(_ent.GetPivot,_ent);
+          if _ok and typeof(_pv)=="CFrame"and(_pv.Position-_hrp.Position).Magnitude<=75 then
+            _nearAwkNpc=true;
+            break
+          end
+        end
+      end
+    end
+  end;
+  if _nearAwkNpc then
+    local _dg=_pg:FindFirstChild("DialogueGui");
+    if _dg and _dg:IsA("LayerCollector")and _dg.Enabled then
+      for _,_d in ipairs(_dg:GetDescendants())do
+        if _d:IsA("GuiButton")and _d.Visible then return true end
+      end
+    end;
+    local _mn=_pg:FindFirstChild("Main");
+    local _md=_mn and _mn:FindFirstChild("Dialogue");
+    if _md and _md:IsA("GuiObject")and _md.Visible then return true end
+  end;
+  return false
+end,
+IsInAwakeningRoom=function(_posOpt)
+  local _lp=game:GetService("Players").LocalPlayer;
+  if not _lp then return false end;
+  local _pos=_posOpt;
+  if typeof(_pos)~="Vector3"then
+    local _chr=_lp.Character;
+    local _hrp=_chr and _chr:FindFirstChild("HumanoidRootPart");
+    _pos=_hrp and _hrp.Position or nil
+  end;
+  if typeof(_pos)~="Vector3"then return false end;
+  local _now=os.clock();
+  if c._awkCachePos and(_now-(c._awkCacheAt or 0))<0.12 and(_pos-c._awkCachePos).Magnitude<=60 then
+    return c._awkCacheVal==true
+  end;
+  local _res=false;
+  local _cl=string.lower(tostring(_lp:GetAttribute("CurrentLocation")or""));
+  if string.find(_cl,"awaken",1,true)or string.find(_cl,"thức tỉnh",1,true)or string.find(_cl,"thuc tinh",1,true)then
+    _res=true
+  end;
+  if not _res then
+    local _wo=workspace:FindFirstChild("_WorldOrigin");
+    local _locs=_wo and _wo:FindFirstChild("Locations");
+    if _locs then
+      for _,_pt in ipairs(_locs:GetChildren())do
+        if _pt:IsA("BasePart")then
+          local _ln=string.lower(_pt.Name);
+          if string.find(_ln,"awaken",1,true)or string.find(_ln,"thức tỉnh",1,true)then
+            local _m=_pt:FindFirstChildOfClass("SpecialMesh");
+            local _rad=math.max((_m and _m.Scale.X*0.5)or 260,260);
+            if(_pt.Position-_pos).Magnitude<=_rad then
+              _res=true;
+              break
+            end
+          end
+        end
+      end
+    end
+  end;
+  if not _res then
+    local _npcs=workspace:FindFirstChild("NPCs");
+    local _ent=_npcs and _npcs:FindFirstChild("Mysterious Entity");
+    if _ent then
+      local _ep=_ent:FindFirstChild("HumanoidRootPart")or _ent:FindFirstChild("Head")or _ent:FindFirstChildWhichIsA("BasePart",true);
+      local _ePos=_ep and _ep.Position or nil;
+      if not _ePos then
+        local _ok,_pv=pcall(_ent.GetPivot,_ent);
+        if _ok and typeof(_pv)=="CFrame"then _ePos=_pv.Position end
+      end;
+      if _ePos and(_ePos-_pos).Magnitude<=450 then
+        _res=true
+      end
+    end
+  end;
+  if not _res then
+    local _mp=workspace:FindFirstChild("Map");
+    local _ar=_mp and _mp:FindFirstChild("AwakeningRoom");
+    if not _ar then
+      local _rs=game:GetService("ReplicatedStorage");
+      local _st=_rs and _rs:FindFirstChild("MapStash");
+      local _stAr=(_st and _st:FindFirstChild("AwakeningRoom"))or(_rs and _rs:FindFirstChild("AwakeningRoom"));
+      if _stAr and _stAr:IsA("Model")then
+        local _ok,_pv=pcall(_stAr.GetPivot,_stAr);
+        if _ok and typeof(_pv)=="CFrame"and(_pv.Position-_pos).Magnitude<=320 then
+          if _mp then pcall(function()_stAr.Parent=_mp end)end;
+          _ar=_stAr
+        end
+      end
+    end;
+    if _ar then
+      local _rp=c._awkRoomPart;
+      if not _rp or not _rp:IsDescendantOf(_ar)then
+        _rp=_ar:FindFirstChildWhichIsA("BasePart",true);
+        c._awkRoomPart=_rp
+      end;
+      local _rPos=_rp and _rp.Position or nil;
+      if not _rPos then
+        local _ok,_pv=pcall(_ar.GetPivot,_ar);
+        if _ok and typeof(_pv)=="CFrame"then _rPos=_pv.Position end
+      end;
+      if _rPos and(_rPos-_pos).Magnitude<=300 then
+        if(_pos-Vector3 .new(-6438.7354,250.64536,-4501.507)).Magnitude>200 and(_pos-Vector3 .new(-5034.163,314.9664,-2948.15)).Magnitude>200 then
+          _res=true
+        end
+      end
+    end
+  end;
+  c._awkCacheAt=_now;
+  c._awkCachePos=_pos;
+  c._awkCacheVal=_res;
+  return _res
+end,
+IsNearAwakeningExpert=function(_posOpt)
+  local _lp=game:GetService("Players").LocalPlayer;
+  local _pos=_posOpt;
+  if typeof(_pos)~="Vector3"then
+    local _chr=_lp and _lp.Character;
+    local _hrp=_chr and _chr:FindFirstChild("HumanoidRootPart");
+    _pos=_hrp and _hrp.Position or nil
+  end;
+  if typeof(_pos)~="Vector3"then return false end;
+  local _npcs=workspace:FindFirstChild("NPCs");
+  local _ex=_npcs and _npcs:FindFirstChild("Awakening Expert");
+  if _ex then
+    local _ok,_pv=pcall(_ex.GetPivot,_ex);
+    if _ok and typeof(_pv)=="CFrame"and(_pv.Position-_pos).Magnitude<=68 then
+      return true
+    end
+  end;
+  if(_pos-Vector3 .new(-12646,371,-7557)).Magnitude<=58 then return true end;
+  if _pos.Y<42 and(_pos-Vector3 .new(-385.6,13.3,298.2)).Magnitude<=55 then return true end;
+  return false
+end,
+EnablePlayerControls=function()
+  local _lp=game:GetService("Players").LocalPlayer;
+  if not _lp then return end;
+  local _ctrl=c._cachedPlayerControls;
+  if not _ctrl then
+    local _ps=_lp:FindFirstChild("PlayerScripts");
+    local _pm=_ps and _ps:FindFirstChild("PlayerModule");
+    if _pm then
+      local _okM,_mod=pcall(function()return(type(g)=="function"and g(_pm))or require(_pm)end);
+      if _okM and type(_mod)=="table"and type(_mod.GetControls)=="function"then
+        local _okC,_ct=pcall(_mod.GetControls,_mod);
+        if _okC and _ct then
+          _ctrl=_ct;
+          c._cachedPlayerControls=_ct
+        end
+      end
+    end
+  end;
+  if _ctrl and type(_ctrl.Enable)=="function"then
+    pcall(_ctrl.Enable,_ctrl,true)
+  end;
+  if not(c.IsAwakeningUiOpen and c.IsAwakeningUiOpen())then
+    pcall(function()
+      local _gs=game:GetService("GuiService");
+      local _sel=_gs.SelectedObject;
+      if _sel and not(yj and yj.Gui and _sel:IsDescendantOf(yj.Gui))then
+        _gs.SelectedObject=nil
+      end
+    end)
+  end
+end,
+_restoreTorsoCollide=function(_chr)
+  if not _chr then return end;
+  if tw and tw.On and tw.On["Noclip"]==true then return end;
+  for _,_nm in ipairs({"UpperTorso","LowerTorso","Torso"})do
+    local _bp=_chr:FindFirstChild(_nm);
+    if _bp and _bp:IsA("BasePart")and not _bp.CanCollide then
+      pcall(function()_bp.CanCollide=true end)
+    end
+  end
+end,
+_restoreAttackBody=function()
+  local _lp=game:GetService("Players").LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  if not _chr then return end;
+  if c._restoreTorsoCollide then pcall(c._restoreTorsoCollide,_chr)end;
+  local _hm=_chr:FindFirstChildOfClass("Humanoid");
+  if _hm then
+    pcall(_hm.SetStateEnabled,_hm,Enum.HumanoidStateType.Ragdoll,true);
+    pcall(_hm.SetStateEnabled,_hm,Enum.HumanoidStateType.FallingDown,true)
+  end
+end,
+UnfreezeBody=function(_keepCamera)
+  if type(h)=="function"then pcall(h,nil)end;
+  if type(getgenv)=="function"then
+    local _gv=getgenv();
+    local _tw=_gv and _gv.__BFCustomTween;
+    if type(_tw)=="table"and type(_tw.Stop)=="function"then
+      pcall(_tw.Stop,_tw)
+    end
+  end;
+  local _lp=game:GetService("Players").LocalPlayer;
+  if not _lp then return end;
+  pcall(function()
+    if _lp.ReplicationFocus~=nil then _lp.ReplicationFocus=nil end
+  end);
+  local _chr=_lp.Character;
+  if not _chr then return end;
+  if _chr:GetAttribute("SpeedMultiplier")==0 then
+    pcall(_chr.SetAttribute,_chr,"SpeedMultiplier",1)
+  end;
+  local _hrp=_chr:FindFirstChild("HumanoidRootPart");
+  if _hrp then
+    if _hrp.Anchored then _hrp.Anchored=false end;
+    for _,_ch in ipairs(_hrp:GetChildren())do
+      if _ch.Name=="BFCT_LinearVelocity"or _ch.Name=="BFCT_AlignOrientation"or _ch.Name=="BFCT_Attachment"then
+        pcall(_ch.Destroy,_ch)
+      elseif not c.Sailing and(_ch:IsA("BodyVelocity")or _ch:IsA("BodyPosition")or _ch:IsA("BodyGyro")or _ch:IsA("LinearVelocity")or _ch:IsA("AlignPosition")or _ch:IsA("AlignOrientation")or _ch:IsA("VectorForce"))then
+        pcall(_ch.Destroy,_ch)
+      end
+    end;
+    local _vl=_hrp.AssemblyLinearVelocity;
+    if _vl.X~=_vl.X or _vl.Magnitude>260 then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.AssemblyAngularVelocity=Vector3 .zero
+    end
+  end;
+  if c._restoreTorsoCollide then pcall(c._restoreTorsoCollide,_chr)end;
+  local _hm=_chr:FindFirstChildOfClass("Humanoid");
+  if _hm then
+    if not c.Sailing and(_hm.SeatPart or _hm.Sit)then _hm.Sit=false end;
+    if _hm.PlatformStand then _hm.PlatformStand=false end;
+    if not _hm.AutoRotate then _hm.AutoRotate=true end;
+    if _hm.WalkSpeed<=1 then _hm.WalkSpeed=16 end;
+    if _hm.JumpPower<=1 then _hm.JumpPower=50 end;
+    pcall(function()
+      if _hm.UseJumpPower==false and _hm.JumpHeight<=0.5 then _hm.JumpHeight=7.2 end
+    end);
+    for _,_st in ipairs({
+      Enum.HumanoidStateType.Freefall,
+      Enum.HumanoidStateType.FallingDown,
+      Enum.HumanoidStateType.Ragdoll,
+      Enum.HumanoidStateType.Swimming,
+      Enum.HumanoidStateType.Seated,
+      Enum.HumanoidStateType.Jumping,
+      Enum.HumanoidStateType.Running,
+      Enum.HumanoidStateType.GettingUp,
+      Enum.HumanoidStateType.Landed,
+      Enum.HumanoidStateType.Climbing,
+    })do
+      pcall(_hm.SetStateEnabled,_hm,_st,true)
+    end;
+    local _curSt=_hm:GetState();
+    if _curSt==Enum.HumanoidStateType.PlatformStanding or _curSt==Enum.HumanoidStateType.Physics or _curSt==Enum.HumanoidStateType.Seated or _curSt==Enum.HumanoidStateType.Ragdoll or _curSt==Enum.HumanoidStateType.FallingDown then
+      pcall(_hm.ChangeState,_hm,Enum.HumanoidStateType.GettingUp);
+      pcall(_hm.ChangeState,_hm,Enum.HumanoidStateType.Running)
+    end
+  end;
+  if c.EnablePlayerControls then pcall(c.EnablePlayerControls)end;
+  local _uiOpen=c.IsAwakeningUiOpen and c.IsAwakeningUiOpen();
+  if not _keepCamera and not _uiOpen then
+    local _cam=workspace.CurrentCamera;
+    if _cam then
+      if _hm and(not _cam.CameraSubject or not _cam.CameraSubject:IsDescendantOf(_chr))then
+        pcall(function()_cam.CameraSubject=_hm end)
+      end;
+      if _cam.CameraType==Enum.CameraType.Scriptable or _cam.CameraType==Enum.CameraType.Fixed or _cam.CameraType==Enum.CameraType.Attach then
+        pcall(function()_cam.CameraType=Enum.CameraType.Custom end)
+      end
+    end
+  end
+end,]=],2))
+_lootoraReplace(67,string.sub([=[!local kl,er=Tk and(Tk:FindFirstChildOfClass(_K[318795])),Tk and(Tk:FindFirstChild(_K[312770]));if kl then if kl.SeatPart then]=],2),string.sub([=[!local kl,er=Tk and(Tk:FindFirstChildOfClass(_K[318795])),Tk and(Tk:FindFirstChild(_K[312770]));if er then if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then bM(ZI,_K[317827]);if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;return;end;if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then local _tpT=WY(ZI.t);if not _tpT or(_tpT-er.Position).Magnitude>240 then bM(ZI,_K[317827]);return;end;end;end;if kl then if kl.SeatPart then]=],2))
+_lootoraReplace(68,string.sub([=[!er.CFrame=Tk;ZI.lc=mf;if ZI.q then ZI.st=hO<=c2+0.001 and _K[311488]or _K[316486];end;end return function(ZI,nx)]=],2),string.sub([=[!er.CFrame=Tk;ZI.lc=mf;ZI._lp0=mf;if ZI.q then ZI.st=hO<=c2+0.001 and _K[311488]or _K[316486];end;end return function(ZI,nx)]=],2))
+_lootoraReplace(69,string.sub([=[!c.IsInRaid=function()
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  if not _lp then return false end;]=],2),string.sub([=[!c.IsInRaid=function()
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  if not _lp then return false end;
+  if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then return false end;]=],2))
+_lootoraReplace(70,string.sub([=[!end;c.CanReset=function(Vv)if c.IsInRaid and c.IsInRaid()then return false,_K[316893]end]=],2),string.sub([=[!end;c.CanReset=function(Vv)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then return false,_K[312751]end if c.IsInRaid and c.IsInRaid()then return false,_K[316893]end]=],2))
+_lootoraReplace(71,string.sub([=[!while getgenv().__NuBfFarm==NP do local pn=os.clock()local aw,Ac,YY if c.FarmPause and c.FarmPause()then task.wait(0.1)]=],2),string.sub([=[!while getgenv().__NuBfFarm==NP do local pn=os.clock()local aw,Ac,YY if c.FarmPause and c.FarmPause()then AN=nil;if not c.Hovering and(getgenv().__BFCustomTween~=nil or(c.IsInAwakeningRoom and c.IsInAwakeningRoom()))then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)else pcall(h,nil)end end;task.wait(0.1)]=],2))
+_lootoraReplace(72,string.sub([=[!if bM<=gK then break end if not j5(XR,qC,Zw.Token,Zw.Log,fQ or _K[319186])then Zw.Log(_K[316468]..(fQ or e(XR)))B0(XR,{Height=0})end]=],2),string.sub([=[!if bM<=gK then break end if bM>420 and c.IsInAwakeningRoom and c.IsInAwakeningRoom(qC.Position)and not(jm and jm._leavingAwakenRoom)then if jm and jm.LeaveAwakeningRoom then jm.LeaveAwakeningRoom(Zw)end task.wait(0.15)continue end if not j5(XR,qC,Zw.Token,Zw.Log,fQ or _K[319186])then Zw.Log(_K[316468]..(fQ or e(XR)))B0(XR,{Height=0})end]=],2))
+_lootoraReplace(73,string.sub([=[!  if mf and _atkLastLock and mf.AssemblyLinearVelocity.Magnitude>140 then
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero;
+    mf.CFrame=CFrame.new(_atkLastLock)
+  end
+end);
+local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  local NP=XR:FindFirstChild(_K[312770]);
+  if mf then if NP then if c.Hovering then return elseif Wd.Safe(mf.Position)then return end else return end else return end;]=],2),string.sub([=[!  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  if mf and _atkLastLock and mf.AssemblyLinearVelocity.Magnitude>140 then
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero;
+    mf.CFrame=CFrame.new(_atkLastLock)
+  end
+end);
+local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  local NP=XR:FindFirstChild(_K[312770]);
+  if mf then if NP then if c.Hovering then return elseif Wd.Safe(mf.Position)then return end else return end else return end;]=],2))
+_lootoraReplace(74,string.sub([=[!local v5=fZ.GetBody()local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if XR.Parent then]=],2),string.sub([=[!local v5=fZ.GetBody()local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if XR.Parent then]=],2))
+_lootoraReplace(75,string.sub([=[!gK:Disconnect()_uO_step:Disconnect()uO:Disconnect()table.clear(_ncParts)h(nil)]=],2),string.sub([=[!gK:Disconnect()_uO_step:Disconnect()uO:Disconnect()table.clear(_ncParts)h(nil)if c._restoreAttackBody then pcall(c._restoreAttackBody)end ]=],2))
+_lootoraReplace(76,string.sub([=[!c.FarmPause=function()return(c.IsInRaid and c.IsInRaid())or Ar.TrialHold()or Ar.TrainPause()end]=],2),string.sub([=[!c.FarmPause=function()return(c.IsInRaid and c.IsInRaid())or(c.IsInAwakeningRoom and c.IsInAwakeningRoom())or(c.IsAwakeningUiOpen and c.IsAwakeningUiOpen())or Ar.TrialHold()or Ar.TrainPause()end]=],2))
+_lootoraReplace(77,string.sub([=[!jm.InRaid=function()if hY.Timer()or(c.IsInRaid and c.IsInRaid())then return true end;]=],2),string.sub([=[!jm.InRaid=function()if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then return false end;if hY.Timer()or(c.IsInRaid and c.IsInRaid())then return true end;]=],2))
+_lootoraReplace(78,string.sub([=[!jm.Clear=function(pV)local bJ,KJ,cp=fZ.GetBody()]=],2),string.sub([=[!jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;local bJ,KJ,cp=fZ.GetBody()]=],2))
+_lootoraReplace(79,string.sub([=[!jm.AwakenMapReady = function(_root)
+    if c.ResumeIslandLOD then
+        c.ResumeIslandLOD(_root and _root.Position)
+    elseif _root and c.StreamAround then
+        pcall(c.StreamAround, _root.Position)
+    end
+end
+
+jm.MoveToAwakeningNpc = function(_job, _npc)
+    if not fZ.IsActive(_job) then return false end
+    local _character, _, _root = fZ.GetBody()
+    if not _root or not _npc or not _npc.Parent then return false end
+    local _npcPart = _npc:FindFirstChild("HumanoidRootPart")
+        or _npc:FindFirstChild("Head") or _npc:FindFirstChildWhichIsA("BasePart", true)
+    if not _npcPart then return false end
+    local _target = _npcPart.Position
+    local _distance = (_target - _root.Position).Magnitude
+    if _distance > 450 then return false end
+    local _previousPosition = _root.Position
+    local _ok, _arrived = pcall(function()
+        local _deadline = os.clock() + 8
+        jm.AwakenMapReady(_root)
+        while fZ.IsActive(_job) and os.clock() < _deadline do
+            local _current, _, _currentRoot = fZ.GetBody()
+            if _current ~= _character or _currentRoot ~= _root or not _npcPart.Parent then
+                return false
+            end
+            -- A server room teleport invalidates the old movement destination.
+            if (_root.Position - _previousPosition).Magnitude > 120 then return false end
+            _previousPosition = _root.Position
+            _target = _npcPart.Position
+            _distance = (_target - _root.Position).Magnitude
+            if _distance <= 10 then return true end
+            if _distance > 450 then return false end
+            if c.StreamAround then pcall(c.StreamAround, _target) end
+            _job.Log("Go To Mysterious Entity")
+            B0(_target, {Height = 0})
+            task.wait(0.1)
+        end
+        return false
+    end)
+    -- A newer job may already own the mover after cancellation.
+    if fZ.IsActive(_job) then pcall(h, nil) end
+    return _ok and _arrived == true
+end
+
+jm.Awaken = function(pV, _stayInRoom)
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    -- Release the previous raid hover before the server moves us into a room.
+    pcall(h, nil)
+    local _, _, _hrp = fZ.GetBody()
+    jm.AwakenMapReady(_hrp)
+    if _hrp then
+        local _npcs = l:FindFirstChild("NPCs")
+        local _ent = _npcs and (_npcs:FindFirstChild("Mysterious Entity")
+            or _npcs:FindFirstChild("Awakening Expert"))
+        if _ent then jm.MoveToAwakeningNpc(pV, _ent) end
+    end
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    local KJ = fZ.Invoke("Awakener", "Check")
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    local cp = fZ.Invoke("Awakener", "Awaken")
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    if not _stayInRoom and (cp == nil or cp == false or cp == 0) then
+        local bJ = U9.AwakenNpc[fZ.GetSea()]
+        if bJ and fZ.MoveTo(pV, bJ, "Awakening Expert", 12) and fZ.IsActive(pV) then
+            local _, _, _currentRoot = fZ.GetBody()
+            jm.AwakenMapReady(_currentRoot)
+            KJ = fZ.Invoke("Awakener", "Check")
+            if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+            cp = fZ.Invoke("Awakener", "Awaken")
+        end
+    end
+    if fZ.IsActive(pV) then
+        pcall(h, nil)
+        local _, _, _currentRoot = fZ.GetBody()
+        jm.AwakenMapReady(_currentRoot)
+    end
+    return "Awaken: " .. tostring(KJ) .. " -> " .. tostring(cp), KJ, cp
+end]=],2),string.sub([=[!if U9 and type(U9.AwakenNpc)=="table"and not U9.AwakenNpc.Sea2 then
+    U9.AwakenNpc.Sea2=Vector3 .new(-385.6,13.3,298.2)
+end;
+jm.AwakenMapReady = function(_root)
+    if c.ResumeIslandLOD then
+        c.ResumeIslandLOD(_root and _root.Position)
+    elseif _root and c.StreamAround then
+        pcall(c.StreamAround, _root.Position)
+    end
+end
+
+jm.MoveToAwakeningNpc = function(_job, _npc)
+    if not fZ.IsActive(_job) then return false end
+    if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen() then
+        if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+        return true
+    end
+    local _character, _, _root = fZ.GetBody()
+    if not _root or not _npc or not _npc.Parent then return false end
+    local _npcPart = _npc:FindFirstChild("HumanoidRootPart")
+        or _npc:FindFirstChild("Head") or _npc:FindFirstChildWhichIsA("BasePart", true)
+    if not _npcPart then return false end
+    local _target = _npcPart.Position
+    local _distance = (_target - _root.Position).Magnitude
+    if _distance <= 11 then
+        if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+        return true
+    end
+    if _distance > 420 then return false end
+    local _previousPosition = _root.Position
+    jm._movingInsideAwakenRoom = true
+    local _ok, _arrived = pcall(function()
+        local _deadline = os.clock() + 6
+        jm.AwakenMapReady(_root)
+        while fZ.IsActive(_job) and os.clock() < _deadline do
+            if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen() then return true end
+            local _current, _, _currentRoot = fZ.GetBody()
+            if _current ~= _character or _currentRoot ~= _root or not _npcPart.Parent then
+                return false
+            end
+            if (_root.Position - _previousPosition).Magnitude > 120 then return false end
+            _previousPosition = _root.Position
+            _target = _npcPart.Position
+            _distance = (_target - _root.Position).Magnitude
+            if _distance <= 11 then return true end
+            if _distance > 420 then return false end
+            if c.StreamAround then pcall(c.StreamAround, _target) end
+            _job.Log("Go To " .. tostring(_npc.Name))
+            B0(_target + Vector3.new(0, 2, 0), {Height = 0})
+            task.wait(0.08)
+        end
+        return false
+    end)
+    jm._movingInsideAwakenRoom = false
+    if c.UnfreezeBody then
+        pcall(c.UnfreezeBody, true)
+    elseif fZ.IsActive(_job) then
+        pcall(h, nil)
+    end
+    return _ok and _arrived == true
+end
+
+jm.FindAwakeningExitPortal = function(_origin)
+    if typeof(_origin) ~= "Vector3" then return nil end
+    local _entPos = nil
+    local _npcs = l:FindFirstChild("NPCs")
+    local _ent = _npcs and _npcs:FindFirstChild("Mysterious Entity")
+    if _ent then
+        local _ok, _pv = pcall(_ent.GetPivot, _ent)
+        if _ok and typeof(_pv) == "CFrame" then _entPos = _pv.Position end
+    end
+    local _bestPart, _bestScore = nil, math.huge
+    local function _consider(_bp)
+        if not _bp or not _bp:IsA("BasePart") then return end
+        if _ent and _bp:IsDescendantOf(_ent) then return end
+        local _lp = Ew and Ew.LocalPlayer
+        if _lp and _lp.Character and _bp:IsDescendantOf(_lp.Character) then return end
+        local _d = (_bp.Position - _origin).Magnitude
+        if _d > 280 then return end
+        if _entPos and (_bp.Position - _entPos).Magnitude < 7 then return end
+        local _hasTouch = _bp:FindFirstChildOfClass("TouchTransmitter") ~= nil
+        local _nm = string.lower(_bp.Name)
+        local _parNm = string.lower((_bp.Parent and _bp.Parent.Name) or "")
+        local _isNamed = string.find(_nm, "portal", 1, true) ~= nil
+            or string.find(_nm, "teleport", 1, true) ~= nil
+            or string.find(_nm, "exit", 1, true) ~= nil
+            or string.find(_parNm, "portal", 1, true) ~= nil
+            or string.find(_parNm, "teleport", 1, true) ~= nil
+        if not _hasTouch and not _isNamed then return end
+        local _score = _d - (_hasTouch and 400 or 0) - (_isNamed and 250 or 0)
+        if _score < _bestScore then
+            _bestScore = _score
+            _bestPart = _bp
+        end
+    end
+    local _mp = l:FindFirstChild("Map")
+    local _ar = _mp and _mp:FindFirstChild("AwakeningRoom")
+    if _ar then
+        for _, _d in ipairs(_ar:GetDescendants()) do _consider(_d) end
+    end
+    if not _bestPart then
+        pcall(function()
+            for _, _bp in ipairs(workspace:GetPartBoundsInRadius(_origin, 260)) do
+                _consider(_bp)
+            end
+        end)
+    end
+    return _bestPart
+end
+
+jm.LeaveAwakeningRoom = function(_job)
+    if jm._leavingAwakenRoom then return false end
+    if not (c.IsInAwakeningRoom and c.IsInAwakeningRoom()) then
+        if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+        return true
+    end
+    jm._leavingAwakenRoom = true
+    local _ok, _left = pcall(function()
+        local _uiWaitEnd = os.clock() + 45
+        while (not _job or fZ.IsActive(_job)) and os.clock() < _uiWaitEnd do
+            if not (c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()) then break end
+            if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+            if _job and _job.Log then _job.Log("Chờ đóng bảng Thức Tỉnh...") end
+            task.wait(0.3)
+        end
+        if _job and not fZ.IsActive(_job) then return false end
+        local _, _, _hrp = fZ.GetBody()
+        if not _hrp then return false end
+        jm.AwakenMapReady(_hrp)
+        local _portal = jm.FindAwakeningExitPortal(_hrp.Position)
+        if _portal and _portal.Parent then
+            if _job and _job.Log then _job.Log("Rời Phòng Thức Tỉnh (Cổng)") end
+            jm._movingInsideAwakenRoom = true
+            local _tDeadline = os.clock() + 4.5
+            while (not _job or fZ.IsActive(_job)) and os.clock() < _tDeadline do
+                if not (c.IsInAwakeningRoom and c.IsInAwakeningRoom()) then break end
+                local _, _, _curRoot = fZ.GetBody()
+                if not _curRoot or not _portal.Parent then break end
+                local _pPos = _portal.Position
+                if (_curRoot.Position - _pPos).Magnitude > 8 then
+                    B0(_pPos, {Height = 0})
+                    task.wait(0.08)
+                else
+                    pcall(h, nil)
+                    _curRoot.CFrame = CFrame.new(_pPos)
+                    if type(firetouchinterest) == "function" then
+                        pcall(firetouchinterest, _curRoot, _portal, 0)
+                        task.wait(0.05)
+                        pcall(firetouchinterest, _curRoot, _portal, 1)
+                    end
+                    task.wait(0.25)
+                end
+            end
+            jm._movingInsideAwakenRoom = false
+            pcall(h, nil)
+        end
+        if c.IsInAwakeningRoom and c.IsInAwakeningRoom() then
+            local _sea = fZ.GetSea()
+            local _fallbacks = (_sea == "Sea3")
+                and {Vector3.new(-5060.412, 318.502, -3193.225), Vector3.new(-12463.603, 378.327, -7566.083)}
+                or {Vector3.new(-287.603, 306.131, 597.799), Vector3.new(2284.912, 15.152, 905.483)}
+            for _, _dst in ipairs(_fallbacks) do
+                if _job and not fZ.IsActive(_job) then break end
+                local _, _, _r0 = fZ.GetBody()
+                local _p0 = _r0 and _r0.Position
+                if c.StreamAround then pcall(c.StreamAround, _dst) end
+                local _okR, _ret = c.Invoke("requestEntrance", _dst)
+                local _, _, _r1 = fZ.GetBody()
+                if _okR and typeof(_ret) == "Vector3" and _r1 then
+                    _r1.CFrame = CFrame.new(_ret)
+                end
+                task.wait(0.35)
+                if not (c.IsInAwakeningRoom and c.IsInAwakeningRoom()) then break end
+                if _p0 and _r1 and (_r1.Position - _p0).Magnitude > 350 then break end
+            end
+        end
+        c._awkCacheAt = 0
+        local _, _, _endRoot = fZ.GetBody()
+        jm.AwakenMapReady(_endRoot)
+        if c.UnfreezeBody then pcall(c.UnfreezeBody, false) end
+        return not (c.IsInAwakeningRoom and c.IsInAwakeningRoom())
+    end)
+    jm._movingInsideAwakenRoom = false
+    jm._leavingAwakenRoom = false
+    if c.UnfreezeBody then pcall(c.UnfreezeBody, false) end
+    return _ok and _left == true
+end
+
+jm.Awaken = function(pV, _stayInRoom)
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    if c.UnfreezeBody then pcall(c.UnfreezeBody, true) else pcall(h, nil) end
+    local _, _, _hrp = fZ.GetBody()
+    jm.AwakenMapReady(_hrp)
+    local _inRoom = _hrp and c.IsInAwakeningRoom and c.IsInAwakeningRoom(_hrp.Position)
+    if _hrp then
+        local _npcs = l:FindFirstChild("NPCs")
+        local _ent = nil
+        if _inRoom then
+            _ent = _npcs and _npcs:FindFirstChild("Mysterious Entity")
+        elseif not _stayInRoom then
+            _ent = _npcs and (_npcs:FindFirstChild("Mysterious Entity") or _npcs:FindFirstChild("Awakening Expert"))
+            if _ent then
+                local _okP, _pv = pcall(_ent.GetPivot, _ent)
+                if not (_okP and typeof(_pv) == "CFrame" and (_pv.Position - _hrp.Position).Magnitude <= 180) then
+                    _ent = nil
+                end
+            end
+        end
+        if _ent then jm.MoveToAwakeningNpc(pV, _ent) end
+    end
+    if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    local KJ = fZ.Invoke("Awakener", "Check")
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    local cp = fZ.Invoke("Awakener", "Awaken")
+    pcall(jm.GetAwakenProgress)
+    if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+    if not _stayInRoom and not _inRoom and (cp == nil or cp == false or cp == 0) then
+        local bJ = U9.AwakenNpc[fZ.GetSea()]
+        if bJ and fZ.MoveTo(pV, bJ, "Awakening Expert", 12) and fZ.IsActive(pV) then
+            if c.UnfreezeBody then pcall(c.UnfreezeBody, true) end
+            local _, _, _currentRoot = fZ.GetBody()
+            jm.AwakenMapReady(_currentRoot)
+            KJ = fZ.Invoke("Awakener", "Check")
+            if not fZ.IsActive(pV) then return "Awaken: Cancelled" end
+            cp = fZ.Invoke("Awakener", "Awaken")
+            pcall(jm.GetAwakenProgress)
+        end
+    end
+    if c.UnfreezeBody then
+        pcall(c.UnfreezeBody, true)
+    elseif fZ.IsActive(pV) then
+        pcall(h, nil)
+    end
+    local _, _, _currentRoot = fZ.GetBody()
+    jm.AwakenMapReady(_currentRoot)
+    return "Awaken: " .. tostring(KJ) .. " -> " .. tostring(cp), KJ, cp
+end
+
+jm.WatchAwakeningRoom = function()
+    local _chr, _hm, _hrp = fZ.GetBody()
+    if not _chr or not _hm or _hm.Health <= 0 or not _hrp then
+        jm._wasInAwakenRoom = false
+        return
+    end
+    local _now = os.clock()
+    local _pos = _hrp.Position
+    local _uiOpen = (c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()) == true
+    local _uiJustClosed = (jm._wasAwakenUiOpen == true and not _uiOpen)
+    jm._wasAwakenUiOpen = _uiOpen
+    local _inRoom = (c.IsInAwakeningRoom and c.IsInAwakeningRoom(_pos)) == true
+    local _inTemple = (Ar and Ar.InTemple and Ar.InTemple()) == true
+    if _inTemple and Ar.Load and (_now - (jm._templeLoadAt or 0)) > 2.0 then
+        jm._templeLoadAt = _now
+        pcall(Ar.Load)
+    end
+    if _inRoom then
+        if not jm._wasInAwakenRoom then
+            jm._wasInAwakenRoom = true
+            jm._enteredAwakenRoomAt = _now
+            jm._lodRefreshAt = _now
+            jm.AwakenMapReady(_hrp)
+            if not jm._movingInsideAwakenRoom and c.UnfreezeBody then
+                pcall(c.UnfreezeBody, _uiOpen)
+            end
+            return
+        end
+        if (_now - (jm._lodRefreshAt or 0)) > 2.5 then
+            jm._lodRefreshAt = _now
+            jm.AwakenMapReady(_hrp)
+        end
+    else
+        jm._wasInAwakenRoom = false
+    end
+    if _uiJustClosed then
+        if c.UnfreezeBody then pcall(c.UnfreezeBody, false) end
+        return
+    end
+    if jm._movingInsideAwakenRoom then return end
+    local _gv = (type(getgenv) == "function" and getgenv()) or _G
+    local _idleOrPaused = (_gv.__NuBfFarm == nil) or (c.FarmPause and c.FarmPause() == true)
+    local _nearExpert = _idleOrPaused and (c.IsNearAwakeningExpert and c.IsNearAwakeningExpert(_pos)) == true
+    local _idleTemple = (_gv.__NuBfFarm == nil) and _inTemple
+    if not _inRoom and not _nearExpert and not _idleTemple then return end
+    local _needsUnfreeze = false
+    if _inRoom and (_now - (jm._enteredAwakenRoomAt or 0)) < 3.5 then
+        _needsUnfreeze = true
+    elseif _gv.__BFCustomTween ~= nil then
+        _needsUnfreeze = true
+    elseif _hrp.Anchored or _hm.PlatformStand or not _hm.AutoRotate or _hm.WalkSpeed <= 1 or _hm.JumpPower <= 1 then
+        _needsUnfreeze = true
+    elseif not (tw and tw.On and tw.On["Noclip"] == true) then
+        local _ut = _chr:FindFirstChild("UpperTorso") or _chr:FindFirstChild("Torso")
+        local _lt = _chr:FindFirstChild("LowerTorso")
+        if (_ut and not _ut.CanCollide) or (_lt and not _lt.CanCollide) then
+            _needsUnfreeze = true
+        end
+    end
+    if not _needsUnfreeze then
+        for _, _ch in ipairs(_hrp:GetChildren()) do
+            if _ch.Name == "BFCT_LinearVelocity" or _ch.Name == "BFCT_AlignOrientation" or _ch.Name == "BFCT_Attachment"
+                or (not c.Sailing and (_ch:IsA("BodyVelocity") or _ch:IsA("BodyPosition") or _ch:IsA("BodyGyro") or _ch:IsA("LinearVelocity") or _ch:IsA("AlignPosition") or _ch:IsA("AlignOrientation"))) then
+                _needsUnfreeze = true
+                break
+            end
+        end
+    end
+    if not _needsUnfreeze and not _uiOpen then
+        local _cam = workspace.CurrentCamera
+        if _cam and (_cam.CameraType == Enum.CameraType.Scriptable or _cam.CameraType == Enum.CameraType.Fixed) then
+            _needsUnfreeze = true
+        end
+    end
+    if _needsUnfreeze and c.UnfreezeBody then
+        pcall(c.UnfreezeBody, _uiOpen)
+    end
+end
+fZ.Every(0.25, function() pcall(jm.WatchAwakeningRoom) end)]=],2))
+_lootoraReplace(80,string.sub([=[!jm.Run=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  if jm.InRaid()then
+    pV.OutSince=nil;pV.Was=true;pV.AwakenTried=false;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.2);
+    return
+  end;
+  if pV.Was then
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    if s_.AwakenAfterRaid and not pV.AwakenTried then
+      pV.AwakenTried=true;
+      local _msg=jm.Awaken(pV,true);
+      pV.Log(_msg)
+    end;
+    if os.clock()-pV.OutSince<8 then
+      pV.Log(_K[311934]);
+      if s_.AwakenAfterRaid then jm.Awaken(pV,true)end;
+      fZ.Wait(pV,1);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil;
+    if s_.AwakenAfterRaid then hY.Done(pV,(jm.Awaken(pV,true)))end
+  end;
+  if os.clock()-(pV.StartedAt or-math.huge)<35 then
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,1);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,s_.Chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.2)
+end;
+jm.FullAwakenRun=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  local _chip,_st,_fName=jm.GetCurrentFruitChip();
+  if _st=="none"then return "Chưa ăn trái ác quỷ nào để thức tỉnh!"end;
+  if _st=="unawakenable"then return "Trái "..tostring(_fName).." không có Thức Tỉnh (V2)!"end;
+  if s_.Chip~=_chip then
+    s_.Chip=_chip;
+    if jm.ChipRow then fZ.Defer(function()pcall(jm.ChipRow.Set,jm.ChipRow,_chip)end)end
+  end;
+  if jm.InRaid()then
+    pV.OutSince=nil;pV.Was=true;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.2);
+    return
+  end;
+  if pV.Was then
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    jm.Awaken(pV,true);
+    local _dn,_tt=jm.GetAwakenProgress();
+    if _tt>0 and _dn>=_tt then
+      pV.Was=false;pV.OutSince=nil;
+      return string.format("Đã thức tỉnh FULL %d/%d chiêu trái %s!",_dn,_tt,_chip)
+    end;
+    if os.clock()-pV.OutSince<8 then
+      pV.Log("Đang thức tỉnh chiêu trong phòng thức tỉnh...");
+      fZ.Wait(pV,1.2);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil
+  end;
+  jm.Awaken(pV,true);
+  local _done,_tot,_miss=jm.GetAwakenProgress();
+  if _tot>0 and _done>=_tot then
+    return string.format("Đã thức tỉnh FULL %d/%d chiêu trái %s!",_done,_tot,_chip)
+  end;
+  pV.Progress=string.format("%s %d/%d (%s)",_chip,_done,_tot,table.concat(_miss,","));
+  if os.clock()-(pV.StartedAt or-math.huge)<35 then
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,1);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,_chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.3)
+end;]=],2),string.sub([=[!jm.Run=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  if jm.InRaid()then
+    pV.OutSince=nil;pV.Was=true;pV.AwakenTries=0;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.2);
+    return
+  end;
+  local _inRoom=(c.IsInAwakeningRoom and c.IsInAwakeningRoom())==true;
+  if pV.Was or _inRoom then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    if s_.AwakenAfterRaid and(pV.AwakenTries or 0)<2 then
+      if(pV.AwakenTries or 0)==0 or(os.clock()-pV.OutSince)>=2.2 then
+        pV.AwakenTries=(pV.AwakenTries or 0)+1;
+        local _msg,_,_awkRes=jm.Awaken(pV,true);
+        pV.Log(_msg);
+        if _awkRes~=nil and _awkRes~=false and _awkRes~=0 then
+          pV.AwakenTries=2;
+          hY.Done(pV,_msg)
+        end
+      end
+    end;
+    if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log("Đang mở bảng Thức Tỉnh...");
+      fZ.Wait(pV,0.4);
+      return
+    end;
+    local _holdSec=_inRoom and 3.0 or 5.0;
+    if pV.Was and(os.clock()-pV.OutSince)<_holdSec then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log(_K[311934]);
+      fZ.Wait(pV,0.6);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil;pV.AwakenTries=0;
+    if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+      jm.LeaveAwakeningRoom(pV);
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+        fZ.Wait(pV,0.5);
+        return
+      end
+    end
+  end;
+  if os.clock()-(pV.StartedAt or-math.huge)<35 then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,1);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,s_.Chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.2)
+end;
+jm.FullAwakenRun=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  local _chip,_st,_fName=jm.GetCurrentFruitChip();
+  if _st=="none"then return "Chưa ăn trái ác quỷ nào để thức tỉnh!"end;
+  if _st=="unawakenable"then return "Trái "..tostring(_fName).." không có Thức Tỉnh (V2)!"end;
+  if s_.Chip~=_chip then
+    s_.Chip=_chip;
+    if jm.ChipRow then fZ.Defer(function()pcall(jm.ChipRow.Set,jm.ChipRow,_chip)end)end
+  end;
+  if jm.InRaid()then
+    pV.OutSince=nil;pV.Was=true;pV.AwakenTries=0;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.2);
+    return
+  end;
+  local _inRoom=(c.IsInAwakeningRoom and c.IsInAwakeningRoom())==true;
+  if pV.Was or _inRoom then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    if(pV.AwakenTries or 0)<2 then
+      if(pV.AwakenTries or 0)==0 or(os.clock()-pV.OutSince)>=2.0 then
+        pV.AwakenTries=(pV.AwakenTries or 0)+1;
+        local _msg,_,_awkRes=jm.Awaken(pV,true);
+        pV.Log(_msg);
+        if _awkRes~=nil and _awkRes~=false and _awkRes~=0 then pV.AwakenTries=2 end
+      end
+    end;
+    local _dn,_tt=jm.GetAwakenProgress();
+    if _tt>0 and _dn>=_tt then
+      pV.Was=false;pV.OutSince=nil;pV.AwakenTries=0;
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,false)end;
+      return string.format("Đã thức tỉnh FULL %d/%d chiêu trái %s!",_dn,_tt,_chip)
+    end;
+    if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log("Đang mở bảng Thức Tỉnh...");
+      fZ.Wait(pV,0.4);
+      return
+    end;
+    local _holdSec=_inRoom and 3.0 or 5.0;
+    if pV.Was and(os.clock()-pV.OutSince)<_holdSec then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log("Đang thức tỉnh chiêu trong phòng thức tỉnh...");
+      fZ.Wait(pV,0.8);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil;pV.AwakenTries=0;
+    if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+      jm.LeaveAwakeningRoom(pV);
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+        fZ.Wait(pV,0.5);
+        return
+      end
+    end
+  end;
+  if(os.clock()-(pV._remoteAwkAt or 0))>12 then
+    pV._remoteAwkAt=os.clock();
+    pcall(fZ.Invoke,"Awakener","Check");
+    pcall(fZ.Invoke,"Awakener","Awaken")
+  end;
+  local _done,_tot,_miss=jm.GetAwakenProgress();
+  if _tot>0 and _done>=_tot then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,false)end;
+    return string.format("Đã thức tỉnh FULL %d/%d chiêu trái %s!",_done,_tot,_chip)
+  end;
+  pV.Progress=string.format("%s %d/%d (%s)",_chip,_done,_tot,table.concat(_miss,","));
+  if os.clock()-(pV.StartedAt or-math.huge)<35 then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,1);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,_chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.3)
+end;]=],2))
+_lootoraReplace(81,string.sub([=[!c.ResumeIslandLOD = function(_pos)
+    -- Keep the game's renderer alive across raid/awakening room teleports.
+    pcall(workspace.SetAttribute, workspace, "IslandLODDisabled", false)
+    local _lp = Ew.LocalPlayer
+    local _scripts = _lp and _lp:FindFirstChild("PlayerScripts")
+    local _lod = _scripts and _scripts:FindFirstChild("NewIslandLOD")
+    if _lod then
+        pcall(function() _lod.Disabled = false end)
+    end
+    if typeof(_pos) == "Vector3" and c.StreamAround then
+        -- StreamAround already runs asynchronously with an explicit 2s timeout.
+        pcall(c.StreamAround, _pos)
+    end
+end]=],2),string.sub([=[!c.ResumeIslandLOD = function(_pos)
+    pcall(workspace.SetAttribute, workspace, "IslandLODDisabled", false)
+    local _lp = Ew.LocalPlayer
+    if _lp then
+        pcall(function()
+            if _lp.ReplicationFocus ~= nil then _lp.ReplicationFocus = nil end
+        end)
+    end
+    local _scripts = _lp and _lp:FindFirstChild("PlayerScripts")
+    local _lod = _scripts and _scripts:FindFirstChild("NewIslandLOD")
+    if _lod then
+        pcall(function() _lod.Disabled = false end)
+    end
+    pcall(function()
+        local _mp = workspace:FindFirstChild("Map")
+        local _rs = game:GetService("ReplicatedStorage")
+        local _st = _rs and _rs:FindFirstChild("MapStash")
+        if _mp then
+            for _, _src in ipairs({_st, _rs}) do
+                if _src then
+                    for _, _mName in ipairs({"AwakeningRoom", "CircleIsland", "Boat Castle"}) do
+                        if not _mp:FindFirstChild(_mName) then
+                            local _mdl = _src:FindFirstChild(_mName)
+                            if _mdl and _mdl:IsA("Model") then
+                                _mdl.Parent = _mp
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end)
+    if typeof(_pos) == "Vector3" and c.StreamAround then
+        pcall(c.StreamAround, _pos)
+    end
+end]=],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
