@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1798800010 | AutoStop FullGear + AntiFall Farm + FastTP (Portal/CPortal)
+-- Lootora Kaitun V4 | Build: 1798800020 | AutoStop FullGear + ColorSwap Gear Option + AntiFall + FastTP
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1798800010 | AutoStop FullGear + AntiFall Farm + FastTP (Portal/CPortal)
+-- Lootora Kaitun V4 | Build: 1798800020 | AutoStop FullGear + ColorSwap Gear Option + AntiFall + FastTP
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -14,7 +14,7 @@ local __lootora_source = [====[
 
 local Qs=(type(getgenv)==("function")and getgenv())or _G 
 local jx=(Qs.__LootoraFromTeleport==true)Qs.__LootoraFromTeleport=nil 
-local JW=(not jx)and(type(Qs.config)==("table"))Qs.config=Qs.config or{Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A"),},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if not game:IsLoaded()then
+local JW=(not jx)and(type(Qs.config)==("table"))Qs.config=Qs.config or{Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,UpgradeColorGear=false,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A"),},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if not game:IsLoaded()then
  game.Loaded:Wait()
 end
 local C3=game:GetService(("Players"))
@@ -86,7 +86,7 @@ local PY=S1 ..("/v3_")..tostring(th.Name)..(".json")
 local iQ=S1 ..("/force_fm_")..tostring(th.Name)..(".json")
 local 
 function pX(sc)
-local RG={Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A")},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if type(sc)~=("table")then
+local RG={Language=("vi"),Enabled=true,[("Auto Load")]=true,FPS=(60),TweenSpeed=(200),Team=("Marines"),AutoTrial=true,AutoUpgradeRace=true,AutoStopFullGear=true,UpgradeColorGear=false,FastTP=true,HelpGhoulV3=false,Main={Account={("")},Tier=(6),Gear=("A-B-A")},Help={Account={(""),("")},Reset=true},Fruit={Random=false,Store=false},Webhook={Enabled=false,Url=(""),PingMode=("Kh\195\180ng ping"),UserId=("")},trainingAreas=("Bone"),HopNear=false,HopFullMoon=true,}if type(sc)~=("table")then
  return RG 
 end
  for UO,z0 in pairs(sc)do
@@ -101,7 +101,7 @@ end
  RG.TweenSpeed=math.clamp(tonumber(RG.TweenSpeed)or (200),(50),(200))RG.FPS=tonumber(RG.FPS)or (60)if RG.Team~=("Pirates")and RG.Team~=("Marines")then
  RG.Team=("Marines")
 end
- RG.AutoStopFullGear=(RG.AutoStopFullGear~=false)RG.FastTP=(RG.FastTP~=false)RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))return RG 
+ RG.AutoStopFullGear=(RG.AutoStopFullGear~=false)RG.UpgradeColorGear=(RG.UpgradeColorGear==true)RG.FastTP=(RG.FastTP~=false)RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))return RG 
 end
 local 
 function RJ()if type(isfolder)==("function")and type(makefolder)==("function")then
@@ -935,6 +935,32 @@ end
 )
 F2(wt,("T\225\187\177 d\225\187\171ng khi \196\145\195\163 Full Gear"),("Auto Stop When Full Gear"),l3 .AutoStopFullGear~=false,
 function(vStop)l3 .AutoStopFullGear=(vStop==true)JS(false)
+end
+)
+F2(wt,("Up s\225\186\181n Gear \196\145\225\187\149i m\195\160u (Trial 5)"),("Also Unlock Color-Swap Gear (Trial 5)"),l3 .UpgradeColorGear==true,
+function(vColor)
+ l3 .UpgradeColorGear=(vColor==true)
+ if vColor and not kS.HasColorGear then
+  local curRace=tostring((th:FindFirstChild(("Data"))and th.Data:FindFirstChild(("Race"))and th.Data.Race.Value)or (""))
+  local dm=o6(sF)
+  if type(dm)==("table")then
+   dm[al(th.Name)]=nil
+   if al(th.DisplayName)~=("")then
+    dm[al(th.DisplayName)]=nil
+   end
+   if curRace~=("")then
+    dm[al(th.Name)..(":")..al(curRace)]=nil
+   end
+   Qy(sF,dm)
+  end
+  if kS.AutoStoppedByFullGear then
+   kS.AutoStoppedByFullGear=false
+   kS.AutoStoppedAtRace=nil
+   l3 ._AutoStoppedMain=nil
+   kS.CompletedStopMsg=nil
+  end
+ end
+ JS(false)
 end
 )
 F2(wt,("TP nhanh (C\225\187\149ng d\225\187\139ch chuy\225\187\131n / C Portal)"),("Fast TP (Portals / C Portal)"),l3 .FastTP~=false,
@@ -6736,6 +6762,44 @@ local nu=false
 local lw=(0)
 local u3=("")
 local v4ProgPath=S1 ..("/v4_prog_")..tostring(th.Name)..(".json")
+local function trySpendClockPoint(qi)
+ local bi=Wl(qi)
+ local tried={}
+ local candidates={}
+ if bi then
+  table.insert(candidates,bi)
+ end
+ for _,sl in ipairs({("Gear4"),("Gear3"),("Gear2"),("Gear1")})do
+  if sl~=bi then
+   table.insert(candidates,sl)
+  end
+ end
+ local spentSlot,spentKind=nil,nil
+ for _,slot in ipairs(candidates)do
+  if not(type(qi)==("table")and qi.HadPoint)then
+   break
+  end
+  local pref=bT[slot]or ("Omega")
+  local alt=(pref==("Alpha"))and ("Omega")or ("Alpha")
+  for _,choice in ipairs({pref,alt})do
+   local key=slot..(":")..choice
+   if not tried[key]then
+    tried[key]=true
+    Le(VL(("\196\144ang g\225\186\175n Gear "),("Spending Gear "))..slot..(" (")..choice..(")..."))
+    Te(("TempleClock"),("SpendPoint"),slot,choice)
+    local nextQi=Te(("TempleClock"),("Check"))
+    if type(nextQi)==("table")then
+     qi=nextQi
+     if not qi.HadPoint then
+      spentSlot,spentKind=slot,choice
+      break
+     end
+    end
+   end
+  end
+ end
+ return qi,spentSlot,spentKind
+end
 local 
 function lf()if Eb(("Awakening"))~=nil then
  return true 
@@ -6795,7 +6859,7 @@ end
  rM(true)
 end
 local jC=tostring(tb(("Race"))or (""))if jC~=("")and u3~=("")and jC~=u3 then
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false 
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false kS.HasColorGear=false 
 end
  if jC~=("")then
  u3=jC 
@@ -6810,6 +6874,9 @@ end
   end
   if(tonumber(kS.CurrentTier)or (0))==(0)and(tonumber(savedRace.CurrentTier)or (0))>(0)then
    kS.CurrentTier=math.clamp(tonumber(savedRace.CurrentTier)or (0),(0),(6))
+  end
+  if savedRace.HasColorGear==true then
+   kS.HasColorGear=true
   end
   if not kS.GearDetailText and type(savedRace.GearDetailText)==("string")and savedRace.GearDetailText~=("")then
    kS.GearDetailText=savedRace.GearDetailText 
@@ -6827,30 +6894,35 @@ local VF=tonumber(qi.RaceLevel)or (0)if Fn(qi)then
  rM(true)
 end
  if Ud and qi.HadPoint and type(qi.RaceDetails)==("table")then
-local bi=Wl(qi)if bi then
-local hl=bT[bi]or ("Omega")
-local v_=hl Le(VL(("\196\144ang g\225\186\175n Gear "),("Spending Gear "))..bi..(" (")..hl..(")..."))Te(("TempleClock"),("SpendPoint"),bi,hl)qi=Te(("TempleClock"),("Check"))or qi if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi then
-local A7=(hl==("Alpha"))and ("Omega")or ("Alpha")v_=A7 Te(("TempleClock"),("SpendPoint"),bi,A7)qi=Te(("TempleClock"),("Check"))or qi 
-end
- if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi and Tj()then
-  local tMap=Zc(workspace,("Map"),("Temple of Time"))
-  local clkObj=tMap and(tMap:FindFirstChild(("TempleClock"),true)or tMap:FindFirstChild(("AncientClock"),true))
-  local clkPos=(clkObj and(clkObj:IsA(("BasePart"))and clkObj.Position or clkObj:GetPivot().Position))or Vector3 .new(28552.0,14953.0,-38.0)
-  if OQ(clkPos,VL(("\196\144ang t\225\187\155i \196\144\225\187\147ng H\225\187\147 C\225\187\149 g\225\186\175n ")..bi..("..."),("Moving to Ancient Clock to socket ")..bi..("...")),(9))then
-   v_=hl Te(("TempleClock"),("SpendPoint"),bi,hl)qi=Te(("TempleClock"),("Check"))or qi 
-   if type(qi)==("table")and qi.HadPoint and Wl(qi)==bi then
-    local A7=(hl==("Alpha"))and ("Omega")or ("Alpha")v_=A7 Te(("TempleClock"),("SpendPoint"),bi,A7)qi=Te(("TempleClock"),("Check"))or qi 
+  qi,BZ,xX=trySpendClockPoint(qi)
+  if type(qi)==("table")and qi.HadPoint and Tj()then
+   local tMap=Zc(workspace,("Map"),("Temple of Time"))
+   local clkObj=tMap and(tMap:FindFirstChild(("TempleClock"),true)or tMap:FindFirstChild(("AncientClock"),true))
+   local clkPos=(clkObj and(clkObj:IsA(("BasePart"))and clkObj.Position or clkObj:GetPivot().Position))or Vector3 .new(28552.0,14953.0,-38.0)
+   if OQ(clkPos,VL(("\196\144ang t\225\187\155i \196\144\225\187\147ng H\225\187\147 C\225\187\149 g\225\186\175n Gear..."),("Moving to Ancient Clock to socket Gear...")),(9))then
+    qi,BZ,xX=trySpendClockPoint(qi)
    end
   end
+  -- If Trial 5 unlocked the spare opposite-color gear (A+B >= 4), restore the user's configured A-B-A active colors!
+  local afterDetails=type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails or nil
+  local afterAB=afterDetails and((tonumber(afterDetails.A)or (0))+(tonumber(afterDetails.B)or (0)))or (0)
+  if BZ and afterAB>=(4)and not(type(qi)==("table")and qi.HadPoint)then
+   for _,slot in ipairs({("Gear2"),("Gear3"),("Gear4")})do
+    if bT[slot]then
+     Te(("TempleClock"),("SpendPoint"),slot,bT[slot])
+    end
+   end
+   qi=Te(("TempleClock"),("Check"))or qi
+  end
  end
- if type(qi)==("table")and(not qi.HadPoint or Wl(qi)~=bi)then
- BZ,xX=bi,v_ 
-end
-end
-end
  kS.HasUnspentClockPoint=(type(qi)==("table")and qi.HadPoint==true)or false 
  j7=(type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails)or j7 VF=(type(qi)==("table")and tonumber(qi.RaceLevel))or VF kS.RaceLevel=VF 
-local y_=(VF>=(2))and (1)or (0)kS.GearCount=math.min(y_+(tonumber(j7 .A)or (0))+(tonumber(j7 .B)or (0)),(4))if type(j7 .Gears)==("table")and#j7 .Gears>(0)then
+local totalAB=(tonumber(j7 .A)or (0))+(tonumber(j7 .B)or (0))
+local y_=(VF>=(2))and (1)or (0)kS.GearCount=math.min(y_+totalAB,(4))
+ if VF>=(2)and totalAB>=(4)and not kS.HasUnspentClockPoint then
+  kS.HasColorGear=true
+ end
+ if type(j7 .Gears)==("table")and#j7 .Gears>(0)then
 local e8={}for ZT=(1),#j7 .Gears do
  if j7 .Gears[ZT]~=nil and tostring(j7 .Gears[ZT])~=("")then
  table.insert(e8,tostring(j7 .Gears[ZT]))
@@ -6859,7 +6931,7 @@ end
  if#e8>(0)then
  kS.GearDetailText=table.concat(e8,("-"))
 end
-elseif((tonumber(j7 .A)or (0))+(tonumber(j7 .B)or (0)))>(0)then
+elseif totalAB>(0)then
  kS.GearDetailText=("A:")..tostring(tonumber(j7 .A)or (0))..("/B:")..tostring(tonumber(j7 .B)or (0))
 else
  kS.GearDetailText=tostring(l3 .Main.Gear or ("A-B-A"))
@@ -6868,14 +6940,23 @@ end
 local Jz,me,C7=Te(("UpgradeRace"),("Check"))kS.UpgradeCode=tonumber(Jz)kS.UpgradeCount=tonumber(me)or (0)kS.UpgradePrice=tonumber(C7)or (0)if kS.UpgradeCode~=nil and kS.UpgradeCode~=(9)then
  rM(true)
 end
+ -- Infer exact 4/4 Gear vs Color-Swap Gear (Trial 5) from UpgradeRace("Check") even when TempleClock is streamed out:
+ -- UpgradeCode 5 = All 10/10 upgrades bought (4/4 Gear + Color-Swap Gear + Max Energy Train)
+ -- UpgradeCode 8 or (7 with UpgradeCount >= 5 / Price >= 3000) = Trial 5 completed & Color-Swap Gear socketed!
+ -- UpgradeCode 6 or (7 with Price < 3000) or (0 with UpgradeCount >= 5) = Trial 4 completed & 4/4 Gears socketed (pre-Trial 5)!
  if kS.UpgradeCode==(5)then
   kS.RaceLevel=math.max(tonumber(kS.RaceLevel)or (0),(2))
   kS.GearCount=(4)
+  kS.HasColorGear=true
   kS.HasUnspentClockPoint=false
- elseif kS.UpgradeCode==(8)or kS.UpgradeCode==(7)then
+ elseif kS.UpgradeCode==(8)or(kS.UpgradeCode==(7)and((tonumber(kS.UpgradeCount)or (0))>=(5)or(tonumber(kS.UpgradePrice)or (0))>=(3000)))then
+  kS.RaceLevel=math.max(tonumber(kS.RaceLevel)or (0),(2))
+  kS.GearCount=(4)
+  kS.HasColorGear=true
+  kS.HasUnspentClockPoint=false
+ elseif kS.UpgradeCode==(6)or kS.UpgradeCode==(7)or(kS.UpgradeCode==(0)and(tonumber(kS.UpgradeCount)or (0))>=(5)and not kS.HasUnspentClockPoint)then
   kS.RaceLevel=math.max(tonumber(kS.RaceLevel)or (0),(2))
   kS.GearCount=math.max(tonumber(kS.GearCount)or (0),(4))
-  kS.HasUnspentClockPoint=false
  end
  if(tonumber(kS.RaceLevel)or (0))>=(1)or(tonumber(kS.GearCount)or (0))>=(1)then
  Rv(tb(("Race")))
@@ -6900,9 +6981,9 @@ end
 end
 end
  if kS.UpgradeCode==(5)then
- kS.GearCount=(4)kS.CurrentTier=(6)
-elseif kS.GearCount>=(4)and((kS.UpgradeCode==(8)and(tonumber(kS.UpgradeCount)or (0))>=(2))or kS.UpgradeCode==(7)or(kS.CurrentTier>=(5)and kS.UpgradeCode~=nil and kS.UpgradeCode~=(9)))then
- kS.CurrentTier=(5)
+ kS.GearCount=(4)kS.HasColorGear=true kS.CurrentTier=(6)
+elseif kS.HasColorGear or kS.UpgradeCode==(8)or(kS.UpgradeCode==(7)and((tonumber(kS.UpgradeCount)or (0))>=(5)or(tonumber(kS.UpgradePrice)or (0))>=(3000)))then
+ kS.GearCount=(4)kS.HasColorGear=true kS.CurrentTier=(5)
 elseif kS.GearCount>(0)then
  kS.CurrentTier=kS.GearCount 
 elseif(tonumber(kS.RaceLevel)or (0))>=(1)or(kS.UpgradeCode~=nil and kS.UpgradeCode~=(9))or lf()then
@@ -6913,7 +6994,7 @@ end
  if CY==("Sea3")then
 local uc=tostring(tb(("Race"))or (""))if uc~=("")then
  local savedAll=o6(v4ProgPath)or{}
- savedAll[uc]={GearCount=kS.GearCount,CurrentTier=kS.CurrentTier,RaceLevel=kS.RaceLevel,GearDetailText=kS.GearDetailText,UpdatedAt=os.time()}
+ savedAll[uc]={GearCount=kS.GearCount,CurrentTier=kS.CurrentTier,RaceLevel=kS.RaceLevel,HasColorGear=(kS.HasColorGear==true),GearDetailText=kS.GearDetailText,UpdatedAt=os.time()}
  Qy(v4ProgPath,savedAll)
  kS.BaselineTierByRace=kS.BaselineTierByRace or{}if kS.BaselineTierByRace[uc]==nil then
  kS.BaselineTierByRace[uc]=kS.CurrentTier 
@@ -7340,7 +7421,7 @@ local V1,GX,zj=rq(TI.Character)if zj then
  Le(VL(("Ghoul V3: \196\144ang h\225\186\161 Acc Help ")..TI.Name..("..."),("Ghoul V3: Killing helper ")..TI.Name))
 local gd,c8,_v=xK()if _v and(_v.Position-zj.Position).Magnitude>(35)then
  OQ(zj.Position+Vector3 .new((0),(6),(0)),nil,(12))
- else
+else
  Qa(zj.Position+Vector3 .new((0),(5),(4)),nil,(12),zj.Position,nil,true)
  O7(TI.Character,{})
 end
@@ -7362,7 +7443,7 @@ local RT,n0,Tv=rq(Cy.Character)
 local h6,AY,hp=xK()if Tv and hp then
  if(hp.Position-Tv.Position).Magnitude>(40)then
  OQ(Tv.Position+Vector3 .new((0),(6),(0)),VL(("Ghoul V3: \196\144ang h\225\186\161 ")..Cy.Name,("Ghoul V3: Killing ")..Cy.Name),(14))
- else
+else
  Qa(Tv.Position+Vector3 .new((0),(6),(4)),nil,(14),Tv.Position,nil,true)O7(Cy.Character,{})
 end
 end
@@ -7396,7 +7477,7 @@ local Pg,fw,SC=rq(J2 .Character)
 local D8,j6,IZ=xK()if SC and IZ then
  if(IZ.Position-SC.Position).Magnitude>(40)then
  OQ(SC.Position+Vector3 .new((0),(6),(0)),VL(("Skypiea V3: \196\144ang h\225\186\161 ")..J2 .Name,("Skypiea V3: Killing ")..J2 .Name),(14))
- else
+else
  Qa(SC.Position+Vector3 .new((0),(6),(4)),nil,(14),SC.Position,nil,true)O7(J2 .Character,{})
 end
 end
@@ -7656,20 +7737,25 @@ do
   return true
  end
  kS.IsFullGearDone=function()
+  -- 100% Max V4 (all 10/10 upgrades bought) always completes Kaitun V4
+  if kS.UpgradeCode==(5)and not kS.HasUnspentClockPoint then
+   return true
+  end
   if l3 .AutoStopFullGear==false then
    return false
   end
-  local targetTier=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
-  if kS.UpgradeCode==(5)then
-   return true
+  if not kS.StatusSynced or kS.HasUnspentClockPoint then
+   return false
   end
-  if kS.StatusSynced and(tonumber(kS.CurrentTier)or (0))>=targetTier and not kS.HasUnspentClockPoint then
-   return true
+  local cfgTier=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
+  if l3 .UpgradeColorGear==true then
+   -- When "Up sẵn Gear đổi màu" is ON: require all 4/4 Gears PLUS Trial 5's Color-Swap Gear socketed!
+   return(tonumber(kS.GearCount)or (0))>=(4)and kS.HasColorGear==true
+  else
+   -- When "Up sẵn Gear đổi màu" is OFF: stop right once Full 4/4 Main Gears (or cfgTier <= 4) are socketed!
+   local reqGears=math.min(cfgTier,(4))
+   return(tonumber(kS.GearCount)or (0))>=reqGears
   end
-  if targetTier<=(4)and(tonumber(kS.GearCount)or (0))>=targetTier and not kS.HasUnspentClockPoint then
-   return true
-  end
-  return false
  end
  kS.StopOnFullGear=function()
   if MB~=("MAIN")or not kS.IsFullGearDone()then
@@ -7684,7 +7770,7 @@ do
    return false
   end
   local Rm=tostring(tb(("Race"))or (""))
-  local qD=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
+  local hasSwap=(kS.HasColorGear==true)
   local A_=o6(sF)or{}
   local b6=al(th.Name)
   local wN=al(th.DisplayName)
@@ -7696,11 +7782,21 @@ do
   A_[hP]=true
   Qy(sF,A_)
   local P3=tostring(kS.GearDetailText or l3 .Main.Gear or ("A-B-A"))
-  Ik(("\240\159\143\134 \196\144\195\163 Up Full Gear T\225\187\153c V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!"),("T\195\160i kho\225\186\163n **")..th.Name..("** \196\145\195\163 n\195\162ng **Full Gear** (**")..tostring(kS.GearCount)..("/4 Gear** \226\128\162 `")..P3 ..("` \226\128\162 **Tier V4 ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..("**) cho t\225\187\153c **")..tostring(Rm)..("**!\010\240\159\155\145 Script \196\145\195\163 **t\225\187\177 \196\145\225\187\153ng d\225\187\171ng** ho\195\160n t\225\186\165t."),(3066993),("full_gear_")..b6 ..("_")..al(Rm)..("_t")..tostring(qD))
+  local swapBadgeVi=hasSwap and (" + Gear \196\144\225\187\149i M\195\160u \226\156\147")or ("")
+  local swapBadgeEn=hasSwap and (" + Color-Swap Gear \226\156\147")or ("")
+  Ik(
+   hasSwap and ("\240\159\143\134 \196\144\195\163 Up Full Gear + Gear \196\144\225\187\149i M\195\160u V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!")or ("\240\159\143\134 \196\144\195\163 Up Full Gear T\225\187\153c V4 \226\128\148 T\225\187\177 \196\144\225\187\153ng D\225\187\171ng!"),
+   ("T\195\160i kho\225\186\163n **")..th.Name..("** \196\145\195\163 n\195\162ng **")..tostring(kS.GearCount)..("/4 Gear")..swapBadgeVi..("** (`")..P3 ..("` \226\128\162 **Tier V4 ")..tostring(kS.CurrentTier)..("**) cho t\225\187\153c **")..tostring(Rm)..("**!\010\240\159\155\145 Script \196\145\195\163 **t\225\187\177 \196\145\225\187\153ng d\225\187\171ng** ho\195\160n t\225\186\165t."),
+   (3066993),
+   ("full_gear_")..b6 ..("_")..al(Rm)..(hasSwap and ("_swap")or ("_4g"))
+  )
   local Vq=allMainsFinished(A_)
   m1()
   Qy(iQ,{Active=false})
-  local r8=VL(("\240\159\143\134 \196\144\195\131 UP FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gear \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 \196\144\195\131 T\225\187\176 \196\144\225\187\152NG D\225\187\170NG!"),("\240\159\143\134 FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gears \226\128\162 Tier ")..tostring(kS.CurrentTier)..("/")..tostring(qD)..(") \226\128\148 AUTO STOPPED!"))
+  local r8=VL(
+   ("\240\159\143\134 \196\144\195\131 UP FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gear")..swapBadgeVi..(") \226\128\148 \196\144\195\131 T\225\187\176 \196\144\225\187\152NG D\225\187\170NG!"),
+   ("\240\159\143\134 FULL GEAR ")..tostring(Rm)..(" V4 (")..tostring(kS.GearCount)..("/4 Gears")..swapBadgeEn..(") \226\128\148 AUTO STOPPED!")
+  )
   kS.CompletedStopMsg=r8
   kS.AutoStoppedByFullGear=true
   kS.AutoStoppedAtRace=tostring(Rm or (""))
@@ -7813,6 +7909,15 @@ local
 function mD()if not Tj()then
  return false 
 end
+ -- Verify and socket any unspent Ancient Clock gear before leaving Temple of Time
+ Mg()
+ if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+  kS.StopOnFullGear()
+  return true
+ end
+ if kS.HasUnspentClockPoint then
+  return true
+ end
  if type(kS._PauseMotionForTp)==("function")then
   kS._PauseMotionForTp(false)
  else
@@ -7930,7 +8035,7 @@ local yL=_1 and _1:FindFirstChild(("RaceTransformed"))and _1 .RaceTransformed.Va
     return
    end
   end
-  if kS.UpgradeCode==(0)and(tonumber(kS.GearCount)or (0))<(4)then
+  if kS.UpgradeCode==(0)and((tonumber(kS.GearCount)or (0))<(4)or(l3 .UpgradeColorGear==true and not kS.HasColorGear))then
    return
   end
  else
@@ -7951,11 +8056,11 @@ local Iy=kS.UpgradePrice or (0)Le(VL(("\196\144ang mua n\195\162ng c\225\186\165
   return
  end
  if kS.UpgradeCode~=h7 then
-local Sa=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
-local KO=(kS.UpgradeCode==(5))or(kS.CurrentTier>=Sa)if not KO then
-local D5=tostring(tb(("Race"))or (""))Ik(("\240\159\148\165 \196\144\195\163 Train Xong & Mua N\195\162ng C\225\186\165p V4!"),("\196\144\195\163 ho\195\160n th\195\160nh l\198\176\225\187\163t luy\225\187\135n t\225\187\153c v\195\160 mua n\195\162ng c\225\186\165p (")..tostring(Iy)..(" Frag) cho **")..D5 ..("** \226\128\148 s\225\186\181n s\195\160ng b\198\176\225\187\155c ti\225\186\191p theo!"),(15105570),("train_buy_")..D5 ..("_")..tostring(h7)..("_t")..tostring(kS.CurrentTier))
-end
-end
+  local KO=(type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone())
+  if not KO then
+   local D5=tostring(tb(("Race"))or (""))Ik(("\240\159\148\165 \196\144\195\163 Train Xong & Mua N\195\162ng C\225\186\165p V4!"),("\196\144\195\163 ho\195\160n th\195\160nh l\198\176\225\187\163t luy\225\187\135n t\225\187\153c v\195\160 mua n\195\162ng c\225\186\165p (")..tostring(Iy)..(" Frag) cho **")..D5 ..("** \226\128\148 s\225\186\181n s\195\160ng b\198\176\225\187\155c ti\225\186\191p theo!"),(15105570),("train_buy_")..D5 ..("_")..tostring(h7)..("_")..tostring(kS.UpgradeCount))
+  end
+ end
  return 
 end
 end
@@ -8103,10 +8208,19 @@ end
 local y4=(kS.UpgradeCode==(0))if not y4 and kS.UpgradeCode==nil and kS.GearCount==(0)then
 local Qm=tonumber((Te(("UpgradeRace"),("Check"))))kS.UpgradeCode=Qm y4=(Qm==(0))or(Qm==nil and kS.LeverPulled==true)
 end
+ if kS.HasUnspentClockPoint and Tj()then
+  Mg()
+  if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()and kS.StopOnFullGear()then
+   return
+  end
+ end
+ -- Once 4/4 Gears are socketed: only enter Trial 5 if "Up sẵn Gear đổi màu" is enabled (or AutoStopFullGear is off) and Color-Swap Gear is not yet unlocked!
  if(tonumber(kS.GearCount)or (0))>=(4)and not kS.HasUnspentClockPoint then
-  y4=false
-  if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
-   if kS.StopOnFullGear()then
+  if kS.HasColorGear then
+   y4=false
+  elseif l3 .UpgradeColorGear~=true and l3 .AutoStopFullGear~=false then
+   y4=false
+   if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()and kS.StopOnFullGear()then
     return
    end
   end
@@ -8433,18 +8547,21 @@ end
  return VL(("Ch\198\176a m\225\187\159 c\225\187\173a \196\144\225\187\129n Th\225\187\157i Gian / ch\198\176a g\225\186\161t c\225\186\167n."),("Temple door locked / lever not pulled yet."))
 end
  if YP==(0)then
+ if(tonumber(kS.GearCount)or (0))>=(4)and not kS.HasColorGear then
+  return VL(("\196\144\195\163 \196\145\225\187\167 4/4 Gear \226\156\147 \226\128\162 S\225\186\181n s\195\160ng v\195\160o Trial 5 m\225\187\159 kho\195\161 Gear \196\145\225\187\149i m\195\160u!"),("4/4 Gears \226\156\147 \226\128\162 Ready for Trial 5 (Color-Swap Gear)!"))
+ end
  return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 \196\144\195\163 s\225\186\181n s\195\160ng cho \225\186\163i th\225\187\173 th\195\161ch (Trial) ti\225\186\191p theo."),("Lever pulled \226\156\147 \226\128\162 Ready for the next trial."))
 elseif YP==(1)or YP==(3)then
  return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\225\186\167n b\225\186\173t th\225\187\169c t\225\187\137nh V4 luy\225\187\135n t\225\186\173p th\195\170m."),("Lever pulled \226\156\147 \226\128\162 Need to transform and train V4 further."))
 elseif YP==(2)or YP==(4)or YP==(7)then
  return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 S\225\186\181n s\195\160ng mua n\195\162ng c\225\186\165p (")..tostring(S3)..(" Fragment)."),("Lever pulled \226\156\147 \226\128\162 Ready to buy upgrade (")..tostring(S3)..(" Fragments)."))
 elseif YP==(5)then
- return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 \196\144\195\163 ho\195\160n th\195\160nh t\225\187\145i \196\145a m\225\187\141i c\225\186\165p n\195\162ng t\225\187\153c V4!"),("Lever pulled \226\156\147 \226\128\162 Race V4 is 100% maxed out!"))
+ return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 \196\144\195\163 ho\195\160n th\195\160nh t\225\187\145i \196\145a 4/4 Gear + Gear \196\145\225\187\149i m\195\160u + Max Train!"),("Lever pulled \226\156\147 \226\128\162 Race V4 is 100% maxed out (with Color-Swap Gear)!"))
 elseif YP==(6)then
 local d5=math.clamp(ar-(2),(0),(3))
-local WN=math.max((0),(3)-d5)return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\195\178n ")..tostring(WN)..(" l\198\176\225\187\163t luy\225\187\135n t\225\186\173p (")..tostring(d5)..("/3)."),("Lever pulled \226\156\147 \226\128\162 ")..tostring(WN)..(" training sessions left (")..tostring(d5)..("/3)."))
+local WN=math.max((0),(3)-d5)return VL(("\196\144\195\163 \196\145\225\187\167 4/4 Gear \226\156\147 \226\128\162 C\195\178n ")..tostring(WN)..(" l\198\176\225\187\163t train m\225\187\159 Trial 5 Gear \196\145\225\187\149i m\195\160u (")..tostring(d5)..("/3)."),("4/4 Gears \226\156\147 \226\128\162 ")..tostring(WN)..(" trainings left for Trial 5 Color-Swap Gear (")..tostring(d5)..("/3)."))
 elseif YP==(8)then
-local xC=math.max((0),(10)-ar)return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 C\195\178n ")..tostring(xC)..(" l\198\176\225\187\163t luy\225\187\135n t\225\186\173p cu\225\187\145i."),("Lever pulled \226\156\147 \226\128\162 ")..tostring(xC)..(" final training sessions left."))
+local xC=math.max((0),(10)-ar)return VL(("\196\144\195\163 c\195\179 Gear \196\145\225\187\149i m\195\160u \226\156\147 \226\128\162 C\195\178n ")..tostring(xC)..(" l\198\176\225\187\163t train n\196\131ng l\198\176\225\187\163ng cu\225\187\145i."),("Color-Swap Gear unlocked \226\156\147 \226\128\162 ")..tostring(xC)..(" final energy trainings left."))
 end
  return VL(("\196\144\195\163 g\225\186\161t c\225\186\167n \226\156\147 \226\128\162 S\225\186\181n s\195\160ng v\195\160o \225\186\163i Trial \196\145\225\186\167u ti\195\170n m\225\187\159 kho\195\161 V4."),("Lever pulled \226\156\147 \226\128\162 Ready for first Trial to unlock V4."))
 end
@@ -8489,7 +8606,7 @@ function()while fg()do
 function()
 local nI=tostring(tb(("Race"))or ("..."))
 local Xu=(MB==("HELP"))and VL(("Acc ph\225\187\165 #")..tostring(v1 or (1)),("Helper #")..tostring(v1 or (1)))or VL(("Acc ch\195\173nh"),("Main Acc"))ec.PillTitleLbl.Text=(MB==("HELP"))and(("Lootora Kaitun V4 \226\128\162 Help #")..tostring(v1 or (1)))or ("Lootora Kaitun V4")
-local Ey=eS(os.clock()-J4)ec.AccountInfoCard.SetValue(string.format(("%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4 (%s) | %s: %s\010%s"),Xu,th.Name,VL(("T\225\187\153c"),("Race")),nI,kS.CurrentTier,kS.GearCount,tostring(l3 .Main.Gear),VL(("C\225\186\167n g\225\186\161t"),("Lever")),xe(),Ey))ec.TrainerInfoCard.SetValue(aa())ec.ServerJobCard.SetValue(tostring(game.JobId))if MB==("MAIN")then
+local Ey=eS(os.clock()-J4)local swapTag=kS.HasColorGear and VL(("+\196\144\225\187\149i m\195\160u\226\156\147"),("+Swap\226\156\147"))or ("")ec.AccountInfoCard.SetValue(string.format(("%s - %s\010%s: %s | Tier: V4 %d | Gear: %d/4%s (%s) | %s: %s\010%s"),Xu,th.Name,VL(("T\225\187\153c"),("Race")),nI,kS.CurrentTier,kS.GearCount,swapTag,tostring(l3 .Main.Gear),VL(("C\225\186\167n g\225\186\161t"),("Lever")),xe(),Ey))ec.TrainerInfoCard.SetValue(aa())ec.ServerJobCard.SetValue(tostring(game.JobId))if MB==("MAIN")then
  if kS.LastHudMainRace==nil and nI~=("")and nI~=("...")then
  kS.LastHudMainRace=nI 
 elseif nI~=("")and nI~=("...")and kS.LastHudMainRace~=nI then
@@ -8603,7 +8720,7 @@ if type(__lootora_compile) ~= "function" then
     error("[Lootora Kaitun V4] Executor does not provide loadstring/load", 0)
 end
 local __lootora_run, __lootora_error = __lootora_compile(
-    __lootora_source, "@LootoraKaitunV4_FullGear_AntiFall_FastTP.lua"
+    __lootora_source, "@LootoraKaitunV4_FullGear_ColorGear_AntiFall_FastTP.lua"
 )
 if type(__lootora_run) ~= "function" then
     error("[Lootora Kaitun V4] " .. tostring(__lootora_error), 0)
