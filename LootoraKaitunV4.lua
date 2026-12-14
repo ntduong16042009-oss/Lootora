@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1798800030 | Verified ColorGear (Trial 5) + FullTrain Stop + AntiFall + FastTP
+-- Lootora Kaitun V4 | Build: 1798800040 | Fast 3-Acc Door V3 Sync + Instant V3/V4 + Verified ColorGear + FastTP
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1798800030 | Verified ColorGear (Trial 5) + FullTrain Stop + AntiFall + FastTP
+-- Lootora Kaitun V4 | Build: 1798800040 | Fast 3-Acc Door V3 Sync + Instant V3/V4 + Verified ColorGear + FastTP
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -1813,50 +1813,107 @@ end
 end
 )HU=
 function()
-local Pi,JZ=xK()if Pi then
-local fX=Pi:FindFirstChild(("Stun"))if fX and fX:IsA(("NumberValue"))and fX.Value~=(0)then
- fX.Value=(0)
+local Pi,JZ=xK()
+local function clearCharBusy(ch,hu)
+ if ch then
+  local fX=ch:FindFirstChild(("Stun"))if fX and fX:IsA(("NumberValue"))and fX.Value~=(0)then fX.Value=(0)end
+  local hw=ch:FindFirstChild(("Busy"))if hw and hw:IsA(("BoolValue"))and hw.Value then hw.Value=false end
+ end
+ if hu and hu.Sit then hu.Sit=false end
 end
-local hw=Pi:FindFirstChild(("Busy"))if hw and hw:IsA(("BoolValue"))and hw.Value then
- hw.Value=false 
-end
-end
- if JZ and JZ.Sit then
- JZ.Sit=false 
-end
+clearCharBusy(Pi,JZ)
+kS._AwakenPauseUntil=math.max(tonumber(kS._AwakenPauseUntil)or (0),os.clock()+0.22)
 local OH=zs:FindFirstChild(("Remotes"))or zs:WaitForChild(("Remotes"),(2))
 local fC=OH and OH:FindFirstChild(("CommE"))if fC then
  pcall(fC.FireServer,fC,("ActivateAbility"))
+ task.delay(0.14,function()
+  if not fg()or th.Character~=Pi then return end
+  local hasAura=false
+  local wo=workspace:FindFirstChild(("_WorldOrigin"))
+  if wo and Pi then
+   for _,ef in ipairs(wo:GetChildren())do
+    if ef.Name==("RaceAuraEffect")then
+     local bd=ef:FindFirstChild(("Body"),true)
+     local wd=bd and bd:FindFirstChild(("Weld"))
+     if wd and wd.Part0 and wd.Part0 .Parent==Pi then hasAura=true break end
+    end
+   end
+  end
+  if not hasAura then
+   local c2,h2=xK()
+   if c2==Pi then
+    clearCharBusy(c2,h2)
+    pcall(fC.FireServer,fC,("ActivateAbility"))
+   end
+  end
+ end)
 end
 end
 local am=(0)L4=
 function()
-local fr=xK()if not fr then
+local fr,fHu=xK()if not fr then
  return false 
 end
 local g2=fr:FindFirstChild(("RaceEnergy"))
 local US=fr:FindFirstChild(("RaceTransformed"))if not g2 or g2 .Value<(1)or(US and US.Value)then
  return false 
 end
- if(os.clock()-am)<2.4 then
+ if(os.clock()-am)<0.55 then
  return false 
 end
  am=os.clock()
-local C5=Eb(("Awakening"))
-local t4=C5 and C5:FindFirstChild(("RemoteFunction"))if t4 then
- task.spawn(
-function()pcall(t4 .InvokeServer,t4,true)
-end
-)return true 
-end
- pcall(
-function()
-local UV=game:GetService(("VirtualInputManager"))UV:SendKeyEvent(true,Enum.KeyCode.Y,false,game)task.wait(0.06)UV:SendKeyEvent(false,Enum.KeyCode.Y,false,game)
-end
-)return true 
+ kS._AwakenPauseUntil=os.clock()+0.36
+ local function prepAwk(ch,hu)
+  if ch then
+   local st=ch:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
+   local bs=ch:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
+  end
+  if hu and hu.Sit then hu.Sit=false end
+ end
+ prepAwk(fr,fHu)
+ local function fireAwkOnce()
+  local awkTool=Eb(("Awakening"))
+  local rf=awkTool and awkTool:FindFirstChild(("RemoteFunction"))
+  if rf then
+   task.spawn(function()pcall(rf.InvokeServer,rf,true)end)
+   return true
+  end
+  pcall(function()
+   local vim=game:GetService(("VirtualInputManager"))
+   vim:SendKeyEvent(true,Enum.KeyCode.Y,false,game)
+   task.wait(0.04)
+   vim:SendKeyEvent(false,Enum.KeyCode.Y,false,game)
+  end)
+  return true
+ end
+ fireAwkOnce()
+ task.delay(0.18,function()
+  if not fg()or th.Character~=fr then return end
+  local cNow,hNow=xK()
+  local eNow=cNow and cNow:FindFirstChild(("RaceEnergy"))
+  local tNow=cNow and cNow:FindFirstChild(("RaceTransformed"))
+  if cNow and eNow and eNow.Value>=(1)and not(tNow and tNow.Value)then
+   kS._AwakenPauseUntil=os.clock()+0.28
+   prepAwk(cNow,hNow)
+   fireAwkOnce()
+   if Eb(("Awakening"))then
+    pcall(function()
+     local vim=game:GetService(("VirtualInputManager"))
+     vim:SendKeyEvent(true,Enum.KeyCode.Y,false,game)
+     task.wait(0.04)
+     vim:SendKeyEvent(false,Enum.KeyCode.Y,false,game)
+    end)
+   end
+  end
+ end)
+ return true 
 end
  O7=
-function(Ja,DE,dk)pJ()Hc()
+function(Ja,DE,dk)
+ if kS._AwakenPauseUntil and os.clock()<kS._AwakenPauseUntil then
+  return
+ end
+ pJ()Hc()
 local eF,Rb=xK()if not eF or not Rb then
  return 
 end
@@ -3532,7 +3589,7 @@ function TrialRelay.ValidPlan(plan)
         or (plan.stage ~= "prepare" and plan.stage ~= "commit" and plan.stage ~= "cancel")
         or type(plan.createdAt) ~= "number" or type(plan.fireAt) ~= "number"
         or plan.createdAt ~= plan.createdAt or plan.fireAt ~= plan.fireAt
-        or plan.fireAt <= plan.createdAt or plan.fireAt - plan.createdAt > 60 then
+        or plan.fireAt - plan.createdAt < 0.35 or plan.fireAt - plan.createdAt > 60 then
         return false
     end
     local now = TrialRelay.Now()
@@ -3616,7 +3673,7 @@ kS.TrialSyncSendAck = function(ack)
         or ack.planId ~= plan.id or ack.rosterKey ~= plan.rosterKey
         or ack.mainUserId ~= plan.mainUserId then return false end
     local now = TrialRelay.Now()
-    if not now or now >= plan.fireAt - (ack.stage == "cancel" and 0 or 2) then return false end
+    if not now or now >= plan.fireAt - (ack.stage == "cancel" and 0 or 0.2) then return false end
     local key = ack.planId .. ":" .. ack.stage
     local sent = TrialRelay.Sent[key]
     if sent and (sent.Count >= 2 or os.clock() - sent.At < 4) then return true end
@@ -3638,7 +3695,7 @@ function TrialRelay.FlushAck()
     local plan = kS.TrialSyncInbox
     local now = TrialRelay.Now()
     if (not l3.Enabled and ack.stage ~= "cancel") or not TrialRelay.ValidPlan(plan) or plan.stage == "cancel"
-        or plan.id ~= ack.planId or not now or now >= plan.fireAt - (ack.stage == "cancel" and 0 or 2) then
+        or plan.id ~= ack.planId or not now or now >= plan.fireAt - (ack.stage == "cancel" and 0 or 0.2) then
         TrialRelay.PendingAck = nil
         return
     end
@@ -3690,7 +3747,7 @@ task.spawn(function()
             TrialRelay.PendingAck, TrialRelay.RetryAck = TrialRelay.RetryAck, nil
         end
         pcall(TrialRelay.FlushAck)
-        task.wait(0.35)
+        task.wait(0.12)
     end
 end)
 
@@ -3704,9 +3761,12 @@ local JT=_q.PendingSig if not mf or JT==("")then
 end
 local Ge=os.clock()
 local oe=(mf.needHelp==true)and 14.0 or 28.0 
-local AP=(JT~=_q.LastSentSig)or((Ge-_q.LastSentAt)>=oe)if not AP or((Ge-_q.LastTrySendAt)<1.3)then
+local curSyncSig=(type(mf.trialSync)==("table")and(tostring(mf.trialSync.id or (""))..(":")..tostring(mf.trialSync.stage or (""))))or ("")
+local urgentSync=(curSyncSig~=("")and curSyncSig~=_q.LastSentSyncSig)
+local AP=(JT~=_q.LastSentSig)or urgentSync or((Ge-_q.LastSentAt)>=oe)if not AP or((not urgentSync)and((Ge-_q.LastTrySendAt)<1.1))then
  return 
 end
+_q.LastSentSyncSig=curSyncSig
 local aA=fo()if not aA then
  return 
 end
@@ -3726,7 +3786,7 @@ end
 end
  task.spawn(
 function()while fg()do
- fj()task.wait(0.75)
+ fj()task.wait((kS.TrialSyncWaiting or kS.Phase==("TRIAL_WAIT_TEAM"))and 0.2 or 0.65)
 end
 end
 )
@@ -3756,7 +3816,7 @@ local cy,sg=pcall(ih,{Url=qS,Method=("GET")})if not cy or type(sg)~=("table")the
  _q.RelayCooldownUntil[Jk]=WQ+8.0 return false,false 
 end
 local Ci=tonumber(sg.StatusCode)or tonumber(sg.Status)or (200)if Ci==(429)then
- _q.RelayCooldownUntil[Jk]=WQ+35.0 return false,false 
+ _q.RelayCooldownUntil[Jk]=WQ+((kS.TrialSyncWaiting or kS.Phase==("TRIAL_WAIT_TEAM"))and 6.5 or 20.0)return false,false 
 elseif Ci<(200)or Ci>=(300)then
  _q.RelayCooldownUntil[Jk]=WQ+8.0 return false,false 
 end
@@ -3824,7 +3884,7 @@ end
 )_q.PollBusy=false 
 end
  Rr=
-function()if(os.clock()-_q.LastPollAt)>=2.2 then
+function()if(os.clock()-_q.LastPollAt)>=0.9 then
  L5()
 end
 end
@@ -3860,13 +3920,16 @@ end
         local waiting = l3.Enabled and kS.TrialSyncWaiting == true
         if waiting and not wasWaiting then nextPoll = 0 end
         wasWaiting = waiting
-        local fast = TrialRelay.Active()
+        local templeDoorMode = l3.Enabled and (kS.TrialSyncWaiting == true
+            or (MB == "MAIN" and kS.Phase == "TRIAL_WAIT_TEAM")
+            or (MB == "HELP" and aC() ~= nil and ((th.Character and th.Character:FindFirstChild("HumanoidRootPart") and (th.Character.HumanoidRootPart.Position - Vector3.new(28750, 14900, 0)).Magnitude < 1300) or WF:GetAttribute("MoonPhase") == 5)))
+        local fast = TrialRelay.Active() or templeDoorMode
         local mainInServer = MB == "HELP" and aC() ~= nil
         local stopped = MB == "HELP" and not l3.Enabled
             and (kS.AutoStoppedByFullGear == true
                 or (type(l3._AutoStoppedHelp) == "table" and l3._AutoStoppedHelp.Active == true))
-        local shouldPoll = MB == "HELP" or (MB == "MAIN" and #Iz > 1) or fast
-        local interval = fast and 2.0 or ((mainInServer and not stopped) and 9.0 or 3.0)
+        local shouldPoll = MB == "HELP" or (MB == "MAIN" and (#Iz > 1 or fast)) or fast
+        local interval = fast and 1.1 or ((mainInServer and not stopped) and 4.0 or 2.5)
         if shouldPoll and os.clock() >= nextPoll then
             nextPoll = os.clock() + interval
             pcall(L5)
@@ -3875,8 +3938,8 @@ end
                 pcall(I3)
             end
         end
-        if fast and nextPoll - os.clock() > 2.0 then nextPoll = os.clock() + 2.0 end
-        task.wait(0.5)
+        if fast and nextPoll - os.clock() > 1.1 then nextPoll = os.clock() + 1.1 end
+        task.wait(fast and 0.2 or 0.45)
     end
 end)aC=
 function()for zz,yv in ipairs(C3:GetPlayers())do
@@ -6126,22 +6189,41 @@ end
  return false,z5 
 end
 local pd do
-    -- One Main-issued deadline. The relay moves plans/ACKs; this worker never waits for HTTP.
+    -- Fast 3-Account Door V3 Sync:
+    -- 1) No fake initial 31.2s cooldown & no pre-fire cancel penalty.
+    -- 2) Same-device local file bus (~0.75s) + Multi-device single-step Cloud Commit (~3.5s) aligned to 4.0s server-clock grid.
+    -- 3) RequestStreamAroundAsync across all 3 corridors + Zero-HTTP deterministic slot fallback + <0.05s RaceAuraEffect catch-up.
     local T2 = Vector3.new(28700.875, 14893.5, -154.111)
-    local COOLDOWN = 31.2
-    local PLAN_LEAD = 24
-    local READY_CUTOFF = 9
-    local COMMIT_CUTOFF = 5
-    local ARMED_CUTOFF = 3
-    local MAX_LATE = 0.15
+    local COOLDOWN = 30.5
+    local LOCAL_LEAD = 0.75
+    local GRID_STEP = 4.0
+    local CLOUD_MIN_LEAD = 2.6
+    local MAX_LATE = 0.95
     local S = {
         intent = nil, plan = nil, remote = nil, characters = nil, team = nil,
         records = setmetatable({}, {__mode = "k"}),
         rejected = {}, rejectedOrder = {}, sequence = 0,
         nextPlanAt = 0, observeAt = 0, stableAt = nil, lastClock = nil,
         ackStage = nil, ackTryKey = nil, ackTryAt = 0, fired = false, armed = false, quorum = false,
-        failedAttempts = 0, maintenanceBusy = false, statusAt = 0, rosterAt = 0, inboxAt = 0, sawAllActive = false,
+        failedAttempts = 0, maintenanceBusy = false, statusAt = 0, rosterAt = 0, inboxAt = 0,
+        sawAllActive = false, streamAt = 0, localWriteAt = 0, jobKey = "",
     }
+
+    local function getJobKey()
+        local raw = tostring(game.JobId or "local")
+        local cleaned = (raw:gsub("[^%w%-]", "")):sub(1, 36)
+        if cleaned == "" then cleaned = "local" end
+        S.jobKey = cleaned
+        return cleaned
+    end
+
+    local function doorPlanPath()
+        return S1 .. "/door_plan_" .. getJobKey() .. ".json"
+    end
+
+    local function doorReadyPath(uid)
+        return S1 .. "/door_rdy_" .. getJobKey() .. "_" .. tostring(uid) .. ".json"
+    end
 
     local function nowServer()
         local ok, value = pcall(workspace.GetServerTimeNow, workspace)
@@ -6154,7 +6236,7 @@ local pd do
 
     local function report(vi, en)
         kS.TrialSyncStatus = VL(vi, en)
-        if S.intent and os.clock() - S.statusAt >= 0.2 then
+        if S.intent and os.clock() - S.statusAt >= 0.18 then
             S.statusAt = os.clock()
             Le(kS.TrialSyncStatus)
         end
@@ -6179,6 +6261,9 @@ local pd do
 
     local function publish(plan)
         kS.TrialSyncPlan = plan
+        if type(plan) == "table" then
+            pcall(Qy, doorPlanPath(), plan)
+        end
         task.spawn(function()
             if fg() and MB == "MAIN" and type(V5) == "function" then
                 local phase = kS.Phase or "TRIAL_WAIT_TEAM"
@@ -6187,13 +6272,42 @@ local pd do
         end)
     end
 
+    local function writeLocalReady(race, now, myReadyAt, atDoorNow)
+        if os.clock() - S.localWriteAt < 0.35 then return end
+        S.localWriteAt = os.clock()
+        pcall(Qy, doorReadyPath(th.UserId), {
+            u = th.UserId,
+            j = tostring(game.JobId),
+            p = game.PlaceId,
+            r = tostring(race or ""),
+            at = now,
+            ra = tonumber(myReadyAt) or 0,
+            d = atDoorNow == true,
+        })
+    end
+
+    local function readLocalReady(uid, expectedRace, now)
+        local data = o6(doorReadyPath(uid))
+        if type(data) ~= "table" then return false, nil end
+        if tonumber(data.u) ~= uid or tostring(data.j or "") ~= tostring(game.JobId)
+            or tonumber(data.p) ~= game.PlaceId or data.d ~= true then
+            return false, nil
+        end
+        if expectedRace and expectedRace ~= "" and tostring(data.r or "") ~= expectedRace then
+            return false, nil
+        end
+        local stamp = tonumber(data.at)
+        if not stamp or math.abs(now - stamp) > 3.8 then return false, nil end
+        return true, tonumber(data.ra) or 0
+    end
+
     local function sendAck(stage, now)
         local plan = S.plan
         if MB ~= "HELP" or not plan or type(kS.TrialSyncSendAck) ~= "function" then return false end
         local key = plan.id .. ":" .. stage
         if S.ackStage == key then return true end
         if stage ~= "cancel" and S.ackTryKey == key and now < S.ackTryAt then return false end
-        S.ackTryKey, S.ackTryAt = key, now + 0.5
+        S.ackTryKey, S.ackTryAt = key, now + 0.35
         local ok, accepted = pcall(kS.TrialSyncSendAck, {
             version = 1, planId = plan.id, jobId = plan.jobId, placeId = plan.placeId,
             mainUserId = plan.mainUserId, userId = th.UserId,
@@ -6206,6 +6320,7 @@ local pd do
 
     local function cancel(reason, now, clearIntent)
         local plan = S.plan
+        local wasFired = S.fired == true
         now = now or S.lastClock
         if plan then
             remember(plan.id)
@@ -6217,7 +6332,11 @@ local pd do
                 else
                     sendAck("cancel", now)
                 end
-                S.nextPlanAt = math.max(S.nextPlanAt, now + COOLDOWN)
+                if wasFired then
+                    S.nextPlanAt = math.max(S.nextPlanAt, now + COOLDOWN)
+                else
+                    S.nextPlanAt = math.max(S.nextPlanAt, now + 0.45)
+                end
             end
         end
         S.plan, S.remote, S.characters, S.team = nil, nil, nil, nil
@@ -6238,14 +6357,13 @@ local pd do
         local full = (sky and string.find(tostring(sky.MoonTextureId), "9709149431", 1, true) ~= nil)
             or WF:GetAttribute("MoonPhase") == 5
         local hour = WF.ClockTime
-        return full and (hour >= 18 or hour < 4.95)
+        return full and (hour >= 18.0 or hour < 4.95)
     end
 
     local function recordFor(player, now)
         local record = S.records[player]
         if not record or record.character ~= player.Character then
-            -- With no observed cooldown history, wait one full cooldown before promising ready.
-            record = {character = player.Character, readyAt = now + COOLDOWN, active = false}
+            record = {character = player.Character, readyAt = 0, active = false}
             S.records[player] = record
         end
         return record
@@ -6254,7 +6372,7 @@ local pd do
     local function observe(now)
         if now < S.observeAt then return end
         local inTemple = Tj()
-        S.observeAt = now + (inTemple and 0.15 or 0.75)
+        S.observeAt = now + (inTemple and 0.08 or 0.6)
         local active = {}
         local origin = inTemple and workspace:FindFirstChild("_WorldOrigin") or nil
         if origin then
@@ -6280,6 +6398,19 @@ local pd do
         end
     end
 
+    local function streamCorridors(team)
+        if not team or os.clock() < S.streamAt or type(th.RequestStreamAroundAsync) ~= "function" then return end
+        S.streamAt = os.clock() + 1.8
+        for idx = 1, 3 do
+            local dPos = team.doors and team.doors[idx]
+            if dPos and team.members[idx] ~= th then
+                task.spawn(function()
+                    pcall(th.RequestStreamAroundAsync, th, dPos, 1.5)
+                end)
+            end
+        end
+    end
+
     local function resolveName(name, players)
         name = al(name)
         if name == "" then return nil end
@@ -6296,22 +6427,11 @@ local pd do
         return match
     end
 
-    local function roster(mainId)
-        if hQ(Iz) or #LO < 2 then return nil, "config" end
-        local players = C3:GetPlayers()
-        local main = nil
-        for _, name in ipairs(Iz) do
-            local player = resolveName(name, players)
-            if player and player.UserId == mainId then main = player; break end
-        end
-        local first, second = resolveName(LO[1], players), resolveName(LO[2], players)
-        if not main or not first or not second then return nil, "missing" end
-        if main == first or main == second or first == second then return nil, "config" end
-        if first.UserId > second.UserId then first, second = second, first end
-        local members = {main, first, second}
+    local function buildTeamStruct(members)
         local ids, races, seen, keys, raceValues, doors = {}, {}, {}, {}, {}, {}
         local containsSelf = false
         for index, player in ipairs(members) do
+            if not player or player.Parent ~= C3 then return nil, "missing" end
             if player == th then containsSelf = true end
             local value = Zc(player, "Data", "Race")
             local race = value and tostring(value.Value) or ""
@@ -6323,7 +6443,133 @@ local pd do
             keys[index] = tostring(player.UserId) .. ":" .. race
         end
         if not containsSelf then return nil, "config" end
-        return {members = members, ids = ids, races = races, raceValues = raceValues, doors = doors, key = table.concat(keys, "|")}
+        return {
+            members = members, ids = ids, races = races,
+            raceValues = raceValues, doors = doors, key = table.concat(keys, "|"),
+        }
+    end
+
+    local function isPlayerAtOwnDoor(player, expectedRace, doorHint)
+        if not player or not player.Character then return false, false end
+        local alive, _, root = rq(player.Character)
+        if not alive or not root then
+            return false, true
+        end
+        local maxVel = (player == th) and 12 or 22
+        if root.AssemblyLinearVelocity.Magnitude > maxVel then
+            return false, false
+        end
+        local pos = root.Position
+        local baseDoor = Tp[expectedRace]
+        local dynDoor = doorHint or P8(expectedRace) or baseDoor
+        if player == th then
+            if dynDoor and (pos - dynDoor).Magnitude <= 5.5 then return true, false end
+            if baseDoor and (Vector3.new(pos.X, 0, pos.Z) - Vector3.new(baseDoor.X, 0, baseDoor.Z)).Magnitude <= 5.8
+                and math.abs(pos.Y - baseDoor.Y) <= 10 then
+                return true, false
+            end
+            return false, false
+        end
+        if SQ(player) then return true, false end
+        if dynDoor and (pos - dynDoor).Magnitude <= 13.5 then return true, false end
+        if baseDoor and (Vector3.new(pos.X, 0, pos.Z) - Vector3.new(baseDoor.X, 0, baseDoor.Z)).Magnitude <= 14.0
+            and math.abs(pos.Y - baseDoor.Y) <= 16 then
+            return true, false
+        end
+        return false, false
+    end
+
+    local function roster(mainId, now)
+        now = now or nowServer() or 0
+        local players = C3:GetPlayers()
+        local main = nil
+        if MB == "MAIN" and th.UserId == mainId then
+            main = th
+        else
+            for _, p in ipairs(players) do
+                if p.UserId == mainId and (SV(Iz, p.Name, p.DisplayName) or aC() == p) then
+                    main = p
+                    break
+                end
+            end
+            if not main and not hQ(Iz) then
+                for _, name in ipairs(Iz) do
+                    local p = resolveName(name, players)
+                    if p then main = p; break end
+                end
+            end
+            if not main then main = aC() end
+        end
+        if not main then return nil, hQ(Iz) and "config" or "missing" end
+        local mainRaceVal = Zc(main, "Data", "Race")
+        local mainRace = mainRaceVal and tostring(mainRaceVal.Value) or ""
+        if not Tp[mainRace] then return nil, "race" end
+
+        local candidates = {}
+        local added = {[main] = true}
+        local function addCandidate(p, tierBonus)
+            if not p or added[p] or p.Parent ~= C3 then return end
+            local rv = Zc(p, "Data", "Race")
+            local rc = rv and tostring(rv.Value) or ""
+            if not Tp[rc] then return end
+            local atDoor = isPlayerAtOwnDoor(p, rc, Tp[rc])
+            local locOk = readLocalReady(p.UserId, rc, now)
+            local inTemp = false
+            if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                inTemp = (p.Character.HumanoidRootPart.Position - Pe).Magnitude < 1250
+            end
+            local score = tierBonus + ((atDoor or locOk) and 40 or (inTemp and 15 or 0))
+            added[p] = true
+            table.insert(candidates, {player = p, race = rc, score = score})
+        end
+
+        for _, hName in ipairs(LO) do
+            local p = resolveName(hName, players)
+            if p then addCandidate(p, 100) end
+        end
+        if #candidates < 2 then
+            for _, p in ipairs(players) do
+                if not added[p] and not SV(Iz, p.Name, p.DisplayName) then
+                    local rv = Zc(p, "Data", "Race")
+                    local rc = rv and tostring(rv.Value) or ""
+                    if Tp[rc] then
+                        local locOk = readLocalReady(p.UserId, rc, now)
+                        local ackOk = type(kS.TrialSyncAcks) == "table" and kS.TrialSyncAcks[p.UserId] ~= nil
+                        local atDoor = (#LO < 2) and isPlayerAtOwnDoor(p, rc, Tp[rc]) or false
+                        if locOk or ackOk or atDoor or (MB == "HELP" and p == th) then
+                            addCandidate(p, 50)
+                        end
+                    end
+                end
+            end
+        end
+        if #candidates < 2 then
+            return nil, (#LO < 2 and MB == "MAIN") and "config" or "missing"
+        end
+        table.sort(candidates, function(a, b)
+            if a.score ~= b.score then return a.score > b.score end
+            return a.player.UserId < b.player.UserId
+        end)
+
+        local chosen = {}
+        local usedRaces = {[mainRace] = true}
+        local sawDupRace = false
+        for _, c in ipairs(candidates) do
+            if not usedRaces[c.race] then
+                usedRaces[c.race] = true
+                table.insert(chosen, c.player)
+                if #chosen == 2 then break end
+            else
+                sawDupRace = true
+            end
+        end
+        if #chosen < 2 then
+            return nil, sawDupRace and "duplicate" or "missing"
+        end
+        if chosen[1].UserId > chosen[2].UserId then
+            chosen[1], chosen[2] = chosen[2], chosen[1]
+        end
+        return buildTeamStruct({main, chosen[1], chosen[2]})
     end
 
     local function remoteReady()
@@ -6335,19 +6581,33 @@ local pd do
 
     local function validPlan(plan, now)
         if type(plan) ~= "table" or plan.version ~= 1 or type(plan.id) ~= "string" or #plan.id > 180
-            or plan.jobId ~= game.JobId or plan.placeId ~= game.PlaceId
+            or plan.jobId ~= game.JobId or tonumber(plan.placeId) ~= game.PlaceId
             or type(plan.mainUserId) ~= "number" or type(plan.rosterKey) ~= "string"
             or type(plan.roster) ~= "table" or #plan.roster ~= 3
             or type(plan.races) ~= "table" or #plan.races ~= 3
             or type(plan.createdAt) ~= "number" or type(plan.fireAt) ~= "number"
             or plan.createdAt ~= plan.createdAt or plan.fireAt ~= plan.fireAt
-            or plan.fireAt - plan.createdAt < 8 or plan.fireAt - plan.createdAt > 30
-            or plan.createdAt > now + 1 or now - plan.fireAt > 40
+            or plan.fireAt - plan.createdAt < 0.35 or plan.fireAt - plan.createdAt > 45
+            or plan.createdAt > now + 2.0 or now - plan.fireAt > 40
             or (plan.stage ~= "prepare" and plan.stage ~= "commit" and plan.stage ~= "cancel") then
             return nil
         end
-        local team = roster(plan.mainUserId)
-        if not team or team.key ~= plan.rosterKey or plan.roster[1] ~= plan.mainUserId then return nil end
+        if plan.roster[1] ~= plan.mainUserId then return nil end
+        local byId = {}
+        for _, p in ipairs(C3:GetPlayers()) do byId[p.UserId] = p end
+        local members = {byId[plan.roster[1]], byId[plan.roster[2]], byId[plan.roster[3]]}
+        if not members[1] or not members[2] or not members[3] then return nil end
+        if MB == "HELP" then
+            if th.UserId ~= plan.roster[2] and th.UserId ~= plan.roster[3] then return nil end
+            if not (SV(Iz, members[1].Name, members[1].DisplayName) or aC() == members[1]
+                or SV(LO, th.Name, th.DisplayName) or hQ(Iz)) then
+                return nil
+            end
+        elseif th.UserId ~= plan.mainUserId then
+            return nil
+        end
+        local team = buildTeamStruct(members)
+        if not team or team.key ~= plan.rosterKey then return nil end
         for index = 1, 3 do
             if plan.roster[index] ~= team.ids[index] or plan.races[index] ~= team.races[index] then return nil end
         end
@@ -6355,51 +6615,52 @@ local pd do
     end
 
     local function ready(team, now, fireWindow)
+        streamCorridors(team)
         local remaining = 0
+        local bothHelpersLocal = true
         for index, player in ipairs(team.members) do
-            local character = player.Character
-            local alive, humanoid, root = rq(character)
-            if not alive or not root then return false, "missing" end
-            if player.Parent ~= C3 then return false, "missing" end
-            if S.characters and S.characters[index] ~= character then return false, "character" end
+            if player.Parent ~= C3 then return false, "missing", 0, false end
+            if S.characters and S.characters[index] and player.Character and S.characters[index] ~= player.Character then
+                return false, "character", 0, false
+            end
             local raceValue = team.raceValues[index]
-            if not raceValue or not raceValue.Parent or tostring(raceValue.Value) ~= team.races[index] then return false, "race" end
-            local door = team.doors[index]
-            if (root.Position - door).Magnitude > 4.5 or root.AssemblyLinearVelocity.Magnitude > 6 then
-                return false, "door"
+            local expectedRace = team.races[index]
+            if not raceValue or not raceValue.Parent or tostring(raceValue.Value) ~= expectedRace then
+                return false, "race", 0, false
+            end
+            local locReady, locReadyAt = false, 0
+            if player ~= th then
+                locReady, locReadyAt = readLocalReady(player.UserId, expectedRace, now)
+                if not locReady then bothHelpersLocal = false end
+            end
+            local atDoor, streamedOut = isPlayerAtOwnDoor(player, expectedRace, team.doors[index])
+            if not atDoor then
+                local ackTbl = type(kS.TrialSyncAcks) == "table" and kS.TrialSyncAcks[player.UserId] or nil
+                local ackFresh = type(ackTbl) == "table" and ackTbl.stage ~= "cancel"
+                    and type(ackTbl.at) == "number" and (now - ackTbl.at) <= 8.0
+                if not ((streamedOut or player ~= th) and (locReady or ackFresh)) then
+                    return false, streamedOut and "missing" or "door", 0, false
+                end
             end
             local record = recordFor(player, now)
-            local justFiredTogether = fireWindow and record.auraAt and record.auraAt >= S.plan.fireAt - 0.1
+            local effReadyAt = math.max(record.readyAt or 0, locReadyAt or 0)
+            local refFireAt = (S.plan and S.plan.fireAt) or now
+            local justFiredTogether = fireWindow and record.auraAt and record.auraAt >= refFireAt - 0.35
             if not justFiredTogether then
-                if record.active then return false, "cooldown", math.max(0, record.readyAt - now) end
-                remaining = math.max(remaining, record.readyAt - now)
+                if record.active then
+                    return false, "cooldown", math.max(0.5, effReadyAt - now), false
+                end
+                remaining = math.max(remaining, effReadyAt - now)
             end
         end
-        if remaining > 0 then return false, "cooldown", remaining end
-        return true
+        if remaining > 0 then return false, "cooldown", remaining, false end
+        return true, nil, 0, bothHelpersLocal
     end
 
     local function capture(team)
         S.team = team
         S.characters = {}
         for index, player in ipairs(team.members) do S.characters[index] = player.Character end
-    end
-
-    local function ackMatches(plan, userId, needed)
-        local acks = kS.TrialSyncAcks
-        local ack = type(acks) == "table" and acks[userId] or nil
-        if type(ack) ~= "table" or ack.planId ~= plan.id or ack.jobId ~= plan.jobId
-            or ack.placeId ~= plan.placeId or ack.mainUserId ~= plan.mainUserId
-            or ack.rosterKey ~= plan.rosterKey or ack.userId ~= userId
-            or type(ack.at) ~= "number" or ack.at < plan.createdAt - 0.5 then return false end
-        if ack.stage == "cancel" then return false, true end
-        return ack.stage == needed or (needed == "ready" and ack.stage == "armed")
-    end
-
-    local function helperQuorum(plan, stage)
-        local first, cancelledFirst = ackMatches(plan, plan.roster[2], stage)
-        local second, cancelledSecond = ackMatches(plan, plan.roster[3], stage)
-        return first and second, cancelledFirst or cancelledSecond
     end
 
     local function touchDoor(race)
@@ -6417,86 +6678,123 @@ local pd do
         end)
     end
 
-    local function fire(plan, team, now)
+    local function fire(plan, team, now, isCatchup)
         local character, humanoid = xK()
-        if not character or not S.remote or not S.remote.Parent then cancel("remote_changed", now, false); return end
-        -- No wait, InvokeServer, HTTP, equipment switching or reactive catch-up on this path.
+        local rem = (S.remote and S.remote.Parent and S.remote) or remoteReady()
+        if not character or not rem then cancel("remote_changed", now, false); return end
+        S.remote = rem
         local stun = character:FindFirstChild("Stun")
         if stun and stun:IsA("NumberValue") then stun.Value = 0 end
         local busy = character:FindFirstChild("Busy")
         if busy and busy:IsA("BoolValue") then busy.Value = false end
         if humanoid and humanoid.Sit then humanoid.Sit = false end
         S.fired = true
-        remember(plan.id)
+        local roundId = (plan and plan.id) or ("auto:" .. tostring(math.floor(now)))
+        remember(roundId)
+        local baseTime = (plan and plan.fireAt) or now
         for _, player in ipairs(team.members) do
             local record = recordFor(player, now)
-            record.readyAt = math.max(record.readyAt, plan.fireAt + COOLDOWN)
+            record.readyAt = math.max(record.readyAt, baseTime + COOLDOWN)
         end
-        S.nextPlanAt = math.max(S.nextPlanAt, plan.fireAt + COOLDOWN)
-        local ok = pcall(S.remote.FireServer, S.remote, "ActivateAbility")
+        S.nextPlanAt = math.max(S.nextPlanAt, baseTime + COOLDOWN)
+        writeLocalReady(S.intent and S.intent.race or tostring(tb("Race") or ""), now, baseTime + COOLDOWN, true)
+        local ok = pcall(rem.FireServer, rem, "ActivateAbility")
         if not ok then cancel("activation_error", now, false); return end
         kS.TrialSyncFiredAt = os.clock()
         kS.TrialSyncFiredServerAt = now
-        kS.TrialSyncFiredRoundId = plan.id
+        kS.TrialSyncFiredRoundId = roundId
         kS.TrialSyncFiredJobId = game.JobId
         kS.TrialSyncFiredCharacter = character
         kS.TrialSyncWaiting = false
-        report("Đã gửi bật V3 theo lịch chung; đang chờ game mở ải Trial...",
-            "V3 sent at the shared deadline; waiting for the game to open the trial...")
-        task.delay(0.05, function()
-            if fg() and th.Character == character and game.JobId == plan.jobId then
-                touchDoor(S.intent and S.intent.race or tostring(tb("Race") or ""))
+        local myRace = S.intent and S.intent.race or tostring(tb("Race") or "")
+        touchDoor(myRace)
+        report(
+            isCatchup and "Đã bật Tộc V3 đồng bộ ngay theo đội; đang mở cửa Trial..."
+                or "Đã bật Tộc V3 đồng loạt cả 3 acc; đang chờ mở ải Trial...",
+            "Race V3 activated in sync; waiting for Trial countdown..."
+        )
+        task.delay(0.12, function()
+            if not fg() or th.Character ~= character or game.JobId ~= kS.TrialSyncFiredJobId then return end
+            touchDoor(myRace)
+            local rec = S.records[th]
+            if not (rec and rec.active) and not ((kS.CountAt or 0) > 0 and os.clock() - kS.CountAt < 10) then
+                local st2 = character:FindFirstChild("Stun")
+                if st2 and st2:IsA("NumberValue") then st2.Value = 0 end
+                local bs2 = character:FindFirstChild("Busy")
+                if bs2 and bs2:IsA("BoolValue") then bs2.Value = false end
+                pcall(rem.FireServer, rem, "ActivateAbility")
             end
+        end)
+        task.delay(0.28, function()
+            if fg() and th.Character == character then touchDoor(myRace) end
         end)
     end
 
     local function receiveHelperPlan(now)
-        local incoming = kS.TrialSyncInbox
-        if type(incoming) == "table" and type(incoming.id) == "string" and S.rejected[incoming.id] then return end
-        local team = validPlan(incoming, now)
-        if not team then return end
-        if incoming.stage == "cancel" then
-            remember(incoming.id)
-            if S.plan and S.plan.id == incoming.id then cancel("main_cancelled", now, false) end
-            return
-        end
-        if S.rejected[incoming.id] then return end
-        if S.plan and S.plan.id ~= incoming.id then
-            if incoming.createdAt <= S.plan.createdAt then return end
-            cancel("replaced_plan", now, false)
-        end
-        if not S.plan then
-            if incoming.stage ~= "prepare" or now > incoming.fireAt - READY_CUTOFF then
-                remember(incoming.id)
-                return
+        local localPlan = o6(doorPlanPath())
+        local candidates = {localPlan, kS.TrialSyncInbox}
+        for _, incoming in ipairs(candidates) do
+            if type(incoming) == "table" and type(incoming.id) == "string" and not S.rejected[incoming.id] then
+                local team = validPlan(incoming, now)
+                if team then
+                    if incoming.stage == "cancel" then
+                        remember(incoming.id)
+                        if S.plan and S.plan.id == incoming.id then
+                            cancel("main_cancelled", now, false)
+                            return
+                        end
+                    elseif now <= incoming.fireAt + MAX_LATE then
+                        if S.plan and S.plan.id ~= incoming.id then
+                            if incoming.createdAt > S.plan.createdAt then
+                                cancel("replaced_plan", now, false)
+                            end
+                        end
+                        if not S.plan then
+                            S.plan = copyPlan(incoming)
+                            S.plan.stage = "commit"
+                            capture(team)
+                            S.remote = remoteReady()
+                            S.ackStage, S.armed, S.fired, S.quorum = nil, true, false, true
+                            sendAck("armed", now)
+                            return
+                        elseif incoming.id == S.plan.id then
+                            S.plan.stage = "commit"
+                            S.armed = true
+                            sendAck("armed", now)
+                            return
+                        end
+                    end
+                end
             end
-            S.plan = copyPlan(incoming)
-            capture(team)
-            S.remote = remoteReady()
-            S.ackStage, S.armed, S.fired, S.quorum = nil, false, false, false
-        elseif incoming.id == S.plan.id and incoming.stage == "commit" and S.plan.stage == "prepare" then
-            if now > incoming.fireAt - COMMIT_CUTOFF or S.ackStage ~= incoming.id .. ":ready" then
-                cancel("late_commit", now, false)
-                return
-            end
-            -- Main may only change stage, never the already-acknowledged deadline or roster.
-            if incoming.fireAt ~= S.plan.fireAt or incoming.rosterKey ~= S.plan.rosterKey
-                or incoming.createdAt ~= S.plan.createdAt then
-                cancel("changed_plan", now, false)
-                return
-            end
-            S.plan = copyPlan(incoming)
         end
+    end
+
+    local function checkTeammateAuraCatchup(team, now)
+        if S.fired or not team then return false end
+        local myRec = recordFor(th, now)
+        if myRec.active or (myRec.readyAt or 0) > now then return false end
+        local myRace = S.intent and S.intent.race or tostring(tb("Race") or "")
+        local atMyDoor = isPlayerAtOwnDoor(th, myRace, P8(myRace) or Tp[myRace])
+        if not atMyDoor then return false end
+        for index, member in ipairs(team.members) do
+            if member ~= th then
+                local rec = recordFor(member, now)
+                if rec.active and rec.auraAt and (now - rec.auraAt) <= 2.4 then
+                    fire(S.plan, team, now, true)
+                    return true
+                end
+            end
+        end
+        return false
     end
 
     local function step(now)
         local published = kS.TrialSyncPlan
         if MB == "MAIN" and type(published) == "table" and published.stage == "cancel"
-            and now - (published.cancelledAt or published.fireAt) > COOLDOWN then
+            and now - (published.cancelledAt or published.fireAt) > 6 then
             kS.TrialSyncPlan = nil
         end
-        local nearDeadline = S.plan and not S.fired and S.plan.fireAt - now <= 0.3
-        if not nearDeadline then observe(now) end
+        observe(now)
         if not S.intent then kS.TrialSyncWaiting = false; return end
         kS.TrialSyncWaiting = not S.fired
         local intent = S.intent
@@ -6511,67 +6809,62 @@ local pd do
             S.failedAttempts = 0
             cancel("countdown_started", now, true); return
         end
+        local nearDeadline = S.plan and not S.fired and S.plan.fireAt - now <= 0.35
         if not nearDeadline and zQ() then S.failedAttempts = 0; cancel("trial_entered", now, true); return end
+
+        local myRec = recordFor(th, now)
+        local atOwnDoor = isPlayerAtOwnDoor(th, intent.race, P8(intent.race) or Tp[intent.race])
+        writeLocalReady(intent.race, now, myRec.readyAt or 0, atOwnDoor and fullMoonNow())
+
         if not fullMoonNow() then
             cancel("moon_unavailable", now, false)
-            report("Đứng sẵn tại cửa; chờ đêm Trăng Tròn.", "Parked at the door; waiting for Full Moon night.")
+            report("Đã đứng sẵn sát cửa; bật V3 ngay khi Trăng Tròn lên (18:00).",
+                "Pre-parked at door; activating V3 right at Full Moon rise (18:00).")
             return
         end
 
-        if MB == "HELP" and not S.fired then
-            local incoming = kS.TrialSyncInbox
-            if S.plan and type(incoming) == "table" and incoming.id == S.plan.id
-                and incoming.jobId == S.plan.jobId and incoming.placeId == S.plan.placeId
-                and incoming.rosterKey == S.plan.rosterKey and incoming.stage == "cancel" then
-                cancel("main_cancelled", now, false)
-                return
-            end
-            if not nearDeadline and now >= S.inboxAt then
-                S.inboxAt = now + 0.2
-                receiveHelperPlan(now)
-            end
+        if MB == "HELP" and not S.fired and now >= S.inboxAt then
+            S.inboxAt = now + 0.08
+            receiveHelperPlan(now)
         end
+
         local plan = S.plan
         local team, reason = S.team, nil
         if not team or (not nearDeadline and now >= S.rosterAt) then
-            team, reason = roster(plan and plan.mainUserId or th.UserId)
+            team, reason = roster(plan and plan.mainUserId or th.UserId, now)
             S.rosterAt = now + 0.2
             if team then S.team = team end
         end
-        if MB == "HELP" and not plan then
-            report("Đã đứng tại cửa; chờ lịch bật V3 chung từ Acc Main.",
-                "Parked at the door; waiting for Main's shared V3 plan.")
-            return
-        end
+
         if not team then
             cancel(reason or "roster_changed", now, false)
             if reason == "duplicate" then
-                report("Main và 2 Help phải dùng 3 tộc khác nhau để cùng mở ải.",
-                    "Main and the two Helpers need three distinct races.")
+                report("Main và 2 Help phải dùng 3 tộc khác nhau để mở cửa Trial.",
+                    "Main and both Helpers need three distinct races.")
             elseif reason == "config" then
                 report("Điền đúng Acc Main và 2 Acc Help khác nhau trong cấu hình.",
-                    "Configure one Main and two different Helper accounts.")
+                    "Configure Main and two distinct Helper accounts.")
             else
-                report("Chờ đúng Acc Main và 2 Acc Help vào đủ server và tải nhân vật.",
-                    "Waiting for the configured Main and both Helpers to load in this server.")
+                report("Đang chờ đủ 3 acc (Main + 2 Help) vào Đền Thời Gian...",
+                    "Waiting for Main and both Helpers inside Temple of Time...")
             end
             return
         end
+
         if plan and team.key ~= plan.rosterKey then cancel("roster_changed", now, false); return end
+
+        if not S.fired and checkTeammateAuraCatchup(team, now) then
+            return
+        end
+
         if S.fired then
-            local allActive = true
-            for _, player in ipairs(team.members) do
-                local record = S.records[player]
-                if not record or not record.active or not record.auraAt or record.auraAt < plan.fireAt - 0.1 then allActive = false end
-            end
-            if allActive then S.sawAllActive = true end
-            if now - plan.fireAt > 8 then
-                if S.sawAllActive then S.failedAttempts = S.failedAttempts + 1 end
+            local refAt = (plan and plan.fireAt) or (kS.TrialSyncFiredServerAt or now)
+            if now - refAt > 4.8 then
+                S.failedAttempts = S.failedAttempts + 1
                 local callback = intent.callback
                 cancel("trial_not_started", now, false)
-                if S.failedAttempts >= 2 and type(callback) == "function" then
-                    S.failedAttempts, S.maintenanceBusy = 0, true
-                    S.intent = nil
+                if type(callback) == "function" then
+                    S.maintenanceBusy = true
                     task.spawn(function()
                         if fg() and l3.Enabled then pcall(callback) end
                         S.maintenanceBusy = false
@@ -6580,106 +6873,107 @@ local pd do
             end
             return
         end
-        local inFireWindow = plan and plan.stage == "commit" and now >= plan.fireAt - 0.1
-        local isReady, failure, waitLeft = ready(team, now, inFireWindow)
+
+        local inFireWindow = plan ~= nil and (plan.fireAt - now) <= 0.35
+        local isReady, failure, waitLeft, bothLocalReady = ready(team, now, inFireWindow)
         if not isReady then
             S.stableAt = nil
-            local waitPrepareCooldown = plan and MB == "HELP" and plan.stage == "prepare"
-                and failure == "cooldown" and now + (waitLeft or 0) + 1 < plan.fireAt - READY_CUTOFF
-            if plan and not waitPrepareCooldown then cancel(failure or "team_not_ready", now, false) end
+            if plan and failure ~= "door" then
+                cancel(failure or "team_not_ready", now, false)
+            elseif plan and failure == "door" and (plan.fireAt - now) <= 0.15 then
+                cancel("door_unparked", now, false)
+            end
             if failure == "cooldown" then
-                report(string.format("Chờ hồi V3 của cả nhóm (%.0fs) trước khi chốt lịch chung.", math.ceil(waitLeft or 0)),
-                    string.format("Waiting for the whole team's V3 cooldown (%.0fs).", math.ceil(waitLeft or 0)))
+                report(string.format("Đang hồi Tộc V3 (còn %.0fs) rồi bật đồng loạt ngay...", math.ceil(waitLeft or 0)),
+                    string.format("Waiting V3 cooldown (%.0fs) before instant sync...", math.ceil(waitLeft or 0)))
             else
-                report("Chờ đúng 3 tài khoản đứng yên sát cửa tộc của mình.",
-                    "Waiting for the three configured accounts to park at their own race doors.")
+                report("Đang khóa vị trí đủ 3 acc sát cửa tộc để bật V3 ngay...",
+                    "Locking all 3 accounts at their race doors for instant V3...")
             end
             return
         end
+
         if not S.stableAt then S.stableAt = now end
-        if not plan then
-            if now < S.nextPlanAt or now - S.stableAt < 1 then return end
-            S.remote = remoteReady()
-            if not S.remote then
-                report("Chờ tải Remote bật V3 trước khi đồng bộ.", "Waiting for the V3 activation remote to load.")
-                return
-            end
+        S.remote = (S.remote and S.remote.Parent and S.remote) or remoteReady()
+        if not S.remote then
+            report("Đang tải Remote CommE để bật Tộc V3...", "Waiting for CommE remote...")
+            return
+        end
+
+        if MB == "MAIN" and not plan then
+            if now < S.nextPlanAt or (now - S.stableAt) < 0.2 then return end
             S.sequence = S.sequence + 1
+            local fireAt
+            if bothLocalReady then
+                fireAt = now + LOCAL_LEAD
+            else
+                fireAt = math.ceil((now + CLOUD_MIN_LEAD) / GRID_STEP) * GRID_STEP
+            end
             plan = {
-                version = 1, id = tostring(bj) .. ":" .. tostring(S.sequence), stage = "prepare",
+                version = 1, id = tostring(bj) .. ":" .. tostring(S.sequence), stage = "commit",
                 jobId = game.JobId, placeId = game.PlaceId, mainUserId = th.UserId,
                 roster = team.ids, races = team.races, rosterKey = team.key,
-                createdAt = now, fireAt = now + PLAN_LEAD,
+                createdAt = now, fireAt = fireAt,
             }
-            S.plan, S.fired, S.armed, S.quorum = plan, false, false, false
+            S.plan, S.fired, S.armed, S.quorum = plan, false, true, true
             S.ackStage = nil
             kS.TrialSyncAcks = {}
             capture(team)
             publish(plan)
-        end
-        if not S.remote or not S.remote.Parent or (not nearDeadline and S.remote ~= remoteReady()) then cancel("remote_unavailable", now, false); return end
-        local remaining = plan.fireAt - now
-        if MB == "MAIN" then
-            local acknowledged, negative = helperQuorum(plan, plan.stage == "prepare" and "ready" or "armed")
-            if negative then cancel("helper_cancelled", now, false); return end
-            if plan.stage == "prepare" then
-                if remaining < READY_CUTOFF then cancel("ready_ack_timeout", now, false); return end
-                if acknowledged then
-                    plan = copyPlan(plan)
-                    plan.stage, plan.committedAt = "commit", now
-                    S.plan, S.armed = plan, true
-                    publish(plan)
-                else
-                    report("Đang đợi 2 Acc Help xác nhận sẵn sàng cho cùng một lịch V3.",
-                        "Waiting for both Helpers to acknowledge the shared V3 plan.")
+        elseif MB == "HELP" and not plan then
+            local readyDur = now - S.stableAt
+            if readyDur >= 3.2 and now >= S.nextPlanAt then
+                local gridFire = math.ceil(now / GRID_STEP) * GRID_STEP
+                if (gridFire - now) <= 0.08 or (now - (gridFire - GRID_STEP)) <= 0.18 then
+                    local synPlan = {
+                        version = 1, id = "grid:" .. tostring(math.floor(now)), stage = "commit",
+                        jobId = game.JobId, placeId = game.PlaceId, mainUserId = team.ids[1],
+                        roster = team.ids, races = team.races, rosterKey = team.key,
+                        createdAt = S.stableAt, fireAt = now,
+                    }
+                    capture(team)
+                    fire(synPlan, team, now, false)
                     return
                 end
+                report(string.format("3 acc đã đủ tại cửa! Tự đồng bộ bật V3 sau %.1fs...", math.max(0.1, gridFire - now)),
+                    string.format("All 3 parked! Auto-syncing V3 in %.1fs...", math.max(0.1, gridFire - now)))
+            else
+                report("Đã sẵn sàng tại cửa; đang nhận lệnh bật V3 từ Main...",
+                    "Parked and ready at door; syncing V3 trigger with Main...")
             end
-            local armed, cancelled = helperQuorum(plan, "armed")
-            if cancelled then cancel("helper_cancelled", now, false); return end
-            if armed then S.quorum = true end
-            if remaining <= ARMED_CUTOFF and not S.quorum then cancel("armed_ack_timeout", now, false); return end
-        elseif plan.stage == "prepare" then
-            local readySent = S.ackStage == plan.id .. ":ready"
-            if (not readySent and remaining < READY_CUTOFF) or (readySent and remaining < COMMIT_CUTOFF) then
-                cancel(readySent and "commit_timeout" or "ready_ack_timeout", now, false)
-                return
-            end
-            if not readySent and now - S.stableAt >= 1 then sendAck("ready", now) end
-            report("Đã sẵn sàng tại cửa; chờ Main chốt lịch bật V3 chung.",
-                "Ready at the door; waiting for Main to commit the shared V3 plan.")
             return
-        elseif not S.armed then
-            if remaining < COMMIT_CUTOFF then cancel("late_commit", now, false); return end
-            if not sendAck("armed", now) then return end
+        end
+
+        local remaining = plan.fireAt - now
+        if MB == "HELP" and not S.armed then
             S.armed = true
+            sendAck("armed", now)
         end
         if remaining < -MAX_LATE then cancel("missed_deadline", now, false); return end
-        if remaining <= 0 then
-            if not S.armed or (MB == "MAIN" and not S.quorum) then cancel("not_armed", now, false); return end
-            fire(plan, team, now)
-        elseif remaining > 0.2 then
-            report(string.format("Đã nhận lịch chung: bật V3 sau %.1fs; giữ nguyên tại cửa.", remaining),
-                string.format("Shared V3 deadline in %.1fs; stay parked at the door.", remaining))
+        if remaining <= 0.02 then
+            fire(plan, team, now, false)
+        elseif remaining > 0.12 then
+            report(string.format("3 acc đã đủ! Đồng loạt bật Tộc V3 sau %.1fs...", remaining),
+                string.format("All 3 ready! Activating V3 together in %.1fs...", remaining))
         end
     end
 
     task.spawn(function()
         while fg() do
             local now = nowServer()
-            if not now or (S.lastClock and now < S.lastClock - 0.05) then
+            if not now or (S.lastClock and now < S.lastClock - 0.1) then
                 cancel("server_clock_unavailable", S.lastClock, false)
-                report("Chờ đồng hồ server ổn định để đồng bộ V3.", "Waiting for a reliable server clock to synchronize V3.")
+                report("Chờ đồng hồ server ổn định để đồng bộ V3.", "Waiting for reliable server clock.")
             else
                 S.lastClock = now
                 local ok, syncError = pcall(step, now)
                 if not ok then kS.TrialSyncError = tostring(syncError); cancel("sync_check_failed", now, false) end
             end
             local remaining = S.plan and not S.fired and S.plan.fireAt - (now or 0) or nil
-            if remaining and remaining > 0 and remaining < 0.3 then
+            if remaining and remaining > -0.2 and remaining < 0.45 then
                 task.wait()
             else
-                task.wait(S.intent and 0.05 or 0.3)
+                task.wait(S.intent and 0.04 or 0.25)
             end
         end
         cancel("script_stopped", S.lastClock, true)
@@ -6694,35 +6988,48 @@ local pd do
         end
         local _, _, root = xK()
         if not root then return false end
-        if (root.Position - door).Magnitude > 175 and (root.Position - T2).Magnitude > 85 then
-            if not OQ(T2, VL("Đang qua sảnh giữa Đền Thời Gian tới hành lang " .. race .. "...",
-                "Routing through Temple center to " .. race .. " Corridor..."), 28) then return false end
+        if (root.Position - door).Magnitude > 255 and (root.Position - T2).Magnitude > 85 then
+            if not OQ(T2, VL("Đang qua sảnh giữa Đền tới hành lang " .. race .. "...",
+                "Routing through Temple center to " .. race .. " Corridor..."), 30) then return false end
         end
         local _, _, current = xK()
         if not current then return false end
-        if (current.Position - door).Magnitude > 2.8 then
-            if not OQ(door, VL("Đang vào sát cửa tộc " .. race .. "...", "Moving to " .. race .. " Door..."), 2.2) then return false end
-        else
-            m1()
+        if (current.Position - door).Magnitude > 2.6 then
+            if not Qa(door, VL("Đang vào sát cửa tộc " .. race .. "...", "Moving to " .. race .. " Door..."), 2.2, nil, nil, false) then
+                return false
+            end
         end
         local character, _, parked = xK()
-        if not parked or (parked.Position - door).Magnitude > 4.5 then return false end
+        if not parked or (parked.Position - door).Magnitude > 5.2 then return false end
         local rightDoor = Zc(workspace, "Map", "Temple of Time", race .. "Corridor", "Door", "Door", "RightDoor", "Union")
+        local face = nil
         if rightDoor and rightDoor:IsA("BasePart") then
-            local face = Vector3.new(rightDoor.Position.X, parked.Position.Y, rightDoor.Position.Z)
-            if (face - parked.Position).Magnitude > 0.6 then parked.CFrame = CFrame.lookAt(parked.Position, face) end
+            local cand = Vector3.new(rightDoor.Position.X, door.Y, rightDoor.Position.Z)
+            if (cand - door).Magnitude > 0.5 then face = cand end
         end
-        if not S.plan or S.plan.stage ~= "commit" then touchDoor(race) end
-        if not S.intent or S.intent.character ~= character or S.intent.race ~= race then
+        if type(kS._HoldHoverAt) == "function" then
+            kS._HoldHoverAt(door, face)
+        else
+            Qa(door, nil, 2.0, face, nil, true)
+        end
+        if face then
+            parked.CFrame = CFrame.lookAt(door, face)
+        else
+            parked.CFrame = CFrame.new(door)
+        end
+        parked.AssemblyLinearVelocity = Vector3.zero
+        parked.AssemblyAngularVelocity = Vector3.zero
+        touchDoor(race)
+        if not S.intent or S.intent.character ~= character or S.intent.race ~= race or S.intent.jobId ~= game.JobId then
             cancel("door_intent_changed", nowServer(), true)
             S.intent = {race = race, character = character, jobId = game.JobId, placeId = game.PlaceId, callback = callback}
             S.stableAt = nil
         else
             S.intent.callback = callback
         end
-        kS.TrialSyncWaiting = true
-        Le(kS.TrialSyncStatus or VL("Đã đứng tại cửa; đang kiểm tra cả nhóm trước khi đồng bộ V3.",
-            "Parked at the door; checking the team before synchronizing V3."))
+        kS.TrialSyncWaiting = not S.fired
+        Le(kS.TrialSyncStatus or VL("Đã khóa sát cửa " .. race .. "; đang bật Tộc V3 đồng bộ cả 3 acc...",
+            "Locked at " .. race .. " door; syncing instant V3 across all 3 accounts..."))
         return true
     end
 end
@@ -7236,6 +7543,13 @@ local bringPos=Vector3 .new(op.Position.X,safeMobY,op.Position.Z)
  else
   Qa(hoverPos,Z6,(22),nil,UD,true)
   CT.AssemblyLinearVelocity=Vector3 .zero CT.AssemblyAngularVelocity=Vector3 .zero 
+  if kS.Phase==("TRAINING")then
+   local rEn=BR:FindFirstChild(("RaceEnergy"))
+   local rTr=BR:FindFirstChild(("RaceTransformed"))
+   if rEn and rEn.Value>=(1)and not(rTr and rTr.Value)then
+    L4()
+   end
+  end
   local zv=sw(bringPos,cX,(310),nil,nil,tU)
   O7(tU,zv)
  end
@@ -7984,7 +8298,7 @@ local isAwk=(tj~=nil and tj.Value==true)
  if wasAwakened and not isAwk then
   return true
  end
- if BG and BG.Value>=(1)and not isAwk and(os.clock()-gQ>(4))then
+ if BG and BG.Value>=(1)and not isAwk and(os.clock()-gQ>0.75)then
   return true 
  end
  if(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))and((tonumber(tb(("Fragments")))or (0))>=(kS.UpgradePrice or (0)))then
@@ -8102,8 +8416,8 @@ end
 end
 local lG=xK()if lG then
 local Kp=lG:FindFirstChild(("RaceEnergy"))
-local qd=lG:FindFirstChild(("RaceTransformed"))if Kp and Kp.Value>=(1)and(not qd or not qd.Value)and(os.clock()-gQ>(4))then
- gQ=os.clock()Le(VL(("Thanh n\225\187\153 \196\145\225\186\167y! \196\144ang b\225\186\173t th\225\187\169c t\225\187\137nh T\225\187\153c V4 \196\145\225\187\131 t\195\173nh l\198\176\225\187\163t Train..."),("Activating Race V4 Awakening!")))L4()task.wait(0.4)
+local qd=lG:FindFirstChild(("RaceTransformed"))if Kp and Kp.Value>=(1)and(not qd or not qd.Value)and(os.clock()-gQ>0.75)then
+ gQ=os.clock()Le(VL(("Thanh n\225\187\153 \196\145\225\186\167y! B\225\186\173t th\225\187\169c t\225\187\137nh T\225\187\153c V4 ngay..."),("Activating Race V4 Awakening immediately!")))L4()task.wait(0.16)
 end
 end
 local s0=(string.lower(tostring(l3 .trainingAreas or ("Bone")))==("cake"))
@@ -8254,7 +8568,7 @@ local xm=P8(lT)
 local OF,mb,yS=xK()if xm and yS and(yS.Position-xm).Magnitude>3.5 then
  OQ(xm,VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, kh\195\179a s\195\161t c\225\187\173a ")..lT..("..."),("Countdown active, locking at ")..lT..(" Door...")),2.0)
 else
- m1()Le(VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..."),("Trial countdown active, holding at door...")))task.wait(0.2)
+ if xm and type(kS._HoldHoverAt)==("function")then kS._HoldHoverAt(xm)else m1()end Le(VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..."),("Trial countdown active, holding at door...")))task.wait(0.2)
 end
  return 
 end
@@ -8453,7 +8767,7 @@ local Ty=P8(EH)
 local Ly,ZI,pt=xK()if Ty and pt and(pt.Position-Ty).Magnitude>3.5 then
  OQ(Ty,VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, Acc Help kh\195\179a s\195\161t c\225\187\173a ")..EH..("..."),("Countdown active, Helper locking at ")..EH..(" Door...")),2.0)
 else
- m1()Le(VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, Acc Help gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..."),("Trial countdown active, Helper holding at door...")))task.wait(0.2)
+ if Ty and type(kS._HoldHoverAt)==("function")then kS._HoldHoverAt(Ty)else m1()end Le(VL(("\196\144ang \196\145\225\186\191m ng\198\176\225\187\163c v\195\160o \225\186\163i Trial, Acc Help gi\225\187\175 nguy\195\170n v\225\187\139 tr\195\173 s\195\161t c\225\187\173a..."),("Trial countdown active, Helper holding at door...")))task.wait(0.2)
 end
  return 
 end
@@ -8475,7 +8789,7 @@ end
 end
 end
 end
- if Xv or(gC and(nH.phase==("TRIAL_WAIT_TEAM")or nH.phase==("TRIAL_ACTIVE")or nH.phase==("WAIT_PVP")or nH.phase==("PVP_FIGHT")or N2()or Tj()))then
+ if Xv or N2()or _N()or Tj()or(gC and(nH.phase==("TRIAL_WAIT_TEAM")or nH.phase==("TRIAL_ACTIVE")or nH.phase==("WAIT_PVP")or nH.phase==("PVP_FIGHT")))then
  if yp()then
  pd(EH,false,
 function()qy(true)Mg()if(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))then
@@ -8489,7 +8803,7 @@ end
 else
  m1()
 local mo=(gC and nH.mainName)or(bs and bs.Name)or ("Main")
-local wK=(gC and nH.phase)or ("In Server")Le(VL(("\196\144\195\163 \225\187\159 c\195\185ng server v\225\187\155i ")..mo..(" (")..wK..("), ch\225\187\157 l\225\187\135nh Trial..."),("In Main's server (")..wK..("), standing by...")))task.wait(1.5)
+local wK=(gC and nH.phase)or ("In Server")Le(VL(("\196\144\195\163 \225\187\159 c\195\185ng server v\225\187\155i ")..mo..(" (")..wK..("), ch\225\187\157 l\225\187\135nh Trial..."),("In Main's server (")..wK..("), standing by...")))task.wait(0.45)
 end
 end
  c2 .JoinJobId=
@@ -8797,7 +9111,7 @@ if type(__lootora_compile) ~= "function" then
     error("[Lootora Kaitun V4] Executor does not provide loadstring/load", 0)
 end
 local __lootora_run, __lootora_error = __lootora_compile(
-    __lootora_source, "@LootoraKaitunV4_VerifiedColorGear_AntiFall_FastTP.lua"
+    __lootora_source, "@LootoraKaitunV4_FastDoorV3Sync_InstantV4_ColorGear.lua"
 )
 if type(__lootora_run) ~= "function" then
     error("[Lootora Kaitun V4] " .. tostring(__lootora_error), 0)
