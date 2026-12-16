@@ -8877,6 +8877,953 @@ _lootoraReplace(121,string.sub([=[!U=function()if getgenv().__NuBfFarm then d(_K
 _lootoraReplace(122,string.sub([=[!W=function(Zw)local XR=game:GetService(_K[312940]).LocalPlayer local fQ=game:GetService(_K[317698])local uR=g(fQ.GuideModule.GuideData).Data local Vv=XR.Character local zY,nv if Vv then local PR=fQ zY=XR.Character:FindFirstChild(_K[312770])nv=PR else local PR=fQ zY=Vv nv=PR end local WY=g(nv.Util.Realm).getCurrentSeaAsync()local qC=d local bM=(_K[312314]).format local gK=_K[312314]local uO=game.PlaceId local v5=game.JobId local ZI=XR.Data.Level.Value local nx,Zd,Tk,kl,er,c2,hO,mf if XR.Team then nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=XR.Team.Name else nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=_K[311773]end local NP=e local IM=zY if IM then zY=IM.Position end Zd(Tk(kl,er,c2,nx,hO,mf,NP(zY)),true)while getgenv().__NuBfSt==Zw do local PR=XR.Character local P9,LG,Bo=x(PR)local C6=uR.QuestData]=],2),string.sub([=[!W=function(Zw)local XR=game:GetService(_K[312940]).LocalPlayer local fQ=game:GetService(_K[317698])local uR=(c.GetGuideData and c.GetGuideData())or{}local Vv=XR.Character local zY,nv if Vv then local PR=fQ zY=XR.Character:FindFirstChild(_K[312770])nv=PR else local PR=fQ zY=Vv nv=PR end local WY=(c.FastSeaName and c.FastSeaName())or(Uv and Uv())or _K[317083]local qC=d local bM=(_K[312314]).format local gK=_K[312314]local uO=game.PlaceId local v5=game.JobId local ZI=XR.Data.Level.Value local nx,Zd,Tk,kl,er,c2,hO,mf if XR.Team then nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=XR.Team.Name else nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=_K[311773]end local NP=e local IM=zY if IM then zY=IM.Position end Zd(Tk(kl,er,c2,nx,hO,mf,NP(zY)),true)while getgenv().__NuBfSt==Zw do local PR=XR.Character local P9,LG,Bo=x(PR)local C6=(c.ReadLiveQuestData and c.ReadLiveQuestData())or(c.GetGuideData and c.GetGuideData().QuestData)or uR.QuestData]=],2))
 _lootoraReplace(123,string.sub([=[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end end]=],2),string.sub([=[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then local _curTok=getgenv().__NuBfFarm;if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15)then EE()end end end]=],2))
 _lootoraReplace(124,string.sub([=[!Quest=function()local sW,NB=pcall(function()return g(bJ.GuideModule.GuideData).Data.QuestData end)local Bd if sW then Bd=NB or nil else Bd=nil return Bd end return Bd end]=],2),string.sub([=[!Quest=function()return(c.ReadLiveQuestData and c.ReadLiveQuestData())or(c.GetGuideData and c.GetGuideData().QuestData)or nil end]=],2))
+_lootoraReplace(125,string.sub([=[!local function KJ()local Zw=game:GetService(_K[315893])local XR=game:GetService(_K[312940])local fQ=getgenv()local uR=nil local Vv={Enum.HumanoidStateType.Freefall,Enum.HumanoidStateType.FallingDown,Enum.HumanoidStateType.Ragdoll,Enum.HumanoidStateType.Swimming,Enum.HumanoidStateType.Seated,Enum.HumanoidStateType.Jumping,}local function zY(ZI)return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge end local function nv(ZI)return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)end local function WY(ZI)local nx=typeof(ZI)local Zd=XR.LocalPlayer if nx==_K[312512]then return ZI.Position,false end local Tk=nx local kl=Zd local er=Tk if er==_K[312575]then return ZI,false end if er==_K[315601]then if ZI==kl then return nil,false,_K[312738]end if kl then if kl.Character then if ZI==kl.Character then return nil,false,_K[312738]end if ZI:IsDescendantOf(kl.Character)then return nil,false,_K[312738]end end end local c2 if ZI:IsA(_K[315106])then if ZI.Parent~=XR then return nil,true,_K[318515]end c2=ZI.Character if not c2 then return nil,true,_K[316962]end else c2=ZI end if c2:IsDescendantOf(workspace)then if c2:IsA(_K[312265])then local hO=c2:FindFirstAncestorOfClass(_K[317797])hO=hO and hO:FindFirstChildOfClass(_K[318795])if hO then if hO.Health<=0 then return nil,true,_K[316951]end end return c2 .Position,hO~=nil end if c2:IsA(_K[317797])then local hO=c2:FindFirstChildOfClass(_K[318795])local mf=c2:FindFirstChild(_K[312770])if hO then local NP=mf if hO.Health<=0 then return nil,true,_K[316951]end if NP then if NP:IsA(_K[312265])then return NP.Position,true end return nil,true,_K[314880]end return nil,true,_K[314880]end if c2:FindFirstChildWhichIsA(_K[312265],true)then return c2:GetPivot().Position,false end return nil,false,_K[319349]end return nil,false,_K[318391]end return nil,false,_K[318515]end return nil,false,_K[318391]end local function qC(ZI)local nx=nil local function Zd(kl,...)local er=pcall local c2=table.pack(...)c2 .n=1+c2 .n table.move(c2,1,c2 .n,2,c2)c2[1]=kl if not er(table.unpack(c2,1,c2 .n))then nx=_K[315492]end end for kl,er in ZI.cs do Zd(er.Disconnect,er)end table.clear(ZI.cs)for kl,er in{_K[313211],_K[319353],_K[313308]}do local c2=ZI[er]if c2 then Zd(c2 .Destroy,c2)ZI[er]=nil end end for kl,er in ZI.pc do Zd(function()if not kl.CanCollide then kl.CanCollide=er end end)end table.clear(ZI.pc)local Tk=ZI.h if Tk then Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=ZI.ar end end)Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=ZI.pl end end)for kl,er in ZI.hs do Zd(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)end end table.clear(ZI.hs)ZI.c=nil ZI.h=nil ZI.r=nil ZI.q=nil return nx==nil,nx end local function bM(ZI,nx,Zd)if ZI.on then ZI.on=false if ZI.cn then ZI.cn:Disconnect()ZI.cn=nil end local Tk,kl=qC(ZI)local er if Tk then er=nx or _K[318399]else er=_K[318399]end kl=kl or Zd ZI.st=er ZI.er=kl if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end if ZI.st==_K[318399]then warn(ZI.er)end return Tk,ZI.er end return ZI.st~=_K[318399],ZI.er end local function gK(ZI,nx)if nx:IsA(_K[312265])then if nx:IsDescendantOf(ZI.c)then if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end nx.CanCollide=false return end return end end local function uO(ZI,nx,Zd,Tk)local kl=Zd.AutoRotate local er=Zd.PlatformStand ZI.c=nx ZI.h=Zd ZI.r=Tk ZI.ar=kl ZI.pl=er for GR,d4 in Vv do ZI.hs[d4]=Zd:GetStateEnabled(d4)Zd:SetStateEnabled(d4,false)end Zd.AutoRotate=false Zd.PlatformStand=false Zd:Move(Vector3 .zero,false)Zd:ChangeState(Enum.HumanoidStateType.Running)local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1)local hO if nv(c2)then local GR=c2 if GR.Magnitude>0.001 then hO=GR.Unit or Vector3 .new(0,0,-1)else hO=Vector3 .new(0,0,-1)end else hO=Vector3 .new(0,0,-1)end ZI.f=hO ZI.at=Instance.new(_K[315719])local mf=ZI.at ZI.at.Name=_K[312483]mf.Parent=Tk ZI.lv=Instance.new(_K[312014])local NP=ZI.lv local IM=ZI.at ZI.lv.Name=_K[311571]NP.Attachment0=IM local PR=ZI.lv local P9=Enum.VelocityConstraintMode.Vector ZI.lv.RelativeTo=Enum.ActuatorRelativeTo.World PR.VelocityConstraintMode=P9 local LG=ZI.lv local Bo=ZI.lv ZI.lv.ForceLimitsEnabled=false LG.VectorVelocity=Vector3 .zero Bo.Parent=Tk ZI.ao=Instance.new(_K[315351])local C6=ZI.ao local dv=ZI.at ZI.ao.Name=_K[314993]C6 .Attachment0=dv local H3=ZI.ao ZI.ao.Mode=Enum.OrientationAlignmentMode.OneAttachment H3 .RigidityEnabled=true local vd=ZI.ao ZI.ao.CFrame=CFrame.lookAt(Vector3 .zero,ZI.f)vd.Parent=Tk ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)if ZI.on then if ZI.c==nx then if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end return end return end end)for GR,d4 in nx:QueryDescendants(_K[312265])do gK(ZI,d4)end end local function v5(ZI,nx)if not(ZI.on)then return;end;if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return;end;if zY(nx)then if nx<=0 then return;end;else return;end;nx=math.min(nx,0.1);local Zd=XR.LocalPlayer;local Tk=Zd and Zd.Character;local kl,er=Tk and(Tk:FindFirstChildOfClass(_K[318795])),Tk and(Tk:FindFirstChild(_K[312770]));if er then if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then bM(ZI,_K[317827]);if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;return;end;if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then local _tpT=WY(ZI.t);if not _tpT or(_tpT-er.Position).Magnitude>240 then bM(ZI,_K[317827]);return;end;end;end;if kl then if kl.SeatPart then if os.clock()-(c.SailBeat or 0)>0.5 then if os.clock()-(ZI.us or 0)>0.5 then ZI.us=os.clock();Zd=kl.SeatPart:FindFirstChild(_K[316547]);kl.Sit=false;if Zd then Zd:Destroy();end;kl:ChangeState(Enum.HumanoidStateType.Jumping);if er then er.CFrame=er.CFrame+Vector3 .new(0,8,0);end;end;end;end;end;Zd=Tk and Tk:IsDescendantOf(workspace)and kl and kl.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not kl.SeatPart;if(if Zd then ZI.c~=Tk else not Zd)or ZI.h~=kl or ZI.r~=er then local IM,PR=qC(ZI);if not(IM)then bM(ZI,_K[318399],PR);return;end;if not Zd then ZI.st=_K[311480];ZI.er=_K[319111];return;end;uO(ZI,Tk,kl,er);ZI.lc=nil;end;Zd=ZI.at;if(if Zd then ZI.at.Parent~=er else not Zd)or not ZI.lv then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.lv.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.ao then if ZI.ao.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;end;else bM(ZI,_K[318399],_K[319332]);return;end;for IM,PR in ZI.pc,nil,nil do if IM:IsDescendantOf(Tk)then IM.CanCollide=false;else if not(IM.CanCollide)then IM.CanCollide=PR;end;ZI.pc[IM]=nil;end;end;kl.AutoRotate=false;kl.PlatformStand=false;for IM,PR in Vv,nil,nil do if kl:GetStateEnabled(PR)then kl:SetStateEnabled(PR,false);end;end;if kl:GetState()~=Enum.HumanoidStateType.Running then kl:ChangeState(Enum.HumanoidStateType.Running);end;kl:Move(Vector3 .new(0.0,0.0,0.0),false);Zd,kl,Tk=WY(ZI.t);if Zd then if not(nv(Zd))then bM(ZI,_K[318399],_K[311545]);return;end;end;if not(nv(er.Position))then bM(ZI,_K[318399],_K[312035]);return;end;if Zd then local IM,PR=Vector3 .new,ZI.ht~=nil and ZI.ht or kl and 25;Zd+=IM(0,PR or 0,0);if not(nv(Zd))then bM(ZI,_K[318399],_K[315482]);return;end;ZI.q=ZI.q and ZI.sm>0 and ZI.q:Lerp(Zd,1-math.exp(-nx/ZI.sm))or Zd;Zd=ZI.q;ZI.lg=Zd;ZI.er=nil;else Zd=(ZI.lg and nv(ZI.lg)and(er.Position-ZI.lg).Magnitude<600)and ZI.lg or er.Position;ZI.q=Zd;ZI.st=_K[316986];ZI.er=Tk;end;if ZI.lc then if nv(ZI.lc)then if(er.Position-ZI.lc).Magnitude>25 then if ZI.rb then if(er.Position-ZI.rb).Magnitude>_K[313043]then ZI.rb=er.Position;ZI.rbn=1;else ZI.rbn=ZI.rbn+1;if ZI.rbn>3 then ZI.slow=true;end;end;else ZI.rb=er.Position;ZI.rbn=1;end;end;end;end;kl,Tk=ZI.slow and math.min(ZI.sp,_K[316661])or ZI.sp,Zd-er.Position;local c2,hO=kl*nx,Tk.Magnitude;if not(zY(hO))then bM(ZI,_K[318399],_K[319338]);return;end;local mf,NP=hO<=c2 and Zd or er.Position+Tk*(c2/hO),Tk*Vector3 .new(1,0,1);if NP.Magnitude>1 then ZI.f=NP.Unit;end;Tk=CFrame.lookAt(Vector3 .new(0.0,0.0,0.0),ZI.f,(Vector3 .new(0.0,1.0,0.0)))+mf;ZI.lv.VectorVelocity,ZI.ao.CFrame=Vector3 .new(0.0,0.0,0.0),Tk.Rotation;er.AssemblyLinearVelocity,er.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0),Vector3 .new(0.0,0.0,0.0);er.CFrame=Tk;ZI.lc=mf;ZI._lp0=mf;if ZI.q then ZI.st=hO<=c2+0.001 and _K[311488]or _K[316486];end;end return function(ZI,nx)if ZI==nil then if uR then if uR.on then return bM(uR,_K[317827])end end return true end local Zd,Tk,kl,er if nx==nil then Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil else if type(nx)~=_K[315647]then return nil,_K[319402]end Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil end local c2 if er then c2=0.075 else c2=Zd.SmoothTime end if zY(Tk)then if Tk<=0 then return nil,_K[315021]end if kl~=nil then if not zY(kl)then return nil,_K[315751]end if not nv(Vector3 .new(0,kl,0))then return nil,_K[315751]end end if zY(c2)then if c2<0 then return nil,_K[317614]end local hO=typeof(ZI)if hO~=_K[312575]then if hO~=_K[312512]then if hO~=_K[315601]then return nil,_K[318391]end if not ZI:IsA(_K[315106])then if not ZI:IsA(_K[317797])then if not ZI:IsA(_K[312265])then return nil,_K[318391]end end end end end local mf,NP,IM,PR=pcall(WY,ZI)if mf then local P9=NP local LG=PR if LG==_K[312738]then return nil,LG end if P9 then if not nv(P9)then return nil,_K[311545]end if not nv(P9+Vector3 .new(0,kl or 0,0))then return nil,_K[311545]end end if Zw:IsClient()then if uR then if uR.on then if fQ.__BFCustomTween==uR.hd then if uR.t==ZI then if uR.ht~=kl then uR.q=nil end else uR.q=nil end if uR.st==_K[311488]then local f7=uR local qE=uR uR.rb=nil f7 .rbn=nil qE.slow=nil end local vd=uR local GR=uR local d4=uR uR.t=ZI vd.sp=Tk GR.ht=kl d4 .sm=c2 return uR.hd end end end local Bo=fQ.__BFCustomTween if Bo~=nil then if type(Bo)~=_K[315647]then return nil,_K[319138]end if type(Bo.Stop)~=_K[317186]then return nil,_K[319138]end local vd,GR=pcall(Bo.Stop,Bo)if not vd then return nil,_K[313200]end if not GR then return nil,_K[313200]end end local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil,}C6 .hd=table.freeze({Stop=function()return bM(C6,_K[317827])end,GetState=function()return C6 .st,C6 .er end,})local dv=fQ local H3=C6 .hd uR=C6 dv.__BFCustomTween=H3 if pcall(function()C6 .cn=Zw.PreSimulation:Connect(function(vd)if not(pcall(v5,C6,vd))then bM(C6,_K[318399],_K[318598]);end;end)end)then return C6 .hd end bM(C6,_K[318399],_K[315382])return nil,C6 .er end return nil,_K[318799]end return nil,_K[316851]end return nil,_K[317614]end return nil,_K[315021]end end h=KJ()]=],2),string.sub([=[!local function KJ()
+  local Zw=game:GetService(_K[315893]);
+  local XR=game:GetService(_K[312940]);
+  local fQ=getgenv();
+  local uR=nil;
+  local Vv={
+    Enum.HumanoidStateType.Freefall,
+    Enum.HumanoidStateType.FallingDown,
+    Enum.HumanoidStateType.Ragdoll,
+    Enum.HumanoidStateType.Swimming,
+    Enum.HumanoidStateType.Seated,
+    Enum.HumanoidStateType.Jumping,
+    Enum.HumanoidStateType.Climbing,
+    Enum.HumanoidStateType.GettingUp,
+    Enum.HumanoidStateType.Landed,
+  };
+  local function zY(ZI)return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge end;
+  local function nv(ZI)return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)end;
+  local function WY(ZI)
+    local nx=typeof(ZI);
+    local Zd=XR.LocalPlayer;
+    if nx==_K[312512]then return ZI.Position,false end;
+    if nx==_K[312575]then return ZI,false end;
+    if nx==_K[315601]then
+      if ZI==Zd then return nil,false,_K[312738]end;
+      if Zd and Zd.Character then
+        if ZI==Zd.Character or ZI:IsDescendantOf(Zd.Character)then return nil,false,_K[312738]end
+      end;
+      local c2;
+      if ZI:IsA(_K[315106])then
+        if ZI.Parent~=XR then return nil,true,_K[318515]end;
+        c2=ZI.Character;
+        if not c2 then return nil,true,_K[316962]end
+      else
+        c2=ZI
+      end;
+      if c2:IsDescendantOf(workspace)then
+        if c2:IsA(_K[312265])then
+          local hO=c2:FindFirstAncestorOfClass(_K[317797]);
+          hO=hO and hO:FindFirstChildOfClass(_K[318795]);
+          if hO and hO.Health<=0 then return nil,true,_K[316951]end;
+          return c2.Position,hO~=nil
+        end;
+        if c2:IsA(_K[317797])then
+          local hO=c2:FindFirstChildOfClass(_K[318795]);
+          local mf=c2:FindFirstChild(_K[312770]);
+          if hO then
+            if hO.Health<=0 then return nil,true,_K[316951]end;
+            if mf and mf:IsA(_K[312265])then return mf.Position,true end;
+            return nil,true,_K[314880]
+          end;
+          if c2:FindFirstChildWhichIsA(_K[312265],true)then return c2:GetPivot().Position,false end;
+          return nil,false,_K[319349]
+        end;
+        return nil,false,_K[318391]
+      end;
+      return nil,false,_K[318515]
+    end;
+    return nil,false,_K[318391]
+  end;
+  local function qC(ZI)
+    local nx=nil;
+    local function Zd(kl,...)
+      local c2=table.pack(...);
+      c2.n=1+c2.n;
+      table.move(c2,1,c2.n,2,c2);
+      c2[1]=kl;
+      if not pcall(table.unpack(c2,1,c2.n))then nx=_K[315492]end
+    end;
+    for _,er in ipairs(ZI.cs)do Zd(er.Disconnect,er)end;
+    table.clear(ZI.cs);
+    for _,er in ipairs({_K[313211],_K[319353],_K[313308]})do
+      local c2=ZI[er];
+      if c2 then Zd(c2.Destroy,c2);ZI[er]=nil end
+    end;
+    if ZI.r and ZI.r.Parent then
+      pcall(function()
+        ZI.r.AssemblyLinearVelocity=Vector3 .zero;
+        ZI.r.AssemblyAngularVelocity=Vector3 .zero
+      end)
+    end;
+    for kl,er in pairs(ZI.pc)do
+      Zd(function()if not kl.CanCollide then kl.CanCollide=er end end)
+    end;
+    table.clear(ZI.pc);
+    local Tk=ZI.h;
+    if Tk then
+      Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=ZI.ar end end);
+      Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=ZI.pl end end);
+      if ZI.co~=nil then pcall(function()Tk.CameraOffset=ZI.co end)end;
+      for kl,er in pairs(ZI.hs)do
+        pcall(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)
+      end
+    end;
+    table.clear(ZI.hs);
+    ZI.c=nil;ZI.h=nil;ZI.r=nil;ZI.q=nil;ZI.co=nil;
+    ZI._prevOrig=nil;ZI._expPos=nil;ZI._prevStep=nil;ZI._usedVel=nil;
+    return nx==nil,nx
+  end;
+  local function bM(ZI,nx,Zd)
+    if ZI.on then
+      ZI.on=false;
+      if ZI.cn then ZI.cn:Disconnect();ZI.cn=nil end;
+      local Tk,kl=qC(ZI);
+      local er=Tk and(nx or _K[318399])or _K[318399];
+      kl=kl or Zd;
+      ZI.st=er;ZI.er=kl;
+      if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end;
+      if ZI.st==_K[318399]then warn(ZI.er)end;
+      return Tk,ZI.er
+    end;
+    return ZI.st~=_K[318399],ZI.er
+  end;
+  local function gK(ZI,nx)
+    if nx:IsA(_K[312265])and nx:IsDescendantOf(ZI.c)then
+      if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end;
+      nx.CanCollide=false
+    end
+  end;
+  local function uO(ZI,nx,Zd,Tk)
+    ZI.c=nx;ZI.h=Zd;ZI.r=Tk;
+    ZI.ar=Zd.AutoRotate;ZI.pl=Zd.PlatformStand;
+    pcall(function()ZI.co=Zd.CameraOffset end);
+    pcall(Zw.UnbindFromRenderStep,Zw,_K[312632]);
+    ZI._gcAt=os.clock();
+    for _,d4 in ipairs(Vv)do
+      local _okS,_prevS=pcall(Zd.GetStateEnabled,Zd,d4);
+      if _okS then
+        ZI.hs[d4]=_prevS;
+        pcall(Zd.SetStateEnabled,Zd,d4,false)
+      end
+    end;
+    Zd.AutoRotate=false;
+    Zd.PlatformStand=false;
+    pcall(function()Zd.CameraOffset=Vector3 .zero end);
+    Zd:Move(Vector3 .zero,false);
+    pcall(Zd.ChangeState,Zd,Enum.HumanoidStateType.Running);
+    local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1);
+    local hO=(nv(c2)and c2.Magnitude>0.001 and c2.Unit)or Vector3 .new(0,0,-1);
+    ZI.f=hO;
+    ZI.at=Instance.new(_K[315719]);
+    ZI.at.Name=_K[312483];
+    ZI.at.Parent=Tk;
+    ZI.lv=Instance.new(_K[312014]);
+    ZI.lv.Name=_K[311571];
+    ZI.lv.Attachment0=ZI.at;
+    ZI.lv.RelativeTo=Enum.ActuatorRelativeTo.World;
+    ZI.lv.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector;
+    ZI.lv.ForceLimitsEnabled=false;
+    ZI.lv.VectorVelocity=Vector3 .zero;
+    ZI.lv.Parent=Tk;
+    ZI.ao=Instance.new(_K[315351]);
+    ZI.ao.Name=_K[314993];
+    ZI.ao.Attachment0=ZI.at;
+    ZI.ao.Mode=Enum.OrientationAlignmentMode.OneAttachment;
+    ZI.ao.RigidityEnabled=true;
+    ZI.ao.CFrame=CFrame.lookAt(Vector3 .zero,ZI.f);
+    ZI.ao.Parent=Tk;
+    ZI._lp0=Tk.Position;
+    ZI._prevOrig=nil;ZI._expPos=nil;ZI._prevStep=nil;ZI._usedVel=nil;
+    ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)
+      if ZI.on and ZI.c==nx then
+        if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end
+      end
+    end);
+    local _okQ,_qList=pcall(nx.QueryDescendants,nx,_K[312265]);
+    if _okQ and type(_qList)=="table"then
+      for _,d4 in ipairs(_qList)do gK(ZI,d4)end
+    else
+      for _,d4 in ipairs(nx:GetDescendants())do gK(ZI,d4)end
+    end
+  end;
+  local function v5(ZI,nx)
+    if not ZI.on then return end;
+    if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return end;
+    if not zY(nx)or nx<=0 then return end;
+    local _physDt=math.clamp(nx,0.004,0.25);
+    nx=math.min(nx,0.085);
+    local _now=os.clock();
+    if(_now-(ZI._gcAt or 0))>0.25 then
+      ZI._gcAt=_now;
+      pcall(Zw.UnbindFromRenderStep,Zw,_K[312632])
+    end;
+    local Zd=XR.LocalPlayer;
+    local Tk=Zd and Zd.Character;
+    local _hum=Tk and Tk:FindFirstChildOfClass(_K[318795]);
+    local er=Tk and Tk:FindFirstChild(_K[312770]);
+    if er then
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then
+        bM(ZI,_K[317827]);
+        if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;
+        return
+      end;
+      if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then
+        local _tpT=WY(ZI.t);
+        if not _tpT or(_tpT-er.Position).Magnitude>240 then
+          bM(ZI,_K[317827]);
+          return
+        end
+      end
+    end;
+    if _hum and _hum.SeatPart then
+      if(_now-(c.SailBeat or 0))>0.5 and(_now-(ZI.us or 0))>0.5 then
+        ZI.us=_now;
+        local _sw=_hum.SeatPart:FindFirstChild(_K[316547]);
+        _hum.Sit=false;
+        if _sw then _sw:Destroy()end;
+        pcall(_hum.ChangeState,_hum,Enum.HumanoidStateType.Jumping);
+        if er then
+          er.CFrame=er.CFrame+Vector3 .new(0,8,0);
+          ZI._expPos=er.Position;
+          ZI._lp0=er.Position
+        end
+      end
+    end;
+    local _ready=Tk and Tk:IsDescendantOf(workspace)and _hum and _hum.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not _hum.SeatPart;
+    if(_ready and ZI.c~=Tk or not _ready)or ZI.h~=_hum or ZI.r~=er then
+      local IM,PR=qC(ZI);
+      if not IM then bM(ZI,_K[318399],PR);return end;
+      if not _ready then
+        ZI.st=_K[311480];ZI.er=_K[319111];
+        return
+      end;
+      uO(ZI,Tk,_hum,er)
+    end;
+    if not ZI.at or ZI.at.Parent~=er or not ZI.lv or ZI.lv.Parent~=er or not ZI.ao or ZI.ao.Parent~=er then
+      bM(ZI,_K[318399],_K[319332]);
+      return
+    end;
+    if(_now-(ZI._ncSweepAt or 0))>0.12 then
+      ZI._ncSweepAt=_now;
+      for IM,PR in pairs(ZI.pc)do
+        if IM:IsDescendantOf(Tk)then
+          if IM.CanCollide then IM.CanCollide=false end
+        else
+          if not IM.CanCollide then IM.CanCollide=PR end;
+          ZI.pc[IM]=nil
+        end
+      end;
+      for _,PR in ipairs(Vv)do
+        pcall(function()if _hum:GetStateEnabled(PR)then _hum:SetStateEnabled(PR,false)end end)
+      end
+    end;
+    _hum.AutoRotate=false;
+    _hum.PlatformStand=false;
+    pcall(function()_hum.CameraOffset=Vector3 .zero end);
+    if _hum:GetState()~=Enum.HumanoidStateType.Running then
+      pcall(_hum.ChangeState,_hum,Enum.HumanoidStateType.Running)
+    end;
+    _hum:Move(Vector3 .zero,false);
+    local _tPos,_isHumT,_tErr=WY(ZI.t);
+    if _tPos and not nv(_tPos)then bM(ZI,_K[318399],_K[311545]);return end;
+    if not nv(er.Position)then bM(ZI,_K[318399],_K[312035]);return end;
+    local _goal;
+    if _tPos then
+      local PR=(ZI.ht~=nil)and ZI.ht or(_isHumT and(w.FarmY or 15))or 0;
+      _goal=_tPos+Vector3 .new(0,PR,0);
+      if not nv(_goal)then bM(ZI,_K[318399],_K[315482]);return end;
+      ZI.q=(ZI.q and ZI.sm>0)and ZI.q:Lerp(_goal,1-math.exp(-nx/ZI.sm))or _goal;
+      _goal=ZI.q;
+      ZI.lg=_goal;
+      ZI.er=nil
+    else
+      _goal=(ZI.lg and nv(ZI.lg)and(er.Position-ZI.lg).Magnitude<600)and ZI.lg or er.Position;
+      ZI.q=_goal;
+      ZI.st=_K[316986];
+      ZI.er=_tErr
+    end;
+    local _origPos=er.Position;
+    if ZI._expPos and nv(ZI._expPos)then
+      local _drift=(_origPos-ZI._expPos).Magnitude;
+      if _drift>25 then
+        if ZI.rb and(_origPos-ZI.rb).Magnitude>_K[313043]then
+          ZI.rb=_origPos;ZI.rbn=1
+        elseif ZI.rb then
+          ZI.rbn=(ZI.rbn or 0)+1;
+          if ZI.rbn>=2 then ZI.slow=true;ZI.slowUntil=_now+3.5 end
+        else
+          ZI.rb=_origPos;ZI.rbn=1
+        end
+      end
+    end;
+    if ZI.slow and _now>(ZI.slowUntil or 0)then
+      ZI.slow=nil;ZI.rbn=0;ZI.rb=nil
+    end;
+    if ZI._usedVel and ZI._prevOrig and(ZI._prevStep or 0)>0.2 then
+      local _moved=(_origPos-ZI._prevOrig).Magnitude;
+      if _moved<(ZI._prevStep*0.25)then
+        ZI._velStalledUntil=_now+0.4
+      end
+    end;
+    local _spd=ZI.slow and math.min(ZI.sp,_K[316661])or ZI.sp;
+    local _delta=_goal-_origPos;
+    local c2,hO=_spd*nx,_delta.Magnitude;
+    if not zY(hO)then bM(ZI,_K[318399],_K[319338]);return end;
+    local mf=(hO<=c2)and _goal or(_origPos+_delta*(c2/hO));
+    local _stepVec=mf-_origPos;
+    local NP=_delta*Vector3 .new(1,0,1);
+    if NP.Magnitude>3.0 then
+      local _uDir=NP.Unit;
+      local _mix=ZI.f:Lerp(_uDir,1-math.exp(-nx*14));
+      ZI.f=(_mix.Magnitude>0.001)and _mix.Unit or _uDir
+    end;
+    local _cam=workspace.CurrentCamera;
+    if _cam and _cam.CameraType==Enum.CameraType.Custom and not(Yc and Yc.On and Yc.On[_K[315080]])then
+      if not _cam.CameraSubject or not _cam.CameraSubject:IsDescendantOf(Tk)then
+        pcall(function()_cam.CameraSubject=_hum end)
+      end
+    end;
+    local _outCF=CFrame.lookAt(Vector3 .zero,ZI.f,Vector3 .new(0,1,0))+mf;
+    local _vel=(_physDt>0.0001)and(_stepVec/_physDt)or Vector3 .zero;
+    if _vel.Magnitude>_spd then _vel=_vel.Unit*_spd end;
+    local _usePureVel=(type(er)=="userdata")and(hO>1.5)and(_now>=(ZI._velStalledUntil or 0));
+    ZI.ao.CFrame=_outCF.Rotation;
+    er.AssemblyAngularVelocity=Vector3 .zero;
+    if _usePureVel then
+      ZI.lv.VectorVelocity=_vel;
+      er.AssemblyLinearVelocity=_vel;
+      ZI._usedVel=true
+    else
+      local _holdVel=(hO>0.03)and(_vel*0.35)or Vector3 .zero;
+      ZI.lv.VectorVelocity=_holdVel;
+      er.AssemblyLinearVelocity=_holdVel;
+      er.CFrame=_outCF;
+      ZI._usedVel=false
+    end;
+    ZI._prevOrig=_origPos;
+    ZI._prevStep=_stepVec.Magnitude;
+    ZI._expPos=mf;
+    ZI.lc=mf;
+    ZI._lp0=mf;
+    if ZI.q then
+      ZI.st=(hO<=c2+0.001)and _K[311488]or _K[316486]
+    end
+  end;
+  return function(ZI,nx)
+    if ZI==nil then
+      if uR and uR.on then return bM(uR,_K[317827])end;
+      return true
+    end;
+    if nx~=nil and type(nx)~=_K[315647]then return nil,_K[319402]end;
+    local Zd=nx or{};
+    local Tk=(Zd.Speed==nil)and _K[314942]or Zd.Speed;
+    local kl=Zd.Height;
+    local c2=(Zd.SmoothTime==nil)and 0.08 or Zd.SmoothTime;
+    if not zY(Tk)or Tk<=0 then return nil,_K[315021]end;
+    if kl~=nil and(not zY(kl)or not nv(Vector3 .new(0,kl,0)))then return nil,_K[315751]end;
+    if not zY(c2)or c2<0 then return nil,_K[317614]end;
+    local hO=typeof(ZI);
+    if hO~=_K[312575]and hO~=_K[312512]then
+      if hO~=_K[315601]or(not ZI:IsA(_K[315106])and not ZI:IsA(_K[317797])and not ZI:IsA(_K[312265]))then
+        return nil,_K[318391]
+      end
+    end;
+    local mf,NP,IM,PR=pcall(WY,ZI);
+    if not mf then return nil,_K[316851]end;
+    if PR==_K[312738]then return nil,PR end;
+    local _newGoal=nil;
+    if NP then
+      if not nv(NP)then return nil,_K[311545]end;
+      _newGoal=NP+Vector3 .new(0,kl or(IM and(w.FarmY or 15))or 0,0);
+      if not nv(_newGoal)then return nil,_K[311545]end
+    end;
+    if not Zw:IsClient()then return nil,_K[318799]end;
+    if uR and uR.on and fQ.__BFCustomTween==uR.hd then
+      if c2<=0 then
+        uR.q=_newGoal
+      elseif not _newGoal or not uR.q or not nv(uR.q)or(uR.q-_newGoal).Magnitude>600 then
+        uR.q=nil
+      end;
+      if uR.st==_K[311488]then
+        uR.rb=nil;uR.rbn=nil;uR.slow=nil;uR.slowUntil=nil
+      end;
+      uR.t=ZI;uR.sp=Tk;uR.ht=kl;uR.sm=c2;
+      return uR.hd
+    end;
+    local Bo=fQ.__BFCustomTween;
+    if Bo~=nil then
+      if type(Bo)~=_K[315647]or type(Bo.Stop)~=_K[317186]then return nil,_K[319138]end;
+      local vd,GR=pcall(Bo.Stop,Bo);
+      if not vd or not GR then return nil,_K[313200]end
+    end;
+    local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil};
+    C6.hd=table.freeze({
+      Stop=function()return bM(C6,_K[317827])end,
+      GetState=function()return C6.st,C6.er end,
+    });
+    uR=C6;
+    fQ.__BFCustomTween=C6.hd;
+    local _preSig=Zw.PreSimulation or Zw.Stepped;
+    if pcall(function()
+      C6.cn=_preSig:Connect(function(vd,vd2)
+        local _dt=(type(vd)=="number"and vd2==nil)and vd or vd2 or 0.016;
+        if not pcall(v5,C6,_dt)then bM(C6,_K[318399],_K[318598])end
+      end)
+    end)then
+      return C6.hd
+    end;
+    bM(C6,_K[318399],_K[315382]);
+    return nil,C6.er
+  end
+end;h=KJ()]=],2))
+_lootoraReplace(126,string.sub([=[!c.StreamAround=function(_pos)
+  if typeof(_pos)~="Vector3"then return end;
+  local _now=os.clock();
+  if(_now-(c._lastStreamAt or 0))<0.9 then
+    if c._lastStreamPos and(_pos-c._lastStreamPos).Magnitude<160 then return end
+  end;
+  c._lastStreamAt=_now;
+  c._lastStreamPos=_pos;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  if _lp and type(_lp.RequestStreamAroundAsync)==_K[317186]then
+    task.spawn(function()pcall(_lp.RequestStreamAroundAsync,_lp,_pos,2)end)
+  end
+end;]=],2),string.sub([=[!c.GetCruiseTarget=function(_dest,_curPos,_endLift)
+  if typeof(_dest)~="Vector3"or typeof(_curPos)~="Vector3"then return _dest end;
+  local _lift=(_endLift~=nil)and _endLift or 15;
+  local _finalY=_dest.Y+_lift;
+  if(c.IsInRaid and c.IsInRaid())or(c.IsInAwakeningRoom and c.IsInAwakeningRoom(_curPos))then
+    return Vector3 .new(_dest.X,_finalY,_dest.Z)
+  end;
+  if c.IsCursedShipInterior and(c.IsCursedShipInterior(_curPos)or c.IsCursedShipInterior(_dest))then
+    return Vector3 .new(_dest.X,_finalY,_dest.Z)
+  end;
+  if _dest.Y<-120 or _curPos.Y<-120 or _dest.Y>=2500 or _curPos.Y>=2500 then
+    if _dest.Y>=2500 and _curPos.Y>=2500 then
+      local _hSky=F(_dest,_curPos);
+      if _hSky>180 then
+        local _skyCruise=math.max(_dest.Y+60,5620);
+        if _hSky>480 then
+          return Vector3 .new(_dest.X,_skyCruise,_dest.Z)
+        end;
+        local _a=math.clamp((_hSky-180)/300,0,1);
+        return Vector3 .new(_dest.X,_finalY+(_skyCruise-_finalY)*_a,_dest.Z)
+      end
+    end;
+    return Vector3 .new(_dest.X,_finalY,_dest.Z)
+  end;
+  local _hDist=F(_dest,_curPos);
+  if _hDist<=130 then
+    return Vector3 .new(_dest.X,_finalY,_dest.Z)
+  end;
+  local _uw=c.IsUnderwaterCity and c.IsUnderwaterCity(_curPos)and c.IsUnderwaterCity(_dest);
+  local _cruiseY=_uw and math.max(_dest.Y+35,88)or math.max(_dest.Y+60,245);
+  if _hDist>520 then
+    local _needClimb=_cruiseY-_curPos.Y;
+    if _needClimb>45 then
+      local _flat=Vector3 .new(_dest.X-_curPos.X,0,_dest.Z-_curPos.Z);
+      local _fwd=(_flat.Magnitude>1)and(_flat.Unit*math.min(_hDist,math.max(_needClimb*1.35,165)))or Vector3 .zero;
+      return Vector3 .new(_curPos.X+_fwd.X,_cruiseY,_curPos.Z+_fwd.Z)
+    end;
+    return Vector3 .new(_dest.X,_cruiseY,_dest.Z)
+  end;
+  local _alpha=math.clamp((_hDist-130)/390,0,1);
+  return Vector3 .new(_dest.X,_finalY+(_cruiseY-_finalY)*_alpha,_dest.Z)
+end;
+c.StreamAround=function(_pos,_force)
+  if typeof(_pos)~="Vector3"then return end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _now=os.clock();
+  if not _force and getgenv().__BFCustomTween~=nil then
+    local _hrp=_lp and _lp.Character and _lp.Character:FindFirstChild(_K[312770]);
+    if _hrp and(_pos-_hrp.Position).Magnitude>450 then return end;
+    if(_now-(c._lastStreamAt or 0))<3.5 then return end
+  elseif(_now-(c._lastStreamAt or 0))<0.9 then
+    if c._lastStreamPos and(_pos-c._lastStreamPos).Magnitude<160 then return end
+  end;
+  c._lastStreamAt=_now;
+  c._lastStreamPos=_pos;
+  if _lp and type(_lp.RequestStreamAroundAsync)==_K[317186]then
+    task.spawn(function()pcall(_lp.RequestStreamAroundAsync,_lp,_pos,2)end)
+  end
+end;]=],2))
+_lootoraReplace(127,string.sub([=[!    return _bestP
+  end
+end;
+c.IsInRaid=function()]=],2),string.sub([=[!    return _bestP
+  end;
+  TF=function(Zw,XR,fQ,uR)
+    fQ(uR);
+    local _goal=(c.GetCruiseTarget and c.GetCruiseTarget(Zw,XR.Position,25))or Vector3 .new(Zw.X,math.max(Zw.Y+60,245),Zw.Z);
+    B0(_goal,{Height=0,SmoothTime=0.10});
+    task.wait(0.14)
+  end;
+  if w and w.FarmY==25 then w.FarmY=15 end;
+  c._mobSync=setmetatable({},{__mode="k"});
+  c._lowYUntil=setmetatable({},{__mode="k"});
+  c._ghostMobUntil=setmetatable({},{__mode="k"});
+  c.IsMobServerDesynced=function(_mob)
+    if not _mob then return false,nil end;
+    local _st=c._mobSync[_mob];
+    if _st and(_st.useOrigUntil or 0)>os.clock()then
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _op=(_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position)or _st.origPos;
+      if typeof(_op)=="Vector3"then return true,_op end
+    end;
+    return false,nil
+  end;
+  c.GetMobServerPos=function(_mob,_hrp)
+    _hrp=_hrp or(_mob and _mob:FindFirstChild(_K[312770]));
+    local _isDes,_orig=c.IsMobServerDesynced(_mob);
+    if _isDes and _orig then return _orig end;
+    return _hrp and _hrp.Position or nil
+  end;
+  c.TrackCombatSync=function(_mob,_mHrp,_pHrp)
+    if not _mob then return end;
+    local _hum=_mob:FindFirstChildOfClass(_K[318795]);
+    _mHrp=_mHrp or _mob:FindFirstChild(_K[312770]);
+    if not _hum or _hum.Health<=0 or not _mHrp or not _pHrp then return end;
+    local _now=os.clock();
+    local _tp=c.GetMobServerPos(_mob,_mHrp)or _mHrp.Position;
+    local _dist=(_pHrp.Position-_tp).Magnitude;
+    local _st=c._mobSync[_mob];
+    if not _st then
+      _st={hp=_hum.Health,dmgAt=_now,pulseAt=0,pulses=0,useOrigUntil=0};
+      c._mobSync[_mob]=_st;
+      return
+    end;
+    if _hum.Health<_st.hp-0.001 then
+      _st.hp=_hum.Health;
+      _st.dmgAt=_now;
+      _st.pulses=0;
+      _st.useOrigUntil=0;
+      c._lowYUntil[_mob]=nil;
+      c._ghostMobUntil[_mob]=nil;
+      return
+    end;
+    if _hum.Health>_st.hp then _st.hp=_hum.Health end;
+    if _dist>40 or(_now-(c.FightAt or 0))>0.95 then
+      _st.dmgAt=_now;
+      return
+    end;
+    if(_now-_st.dmgAt)>=0.85 then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      if _hq and typeof(_hq.OrigCF)=="CFrame"and(_hq.OrigCF.Position-_mHrp.Position).Magnitude>6.5 then
+        _st.origPos=_hq.OrigCF.Position;
+        _st.useOrigUntil=_now+5.5;
+        if iN and iN.LockName==_mob.Name then
+          iN.LockPos=_hq.OrigCF.Position;
+          iN.LockAt=_now
+        end
+      end;
+      if(_now-(_st.pulseAt or 0))>=0.95 then
+        _st.pulseAt=_now;
+        _st.pulses=(_st.pulses or 0)+1;
+        c._resyncBobUntil=_now+0.22;
+        if _st.pulses>=3 then
+          c._ghostMobUntil[_mob]=_now+6.0;
+          if iN and iN.Ghosts then iN.Ghosts[_mob]=_now+6.0 end
+        end
+      end
+    end
+  end;
+  if type(Wd)=="table"then
+    Wd.Offset=function(Zw)
+      if not Zw then return 14.5 end;
+      if Zw.Name==_K[312979]or Zw.Name==_K[315216]then return-30 end;
+      local _isBoss=(iN and iN.IsBoss and iN.IsBoss(Zw))or false;
+      if not Wd.Offsets[Zw]then
+        local _okE,_ext=pcall(Zw.GetExtentsSize,Zw);
+        local _rawH=(_okE and typeof(_ext)=="Vector3"and _ext.Y*0.5)or 3.5;
+        Wd.Offsets[Zw]=math.clamp(_rawH,2.5,_isBoss and 10.0 or 6.0)
+      end;
+      local XR=math.clamp(Wd.Offsets[Zw]or 3.5,2.5,_isBoss and 10.0 or 6.0);
+      local _now=os.clock();
+      if(c._lowYUntil[Zw]or 0)>_now then
+        return math.clamp(XR+6.5,10.5,13.0)
+      end;
+      local _lowM1=(getgenv().__NuBfFruitShot~=nil)or(i==_K[313251])or(i==_K[319183]);
+      if not _lowM1 and v and v.isOn then
+        local _ch=game:GetService(_K[312940]).LocalPlayer.Character;
+        local _tl=_ch and _ch:FindFirstChildOfClass(_K[318550]);
+        local _tk=_tl and c.ToolKind and c.ToolKind(_tl);
+        if _tk==_K[319183]or _tk==_K[318889]or((v.weapon==_K[319183]or v.weapon==_K[313251])and(w.OnlyM1Farm or(c.MobHpPct and c.MobHpPct(Zw)<=(v.healthPercent or 40))))then
+          _lowM1=true
+        end
+      end;
+      if _lowM1 then return math.clamp(XR+6.5,11.0,14.5)end;
+      if _isBoss then return math.clamp(XR+8.5,14.0,18.0)end;
+      local _fy=tonumber(w and w.FarmY)or 15;
+      return math.clamp(math.min(_fy,XR+9.5),13.5,16.0)
+    end;
+    Wd.Lift=function()
+      local _now=os.clock();
+      if(c._forceCloseRangeUntil or 0)>_now then return 0 end;
+      if _now<(Wd.MobDodgeUntil or 0)then return 2.5 end;
+      return 0
+    end;
+    Wd.Follow=function(Zw)
+      local XR=Zw and Zw:FindFirstChildOfClass(_K[318795]);
+      if not XR then return end;
+      if XR.DisplayName:find(_K[319208])then Wd.Watch(Zw)end;
+      local _chr=game:GetService(_K[312940]).LocalPlayer.Character;
+      local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+      local _safe=_pHrp and Wd.Safe(_pHrp.Position);
+      if _safe then return B0(_safe,{Height=0,SmoothTime=0})end;
+      local _mHrp=Zw:FindFirstChild(_K[312770]);
+      local _tp=c.GetMobServerPos(Zw,_mHrp)or(_mHrp and _mHrp.Position)or Zw:GetPivot().Position;
+      local _now=os.clock();
+      local Vv;
+      if Wd.Watched==Zw and _now<(Wd.DodgeUntil or 0)then
+        if Zw.Name==_K[312979]then return B0(Wd.Escape(Zw),{Height=0,SmoothTime=0})end;
+        Vv=Wd.Offset(Zw)+(((c._forceCloseRangeUntil or 0)>_now)and 4 or 14)
+      else
+        Vv=Wd.Offset(Zw)+Wd.Lift()
+      end;
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _sm=(_pHrp and(_pHrp.Position-_tp).Magnitude>65)and 0.08 or 0;
+      return B0(Vector3 .new(_tp.X,_tp.Y+Vv+_bob,_tp.Z),{Height=0,SmoothTime=_sm})
+    end
+  end;
+  c.SyncFarmAnchor=function(sS,c_,zL,W7)
+    c.TrackCombatSync(c_,zL,W7);
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if(_tp-zL.Position).Magnitude>6.5 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=_tp;
+        iN.LockAt=os.clock()
+      end;
+      return CFrame.new(_tp),_tp
+    end;
+    local _anch=iN.Anchor(sS,c_,zL);
+    if(zL.Position-_anch).Magnitude>14 and W7 and(W7.Position-zL.Position).Magnitude>28 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=zL.Position;
+        iN.LockAt=os.clock()
+      end;
+      _anch=zL.Position
+    end;
+    return CFrame.new(_anch),_tp
+  end;
+  c.HoverFarmMob=function(c_,zL,W7,AN)
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if C and C.Enabled and iN and not iN.IsBoss(c_)and iN.CanPull(c_,zL)and not c.IsMobServerDesynced(c_)and AN and(_tp-AN.Position).Magnitude<=5.5 then
+      local _now=os.clock();
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _y=math.max(AN.Position.Y,_tp.Y)+Wd.Offset(c_)+Wd.Lift()+_bob;
+      local _sm=(W7 and(W7.Position-_tp).Magnitude>65)and 0.08 or 0;
+      B0(Vector3 .new(_tp.X,_y,_tp.Z),{Height=0,SmoothTime=_sm});
+      return true
+    end;
+    Wd.Follow(c_);
+    return false
+  end;
+  c.CanAttackFarmMob=function(c_,zL,W7,_tool)
+    local _tp=c.GetMobServerPos(c_,zL)or(zL and zL.Position);
+    if not _tp or not W7 then return false end;
+    local _d=(W7.Position-_tp).Magnitude;
+    local _tk=_tool and c.ToolKind and c.ToolKind(_tool);
+    local _lim=((_tk==_K[319183]or _tk==_K[318889])or(iN and iN.IsBoss and iN.IsBoss(c_)))and _K[311538]or 38;
+    return _d<=_lim
+  end;
+  c.PickBestPrimaryMob=function(_prim,_list,_chr)
+    local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+    if not _pHrp then return _prim end;
+    local _pPos=_pHrp.Position;
+    local _now=os.clock();
+    local function _eval(_m)
+      if not _m or not x(_m)or not D(_m)then return nil end;
+      local _sp=c.GetMobServerPos(_m);
+      if not _sp then return nil end;
+      local _d=(_sp-_pPos).Magnitude;
+      local _des=c.IsMobServerDesynced(_m)or((c._ghostMobUntil[_m]or 0)>_now);
+      return _d+(_des and 400 or 0),_d,_des
+    end;
+    local _pSc,_pD,_pDes=_eval(_prim);
+    if _pSc and not _pDes and _pD<=26 then return _prim end;
+    local _best,_bestSc=_prim,(_pSc or math.huge);
+    for _,_m in pairs(_list or{})do
+      local _sc,_d,_des=_eval(_m);
+      if _sc and not _des and _d<=34 and _sc<_bestSc then
+        _best=_m;_bestSc=_sc
+      end
+    end;
+    if _best==_prim and(_pDes or not _pD or _pD>30)then
+      local _ef=l and l:FindFirstChild("Enemies");
+      if _ef then
+        for _,_m in ipairs(_ef:GetChildren())do
+          local _sc,_d,_des=_eval(_m);
+          if _sc and not _des and _d<=34 and _sc<_bestSc then
+            _best=_m;_bestSc=_sc
+          end
+        end
+      end
+    end;
+    return _best
+  end
+end;
+c.IsInRaid=function()]=],2))
+_lootoraReplace(128,string.sub([=[!  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    h(nil)
+    local chr0 = plr.Character
+    local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+    if hum0 and (hum0.SeatPart or hum0.Sit) then
+      if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+      pcall(function() hum0.Sit = false end)
+    end
+    WY.AssemblyLinearVelocity = Vector3.zero
+    WY.AssemblyAngularVelocity = Vector3.zero
+    if c.StreamAround then pcall(c.StreamAround, destPos) end
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + 1.8
+    local moved = false
+    local activeHrp = WY
+    while os.clock() < deadline do
+      local chr = plr.Character
+      activeHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not activeHrp or not activeHrp.Parent then break end
+      if (activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.08)
+    end
+    if moved and activeHrp and activeHrp.Parent and ((activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 350) then
+      _settleAfterPortal(plr, activeHrp, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(activeHrp.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if not WY or not WY.Parent or not nv then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    if w.UsePortals == false and gK.Name ~= _K[317028] and gK.Name ~= _K[311791] then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local doorPos, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      if doorPos and (doorPos - WY.Position).Magnitude <= 340 then
+        return false
+      end
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      bM(("Portal -> %*"):format(gK.Name))
+      for _, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed and WY.Parent then
+            h(nil)
+            WY.CFrame = CFrame.new(landed)
+          end
+          local tEnd = os.clock() + (landed and 0.35 or 0.12)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              _settleAfterPortal(plr, aHrp, landed)
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 30
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 30
+      end
+      return false
+    end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 20
+    return false
+  end]=],2),string.sub([=[!  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    h(nil)
+    local chr0 = plr.Character
+    local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+    if hum0 and (hum0.SeatPart or hum0.Sit) then
+      if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+      pcall(function() hum0.Sit = false end)
+    end
+    WY.AssemblyLinearVelocity = Vector3.zero
+    WY.AssemblyAngularVelocity = Vector3.zero
+    if c.StreamAround then pcall(c.StreamAround, destPos, true) end
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + ((ok and ret ~= false and ret ~= 0 and ret ~= nil) and 1.2 or 0.25)
+    local moved = false
+    local activeHrp = WY
+    while os.clock() < deadline do
+      local chr = plr.Character
+      activeHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not activeHrp or not activeHrp.Parent then break end
+      if (activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.08)
+    end
+    if moved and activeHrp and activeHrp.Parent and ((activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 350) then
+      _settleAfterPortal(plr, activeHrp, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(activeHrp.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if not WY or not WY.Parent or not nv then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    if w.UsePortals == false and gK.Name ~= _K[317028] and gK.Name ~= _K[311791] then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local doorPos, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      if doorPos and (doorPos - WY.Position).Magnitude <= 340 then
+        return false
+      end
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      bM(("Portal -> %*"):format(gK.Name))
+      for _, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed and WY.Parent then
+            h(nil)
+            WY.CFrame = CFrame.new(landed)
+          end
+          local tEnd = os.clock() + (landed and 0.35 or 0.12)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              _settleAfterPortal(plr, aHrp, landed)
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 30
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 30
+      end
+      return false
+    end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 75
+    return false
+  end]=],2))
+_lootoraReplace(129,string.sub([=[!      if portalTool.Parent ~= chr then
+        c._portalCReadyAt = os.clock() + 4
+        return
+      end]=],2),string.sub([=[!      if portalTool.Parent ~= chr then
+        c._portalCReadyAt = os.clock() + 30
+        return
+      end]=],2))
+_lootoraReplace(130,string.sub([=[!      if not matchedBtn then
+        pcall(hum.UnequipTools, hum)
+        c._portalCReadyAt = os.clock() + 8
+        return
+      end]=],2),string.sub([=[!      if not matchedBtn then
+        pcall(hum.UnequipTools, hum)
+        c._portalCReadyAt = os.clock() + 30
+        return
+      end]=],2))
+_lootoraReplace(131,string.sub([=[!if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))task.wait(0.2)return true end end end local uO,v5,ZI,nx,Zd,Tk,kl if F(nv,WY.Position)>_K[311393]then if not(WY.Position.Y>=_K[319403])then if not(nv.Y>=_K[319403])then if WY.Position.Y<=-_K[318280]then return false end if nv.Y>=-_K[318280]then return false end uO=l._WorldOrigin.Locations:FindFirstChild(_K[317465])v5=uO and uO:FindFirstChild(_K[317355])ZI=v5 and uO.Position.Y+v5 .Scale.Y/2-10 if F(nv,WY.Position)>20 then bM(_K[317707])B0(Vector3 .new(nv.X,_K[319307],nv.Z),{Height=0})elseif WY.Position.Y>15 then bM(_K[319350])B0(Vector3 .new(nv.X,8,nv.Z),{Height=0})elseif ZI then if WY.Position.Y>ZI+5 then nx=d Zd=math.floor Tk=WY.Parent.Humanoid.Health kl=(_K[315257]):format(e(WY.Position),math.floor(ZI),Zd(Tk))nx(kl)B0(Vector3 .new(nv.X,ZI,nv.Z),{Height=0})WY.CFrame=CFrame.new(nv.X,ZI,nv.Z)else bM(_K[315489])B0(nv+Vector3 .new(0,_K[316517],0),{Height=0})end else bM(_K[315489])B0(nv+Vector3 .new(0,_K[316517],0),{Height=0})task.wait(0.5)return true end task.wait(0.5)return true end end local er=(_K[313214]):format(gK,e(nv))bM(er)B0(nv+Vector3 .new(0,30,0),{Height=0})task.wait(0.2)return true end]=],2),string.sub([=[!if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))return true end end end local uO,v5,ZI,nx,Zd,Tk,kl if F(nv,WY.Position)>_K[311393]then if not(WY.Position.Y>=_K[319403])then if not(nv.Y>=_K[319403])then if WY.Position.Y<=-_K[318280]then return false end if nv.Y>=-_K[318280]then return false end uO=l._WorldOrigin.Locations:FindFirstChild(_K[317465])v5=uO and uO:FindFirstChild(_K[317355])ZI=v5 and uO.Position.Y+v5 .Scale.Y/2-10 if F(nv,WY.Position)>20 then bM(_K[317707])B0(Vector3 .new(nv.X,_K[319307],nv.Z),{Height=0})elseif WY.Position.Y>15 then bM(_K[319350])B0(Vector3 .new(nv.X,8,nv.Z),{Height=0})elseif ZI then if WY.Position.Y>ZI+5 then nx=d Zd=math.floor Tk=WY.Parent.Humanoid.Health kl=(_K[315257]):format(e(WY.Position),math.floor(ZI),Zd(Tk))nx(kl)B0(Vector3 .new(nv.X,ZI,nv.Z),{Height=0})WY.CFrame=CFrame.new(nv.X,ZI,nv.Z)else bM(_K[315489])B0(nv+Vector3 .new(0,_K[316517],0),{Height=0})end else bM(_K[315489])B0(nv+Vector3 .new(0,_K[316517],0),{Height=0})task.wait(0.5)return true end task.wait(0.5)return true end end local er=(_K[313214]):format(gK,e(nv))bM(er)local _cg=(c.GetCruiseTarget and c.GetCruiseTarget(nv,WY.Position,25))or(nv+Vector3 .new(0,25,0))B0(_cg,{Height=0,SmoothTime=0.10})task.wait(0.14)return true end]=],2))
+_lootoraReplace(132,string.sub([=[!if not j5(XR,qC,Zw.Token,Zw.Log,fQ or _K[319186])then Zw.Log(_K[316468]..(fQ or e(XR)))B0(XR,{Height=0})end]=],2),string.sub([=[!if not j5(XR,qC,Zw.Token,Zw.Log,fQ or _K[319186])then Zw.Log(_K[316468]..(fQ or e(XR)))B0((c.GetCruiseTarget and F(XR,qC.Position)>130 and c.GetCruiseTarget(XR,qC.Position,0))or XR,{Height=0})end]=],2))
+_lootoraReplace(133,string.sub([=[!if _dSp>85 then wL((_K[311487]):format(sS,e(fm)))B0(fm+Vector3 .new(0,18,0),{Height=0})task.wait(0.15)return end]=],2),string.sub([=[!if _dSp>85 then wL((_K[311487]):format(sS,e(fm)))B0((c.GetCruiseTarget and c.GetCruiseTarget(fm,W7.Position,16))or(fm+Vector3 .new(0,16,0)),{Height=0})task.wait(0.14)return end]=],2))
+_lootoraReplace(134,string.sub([=[!elseif YY==15 then if not v.isOn and not c._warpingPortalC then pcall(B,M())end zL=c_.HumanoidRootPart H3[sS]=zL.Position AN=CFrame.new(iN.Anchor(sS,c_,zL))local st=d local fm=(_K[318220]):format(sS,e(AN.Position))st(fm)W9=sS pcall(iN.Step,AN,sS)local Jv=iN.Stray(c_)if Jv then iN.CollectAt=os.clock()local e4=wL local U7=(_K[312636]):format(sS)e4(U7)B0(Jv.HumanoidRootPart.Position+Vector3 .new(0,20,0),{Height=0,SmoothTime=0})task.wait(0.06)return end Wd.WatchMob(c_)gV,ah,Zg=iN.Mobs if type(gV)~=_K[315647]then YY=16 continue end gV,ah,Zg=pairs(gV)YY=16 elseif YY==16 then local st,fm=gV(ah,Zg)Zg=st if st==nil then he=GL.Near(AN.Position)if he then iN.Radius(math.huge)iN.Center=GL.Spot(AN.Position,he)iN.Focus=GL.Weakest(c_)else GL.Escape=nil iN.Center=nil iN.Focus=nil end Ho=Wd.Safe(W7 .Position)Oj=not Ho if Ho then YY=17 else if he then Oj=table.find(iN.Mobs,c_)if Oj then Oj=iN.Owns(zL)YY=17 continue end else Oj=he end if Ho then YY=19 else YY=18 end end else Wd.WatchMob(fm)YY=16 end elseif YY==17 then if Ho then YY=19 continue end if not Oj then YY=18 continue end local st=wL local fm=(_K[319400]):format(he.Name)st(fm)B0(iN.Center+Vector3 .new(0,Wd.Offset(c_)+Wd.Lift(),0),{Height=0,SmoothTime=0})fJ=Oj YY=20 elseif YY==18 then fJ=Oj if C.Enabled and not iN.IsBoss(c_)and iN.CanPull(c_,zL)and(zL.Position-AN.Position).Magnitude<=35 then B0(Vector3 .new(AN.Position.X,math.max(AN.Position.Y,zL.Position.Y)+Wd.Offset(c_)+Wd.Lift(),AN.Position.Z),{Height=0})YY=20 continue else Wd.Follow(c_)end if c.FarmExtra then YY=21 continue end if v.isOn then YY=23 else YY=24 end elseif YY==19 then fJ=Oj wL(_K[312578])B0(Ho,{Height=0,SmoothTime=0})YY=20 elseif YY==20 then if c.FarmExtra then YY=21 else YY=22 end elseif YY==21 then c.FarmExtra()YY=22 elseif YY==22 then if v.isOn then YY=23 else YY=24 end elseif YY==23 then if O6(c_,W7)then return else YY=24 end elseif YY==24 then FO=B(M())if FO==nil then if jH then if not FO then YY=25 continue end else jH=true local st=d local fm=(_K[318547]):format(i)st(fm)c.Toast(_K[312999]..i)if not FO then YY=25 continue end end elseif not FO then YY=25 continue end m1=false YY=26 elseif YY==25 then m1=jH YY=26 elseif YY==26 then jH=m1 if not FO then return c.Pause(0.1)end if(W7 .Position-zL.Position).Magnitude>_K[311538]then return c.Pause(0.1)end]=],2),string.sub([=[!elseif YY==15 then if not v.isOn and not c._warpingPortalC then pcall(B,M())end zL=c_.HumanoidRootPart if c.SyncFarmAnchor then local _newTp AN,_newTp=c.SyncFarmAnchor(sS,c_,zL,W7)H3[sS]=_newTp else H3[sS]=zL.Position AN=CFrame.new(iN.Anchor(sS,c_,zL))end local st=d local fm=(_K[318220]):format(sS,e(AN.Position))st(fm)W9=sS pcall(iN.Step,AN,sS)local Jv=iN.Stray(c_)if Jv then iN.CollectAt=os.clock()local e4=wL local U7=(_K[312636]):format(sS)e4(U7)B0(Jv.HumanoidRootPart.Position+Vector3 .new(0,15,0),{Height=0,SmoothTime=0})task.wait(0.06)return end Wd.WatchMob(c_)gV,ah,Zg=iN.Mobs if type(gV)~=_K[315647]then YY=16 continue end gV,ah,Zg=pairs(gV)YY=16 elseif YY==16 then local st,fm=gV(ah,Zg)Zg=st if st==nil then he=GL.Near(AN.Position)if he then iN.Radius(math.huge)iN.Center=GL.Spot(AN.Position,he)iN.Focus=GL.Weakest(c_)else GL.Escape=nil iN.Center=nil iN.Focus=nil end Ho=Wd.Safe(W7 .Position)Oj=not Ho if Ho then YY=17 else if he then Oj=table.find(iN.Mobs,c_)if Oj then Oj=iN.Owns(zL)YY=17 continue end else Oj=he end if Ho then YY=19 else YY=18 end end else Wd.WatchMob(fm)YY=16 end elseif YY==17 then if Ho then YY=19 continue end if not Oj then YY=18 continue end local st=wL local fm=(_K[319400]):format(he.Name)st(fm)B0(iN.Center+Vector3 .new(0,Wd.Offset(c_)+Wd.Lift(),0),{Height=0,SmoothTime=0})fJ=Oj YY=20 elseif YY==18 then fJ=Oj if c.HoverFarmMob then if c.HoverFarmMob(c_,zL,W7,AN)then YY=20 continue end elseif C.Enabled and not iN.IsBoss(c_)and iN.CanPull(c_,zL)and(zL.Position-AN.Position).Magnitude<=5.5 then B0(Vector3 .new(zL.Position.X,math.max(AN.Position.Y,zL.Position.Y)+Wd.Offset(c_)+Wd.Lift(),zL.Position.Z),{Height=0,SmoothTime=0})YY=20 continue else Wd.Follow(c_)end if c.FarmExtra then YY=21 continue end if v.isOn then YY=23 else YY=24 end elseif YY==19 then fJ=Oj wL(_K[312578])B0(Ho,{Height=0,SmoothTime=0})YY=20 elseif YY==20 then if c.FarmExtra then YY=21 else YY=22 end elseif YY==21 then c.FarmExtra()YY=22 elseif YY==22 then if v.isOn then YY=23 else YY=24 end elseif YY==23 then if O6(c_,W7)then return else YY=24 end elseif YY==24 then FO=B(M())if FO==nil then if jH then if not FO then YY=25 continue end else jH=true local st=d local fm=(_K[318547]):format(i)st(fm)c.Toast(_K[312999]..i)if not FO then YY=25 continue end end elseif not FO then YY=25 continue end m1=false YY=26 elseif YY==25 then m1=jH YY=26 elseif YY==26 then jH=m1 if not FO then return c.Pause(0.1)end if c.CanAttackFarmMob then if not c.CanAttackFarmMob(c_,zL,W7,FO)then return c.Pause(0.06)end elseif(W7 .Position-zL.Position).Magnitude>_K[311538]then return c.Pause(0.1)end]=],2))
+_lootoraReplace(135,string.sub([=[!  if NP.registerAttack then
+    pcall(NP.registerAttack.FireServer,NP.registerAttack,dv,NP.comboIndex)
+  end;
+  local H3=D(IM);]=],2),string.sub([=[!  if NP.registerAttack then
+    pcall(NP.registerAttack.FireServer,NP.registerAttack,dv,NP.comboIndex)
+  end;
+  if c.PickBestPrimaryMob then IM=c.PickBestPrimaryMob(IM,PR,LG)or IM end;
+  local H3=D(IM);]=],2))
+_lootoraReplace(136,string.sub([=[!table.sort(zY,function(nv,WY)return(nv.HumanoidRootPart.Position-Vv).Magnitude<(WY.HumanoidRootPart.Position-Vv).Magnitude end)return zY end f.giverSpots={}]=],2),string.sub([=[!local _ztNow=os.clock()table.sort(zY,function(nv,WY)local _gn=(c._ghostMobUntil and(c._ghostMobUntil[nv]or 0)>_ztNow)and 1 or 0 local _gw=(c._ghostMobUntil and(c._ghostMobUntil[WY]or 0)>_ztNow)and 1 or 0 if _gn~=_gw then return _gn<_gw end local _pn=(c.GetMobServerPos and c.GetMobServerPos(nv))or nv.HumanoidRootPart.Position local _pw=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position return(_pn-Vv).Magnitude<(_pw-Vv).Magnitude end)return zY end f.giverSpots={}]=],2))
+_lootoraReplace(137,string.sub([=[!  local _dist=(mf.Position-NP.Position).Magnitude;
+  if _dist>_K[311538]then
+    if _atkLastLock and(NP.Position-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.new(NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0))
+    end;
+    return
+  end;
+  Wd.WatchMob(XR);
+  local _goal=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);]=],2),string.sub([=[!  if c.TrackCombatSync then c.TrackCombatSync(XR,NP,mf)end;
+  local _tp=(c.GetMobServerPos and c.GetMobServerPos(XR,NP))or NP.Position;
+  local _dist=(mf.Position-_tp).Magnitude;
+  if _dist>_K[311538]then
+    if _atkLastLock and(_tp-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.new(_tp+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0))
+    end;
+    return
+  end;
+  Wd.WatchMob(XR);
+  local _bob=(os.clock()<(c._resyncBobUntil or 0))and(math.sin(os.clock()*45)*1.25)or 0;
+  local _goal=_tp+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift()+_bob,0);]=],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
