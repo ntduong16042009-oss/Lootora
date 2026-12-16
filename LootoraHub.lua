@@ -9824,6 +9824,1886 @@ _lootoraReplace(137,string.sub([=[!  local _dist=(mf.Position-NP.Position).Magni
   Wd.WatchMob(XR);
   local _bob=(os.clock()<(c._resyncBobUntil or 0))and(math.sin(os.clock()*45)*1.25)or 0;
   local _goal=_tp+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift()+_bob,0);]=],2))
+_lootoraReplace(138,string.sub([=[!local function fQ(uR)XR[uR]=true local zY=uR.HumanoidRootPart.Position if c.IsValidMobWorldPos and not c.IsValidMobWorldPos(zY,uR.Name,c._curQuestGiver,c._curQuestName)then return end local Vv=QV[uR.Name]or{}QV[uR.Name]=Vv if#Vv>=12 then return end for nv,WY in Vv do if(WY-zY).Magnitude<_K[319307]then return end end table.insert(Vv,zY)end zt=function(uR,Vv)local zY={}local _lpName=game:GetService(_K[312940]).LocalPlayer and game:GetService(_K[312940]).LocalPlayer.Name or""for nv,WY in l.Enemies:GetChildren()do if WY.Name==uR and x(WY)then local _ow=WY:GetAttribute("Owner")local _le=WY:GetAttribute("LocalEnemy")if(_ow==nil or _ow==""or _ow==_lpName)and(_le==nil or _le==""or _le==_lpName)then local _mp=WY.HumanoidRootPart.Position if _mp.X==_mp.X and(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(_mp,uR,c._curQuestGiver,c._curQuestName))then table.insert(zY,WY)if not XR[WY]then fQ(WY)end end end end end local _ztNow=os.clock()table.sort(zY,function(nv,WY)local _gn=(c._ghostMobUntil and(c._ghostMobUntil[nv]or 0)>_ztNow)and 1 or 0 local _gw=(c._ghostMobUntil and(c._ghostMobUntil[WY]or 0)>_ztNow)and 1 or 0 if _gn~=_gw then return _gn<_gw end local _pn=(c.GetMobServerPos and c.GetMobServerPos(nv))or nv.HumanoidRootPart.Position local _pw=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position return(_pn-Vv).Magnitude<(_pw-Vv).Magnitude end)return zY end]=],2),string.sub([=[!c._mobBirthPos=c._mobBirthPos or setmetatable({},{__mode="k"});
+c.CaptureMobBirth=function(_m)
+  if not _m or c._mobBirthPos[_m]then return end;
+  if iN and iN.Held and iN.Held[_m]then
+    local _ocf=iN.Held[_m].OrigCF;
+    if typeof(_ocf)=="CFrame"and _ocf.Position.X==_ocf.Position.X then
+      c._mobBirthPos[_m]=_ocf.Position;
+      return
+    end
+  end;
+  local _hrp=_m:FindFirstChild(_K[312770]);
+  local _p=_hrp and _hrp.Position;
+  if typeof(_p)=="Vector3"and _p.X==_p.X and(math.abs(_p.X)>12 or math.abs(_p.Z)>12)then
+    c._mobBirthPos[_m]=_p
+  end
+end;
+local function _ensureBirthWatch()
+  if c._birthWatchConn then return end;
+  local _ef=l and l:FindFirstChild("Enemies");
+  if not _ef then return end;
+  for _,_em in ipairs(_ef:GetChildren())do pcall(c.CaptureMobBirth,_em)end;
+  pcall(function()
+    c._birthWatchConn=_ef.ChildAdded:Connect(function(_em)
+      pcall(c.CaptureMobBirth,_em);
+      task.defer(function()pcall(c.CaptureMobBirth,_em)end)
+    end)
+  end)
+end;
+_ensureBirthWatch();
+local function fQ(uR)
+  XR[uR]=true;
+  c.CaptureMobBirth(uR);
+  local zY=c._mobBirthPos[uR]or uR.HumanoidRootPart.Position;
+  if c.IsValidMobWorldPos and not c.IsValidMobWorldPos(zY,uR.Name,c._curQuestGiver,c._curQuestName,false)then return end;
+  local Vv=QV[uR.Name]or{};
+  QV[uR.Name]=Vv;
+  if #Vv>=12 then return end;
+  for _,WY in ipairs(Vv)do
+    if(WY-zY).Magnitude<55 then return end
+  end;
+  table.insert(Vv,zY)
+end;
+zt=function(uR,Vv)
+  local zY={};
+  local _ztNow=os.clock();
+  local _lpName=game:GetService(_K[312940]).LocalPlayer and game:GetService(_K[312940]).LocalPlayer.Name or"";
+  _ensureBirthWatch();
+  local _ef=l and l:FindFirstChild("Enemies");
+  for _,WY in ipairs(_ef and _ef:GetChildren()or{})do
+    if WY.Name==uR and x(WY)then
+      c.CaptureMobBirth(WY);
+      if not(c._ghostMobUntil and(c._ghostMobUntil[WY]or 0)>_ztNow)then
+        local _ow=WY:GetAttribute("Owner");
+        local _le=WY:GetAttribute("LocalEnemy");
+        if(_ow==nil or _ow==""or _ow==_lpName)and(_le==nil or _le==""or _le==_lpName)then
+          local _mp=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position;
+          if _mp.X==_mp.X and(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(_mp,uR,c._curQuestGiver,c._curQuestName,false))then
+            table.insert(zY,WY);
+            if not XR[WY]then fQ(WY)end
+          end
+        end
+      end
+    end
+  end;
+  table.sort(zY,function(nv,WY)
+    local _pn=(c.GetMobServerPos and c.GetMobServerPos(nv))or nv.HumanoidRootPart.Position;
+    local _pw=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position;
+    return(_pn-Vv).Magnitude<(_pw-Vv).Magnitude
+  end);
+  return zY
+end]=],2))
+_lootoraReplace(139,string.sub([=[!c.KnownMobSpawns={
+  ["Bandit"]={Vector3 .new(1145.0,17.0,1634.0),Vector3 .new(1090.0,17.0,1605.0)},
+  ["Monkey"]={Vector3 .new(-1496.0,23.0,128.0),Vector3 .new(-1612.0,22.0,145.0)},
+  ["Gorilla"]={Vector3 .new(-1237.0,6.5,-486.0),Vector3 .new(-1142.0,6.5,-525.0)},
+  ["Pirate"]={Vector3 .new(-1210.0,4.8,3916.0),Vector3 .new(-1155.0,4.8,3975.0)},
+  ["Brute"]={Vector3 .new(-1145.0,15.0,4350.0),Vector3 .new(-1215.0,15.0,4285.0)},
+  ["Desert Bandit"]={Vector3 .new(932.0,7.0,4484.0),Vector3 .new(985.0,7.0,4535.0)},
+  ["Desert Officer"]={Vector3 .new(1572.0,10.0,4373.0),Vector3 .new(1620.0,10.0,4430.0)},
+  ["Snow Bandit"]={Vector3 .new(1356.0,87.3,-1398.0),Vector3 .new(1295.0,87.3,-1360.0)},
+  ["Snowman"]={Vector3 .new(1204.0,105.5,-1550.0),Vector3 .new(1150.0,105.5,-1605.0)},
+  ["Chief Petty Officer"]={Vector3 .new(-4882.0,23.0,4255.0),Vector3 .new(-4940.0,23.0,4320.0)},
+  ["Sky Bandit"]={Vector3 .new(-4970.0,295.0,-2890.0),Vector3 .new(-4920.0,295.0,-2960.0)},
+  ["Dark Master"]={Vector3 .new(-5220.0,390.0,-2272.0),Vector3 .new(-5275.0,390.0,-2340.0)},
+  ["Toga Warrior"]={Vector3 .new(-1779.8,8.0,-2743.8),Vector3 .new(-1685.0,8.0,-2835.0),Vector3 .new(-1855.0,8.0,-2805.0)},
+  ["Gladiator"]={Vector3 .new(-1293.8,8.0,-3210.5),Vector3 .new(-1358.4,8.0,-3302.0),Vector3 .new(-1218.0,8.0,-3275.0)},
+  ["Prisoner"]={Vector3 .new(5098.0,2.0,474.0),Vector3 .new(5160.0,2.0,430.0)},
+  ["Dangerous Prisoner"]={Vector3 .new(5654.0,16.0,866.0),Vector3 .new(5590.0,16.0,810.0)},
+  ["Military Soldier"]={Vector3 .new(-5411.0,11.0,8454.0),Vector3 .new(-5480.0,11.0,8520.0)},
+  ["Military Spy"]={Vector3 .new(-5802.0,86.0,8828.0),Vector3 .new(-5870.0,86.0,8770.0)},
+  ["Fishman Warrior"]={Vector3 .new(60878.0,18.5,1543.0),Vector3 .new(60940.0,18.5,1630.0)},
+  ["Fishman Commando"]={Vector3 .new(61922.0,18.5,1493.0),Vector3 .new(61840.0,18.5,1405.0)},
+  ["God's Guard"]={Vector3 .new(-4698.0,845.0,-1912.0),Vector3 .new(-4628.0,845.0,-1968.0)},
+  ["Shanda"]={Vector3 .new(-7685.0,5567.0,-497.0),Vector3 .new(-7758.0,5562.0,-565.0)},
+  ["Royal Squad"]={Vector3 .new(-7654.0,5637.0,-1407.0),Vector3 .new(-7720.0,5637.0,-1480.0)},
+  ["Royal Soldier"]={Vector3 .new(-7836.0,5681.0,-1722.0),Vector3 .new(-7760.0,5681.0,-1810.0)},
+  ["Galley Pirate"]={Vector3 .new(5557.0,38.5,3985.0),Vector3 .new(5660.0,38.5,3930.0)},
+  ["Galley Captain"]={Vector3 .new(5677.0,38.5,4932.0),Vector3 .new(5950.0,38.5,4880.0)},
+  ["Swan Pirate"]={Vector3 .new(967.2,73.0,1180.8),Vector3 .new(845.0,73.0,1235.0)},
+  ["Raider"]={Vector3 .new(-427.7,72.5,1836.9),Vector3 .new(-515.0,72.5,1720.0)},
+  ["Mercenary"]={Vector3 .new(-972.0,73.0,1420.0),Vector3 .new(-1080.0,73.0,1580.0)},
+  ["Cookie Crafter"]={Vector3 .new(-2246.4,36.7,-12126.9),Vector3 .new(-2099,67,-12128)},
+  ["Cake Guard"]={Vector3 .new(-2099,67,-12128),Vector3 .new(-2246.4,36.7,-12126.9)},
+  ["Baking Staff"]={Vector3 .new(-2099,67,-12128),Vector3 .new(-2151.5,70,-12404.5)},
+  ["Head Baker"]={Vector3 .new(-2151.5,70,-12404.5),Vector3 .new(-2099,67,-12128)},
+  ["Reborn Skeleton"]={Vector3 .new(-9515,142,5535)},
+  ["Living Zombie"]={Vector3 .new(-9515,142,5535)},
+  ["Demonic Soul"]={Vector3 .new(-9530.61,200.86,5763.13)},
+  ["Posessed Mummy"]={Vector3 .new(-9530.61,200.86,5763.13)},
+  ["Ship Deckhand"]={Vector3 .new(1163.8,138.3,33058.8),Vector3 .new(915.4,126.0,33150.2)},
+  ["Ship Engineer"]={Vector3 .new(919.5,43.5,32987.3)},
+  ["Ship Steward"]={Vector3 .new(919.4,125.1,33436.0)},
+  ["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+};
+c.KnownGiverSpots={
+  ["Bandit Quest Giver"]=Vector3 .new(1060.9,16.5,1547.8),
+  ["Marine Leader"]=Vector3 .new(-2708.1,24.5,2103.3),
+  ["Adventurer"]=Vector3 .new(-1598.1,35.6,153.4),
+  ["Pirate Adventurer"]=Vector3 .new(-1141.1,4.8,3830.4),
+  ["Desert Adventurer"]=Vector3 .new(894.5,6.5,4392.4),
+  ["Villager"]=Vector3 .new(1386.1,87.3,-1298.9),
+  ["Marine"]=Vector3 .new(-5039.6,28.7,4324.7),
+  ["Sky Adventurer"]=Vector3 .new(-4839.6,717.7,-2619.4),
+  ["Colosseum Quest Giver"]=Vector3 .new(-1428.0,7.3,-2792.0),
+  ["Jail Keeper"]=Vector3 .new(5308.9,1.7,475.1),
+  ["Head Jailer"]=Vector3 .new(5191.9,3.5,692.5),
+  ["The Mayor"]=Vector3 .new(-5313.4,12.2,8515.3),
+  ["King Neptune"]=Vector3 .new(61122.6,18.5,1569.4),
+  ["Mole"]=Vector3 .new(-4721.8,845.3,-1954.0),
+  ["Sky Quest Giver 2"]=Vector3 .new(-7903.5,5636.0,-1411.9),
+  ["Freezeburg Quest Giver"]=Vector3 .new(5259.8,38.5,4050.0),
+  ["Area 1 Quest Giver"]=Vector3 .new(-427.7,71.8,1836.9),
+  ["Area 2 Quest Giver"]=Vector3 .new(635.6,73.1,919.8),
+  ["Rear Crew Quest Giver"]=Vector3 .new(1037.8,125.1,32911.6),
+  ["Front Crew Quest Giver"]=Vector3 .new(968.8,125.1,33244.6),
+  ["Cake Quest Giver 1"]=Vector3 .new(-2099,67,-12128),
+  ["Cake Quest Giver 2"]=Vector3 .new(-2099,67,-12128),
+  ["Haunted Castle Quest Giver 1"]=Vector3 .new(-9515,142,5535),
+  ["Haunted Castle Quest Giver 2"]=Vector3 .new(-9530.61,200.86,5763.13),
+};
+c.FastSeaName=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 then return"Sea1"elseif _pid==4442272183 then return"Sea2"elseif _pid==7449423635 then return"Sea3"end;
+  return(fZ and fZ.GetSea and fZ.GetSea())or"Sea3"
+end;]=],2),string.sub([=[!c.OverrideMobSpawns={
+  ["Fishman Raider"]=true,
+};
+c.KnownMobSpawns={
+  ["Bandit"]={Vector3 .new(1145.0,17.0,1634.0),Vector3 .new(1090.0,17.0,1605.0)},
+  ["Monkey"]={Vector3 .new(-1496.0,23.0,128.0),Vector3 .new(-1612.0,22.0,145.0)},
+  ["Gorilla"]={Vector3 .new(-1237.0,6.5,-486.0),Vector3 .new(-1142.0,6.5,-525.0)},
+  ["Pirate"]={Vector3 .new(-1210.0,4.8,3916.0),Vector3 .new(-1155.0,4.8,3975.0)},
+  ["Brute"]={Vector3 .new(-1145.0,15.0,4350.0),Vector3 .new(-1215.0,15.0,4285.0)},
+  ["Desert Bandit"]={Vector3 .new(932.0,7.0,4484.0),Vector3 .new(985.0,7.0,4535.0)},
+  ["Desert Officer"]={Vector3 .new(1572.0,10.0,4373.0),Vector3 .new(1620.0,10.0,4430.0)},
+  ["Snow Bandit"]={Vector3 .new(1356.0,87.3,-1398.0),Vector3 .new(1295.0,87.3,-1360.0)},
+  ["Snowman"]={Vector3 .new(1204.0,105.5,-1550.0),Vector3 .new(1150.0,105.5,-1605.0)},
+  ["Chief Petty Officer"]={Vector3 .new(-4882.0,23.0,4255.0),Vector3 .new(-4940.0,23.0,4320.0)},
+  ["Sky Bandit"]={Vector3 .new(-4970.0,295.0,-2890.0),Vector3 .new(-4920.0,295.0,-2960.0)},
+  ["Dark Master"]={Vector3 .new(-5220.0,390.0,-2272.0),Vector3 .new(-5275.0,390.0,-2340.0)},
+  ["Toga Warrior"]={Vector3 .new(-1779.8,8.0,-2743.8),Vector3 .new(-1685.0,8.0,-2835.0),Vector3 .new(-1855.0,8.0,-2805.0)},
+  ["Gladiator"]={Vector3 .new(-1293.8,8.0,-3210.5),Vector3 .new(-1358.4,8.0,-3302.0),Vector3 .new(-1218.0,8.0,-3275.0)},
+  ["Prisoner"]={Vector3 .new(5098.0,2.0,474.0),Vector3 .new(5160.0,2.0,430.0)},
+  ["Dangerous Prisoner"]={Vector3 .new(5654.0,16.0,866.0),Vector3 .new(5590.0,16.0,810.0)},
+  ["Military Soldier"]={Vector3 .new(-5411.0,11.0,8454.0),Vector3 .new(-5480.0,11.0,8520.0)},
+  ["Military Spy"]={Vector3 .new(-5802.0,86.0,8828.0),Vector3 .new(-5870.0,86.0,8770.0)},
+  ["Fishman Warrior"]={Vector3 .new(60878.0,18.5,1543.0),Vector3 .new(60940.0,18.5,1630.0)},
+  ["Fishman Commando"]={Vector3 .new(61922.0,18.5,1493.0),Vector3 .new(61840.0,18.5,1405.0)},
+  ["God's Guard"]={Vector3 .new(-4698.0,845.0,-1912.0),Vector3 .new(-4628.0,845.0,-1968.0)},
+  ["Shanda"]={Vector3 .new(-7685.0,5567.0,-497.0),Vector3 .new(-7758.0,5562.0,-565.0)},
+  ["Royal Squad"]={Vector3 .new(-7654.0,5637.0,-1407.0),Vector3 .new(-7720.0,5637.0,-1480.0)},
+  ["Royal Soldier"]={Vector3 .new(-7836.0,5681.0,-1722.0),Vector3 .new(-7760.0,5681.0,-1810.0)},
+  ["Galley Pirate"]={Vector3 .new(5557.0,38.5,3985.0),Vector3 .new(5660.0,38.5,3930.0)},
+  ["Galley Captain"]={Vector3 .new(5677.0,38.5,4932.0),Vector3 .new(5950.0,38.5,4880.0)},
+  ["Raider"]={Vector3 .new(-728.3,52.8,2345.8),Vector3 .new(-427.7,72.5,1836.9),Vector3 .new(-515.0,72.5,1720.0)},
+  ["Mercenary"]={Vector3 .new(-1004.3,80.2,1424.6),Vector3 .new(-972.0,73.0,1420.0),Vector3 .new(-1080.0,73.0,1580.0)},
+  ["Swan Pirate"]={Vector3 .new(1068.7,137.6,1322.1),Vector3 .new(967.2,73.0,1180.8),Vector3 .new(845.0,73.0,1235.0)},
+  ["Factory Staff"]={Vector3 .new(73.1,81.9,-27.5),Vector3 .new(295.0,73.0,-56.0)},
+  ["Marine Lieutenant"]={Vector3 .new(-2821.4,75.9,-3070.1),Vector3 .new(-2910.0,73.0,-2980.0)},
+  ["Marine Captain"]={Vector3 .new(-1861.2,80.2,-3254.7),Vector3 .new(-1950.0,73.0,-3310.0)},
+  ["Zombie"]={Vector3 .new(-5657.8,79.0,-928.7),Vector3 .new(-5580.0,49.0,-830.0)},
+  ["Vampire"]={Vector3 .new(-6037.7,32.2,-1340.7),Vector3 .new(-5955.0,9.0,-1260.0)},
+  ["Snow Trooper"]={Vector3 .new(549.1,427.4,-5563.7),Vector3 .new(480.0,402.0,-5480.0)},
+  ["Winter Warrior"]={Vector3 .new(1142.7,475.6,-5199.4),Vector3 .new(1065.0,455.0,-5270.0)},
+  ["Lab Subordinate"]={Vector3 .new(-5707.5,16.0,-4513.4),Vector3 .new(-5785.0,16.0,-4450.0)},
+  ["Horned Warrior"]={Vector3 .new(-6341.4,16.0,-5723.2),Vector3 .new(-6270.0,16.0,-5795.0)},
+  ["Magma Ninja"]={Vector3 .new(-5449.7,76.7,-5808.2),Vector3 .new(-5515.0,77.0,-5740.0)},
+  ["Lava Pirate"]={Vector3 .new(-5213.3,49.7,-4701.5),Vector3 .new(-5285.0,35.0,-4770.0)},
+  ["Ship Deckhand"]={Vector3 .new(1206.1,149.6,33092.5),Vector3 .new(1163.8,138.3,33058.8),Vector3 .new(915.4,126.0,33150.2)},
+  ["Ship Engineer"]={Vector3 .new(1036.8,64.3,33074.1),Vector3 .new(919.5,43.5,32987.3)},
+  ["Ship Steward"]={Vector3 .new(1006.9,149.0,33367.0),Vector3 .new(919.4,125.1,33436.0)},
+  ["Ship Officer"]={Vector3 .new(1182.5,204.9,33445.6),Vector3 .new(916.5,181.1,33335.5)},
+  ["Arctic Warrior"]={Vector3 .new(5966.2,63.0,-6179.4),Vector3 .new(5885.0,30.0,-6240.0)},
+  ["Snow Lurker"]={Vector3 .new(5407.1,69.2,-6880.9),Vector3 .new(5510.0,60.0,-6790.0)},
+  ["Sea Soldier"]={Vector3 .new(-2898.8,27.0,-9776.4),Vector3 .new(-3025.0,16.0,-9820.0)},
+  ["Water Fighter"]={Vector3 .new(-3309.1,325.2,-10422.4),Vector3 .new(-3240.0,240.0,-10515.0)},
+  ["Pirate Millionaire"]={Vector3 .new(-246.0,47.3,5584.1),Vector3 .new(-345.0,45.0,5540.0),Vector3 .new(-435.0,183.0,5553.0)},
+  ["Pistol Billionaire"]={Vector3 .new(-187.3,86.2,6013.5),Vector3 .new(-280.0,86.0,5935.0)},
+  ["Dragon Crew Warrior"]={Vector3 .new(7014.8,196.4,-1024.3),Vector3 .new(6428.0,51.0,-1045.0)},
+  ["Dragon Crew Archer"]={Vector3 .new(6792.6,535.4,454.5),Vector3 .new(6625.0,378.0,244.0)},
+  ["Hydra Enforcer"]={Vector3 .new(4704.0,1043.9,679.6),Vector3 .new(4565.0,1002.0,535.0)},
+  ["Venomous Assailant"]={Vector3 .new(4731.3,1090.2,1078.2),Vector3 .new(4902.0,670.0,39.0)},
+  ["Marine Commodore"]={Vector3 .new(2286.0,73.1,-7159.8),Vector3 .new(2401.0,123.0,-7589.0)},
+  ["Marine Rear Admiral"]={Vector3 .new(3656.8,160.5,-7001.6),Vector3 .new(3588.0,229.0,-7085.0)},
+  ["Fishman Raider"]={
+    Vector3 .new(-10407.5,331.8,-8368.5),
+    Vector3 .new(-10550.0,335.0,-8574.0),
+    Vector3 .new(-10322.4,355.0,-8580.1),
+    Vector3 .new(-10578.0,335.0,-8331.0),
+    Vector3 .new(-10377.0,335.0,-8238.0),
+    Vector3 .new(-10860.0,335.0,-8459.0),
+    Vector3 .new(-10147.0,335.0,-8216.0),
+  },
+  ["Fishman Captain"]={
+    Vector3 .new(-10828.1,331.8,-9049.1),
+    Vector3 .new(-11035.0,332.0,-9087.0),
+    Vector3 .new(-11194.5,355.0,-8608.8),
+  },
+  ["Forest Pirate"]={Vector3 .new(-13274.5,332.4,-7769.6),Vector3 .new(-13446.0,333.0,-7760.0),Vector3 .new(-13225.8,335.0,-7910.0)},
+  ["Mythological Pirate"]={Vector3 .new(-13680.6,501.1,-6991.2),Vector3 .new(-13510.0,470.0,-6987.0),Vector3 .new(-13869.2,502.0,-7084.4)},
+  ["Jungle Pirate"]={Vector3 .new(-12256.2,331.7,-10485.8),Vector3 .new(-11982.2,332.0,-10451.4),Vector3 .new(-12130.0,332.0,-10620.0)},
+  ["Musketeer Pirate"]={Vector3 .new(-13457.9,391.5,-9859.2),Vector3 .new(-13282.3,392.0,-9565.2),Vector3 .new(-13580.0,392.0,-9720.0)},
+  ["Reborn Skeleton"]={Vector3 .new(-8763.7,165.7,6159.9),Vector3 .new(-8760.0,142.0,6025.0)},
+  ["Living Zombie"]={Vector3 .new(-10144.1,138.6,5838.1),Vector3 .new(-10220.0,139.0,5950.0)},
+  ["Demonic Soul"]={Vector3 .new(-9505.9,172.1,6159.0),Vector3 .new(-9530.6,172.0,6075.0)},
+  ["Posessed Mummy"]={Vector3 .new(-9582.0,6.3,6205.5),Vector3 .new(-9570.0,6.0,6305.0)},
+  ["Peanut Scout"]={Vector3 .new(-2143.2,47.7,-10030.0),Vector3 .new(-2070.0,38.0,-10120.0)},
+  ["Peanut President"]={Vector3 .new(-1859.4,38.1,-10422.4),Vector3 .new(-1970.0,38.0,-10350.0)},
+  ["Ice Cream Chef"]={Vector3 .new(-872.2,65.8,-10920.0),Vector3 .new(-785.0,66.0,-10995.0)},
+  ["Ice Cream Commander"]={Vector3 .new(-558.1,112.0,-11290.8),Vector3 .new(-645.0,112.0,-11220.0)},
+  ["Cookie Crafter"]={Vector3 .new(-2374.1,37.8,-12125.3),Vector3 .new(-2246.4,36.7,-12126.9)},
+  ["Cake Guard"]={Vector3 .new(-1598.3,43.8,-12244.6),Vector3 .new(-1685.0,44.0,-12310.0)},
+  ["Baking Staff"]={Vector3 .new(-1887.8,77.6,-12998.4),Vector3 .new(-1960.0,78.0,-12890.0)},
+  ["Head Baker"]={Vector3 .new(-2216.2,82.9,-12869.3),Vector3 .new(-2151.5,70.0,-12780.0)},
+  ["Cocoa Warrior"]={Vector3 .new(-21.6,80.6,-12352.4),Vector3 .new(95.0,25.0,-12320.0)},
+  ["Chocolate Bar Battler"]={Vector3 .new(582.6,77.2,-12463.2),Vector3 .new(645.0,25.0,-12560.0)},
+  ["Sweet Thief"]={Vector3 .new(165.2,76.1,-12600.8),Vector3 .new(75.0,25.0,-12660.0)},
+  ["Candy Rebel"]={Vector3 .new(134.9,77.2,-12876.5),Vector3 .new(45.0,25.0,-12920.0)},
+  ["Candy Pirate"]={Vector3 .new(-1310.5,26.0,-14562.4),Vector3 .new(-1410.0,15.0,-14620.0)},
+  ["Snow Demon"]={Vector3 .new(-916.0,18.0,-14490.0),Vector3 .new(-845.0,18.0,-14560.0)},
+  ["Isle Outlaw"]={Vector3 .new(-16303.1,188.2,-268.9),Vector3 .new(-16442.8,116.1,-264.5)},
+  ["Island Boy"]={Vector3 .new(-16303.1,188.2,-268.9),Vector3 .new(-16901.3,84.1,-192.9)},
+  ["Sun-kissed Warrior"]={Vector3 .new(-16347.0,64.0,984.0),Vector3 .new(-16280.0,22.0,1040.0)},
+  ["Isle Champion"]={Vector3 .new(-16748.5,94.4,1129.7),Vector3 .new(-16641.7,235.8,1031.3)},
+  ["Serpent Hunter"]={Vector3 .new(-16959.3,110.6,1669.6),Vector3 .new(-16587.9,154.2,1533.4)},
+  ["Skull Slayer"]={Vector3 .new(-16885.2,114.1,1627.9),Vector3 .new(-16810.0,85.0,1560.0)},
+  ["Reef Bandit"]={Vector3 .new(11106.0,-2058.0,9154.0),Vector3 .new(11019.1,-2058.0,9120.0)},
+  ["Coral Pirate"]={Vector3 .new(10655.0,-2018.0,9254.0),Vector3 .new(10735.0,-2018.0,9320.0)},
+  ["Sea Chanter"]={Vector3 .new(10699.0,-1988.0,9995.0),Vector3 .new(10620.0,-1988.0,9920.0)},
+  ["Ocean Prophet"]={Vector3 .new(11110.0,-1950.0,10128.0),Vector3 .new(11030.0,-1950.0,10050.0)},
+  ["High Disciple"]={Vector3 .new(9740.0,-1940.0,9720.0),Vector3 .new(9650.0,-1935.0,9820.0)},
+  ["Grand Devotee"]={Vector3 .new(9577.0,-1928.0,9936.0),Vector3 .new(9655.0,-1928.0,10010.0)},
+};
+c.KnownGiverSpots={
+  ["Bandit Quest Giver"]=Vector3 .new(1060.9,16.5,1547.8),
+  ["Marine Leader"]=Vector3 .new(-2708.1,24.5,2103.3),
+  ["Adventurer"]=Vector3 .new(-1598.1,35.6,153.4),
+  ["Pirate Adventurer"]=Vector3 .new(-1141.1,4.8,3830.4),
+  ["Desert Adventurer"]=Vector3 .new(894.5,6.5,4392.4),
+  ["Villager"]=Vector3 .new(1386.1,87.3,-1298.9),
+  ["Marine"]=Vector3 .new(-5039.6,28.7,4324.7),
+  ["Sky Adventurer"]=Vector3 .new(-4839.6,717.7,-2619.4),
+  ["Colosseum Quest Giver"]=Vector3 .new(-1428.0,7.3,-2792.0),
+  ["Jail Keeper"]=Vector3 .new(5308.9,1.7,475.1),
+  ["Head Jailer"]=Vector3 .new(5191.9,3.5,692.5),
+  ["The Mayor"]=Vector3 .new(-5313.4,12.2,8515.3),
+  ["King Neptune"]=Vector3 .new(61122.6,18.5,1569.4),
+  ["Mole"]=Vector3 .new(-4721.8,845.3,-1954.0),
+  ["Sky Quest Giver 2"]=Vector3 .new(-7903.5,5636.0,-1411.9),
+  ["Freezeburg Quest Giver"]=Vector3 .new(5259.8,38.5,4050.0),
+  ["Area 1 Quest Giver"]=Vector3 .new(-427.7,71.8,1836.9),
+  ["Area 2 Quest Giver"]=Vector3 .new(635.6,73.1,919.8),
+  ["Marine Quest Giver"]=Vector3 .new(-2440.8,71.7,-3216.1),
+  ["Graveyard Quest Giver"]=Vector3 .new(-5497.1,47.6,-795.2),
+  ["Snow Quest Giver"]=Vector3 .new(609.8,400.1,-5372.3),
+  ["Ice Quest Giver"]=Vector3 .new(-6064.1,15.9,-4902.9),
+  ["Fire Quest Giver"]=Vector3 .new(-5428.0,16.0,-5299.4),
+  ["Rear Crew Quest Giver"]=Vector3 .new(1037.8,125.1,32911.6),
+  ["Front Crew Quest Giver"]=Vector3 .new(968.8,125.1,33244.6),
+  ["Frost Quest Giver"]=Vector3 .new(5667.6,26.8,-6486.0),
+  ["Forgotten Quest Giver"]=Vector3 .new(-3054.4,235.5,-10142.8),
+  ["Pirate Port Quest Giver"]=Vector3 .new(-290.0,43.8,5580.0),
+  ["Dragon Crew Quest Giver"]=Vector3 .new(6735.0,127.0,-712.0),
+  ["Hydra Town Quest Giver"]=Vector3 .new(5214.0,1004.0,760.0),
+  ["Marine Tree Quest Giver"]=Vector3 .new(2485.0,74.0,-6788.0),
+  ["Turtle Adventure Quest Giver"]=Vector3 .new(-10581.7,330.9,-8761.2),
+  ["Deep Forest Quest Giver"]=Vector3 .new(-13234.0,331.5,-7625.4),
+  ["Deep Forest Area 2 Quest Giver"]=Vector3 .new(-12680.4,390.0,-9902.0),
+  ["Haunted Castle Quest Giver 1"]=Vector3 .new(-9479.2,141.2,5566.1),
+  ["Haunted Castle Quest Giver 2"]=Vector3 .new(-9516.9,172.0,6078.5),
+  ["Peanut Quest Giver"]=Vector3 .new(-2104.4,38.1,-10194.2),
+  ["Ice Cream Quest Giver"]=Vector3 .new(-820.6,65.8,-10965.8),
+  ["Cake Quest Giver 1"]=Vector3 .new(-2021.3,37.8,-12028.7),
+  ["Cake Quest Giver 2"]=Vector3 .new(-1927.9,37.8,-12842.5),
+  ["Chocolate Quest Giver 1"]=Vector3 .new(233.2,24.8,-12200.3),
+  ["Chocolate Quest Giver 2"]=Vector3 .new(150.5,24.8,-12774.5),
+  ["Candy Cane Quest Giver"]=Vector3 .new(-1150.0,20.4,-14446.3),
+  ["Tiki Quest Giver 1"]=Vector3 .new(-16547.7,61.2,-173.4),
+  ["Tiki Quest Giver 2"]=Vector3 .new(-16539.1,55.7,1051.5),
+  ["Tiki Quest Giver 3"]=Vector3 .new(-16665.2,104.6,1579.7),
+  ["Submerged Quest Giver 1"]=Vector3 .new(10880.0,-2058.0,9260.0),
+  ["Submerged Quest Giver 2"]=Vector3 .new(10890.0,-1975.0,10050.0),
+  ["Submerged Quest Giver 3"]=Vector3 .new(9660.0,-1930.0,9870.0),
+};
+c.FastSeaName=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 or _pid==85211729168715 then return"Sea1"
+  elseif _pid==4442272183 or _pid==79091703265657 then return"Sea2"
+  elseif _pid==7449423635 or _pid==100117331123089 then return"Sea3"end;
+  return(fZ and fZ.GetSea and fZ.GetSea())or"Sea3"
+end;]=],2))
+_lootoraReplace(140,string.sub([=[!c.ResolveGiverPos=function(_giverName,_questName)
+  if _questName and f and f.giverSpots and f.giverSpots[_questName]then
+    local _gp=f.giverSpots[_questName];
+    if typeof(_gp)=="Vector3"and _gp.Y>-120 then return _gp end
+  end;
+  local _rs=game:GetService(_K[317698]);
+  if _giverName and _giverName~=""then
+    local _npc=(l.NPCs and l.NPCs:FindFirstChild(_giverName))or(_rs:FindFirstChild("NPCs")and _rs.NPCs:FindFirstChild(_giverName));
+    if _npc then
+      local _ok,_pv=pcall(_npc.GetPivot,_npc);
+      if _ok and typeof(_pv)=="CFrame"and _pv.Position.Y>-120 and(math.abs(_pv.Position.X)>25 or math.abs(_pv.Position.Z)>25)then
+        if _questName and f and f.giverSpots then f.giverSpots[_questName]=_pv.Position end;
+        return _pv.Position
+      end
+    end
+  end;
+  local _now=os.clock();
+  if not c._guideNpcCache or(_now-(c._guideNpcAt or 0))>30 then
+    c._guideNpcAt=_now;
+    local _byName,_byQuest={},{};
+    pcall(function()
+      local _gd=c.GetGuideData();
+      local _list=type(_gd)=="table"and _gd.NPCList;
+      if type(_list)=="table"then
+        for _,_it in pairs(_list)do
+          if type(_it)=="table"and typeof(_it.Position)=="Vector3"and _it.Position.Y>-120 then
+            if type(_it.NPCName)=="string"and _it.NPCName~=""then _byName[_it.NPCName]=_it.Position end;
+            if type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then _byQuest[_it.InternalQuestName]=_it.Position end
+          end
+        end
+      end
+    end);
+    c._guideNpcCache={ByName=_byName,ByQuest=_byQuest}
+  end;
+  local _gc=c._guideNpcCache;
+  if _gc then
+    local _p=(_questName and _gc.ByQuest[_questName])or(_giverName and _gc.ByName[_giverName]);
+    if typeof(_p)=="Vector3"then
+      if _questName and f and f.giverSpots then f.giverSpots[_questName]=_p end;
+      return _p
+    end
+  end;
+  local _sea=c.FastSeaName();
+  if _giverName and c.KnownGiverSpots and c.KnownGiverSpots[_giverName]then
+    if _sea=="Sea1"or(_questName~="ColosseumQuest"and _giverName~="Colosseum Quest Giver")then
+      return c.KnownGiverSpots[_giverName]
+    end
+  end;
+  return nil
+end;
+c.IsValidMobWorldPos=function(_pos,_mobName,_giverName,_questName,_isAuthSpawn)
+  if typeof(_pos)~="Vector3"then return false end;
+  if _pos.X~=_pos.X or _pos.Y~=_pos.Y or _pos.Z~=_pos.Z then return false end;
+  if math.abs(_pos.X)>1e5 or math.abs(_pos.Y)>3e4 or math.abs(_pos.Z)>1e5 then return false end;
+  if c.IsInRaid and c.IsInRaid()then return _pos.Y>-250 end;
+  local _sea=c.FastSeaName();
+  if _sea=="Sea1"or _sea=="Sea2"then
+    if _pos.Y<-85 then return false end
+  else
+    local _inHal=(A and A.isOn and(A.bossEnteredAt or 0)>0);
+    if not _inHal and _pos.Y<-120 and F(_pos,Vector3 .new(10900,0,9700))>4500 then
+      return false
+    end
+  end;
+  if(_sea=="Sea1"or _sea=="Sea3")and math.abs(_pos.X)<380 and math.abs(_pos.Z)<380 then
+    return false
+  end;
+  if _sea=="Sea2"and math.abs(_pos.X)<12 and math.abs(_pos.Z)<12 then
+    return false
+  end;
+  if _sea=="Sea1"and(_mobName=="Toga Warrior"or _mobName=="Gladiator")then
+    local _colCenter=Vector3 .new(-1520,0,-3010);
+    if(Vector3 .new(_pos.X,0,_pos.Z)-_colCenter).Magnitude>1150 then
+      return false
+    end
+  end;
+  if not _isAuthSpawn then
+    local _crossZone=(_questName=="SkyExp1Quest"or _questName=="SkyExp2Quest"or _questName=="FishmanQuest"or _questName=="ShipQuest1"or _questName=="ShipQuest2"or _mobName=="God's Guard"or _mobName=="Shanda"or _mobName=="Royal Squad"or _mobName=="Royal Soldier"or _mobName=="Fishman Warrior"or _mobName=="Fishman Commando");
+    if not _crossZone and((_giverName and _giverName~="")or(_questName and _questName~=""))then
+      local _gPos=c.ResolveGiverPos(_giverName,_questName);
+      if _gPos and F(_pos,_gPos)>5500 then
+        return false
+      end
+    end
+  end;
+  return true
+end;]=],2),string.sub([=[!c.IsValidGiverAlt=function(_p)
+  if typeof(_p)~="Vector3"then return false end;
+  if _p.Y>-120 then return true end;
+  return c.FastSeaName()=="Sea3"and _p.Y>-3500 and F(_p,Vector3 .new(10900,0,9700))<=4500
+end;
+c.ExtractSpawnPartPos=function(_inst)
+  if not _inst then return nil end;
+  if _inst:IsA(_K[312265])then return _inst.Position end;
+  local _hrp=_inst:FindFirstChild(_K[312770]);
+  if _hrp and _hrp:IsA(_K[312265])then return _hrp.Position end;
+  if _inst:IsA(_K[317797])and _inst.PrimaryPart then return _inst.PrimaryPart.Position end;
+  local _bp=_inst:FindFirstChildWhichIsA(_K[312265],true);
+  if _bp then return _bp.Position end;
+  local _ok,_pv=pcall(_inst.GetPivot,_inst);
+  return(_ok and typeof(_pv)=="CFrame"and _pv.Position)or nil
+end;
+c.ResolveGiverPos=function(_giverName,_questName)
+  if _questName and f and f.giverSpots and f.giverSpots[_questName]then
+    local _gp=f.giverSpots[_questName];
+    if c.IsValidGiverAlt(_gp)then return _gp end
+  end;
+  local _rs=game:GetService(_K[317698]);
+  if _giverName and _giverName~=""then
+    local _npc=(l.NPCs and l.NPCs:FindFirstChild(_giverName))or(_rs:FindFirstChild("NPCs")and _rs.NPCs:FindFirstChild(_giverName));
+    if _npc then
+      local _np=c.ExtractSpawnPartPos(_npc);
+      if _np and c.IsValidGiverAlt(_np)and(math.abs(_np.X)>25 or math.abs(_np.Z)>25)then
+        if _questName and f and f.giverSpots then f.giverSpots[_questName]=_np end;
+        return _np
+      end
+    end
+  end;
+  local _now=os.clock();
+  if not c._guideNpcCache or(_now-(c._guideNpcAt or 0))>30 then
+    c._guideNpcAt=_now;
+    local _byName,_byQuest={},{};
+    pcall(function()
+      local _gd=c.GetGuideData();
+      local _list=type(_gd)=="table"and _gd.NPCList;
+      if type(_list)=="table"then
+        for _,_it in pairs(_list)do
+          if type(_it)=="table"and c.IsValidGiverAlt(_it.Position)then
+            if type(_it.NPCName)=="string"and _it.NPCName~=""then _byName[_it.NPCName]=_it.Position end;
+            if type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then _byQuest[_it.InternalQuestName]=_it.Position end
+          end
+        end
+      end
+    end);
+    c._guideNpcCache={ByName=_byName,ByQuest=_byQuest}
+  end;
+  local _gc=c._guideNpcCache;
+  if _gc then
+    local _p=(_questName and _gc.ByQuest[_questName])or(_giverName and _gc.ByName[_giverName]);
+    if typeof(_p)=="Vector3"then
+      if _questName and f and f.giverSpots then f.giverSpots[_questName]=_p end;
+      return _p
+    end
+  end;
+  local _sea=c.FastSeaName();
+  if _giverName and c.KnownGiverSpots and c.KnownGiverSpots[_giverName]then
+    if _sea=="Sea1"or(_questName~="ColosseumQuest"and _giverName~="Colosseum Quest Giver")then
+      return c.KnownGiverSpots[_giverName]
+    end
+  end;
+  return nil
+end;
+c.IsValidMobWorldPos=function(_pos,_mobName,_giverName,_questName,_spawnMode)
+  if typeof(_pos)~="Vector3"then return false end;
+  if _pos.X~=_pos.X or _pos.Y~=_pos.Y or _pos.Z~=_pos.Z then return false end;
+  if math.abs(_pos.X)>1e5 or math.abs(_pos.Y)>3e4 or math.abs(_pos.Z)>1e5 then return false end;
+  if c.IsInRaid and c.IsInRaid()then return _pos.Y>-250 end;
+  local _sea=c.FastSeaName();
+  if _sea=="Sea1"or _sea=="Sea2"then
+    if _pos.Y<-85 then return false end
+  else
+    local _inHal=(A and A.isOn and(A.bossEnteredAt or 0)>0);
+    if not _inHal and _pos.Y<-120 and F(_pos,Vector3 .new(10900,0,9700))>4500 then
+      return false
+    end
+  end;
+  if(_sea=="Sea1"or _sea=="Sea3")and math.abs(_pos.X)<200 and math.abs(_pos.Z)<200 then
+    return false
+  end;
+  if _sea=="Sea2"and math.abs(_pos.X)<12 and math.abs(_pos.Z)<12 then
+    return false
+  end;
+  if _sea=="Sea1"and(_mobName=="Toga Warrior"or _mobName=="Gladiator")then
+    local _colCenter=Vector3 .new(-1520,0,-3010);
+    if(Vector3 .new(_pos.X,0,_pos.Z)-_colCenter).Magnitude>1150 then
+      return false
+    end
+  end;
+  if _spawnMode==true and _mobName and c.KnownMobSpawns and c.KnownMobSpawns[_mobName]then
+    local _ks=c.KnownMobSpawns[_mobName];
+    local _isOv=c.OverrideMobSpawns and c.OverrideMobSpawns[_mobName];
+    local _maxH=_isOv and 280 or 820;
+    local _maxY=_isOv and 140 or 280;
+    local _nearKnown=false;
+    for _,_kp in ipairs(_ks)do
+      if F(_pos,_kp)<=_maxH and math.abs(_pos.Y-_kp.Y)<=_maxY then
+        _nearKnown=true;
+        break
+      end
+    end;
+    if not _nearKnown then return false end
+  end;
+  if _spawnMode~="known"then
+    local _crossZone=(_questName=="SkyExp1Quest"or _questName=="SkyExp2Quest"or _questName=="FishmanQuest"or _questName=="ShipQuest1"or _questName=="ShipQuest2"or _questName=="SubmergedQuest1"or _questName=="SubmergedQuest2"or _questName=="SubmergedQuest3"or _mobName=="God's Guard"or _mobName=="Shanda"or _mobName=="Royal Squad"or _mobName=="Royal Soldier"or _mobName=="Fishman Warrior"or _mobName=="Fishman Commando");
+    if not _crossZone and((_giverName and _giverName~="")or(_questName and _questName~=""))then
+      local _gPos=c.ResolveGiverPos(_giverName,_questName);
+      if _gPos then
+        local _maxD=(_spawnMode==true)and 3600 or 4500;
+        if F(_pos,_gPos)>_maxD or math.abs(_pos.Y-_gPos.Y)>1050 then
+          return false
+        end
+      end
+    end
+  end;
+  return true
+end;
+c.GetUnstreamedMobSpawns=function(_mobName,_giverName,_questName)
+  local _out={};
+  if type(_mobName)~="string"or _mobName==""then return _out end;
+  local _rs=game:GetService(_K[317698]);
+  if not _rs then return _out end;
+  local _now=os.clock();
+  local _pref=_mobName.._K[318841];
+  local _folders={_rs,_rs:FindFirstChild("Enemies")};
+  for _,_fld in ipairs(_folders)do
+    if _fld then
+      for _,_m in ipairs(_fld:GetChildren())do
+        if _m:IsA(_K[317797])and not(c._ghostMobUntil and(c._ghostMobUntil[_m]or 0)>_now)then
+          local _mBase=string.match(_m.Name,"^(.-)%s*%[");
+          if _m.Name==_mobName or string.find(_m.Name,_pref,1,true)==1 or _mBase==_mobName then
+            local _hm=_m:FindFirstChildOfClass(_K[318795]);
+            if _hm and _hm.Health>0 and not(c.StaleDimension and c.StaleDimension(_m,_fld))then
+              local _mp=c.ExtractSpawnPartPos(_m);
+              if _mp and c.IsValidMobWorldPos(_mp,_mobName,_giverName,_questName,false)then
+                if c.CaptureMobBirth then c.CaptureMobBirth(_m)end;
+                _out[#_out+1]=_mp
+              end
+            end
+          end
+        end
+      end
+    end
+  end;
+  return _out
+end;]=],2))
+_lootoraReplace(141,string.sub([=[!wP=function(uR,Vv,zY)
+  if type(zY)=="table"then c._lastMobMap=zY end;
+  local _qn=(Vv and Vv==c._curQuestGiver and c._curQuestName)or nil;
+  local nv=game:GetService(_K[317698]);
+  if I3 and I3[uR]~=nil then
+    for _,mf in ipairs(nv:GetChildren())do
+      local NP,_,PR=x(mf);
+      if NP and mf.Name==uR and c.IsValidMobWorldPos(PR.Position,uR,Vv,_qn,true)then
+        return PR.Position
+      end
+    end
+  end;
+  local uO=zY and zY[uR];
+  if uO and not c.IsValidMobWorldPos(uO,uR,Vv,_qn,false)then
+    zY[uR]=nil;
+    uO=nil
+  end;
+  local gK=nv:FindFirstChild(_K[316297]);
+  local nx=nil;
+  if gK then
+    local _pref=uR.._K[318841];
+    for _,mf in ipairs(gK:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf:IsA(_K[312265])and(mf.Name==uR or mf.Name:sub(1,#_pref)==_pref or _mBase==uR)then
+        local IM=mf.Position;
+        if c.IsValidMobWorldPos(IM,uR,Vv,_qn,true)then
+          if not nx or(uO and(IM-uO).Magnitude<(nx-uO).Magnitude)then nx=IM end
+        end
+      end
+    end
+  end;
+  if nx then return nx end;
+  local Zd=workspace:FindFirstChild(_K[319036]);
+  Zd=Zd and Zd:FindFirstChild(_K[316912]);
+  if Zd then
+    local Tk=uR.._K[318841];
+    for _,mf in ipairs(Zd:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf.Name==uR or mf.Name:sub(1,#Tk)==Tk or _mBase==uR then
+        local _ep=mf:IsA(_K[312265])and mf.Position or mf:GetPivot().Position;
+        if c.IsValidMobWorldPos(_ep,uR,Vv,_qn,true)then return _ep end
+      end
+    end
+  end;
+  if uO then return uO end;
+  local _ks=c.KnownMobSpawns and c.KnownMobSpawns[uR];
+  if _ks and _ks[1]and c.IsValidMobWorldPos(_ks[1],uR,Vv,_qn,true)then return _ks[1]end;
+  local _gp=c.ResolveGiverPos and c.ResolveGiverPos(Vv,_qn);
+  if _gp then
+    local _lp=game:GetService(_K[312940]).LocalPlayer;
+    local _hrp=_lp and _lp.Character and _lp.Character:FindFirstChild(_K[312770]);
+    if _hrp and(_hrp.Position-_gp).Magnitude<=110 then
+      local _ph=(math.floor(os.clock()/2.5)%4)*1.5707963;
+      return _gp+Vector3 .new(math.cos(_ph)*85,12,math.sin(_ph)*85)
+    end;
+    return _gp
+  end;
+  return nil
+end]=],2),string.sub([=[!wP=function(uR,Vv,zY)
+  if type(zY)=="table"then c._lastMobMap=zY end;
+  local _qn=(Vv and Vv==c._curQuestGiver and c._curQuestName)or nil;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _hrp=_lp and _lp.Character and _lp.Character:FindFirstChild(_K[312770]);
+  local _un=c.GetUnstreamedMobSpawns and c.GetUnstreamedMobSpawns(uR,Vv,_qn);
+  if _un and _un[1]then
+    if _hrp then
+      local _best,_bd=_un[1],(_un[1]-_hrp.Position).Magnitude;
+      for _i=2,#_un do
+        local _d=(_un[_i]-_hrp.Position).Magnitude;
+        if _d<_bd then _bd=_d;_best=_un[_i]end
+      end;
+      return _best
+    end;
+    return _un[1]
+  end;
+  local uO=zY and zY[uR];
+  if uO then
+    local _chkMode=(c.OverrideMobSpawns and c.OverrideMobSpawns[uR])and true or false;
+    if not c.IsValidMobWorldPos(uO,uR,Vv,_qn,_chkMode)then
+      zY[uR]=nil;
+      uO=nil
+    end
+  end;
+  if c.PeekMobSpawn then
+    local _pk=c.PeekMobSpawn(uR,_hrp,Vv,_qn);
+    if _pk then return _pk end
+  end;
+  if uO then return uO end;
+  local _ks=c.KnownMobSpawns and c.KnownMobSpawns[uR];
+  if _ks and _ks[1]and c.IsValidMobWorldPos(_ks[1],uR,Vv,_qn,"known")then return _ks[1]end;
+  local _gp=c.ResolveGiverPos and c.ResolveGiverPos(Vv,_qn);
+  if _gp then
+    if _hrp and(_hrp.Position-_gp).Magnitude<=110 then
+      local _ph=(math.floor(os.clock()/2.5)%4)*1.5707963;
+      return _gp+Vector3 .new(math.cos(_ph)*85,12,math.sin(_ph)*85)
+    end;
+    return _gp
+  end;
+  return nil
+end]=],2))
+_lootoraReplace(142,string.sub([=[!  c._mobSync=setmetatable({},{__mode="k"});
+  c._lowYUntil=setmetatable({},{__mode="k"});
+  c._ghostMobUntil=setmetatable({},{__mode="k"});
+  c.IsMobServerDesynced=function(_mob)
+    if not _mob then return false,nil end;
+    local _st=c._mobSync[_mob];
+    if _st and(_st.useOrigUntil or 0)>os.clock()then
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _op=(_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position)or _st.origPos;
+      if typeof(_op)=="Vector3"then return true,_op end
+    end;
+    return false,nil
+  end;
+  c.GetMobServerPos=function(_mob,_hrp)
+    _hrp=_hrp or(_mob and _mob:FindFirstChild(_K[312770]));
+    local _isDes,_orig=c.IsMobServerDesynced(_mob);
+    if _isDes and _orig then return _orig end;
+    return _hrp and _hrp.Position or nil
+  end;
+  c.TrackCombatSync=function(_mob,_mHrp,_pHrp)
+    if not _mob then return end;
+    local _hum=_mob:FindFirstChildOfClass(_K[318795]);
+    _mHrp=_mHrp or _mob:FindFirstChild(_K[312770]);
+    if not _hum or _hum.Health<=0 or not _mHrp or not _pHrp then return end;
+    local _now=os.clock();
+    local _tp=c.GetMobServerPos(_mob,_mHrp)or _mHrp.Position;
+    local _dist=(_pHrp.Position-_tp).Magnitude;
+    local _st=c._mobSync[_mob];
+    if not _st then
+      _st={hp=_hum.Health,dmgAt=_now,pulseAt=0,pulses=0,useOrigUntil=0};
+      c._mobSync[_mob]=_st;
+      return
+    end;
+    if _hum.Health<_st.hp-0.001 then
+      _st.hp=_hum.Health;
+      _st.dmgAt=_now;
+      _st.pulses=0;
+      _st.useOrigUntil=0;
+      c._lowYUntil[_mob]=nil;
+      c._ghostMobUntil[_mob]=nil;
+      return
+    end;
+    if _hum.Health>_st.hp then _st.hp=_hum.Health end;
+    if _dist>40 or(_now-(c.FightAt or 0))>0.95 then
+      _st.dmgAt=_now;
+      return
+    end;
+    if(_now-_st.dmgAt)>=0.85 then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      if _hq and typeof(_hq.OrigCF)=="CFrame"and(_hq.OrigCF.Position-_mHrp.Position).Magnitude>6.5 then
+        _st.origPos=_hq.OrigCF.Position;
+        _st.useOrigUntil=_now+5.5;
+        if iN and iN.LockName==_mob.Name then
+          iN.LockPos=_hq.OrigCF.Position;
+          iN.LockAt=_now
+        end
+      end;
+      if(_now-(_st.pulseAt or 0))>=0.95 then
+        _st.pulseAt=_now;
+        _st.pulses=(_st.pulses or 0)+1;
+        c._resyncBobUntil=_now+0.22;
+        if _st.pulses>=3 then
+          c._ghostMobUntil[_mob]=_now+6.0;
+          if iN and iN.Ghosts then iN.Ghosts[_mob]=_now+6.0 end
+        end
+      end
+    end
+  end;]=],2),string.sub([=[!  c._mobSync=setmetatable({},{__mode="k"});
+  c._lowYUntil=setmetatable({},{__mode="k"});
+  c._ghostMobUntil=setmetatable({},{__mode="k"});
+  c._mobBirthPos=c._mobBirthPos or setmetatable({},{__mode="k"});
+  c.IsMobServerDesynced=function(_mob)
+    if not _mob then return false,nil end;
+    local _st=c._mobSync[_mob];
+    if _st and(_st.useOrigUntil or 0)>os.clock()then
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _op=_st.origPos or(c._mobBirthPos and c._mobBirthPos[_mob])or(_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position);
+      if typeof(_op)=="Vector3"then return true,_op end
+    end;
+    return false,nil
+  end;
+  c.GetMobServerPos=function(_mob,_hrp)
+    _hrp=_hrp or(_mob and _mob:FindFirstChild(_K[312770]));
+    local _isDes,_orig=c.IsMobServerDesynced(_mob);
+    if _isDes and _orig then return _orig end;
+    return _hrp and _hrp.Position or nil
+  end;
+  c.TrackCombatSync=function(_mob,_mHrp,_pHrp)
+    if not _mob then return end;
+    local _hum=_mob:FindFirstChildOfClass(_K[318795]);
+    _mHrp=_mHrp or _mob:FindFirstChild(_K[312770]);
+    if not _hum or _hum.Health<=0 or not _mHrp or not _pHrp then return end;
+    if c.CaptureMobBirth then c.CaptureMobBirth(_mob)end;
+    local _now=os.clock();
+    local _tp=c.GetMobServerPos(_mob,_mHrp)or _mHrp.Position;
+    local _dist=(_pHrp.Position-_tp).Magnitude;
+    local _st=c._mobSync[_mob];
+    if not _st then
+      _st={hp=_hum.Health,dmgAt=_now,pulseAt=0,pulses=0,useOrigUntil=0};
+      c._mobSync[_mob]=_st;
+      return
+    end;
+    if _hum.Health<_st.hp-0.001 then
+      _st.hp=_hum.Health;
+      _st.dmgAt=_now;
+      _st.pulses=0;
+      _st.useOrigUntil=0;
+      c._mobBirthPos[_mob]=_tp;
+      c._lowYUntil[_mob]=nil;
+      c._ghostMobUntil[_mob]=nil;
+      return
+    end;
+    if _hum.Health>_st.hp then _st.hp=_hum.Health end;
+    if _dist>40 or(_now-(c.FightAt or 0))>0.95 then
+      _st.dmgAt=_now;
+      return
+    end;
+    if(_now-_st.dmgAt)>=0.75 then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _birth=c._mobBirthPos and c._mobBirthPos[_mob];
+      local _hqOrig=_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position or nil;
+      local _trueOrig=(_birth and(_birth-_mHrp.Position).Magnitude>6.5 and _birth)or(_hqOrig and(_hqOrig-_mHrp.Position).Magnitude>6.5 and _hqOrig)or _birth or _hqOrig;
+      if _trueOrig and(_trueOrig-_mHrp.Position).Magnitude>6.5 then
+        _st.origPos=_trueOrig;
+        _st.useOrigUntil=_now+6.5;
+        if iN then
+          if iN.Ghosts then iN.Ghosts[_mob]=_now+6.5 end;
+          if _hq and iN.ReleaseOne then pcall(iN.ReleaseOne,_mob,_hq,false)end;
+          if iN.LockName==_mob.Name then
+            iN.LockPos=_trueOrig;
+            iN.LockAt=_now
+          end
+        end;
+        pcall(function()
+          _mHrp.AssemblyLinearVelocity=Vector3 .zero;
+          _mHrp.AssemblyAngularVelocity=Vector3 .zero;
+          _mHrp.CFrame=CFrame.new(_trueOrig)
+        end)
+      end;
+      if(_now-(_st.pulseAt or 0))>=0.85 then
+        _st.pulseAt=_now;
+        _st.pulses=(_st.pulses or 0)+1;
+        c._resyncBobUntil=_now+0.24;
+        if _st.pulses>=2 then
+          c._ghostMobUntil[_mob]=_now+18.0;
+          if iN then
+            if iN.Ghosts then iN.Ghosts[_mob]=_now+18.0 end;
+            if _hq and iN.ReleaseOne then pcall(iN.ReleaseOne,_mob,_hq,false)end
+          end;
+          if c.StreamAround then c.StreamAround(_pHrp.Position,true)end
+        end
+      end
+    end
+  end;]=],2))
+_lootoraReplace(143,string.sub([=[!  local function _isSea1Now()
+    if game.PlaceId==2753915549 then return true end;
+    if fZ and fZ.GetSea and fZ.GetSea()==_K[315116]then return true end;
+    if c.FastSeaName and c.FastSeaName()==_K[315116]then return true end;
+    return false
+  end;]=],2),string.sub([=[!  local function _isSea1Now()
+    if game.PlaceId==2753915549 or game.PlaceId==85211729168715 then return true end;
+    if fZ and fZ.GetSea and fZ.GetSea()==_K[315116]then return true end;
+    if c.FastSeaName and c.FastSeaName()==_K[315116]then return true end;
+    return false
+  end;]=],2))
+_lootoraReplace(144,string.sub([=[!  local _s2=(game.PlaceId==4442272183)or(fZ and fZ.GetSea and fZ.GetSea()=="Sea2");
+  if not _s2 then return false end;]=],2),string.sub([=[!  local _s2=(game.PlaceId==4442272183 or game.PlaceId==79091703265657)or(fZ and fZ.GetSea and fZ.GetSea()=="Sea2");
+  if not _s2 then return false end;]=],2))
+_lootoraReplace(145,string.sub([=[!Uv=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 then return _K[315116]
+  elseif _pid==4442272183 then return _K[316018]
+  elseif _pid==7449423635 then return _K[317083]end;]=],2),string.sub([=[!Uv=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 or _pid==85211729168715 then return _K[315116]
+  elseif _pid==4442272183 or _pid==79091703265657 then return _K[316018]
+  elseif _pid==7449423635 or _pid==100117331123089 then return _K[317083]end;]=],2))
+_lootoraReplace(146,string.sub([=[!c.MobSpawn=function(NP,IM)
+  local PR=c.SpawnCycle;
+  local P9={};
+  local _gv=c._curQuestGiver;
+  local _qn=c._curQuestName;
+  local function _addSp(_p,_auth)
+    if _p and(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(_p,NP,_gv,_qn,_auth))then
+      P9[#P9+1]=_p
+    end
+  end;
+  local _pref=tostring(NP or"").._K[318841];
+  local _wo=l:FindFirstChild(_K[319036]);
+  local _es=_wo and _wo:FindFirstChild(_K[316912]);
+  if _es then
+    for _,d4 in ipairs(_es:GetChildren())do
+      local _mBase=string.match(d4.Name,"^(.-)%s*%[");
+      if d4.Name==NP or string.find(d4.Name,_pref,1,true)==1 or _mBase==NP then
+        _addSp(d4:IsA(_K[312265])and d4.Position or d4:GetPivot().Position,true)
+      end
+    end
+  end;
+  if #P9==0 then
+    local _rs=game:GetService(_K[317698]);
+    local _fb=_rs and _rs:FindFirstChild(_K[316297]);
+    if _fb then
+      for _,d4 in ipairs(_fb:GetChildren())do
+        local _mBase=string.match(d4.Name,"^(.-)%s*%[");
+        if d4:IsA(_K[312265])and(d4.Name==NP or string.find(d4.Name,_pref,1,true)==1 or _mBase==NP)then
+          _addSp(d4.Position,true)
+        end
+      end
+    end
+  end;
+  local dv=QV[NP]or{};
+  for _,d4 in ipairs(dv)do
+    if(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(d4,NP,_gv,_qn,false))and(not P9[1]or((d4-P9[1]).Magnitude>_K[319307]and math.abs(d4.Y-P9[1].Y)<260))then
+      P9[#P9+1]=d4
+    end
+  end;
+  if #P9==0 and c.KnownMobSpawns and c.KnownMobSpawns[NP]then
+    for _,_kp in ipairs(c.KnownMobSpawns[NP])do _addSp(_kp,true)end
+  end;
+  if #P9==0 then return nil end;
+  if #P9<3 and IM and(IM.Position-P9[1]).Magnitude<=220 then
+    local _base=P9[1];
+    local _prad=(NP=="Toga Warrior"or NP=="Gladiator")and 32 or 65;
+    for _ang=0,270,90 do
+      local _cand=_base+Vector3 .new(math.cos(math.rad(_ang))*_prad,0,math.sin(math.rad(_ang))*_prad);
+      _addSp(_cand)
+    end
+  end;
+  if PR.Name~=NP then PR.Name=NP;PR.Index=1 end;
+  local H3=P9[(PR.Index-1)%#P9+1];
+  if IM and(IM.Position-H3).Magnitude<=_K[311671]then
+    if os.clock()-(PR.At or 0)>0.75 then
+      PR.Index=PR.Index+1;
+      PR.At=os.clock();
+      H3=P9[(PR.Index-1)%#P9+1]
+    end
+  else
+    PR.At=os.clock()
+  end;
+  return H3
+end]=],2),string.sub([=[!c.MobSpawn=function(NP,IM)
+  local _peekOnly,_gvOv,_qnOv=c._mobSpawnPeek,c._mobSpawnGv,c._mobSpawnQn;
+  local P9={};
+  local _gv=_gvOv or c._curQuestGiver;
+  local _qn=_qnOv or c._curQuestName;
+  local function _addSp(_p,_mode,_dedup)
+    if not _p then return end;
+    if c.IsValidMobWorldPos and not c.IsValidMobWorldPos(_p,NP,_gv,_qn,_mode)then return end;
+    local _minSep=_dedup or 45;
+    for _i=1,#P9 do
+      if(P9[_i]-_p).Magnitude<_minSep then return end
+    end;
+    P9[#P9+1]=_p
+  end;
+  if c.GetUnstreamedMobSpawns then
+    local _un=c.GetUnstreamedMobSpawns(NP,_gv,_qn);
+    if #_un>1 and IM then
+      table.sort(_un,function(_a,_b)return(_a-IM.Position).Magnitude<(_b-IM.Position).Magnitude end)
+    end;
+    for _,_up in ipairs(_un)do _addSp(_up,false,25)end
+  end;
+  local _isOv=c.OverrideMobSpawns and c.OverrideMobSpawns[NP];
+  if c.KnownMobSpawns and c.KnownMobSpawns[NP]then
+    for _,_kp in ipairs(c.KnownMobSpawns[NP])do _addSp(_kp,"known",48)end
+  end;
+  local _pref=tostring(NP or"").._K[318841];
+  if not _isOv then
+    local _wo=l:FindFirstChild(_K[319036]);
+    local _es=_wo and _wo:FindFirstChild(_K[316912]);
+    if _es then
+      for _,d4 in ipairs(_es:GetChildren())do
+        local _mBase=string.match(d4.Name,"^(.-)%s*%[");
+        if d4.Name==NP or string.find(d4.Name,_pref,1,true)==1 or _mBase==NP then
+          local _ep=c.ExtractSpawnPartPos and c.ExtractSpawnPartPos(d4)or(d4:IsA(_K[312265])and d4.Position or d4:GetPivot().Position);
+          _addSp(_ep,true,50)
+        end
+      end
+    end
+  end;
+  local dv=QV[NP]or{};
+  for _,d4 in ipairs(dv)do
+    _addSp(d4,_isOv and true or false,55)
+  end;
+  if #P9==0 and not _isOv then
+    local _rs=game:GetService(_K[317698]);
+    local _fb=_rs and _rs:FindFirstChild(_K[316297]);
+    if _fb then
+      for _,d4 in ipairs(_fb:GetChildren())do
+        local _mBase=string.match(d4.Name,"^(.-)%s*%[");
+        if d4.Name==NP or string.find(d4.Name,_pref,1,true)==1 or _mBase==NP then
+          local _fp=c.ExtractSpawnPartPos and c.ExtractSpawnPartPos(d4)or(d4:IsA(_K[312265])and d4.Position or nil);
+          _addSp(_fp,true,50)
+        end
+      end
+    end
+  end;
+  if #P9>0 and #P9<3 and IM and(IM.Position-P9[1]).Magnitude<=220 then
+    local _base=P9[1];
+    local _prad=(NP=="Toga Warrior"or NP=="Gladiator")and 32 or 65;
+    for _ang=0,270,90 do
+      local _cand=_base+Vector3 .new(math.cos(math.rad(_ang))*_prad,0,math.sin(math.rad(_ang))*_prad);
+      _addSp(_cand,false,28)
+    end
+  end;
+  if #P9==0 then return nil end;
+  local PR=c.SpawnCycle;
+  if _peekOnly then
+    if PR.Name~=NP then
+      local _bestIdx=1;
+      if IM then
+        local _bd=math.huge;
+        for _i=1,#P9 do
+          local _d=(P9[_i]-IM.Position).Magnitude;
+          if _d<_bd then _bd=_d;_bestIdx=_i end
+        end
+      end;
+      return P9[_bestIdx]
+    end;
+    return P9[(PR.Index-1)%#P9+1]
+  end;
+  local _now=os.clock();
+  if PR.Name~=NP then
+    PR.Name=NP;
+    local _bestIdx=1;
+    if IM then
+      local _bd=math.huge;
+      for _i=1,#P9 do
+        local _d=(P9[_i]-IM.Position).Magnitude;
+        if _d<_bd then _bd=_d;_bestIdx=_i end
+      end
+    end;
+    PR.Index=_bestIdx;
+    PR.At=_now
+  end;
+  local H3=P9[(PR.Index-1)%#P9+1];
+  if IM then
+    local _hDist=F(IM.Position,H3);
+    local _yDiff=math.abs(IM.Position.Y-H3.Y);
+    if _hDist<=75 and _yDiff<=150 then
+      if c.StreamAround and(_now-(PR.StreamAt or 0))>0.55 then
+        PR.StreamAt=_now;
+        c.StreamAround(H3,true)
+      end;
+      if(_now-(PR.At or 0))>0.65 then
+        PR.Index=(PR.Index%#P9)+1;
+        PR.At=_now;
+        H3=P9[(PR.Index-1)%#P9+1]
+      end
+    elseif _hDist>110 then
+      PR.At=_now
+    end
+  end;
+  return H3
+end;c.PeekMobSpawn=function(NP,IM,_gvOv,_qnOv)c._mobSpawnPeek=true;c._mobSpawnGv=_gvOv;c._mobSpawnQn=_qnOv;local _r=c.MobSpawn(NP,IM);c._mobSpawnPeek=nil;c._mobSpawnGv=nil;c._mobSpawnQn=nil;return _r end]=],2))
+_lootoraReplace(147,string.sub([=[!elseif YY==3 then c_=IO(sS,DG)[1]local st=GR[sS]if st then Eg=st YY=4 else Eg=f.boneQuestGivers[sS]if Eg then if not c_ then YY=5 continue end z8=c_.HumanoidRootPart.Position YY=6 else Eg=f.cakeQuestGivers[sS]if Eg then YY=4 continue end Eg=f.questGiverByQuest[AM]if Eg then YY=4 continue end Eg=_K[317349]YY=4 end end elseif YY==4 then if not c_ then YY=5 continue end z8=c_.HumanoidRootPart.Position if z8 then YY=7 continue end if c_ then YY=11 else YY=9 end elseif YY==5 then z8=wP(sS,Eg,H3)YY=6 elseif YY==6 then if z8 then YY=7 else YY=8 end elseif YY==7 then if j5(z8,W7,NP,wL,sS)then AN=nil return else YY=8 end elseif YY==8 then if c_ then YY=11 else YY=9 end elseif YY==9 then kx=qE D9=qE[sS]if D9 then YY=10 continue end D9=os.clock()YY=10 elseif YY==10 then kx[sS]=D9 if c_ then YY=15 continue end if not AM or(c.ShouldSkipQuest and c.ShouldSkipQuest(AM,sS))then YY=13 continue end if LG[AM]then YY=12 else YY=13 end elseif YY==11 then qE[sS]=nil if c_ then YY=15 continue end if not AM or(c.ShouldSkipQuest and c.ShouldSkipQuest(AM,sS))then YY=13 continue end if LG[AM]then YY=12 else YY=13 end elseif YY==12 then local st=qE[sS]if not(os.clock()-st>_K[311671])then YY=13 continue end bc,xp,nJ=LG[AM]if type(bc)~=_K[315647]then YY=14 continue end bc,xp,nJ=pairs(bc)YY=14 elseif YY==13 then if c_ then YY=15 continue end local st=c.MobSpawn(sS,W7)if st then local fm=st local _dSp=(fm-W7.Position).Magnitude if _dSp>1100 and j5(fm,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dSp<1800 then c.StreamAround(fm)end if _dSp>85 then wL((_K[311487]):format(sS,e(fm)))B0((c.GetCruiseTarget and c.GetCruiseTarget(fm,W7.Position,16))or(fm+Vector3 .new(0,16,0)),{Height=0})task.wait(0.14)return end wL((_K[318311]):format(sS,e(fm)))B0(fm+Vector3 .new(0,18,0),{Height=0})task.wait(0.2)return elseif z8 then local _dZ=(z8-W7.Position).Magnitude if _dZ>1100 and j5(z8,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dZ<1800 then c.StreamAround(z8)end wL((_K[311487]):format(sS,e(z8)))B0(z8+Vector3 .new(0,20,0),{Height=0})task.wait(0.2)return else wL((_K[311737]):format(sS))task.wait(0.4)return end elseif YY==14 then local st,fm=bc(xp,nJ)nJ=st if st==nil then qE[sS]=nil AN=nil local Jv=d local e4=(_K[317798]):format(AM,sS)Jv(e4)return end if type(fm)~=_K[315647]then YY=14 continue end if not fm.Task then YY=14 continue end if not fm.Task[sS]then YY=14 continue end dv[AM..st]=os.clock()+_K[312702]YY=14 elseif YY==15 then]=],2),string.sub([=[!elseif YY==3 then c_=IO(sS,DG)[1]local st=GR[sS]if st then Eg=st YY=4 else Eg=f.boneQuestGivers[sS]if Eg then if not c_ then YY=5 continue end z8=(c.GetMobServerPos and c.GetMobServerPos(c_,c_.HumanoidRootPart))or c_.HumanoidRootPart.Position YY=6 else Eg=f.cakeQuestGivers[sS]if Eg then YY=4 continue end Eg=f.questGiverByQuest[AM]if Eg then YY=4 continue end Eg=_K[317349]YY=4 end end elseif YY==4 then if not c_ then YY=5 continue end z8=(c.GetMobServerPos and c.GetMobServerPos(c_,c_.HumanoidRootPart))or c_.HumanoidRootPart.Position if z8 then YY=7 continue end if c_ then YY=11 else YY=9 end elseif YY==5 then z8=(c.PeekMobSpawn and c.PeekMobSpawn(sS,W7,Eg,AM))or wP(sS,Eg,H3)YY=6 elseif YY==6 then if z8 then YY=7 else YY=8 end elseif YY==7 then if((c_ and(z8-W7.Position).Magnitude>1100)or(not c_ and(z8-W7.Position).Magnitude>1100))and j5(z8,W7,NP,wL,sS)then AN=nil return else YY=8 end elseif YY==8 then if c_ then YY=11 else YY=9 end elseif YY==9 then kx=qE D9=qE[sS]if D9 then YY=10 continue end D9=os.clock()YY=10 elseif YY==10 then kx[sS]=D9 if c_ then YY=15 continue end if not AM or(c.ShouldSkipQuest and c.ShouldSkipQuest(AM,sS))then YY=13 continue end if LG[AM]then YY=12 else YY=13 end elseif YY==11 then qE[sS]=nil if c_ then YY=15 continue end if not AM or(c.ShouldSkipQuest and c.ShouldSkipQuest(AM,sS))then YY=13 continue end if LG[AM]then YY=12 else YY=13 end elseif YY==12 then local st=qE[sS]local _waitLim=(c.KnownMobSpawns and c.KnownMobSpawns[sS])and 150 or _K[311671]if not(os.clock()-st>_waitLim)then YY=13 continue end bc,xp,nJ=LG[AM]if type(bc)~=_K[315647]then YY=14 continue end bc,xp,nJ=pairs(bc)YY=14 elseif YY==13 then if c_ then YY=15 continue end local st=c.MobSpawn(sS,W7)if st then local fm=st local _dSp=(fm-W7.Position).Magnitude if _dSp>1100 and j5(fm,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dSp<1800 then c.StreamAround(fm,_dSp<=160)end if _dSp>75 then wL((_K[311487]):format(sS,e(fm)))B0((c.GetCruiseTarget and c.GetCruiseTarget(fm,W7.Position,16))or(fm+Vector3 .new(0,16,0)),{Height=0})task.wait(0.14)return end wL((_K[318311]):format(sS,e(fm)))B0(fm+Vector3 .new(0,18,0),{Height=0})task.wait(0.18)return elseif z8 then local _dZ=(z8-W7.Position).Magnitude if _dZ>1100 and j5(z8,W7,NP,wL,sS)then AN=nil return end if c.StreamAround and _dZ<1800 then c.StreamAround(z8,_dZ<=160)end wL((_K[311487]):format(sS,e(z8)))B0((c.GetCruiseTarget and _dZ>130 and c.GetCruiseTarget(z8,W7.Position,18))or(z8+Vector3 .new(0,18,0)),{Height=0})task.wait(0.18)return else wL((_K[311737]):format(sS))task.wait(0.4)return end elseif YY==14 then local st,fm=bc(xp,nJ)nJ=st if st==nil then qE[sS]=nil AN=nil local Jv=d local e4=(_K[317798]):format(AM,sS)Jv(e4)return end if type(fm)~=_K[315647]then YY=14 continue end if not fm.Task then YY=14 continue end if not fm.Task[sS]then YY=14 continue end dv[AM..st]=os.clock()+_K[312702]YY=14 elseif YY==15 then]=],2))
+_lootoraReplace(148,string.sub([=[!PA.HazeSpot=function(sW,NB)local Bd=PA.HazeMob(NB,bJ)if Bd then return Bd:GetPivot().Position end local wP=l:FindFirstChild(_K[319036])wP=wP and wP:FindFirstChild(_K[316912])local GL={}local ZP,Wd if wP then local MP=wP:GetChildren()if MP then ZP=GL Wd=MP else ZP=GL Wd={}end else ZP=GL Wd={}end for MP,TF in Wd do if string.find(TF.Name,NB,1,true)then table.insert(ZP,TF:GetPivot().Position)end end if#ZP==0 then return cp.Spawn(NB)end sW.HazeIndex=(sW.HazeIndex or 0)%#ZP+1 return ZP[sW.HazeIndex]end]=],2),string.sub([=[!PA.HazeSpot=function(sW,NB)local Bd=PA.HazeMob(NB,bJ)if Bd then return(c.ExtractSpawnPartPos and c.ExtractSpawnPartPos(Bd))or Bd:GetPivot().Position end local GL={}if c.OverrideMobSpawns and c.OverrideMobSpawns[NB]and c.KnownMobSpawns and c.KnownMobSpawns[NB]then for _,_kp in ipairs(c.KnownMobSpawns[NB])do table.insert(GL,_kp)end else local wP=l:FindFirstChild(_K[319036])wP=wP and wP:FindFirstChild(_K[316912])local Wd=wP and wP:GetChildren()or{}for _,TF in ipairs(Wd)do if string.find(TF.Name,NB,1,true)then table.insert(GL,(c.ExtractSpawnPartPos and c.ExtractSpawnPartPos(TF))or TF:GetPivot().Position)end end if c.KnownMobSpawns and c.KnownMobSpawns[NB]then for _,_kp in ipairs(c.KnownMobSpawns[NB])do table.insert(GL,_kp)end end end if #GL==0 then return cp.Spawn(NB)end sW.HazeIndex=(sW.HazeIndex or 0)%#GL+1 return GL[sW.HazeIndex]end]=],2))
+_lootoraReplace(149,string.sub([=[![_K[319419]]=Vector3 .new(-5026.36,323.52,-2996.28),[_K[319116]]=Vector3 .new(-12001.62,1707.39,-8789.04),Mansion=Vector3 .new(-12553.06,337.39,-7471.96),]=],2),string.sub([=[![_K[319419]]=Vector3 .new(-5026.36,323.52,-2996.28),[_K[319116]]=Vector3 .new(-10581.7,331.8,-8761.2),Mansion=Vector3 .new(-12553.06,337.39,-7471.96),]=],2))
+_lootoraReplace(150,string.sub([=[!y=function(uR)local Vv,zY={},l.Enemies;do(function(nv,WY,...)local qC=table.pack(...);table.move(qC,1,qC.n,WY+1,nv);end)(Vv,0,zY,game:GetService(_K[317698]))end;for nv,WY in Vv,nil,nil do for qC,bM in WY:GetChildren()do zY=bM.Name==uR and bM:FindFirstChildOfClass(_K[318795]);if zY then if zY.Health>0 then if not(c.StaleDimension(bM,WY))then return bM;end;end;end;end;end;return nil;end]=],2),string.sub([=[!y=function(uR)
+  local Vv={l:FindFirstChild("Enemies"),game:GetService(_K[317698])};
+  local _fbBoss=nil;
+  for _,WY in ipairs(Vv)do
+    if WY then
+      for _,bM in ipairs(WY:GetChildren())do
+        local zY=bM.Name==uR and bM:FindFirstChildOfClass(_K[318795]);
+        if zY and zY.Health>0 and not c.StaleDimension(bM,WY)then
+          if not(c.IsMobSkipped and c.IsMobSkipped(bM))then
+            return bM
+          elseif not _fbBoss and((iN and iN.IsBoss and iN.IsBoss(bM))or(I3 and I3[uR]~=nil))then
+            _fbBoss=bM
+          end
+        end
+      end
+    end
+  end;
+  return _fbBoss
+end]=],2))
+_lootoraReplace(151,string.sub([=[!zt=function(uR,Vv)
+  local zY={};
+  local _ztNow=os.clock();
+  local _lpName=game:GetService(_K[312940]).LocalPlayer and game:GetService(_K[312940]).LocalPlayer.Name or"";
+  _ensureBirthWatch();
+  local _ef=l and l:FindFirstChild("Enemies");
+  for _,WY in ipairs(_ef and _ef:GetChildren()or{})do
+    if WY.Name==uR and x(WY)then
+      c.CaptureMobBirth(WY);
+      if not(c._ghostMobUntil and(c._ghostMobUntil[WY]or 0)>_ztNow)then
+        local _ow=WY:GetAttribute("Owner");
+        local _le=WY:GetAttribute("LocalEnemy");
+        if(_ow==nil or _ow==""or _ow==_lpName)and(_le==nil or _le==""or _le==_lpName)then
+          local _mp=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position;
+          if _mp.X==_mp.X and(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(_mp,uR,c._curQuestGiver,c._curQuestName,false))then
+            table.insert(zY,WY);
+            if not XR[WY]then fQ(WY)end
+          end
+        end
+      end
+    end
+  end;
+  table.sort(zY,function(nv,WY)
+    local _pn=(c.GetMobServerPos and c.GetMobServerPos(nv))or nv.HumanoidRootPart.Position;
+    local _pw=(c.GetMobServerPos and c.GetMobServerPos(WY))or WY.HumanoidRootPart.Position;
+    return(_pn-Vv).Magnitude<(_pw-Vv).Magnitude
+  end);
+  return zY
+end]=],2),string.sub([=[!zt=function(uR,Vv)
+  local zY={};
+  local _skipped={};
+  local _newestSkipAt=0;
+  local _ztNow=os.clock();
+  local _lpName=game:GetService(_K[312940]).LocalPlayer and game:GetService(_K[312940]).LocalPlayer.Name or"";
+  _ensureBirthWatch();
+  local _ef=l and l:FindFirstChild("Enemies");
+  for _,WY in ipairs(_ef and _ef:GetChildren()or{})do
+    if WY.Name==uR and x(WY)then
+      c.CaptureMobBirth(WY);
+      local _ow=WY:GetAttribute("Owner");
+      local _le=WY:GetAttribute("LocalEnemy");
+      if(_ow==nil or _ow==""or _ow==_lpName)and(_le==nil or _le==""or _le==_lpName)then
+        local _wr=WY:FindFirstChild(_K[312770]);local _mp=(c.GetMobServerPos and c.GetMobServerPos(WY,_wr))or(_wr and _wr.Position);
+        if _mp and _mp.X==_mp.X and(not c.IsValidMobWorldPos or c.IsValidMobWorldPos(_mp,uR,c._curQuestGiver,c._curQuestName,false))then
+          if c.IsMobSkipped and c.IsMobSkipped(WY,_ztNow)then
+            _skipped[#_skipped+1]=WY;
+            local _sat=(c._skipMobAt and c._skipMobAt[WY])or 0;
+            if _sat>_newestSkipAt then _newestSkipAt=_sat end
+          else
+            table.insert(zY,WY);
+            if not XR[WY]then fQ(WY)end
+          end
+        end
+      end
+    end
+  end;
+  if #zY==0 and #_skipped>0 then
+    local _hasMulti=(c.KnownMobSpawns and c.KnownMobSpawns[uR]and #c.KnownMobSpawns[uR]>1)or(c.GetUnstreamedMobSpawns and #c.GetUnstreamedMobSpawns(uR,c._curQuestGiver,c._curQuestName)>0);
+    local _cool=_hasMulti and 6.5 or 4.2;
+    if(_ztNow-_newestSkipAt)>=_cool then
+      table.sort(_skipped,function(_a,_b)
+        return((c._skipMobAt and c._skipMobAt[_a])or 0)<((c._skipMobAt and c._skipMobAt[_b])or 0)
+      end);
+      local _rec=_skipped[1];
+      if c.ClearMobSkip then c.ClearMobSkip(_rec)end;
+      zY[1]=_rec
+    end
+  end;
+  table.sort(zY,function(nv,WY)
+    local _rn=nv:FindFirstChild(_K[312770]);local _rw=WY:FindFirstChild(_K[312770]);
+    local _pn=(c.GetMobServerPos and c.GetMobServerPos(nv,_rn))or(_rn and _rn.Position)or Vv;
+    local _pw=(c.GetMobServerPos and c.GetMobServerPos(WY,_rw))or(_rw and _rw.Position)or Vv;
+    return(_pn-Vv).Magnitude<(_pw-Vv).Magnitude
+  end);
+  return zY
+end]=],2))
+_lootoraReplace(152,string.sub([=[!  local _cur=(c._bdCurPick and uR[c._bdCurPick]and c._bdCurPick)or(uR[zY]and zY)or Vv;
+  local _sp=wP and wP(_cur,type(uR[_cur])=="string"and uR[_cur]or nil,c._lastMobMap or{});
+  local _now=os.clock();
+  if _sp and WY and(WY.Position-_sp).Magnitude<=200 then
+    if not c._bdWaitAt then
+      c._bdWaitAt=_now
+    elseif(_now-c._bdWaitAt)>=2.2 then
+      c._bdWaitAt=_now;
+      local _idx=1;
+      for _i=1,#_keys do
+        if _keys[_i]==_cur then _idx=(_i%#_keys)+1;break end
+      end;
+      _cur=_keys[_idx]
+    end
+  else
+    c._bdWaitAt=nil
+  end;
+  c._bdCurPick=_cur;
+  return _cur
+end;]=],2),string.sub([=[!  local _cur=(c._bdCurPick and uR[c._bdCurPick]and c._bdCurPick)or(uR[zY]and zY)or Vv;
+  local _now=os.clock();
+  if c._skipMobTypeUntil and(c._skipMobTypeUntil[_cur]or 0)>_now then
+    for _k=1,#_keys do
+      local _idx=1;
+      for _i=1,#_keys do
+        if _keys[_i]==_cur then _idx=(_i%#_keys)+1;break end
+      end;
+      local _cand=_keys[_idx];
+      _cur=_cand;
+      if(c._skipMobTypeUntil[_cand]or 0)<=_now then break end
+    end;
+    c._bdWaitAt=nil;
+    c._bdCurPick=_cur;
+    return _cur
+  end;
+  local _sp=wP and wP(_cur,type(uR[_cur])=="string"and uR[_cur]or nil,c._lastMobMap or{});
+  if _sp and WY and(WY.Position-_sp).Magnitude<=200 then
+    if not c._bdWaitAt then
+      c._bdWaitAt=_now
+    elseif(_now-c._bdWaitAt)>=2.2 then
+      c._bdWaitAt=_now;
+      local _idx=1;
+      for _i=1,#_keys do
+        if _keys[_i]==_cur then _idx=(_i%#_keys)+1;break end
+      end;
+      _cur=_keys[_idx]
+    end
+  else
+    c._bdWaitAt=nil
+  end;
+  c._bdCurPick=_cur;
+  return _cur
+end;]=],2))
+_lootoraReplace(153,string.sub([=[!  c._mobSync=setmetatable({},{__mode="k"});
+  c._lowYUntil=setmetatable({},{__mode="k"});
+  c._ghostMobUntil=setmetatable({},{__mode="k"});
+  c._mobBirthPos=c._mobBirthPos or setmetatable({},{__mode="k"});
+  c.IsMobServerDesynced=function(_mob)
+    if not _mob then return false,nil end;
+    local _st=c._mobSync[_mob];
+    if _st and(_st.useOrigUntil or 0)>os.clock()then
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _op=_st.origPos or(c._mobBirthPos and c._mobBirthPos[_mob])or(_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position);
+      if typeof(_op)=="Vector3"then return true,_op end
+    end;
+    return false,nil
+  end;
+  c.GetMobServerPos=function(_mob,_hrp)
+    _hrp=_hrp or(_mob and _mob:FindFirstChild(_K[312770]));
+    local _isDes,_orig=c.IsMobServerDesynced(_mob);
+    if _isDes and _orig then return _orig end;
+    return _hrp and _hrp.Position or nil
+  end;
+  c.TrackCombatSync=function(_mob,_mHrp,_pHrp)
+    if not _mob then return end;
+    local _hum=_mob:FindFirstChildOfClass(_K[318795]);
+    _mHrp=_mHrp or _mob:FindFirstChild(_K[312770]);
+    if not _hum or _hum.Health<=0 or not _mHrp or not _pHrp then return end;
+    if c.CaptureMobBirth then c.CaptureMobBirth(_mob)end;
+    local _now=os.clock();
+    local _tp=c.GetMobServerPos(_mob,_mHrp)or _mHrp.Position;
+    local _dist=(_pHrp.Position-_tp).Magnitude;
+    local _st=c._mobSync[_mob];
+    if not _st then
+      _st={hp=_hum.Health,dmgAt=_now,pulseAt=0,pulses=0,useOrigUntil=0};
+      c._mobSync[_mob]=_st;
+      return
+    end;
+    if _hum.Health<_st.hp-0.001 then
+      _st.hp=_hum.Health;
+      _st.dmgAt=_now;
+      _st.pulses=0;
+      _st.useOrigUntil=0;
+      c._mobBirthPos[_mob]=_tp;
+      c._lowYUntil[_mob]=nil;
+      c._ghostMobUntil[_mob]=nil;
+      return
+    end;
+    if _hum.Health>_st.hp then _st.hp=_hum.Health end;
+    if _dist>40 or(_now-(c.FightAt or 0))>0.95 then
+      _st.dmgAt=_now;
+      return
+    end;
+    if(_now-_st.dmgAt)>=0.75 then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _birth=c._mobBirthPos and c._mobBirthPos[_mob];
+      local _hqOrig=_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position or nil;
+      local _trueOrig=(_birth and(_birth-_mHrp.Position).Magnitude>6.5 and _birth)or(_hqOrig and(_hqOrig-_mHrp.Position).Magnitude>6.5 and _hqOrig)or _birth or _hqOrig;
+      if _trueOrig and(_trueOrig-_mHrp.Position).Magnitude>6.5 then
+        _st.origPos=_trueOrig;
+        _st.useOrigUntil=_now+6.5;
+        if iN then
+          if iN.Ghosts then iN.Ghosts[_mob]=_now+6.5 end;
+          if _hq and iN.ReleaseOne then pcall(iN.ReleaseOne,_mob,_hq,false)end;
+          if iN.LockName==_mob.Name then
+            iN.LockPos=_trueOrig;
+            iN.LockAt=_now
+          end
+        end;
+        pcall(function()
+          _mHrp.AssemblyLinearVelocity=Vector3 .zero;
+          _mHrp.AssemblyAngularVelocity=Vector3 .zero;
+          _mHrp.CFrame=CFrame.new(_trueOrig)
+        end)
+      end;
+      if(_now-(_st.pulseAt or 0))>=0.85 then
+        _st.pulseAt=_now;
+        _st.pulses=(_st.pulses or 0)+1;
+        c._resyncBobUntil=_now+0.24;
+        if _st.pulses>=2 then
+          c._ghostMobUntil[_mob]=_now+18.0;
+          if iN then
+            if iN.Ghosts then iN.Ghosts[_mob]=_now+18.0 end;
+            if _hq and iN.ReleaseOne then pcall(iN.ReleaseOne,_mob,_hq,false)end
+          end;
+          if c.StreamAround then c.StreamAround(_pHrp.Position,true)end
+        end
+      end
+    end
+  end;
+  if type(Wd)=="table"then
+    Wd.Offset=function(Zw)
+      if not Zw then return 14.5 end;
+      if Zw.Name==_K[312979]or Zw.Name==_K[315216]then return-30 end;
+      local _isBoss=(iN and iN.IsBoss and iN.IsBoss(Zw))or false;
+      if not Wd.Offsets[Zw]then
+        local _okE,_ext=pcall(Zw.GetExtentsSize,Zw);
+        local _rawH=(_okE and typeof(_ext)=="Vector3"and _ext.Y*0.5)or 3.5;
+        Wd.Offsets[Zw]=math.clamp(_rawH,2.5,_isBoss and 10.0 or 6.0)
+      end;
+      local XR=math.clamp(Wd.Offsets[Zw]or 3.5,2.5,_isBoss and 10.0 or 6.0);
+      local _now=os.clock();
+      if(c._lowYUntil[Zw]or 0)>_now then
+        return math.clamp(XR+6.5,10.5,13.0)
+      end;
+      local _lowM1=(getgenv().__NuBfFruitShot~=nil)or(i==_K[313251])or(i==_K[319183]);
+      if not _lowM1 and v and v.isOn then
+        local _ch=game:GetService(_K[312940]).LocalPlayer.Character;
+        local _tl=_ch and _ch:FindFirstChildOfClass(_K[318550]);
+        local _tk=_tl and c.ToolKind and c.ToolKind(_tl);
+        if _tk==_K[319183]or _tk==_K[318889]or((v.weapon==_K[319183]or v.weapon==_K[313251])and(w.OnlyM1Farm or(c.MobHpPct and c.MobHpPct(Zw)<=(v.healthPercent or 40))))then
+          _lowM1=true
+        end
+      end;
+      if _lowM1 then return math.clamp(XR+6.5,11.0,14.5)end;
+      if _isBoss then return math.clamp(XR+8.5,14.0,18.0)end;
+      local _fy=tonumber(w and w.FarmY)or 15;
+      return math.clamp(math.min(_fy,XR+9.5),13.5,16.0)
+    end;
+    Wd.Lift=function()
+      local _now=os.clock();
+      if(c._forceCloseRangeUntil or 0)>_now then return 0 end;
+      if _now<(Wd.MobDodgeUntil or 0)then return 2.5 end;
+      return 0
+    end;
+    Wd.Follow=function(Zw)
+      local XR=Zw and Zw:FindFirstChildOfClass(_K[318795]);
+      if not XR then return end;
+      if XR.DisplayName:find(_K[319208])then Wd.Watch(Zw)end;
+      local _chr=game:GetService(_K[312940]).LocalPlayer.Character;
+      local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+      local _safe=_pHrp and Wd.Safe(_pHrp.Position);
+      if _safe then return B0(_safe,{Height=0,SmoothTime=0})end;
+      local _mHrp=Zw:FindFirstChild(_K[312770]);
+      local _tp=c.GetMobServerPos(Zw,_mHrp)or(_mHrp and _mHrp.Position)or Zw:GetPivot().Position;
+      local _now=os.clock();
+      local Vv;
+      if Wd.Watched==Zw and _now<(Wd.DodgeUntil or 0)then
+        if Zw.Name==_K[312979]then return B0(Wd.Escape(Zw),{Height=0,SmoothTime=0})end;
+        Vv=Wd.Offset(Zw)+(((c._forceCloseRangeUntil or 0)>_now)and 4 or 14)
+      else
+        Vv=Wd.Offset(Zw)+Wd.Lift()
+      end;
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _sm=(_pHrp and(_pHrp.Position-_tp).Magnitude>65)and 0.08 or 0;
+      return B0(Vector3 .new(_tp.X,_tp.Y+Vv+_bob,_tp.Z),{Height=0,SmoothTime=_sm})
+    end
+  end;
+  c.SyncFarmAnchor=function(sS,c_,zL,W7)
+    c.TrackCombatSync(c_,zL,W7);
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if(_tp-zL.Position).Magnitude>6.5 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=_tp;
+        iN.LockAt=os.clock()
+      end;
+      return CFrame.new(_tp),_tp
+    end;
+    local _anch=iN.Anchor(sS,c_,zL);
+    if(zL.Position-_anch).Magnitude>14 and W7 and(W7.Position-zL.Position).Magnitude>28 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=zL.Position;
+        iN.LockAt=os.clock()
+      end;
+      _anch=zL.Position
+    end;
+    return CFrame.new(_anch),_tp
+  end;
+  c.HoverFarmMob=function(c_,zL,W7,AN)
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if C and C.Enabled and iN and not iN.IsBoss(c_)and iN.CanPull(c_,zL)and not c.IsMobServerDesynced(c_)and AN and(_tp-AN.Position).Magnitude<=5.5 then
+      local _now=os.clock();
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _y=math.max(AN.Position.Y,_tp.Y)+Wd.Offset(c_)+Wd.Lift()+_bob;
+      local _sm=(W7 and(W7.Position-_tp).Magnitude>65)and 0.08 or 0;
+      B0(Vector3 .new(_tp.X,_y,_tp.Z),{Height=0,SmoothTime=_sm});
+      return true
+    end;
+    Wd.Follow(c_);
+    return false
+  end;
+  c.CanAttackFarmMob=function(c_,zL,W7,_tool)
+    local _tp=c.GetMobServerPos(c_,zL)or(zL and zL.Position);
+    if not _tp or not W7 then return false end;
+    local _d=(W7.Position-_tp).Magnitude;
+    local _tk=_tool and c.ToolKind and c.ToolKind(_tool);
+    local _lim=((_tk==_K[319183]or _tk==_K[318889])or(iN and iN.IsBoss and iN.IsBoss(c_)))and _K[311538]or 38;
+    return _d<=_lim
+  end;
+  c.PickBestPrimaryMob=function(_prim,_list,_chr)
+    local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+    if not _pHrp then return _prim end;
+    local _pPos=_pHrp.Position;
+    local _now=os.clock();
+    local function _eval(_m)
+      if not _m or not x(_m)or not D(_m)then return nil end;
+      local _sp=c.GetMobServerPos(_m);
+      if not _sp then return nil end;
+      local _d=(_sp-_pPos).Magnitude;
+      local _des=c.IsMobServerDesynced(_m)or((c._ghostMobUntil[_m]or 0)>_now);
+      return _d+(_des and 400 or 0),_d,_des
+    end;
+    local _pSc,_pD,_pDes=_eval(_prim);
+    if _pSc and not _pDes and _pD<=26 then return _prim end;
+    local _best,_bestSc=_prim,(_pSc or math.huge);
+    for _,_m in pairs(_list or{})do
+      local _sc,_d,_des=_eval(_m);
+      if _sc and not _des and _d<=34 and _sc<_bestSc then
+        _best=_m;_bestSc=_sc
+      end
+    end;
+    if _best==_prim and(_pDes or not _pD or _pD>30)then
+      local _ef=l and l:FindFirstChild("Enemies");
+      if _ef then
+        for _,_m in ipairs(_ef:GetChildren())do
+          local _sc,_d,_des=_eval(_m);
+          if _sc and not _des and _d<=34 and _sc<_bestSc then
+            _best=_m;_bestSc=_sc
+          end
+        end
+      end
+    end;
+    return _best
+  end
+end;
+c.IsInRaid=function()]=],2),string.sub([=[!  c._mobSync=setmetatable({},{__mode="k"});
+  c._lowYUntil=setmetatable({},{__mode="k"});
+  c._ghostMobUntil=setmetatable({},{__mode="k"});
+  c._skipMobUntil=setmetatable({},{__mode="k"});
+  c._skipMobAt=setmetatable({},{__mode="k"});
+  c._skipMobPos=setmetatable({},{__mode="k"});
+  c._skipMobHp=setmetatable({},{__mode="k"});
+  c._skipMobTypeUntil={};
+  c._mobBirthPos=c._mobBirthPos or setmetatable({},{__mode="k"});
+  c.ClearMobSkip=function(_mob)
+    if not _mob then return end;
+    c._skipMobUntil[_mob]=nil;
+    c._skipMobAt[_mob]=nil;
+    c._skipMobPos[_mob]=nil;
+    c._skipMobHp[_mob]=nil;
+    c._ghostMobUntil[_mob]=nil;
+    if iN and iN.Ghosts then iN.Ghosts[_mob]=nil end;
+    local _st=c._mobSync[_mob];
+    if _st then
+      local _now=os.clock();
+      _st.dmgAt=_now;
+      _st.progressAt=_now;
+      _st.pulses=0;
+      _st.triedResync=nil;
+      _st.resyncArriveAt=nil
+    end
+  end;
+  c.IsMobSkipped=function(_mob,_now)
+    if not _mob then return false end;
+    _now=_now or os.clock();
+    local _u=math.max(c._skipMobUntil[_mob]or 0,c._ghostMobUntil[_mob]or 0);
+    if _u<=_now then return false end;
+    local _hm=_mob:FindFirstChildOfClass(_K[318795]);
+    local _sh=c._skipMobHp[_mob];
+    if _hm and _sh and _hm.Health<_sh-0.001 then
+      c.ClearMobSkip(_mob);
+      return false
+    end;
+    local _hr=_mob:FindFirstChild(_K[312770]);
+    local _sp=c._skipMobPos[_mob];
+    if _hr and _sp and not(iN and iN.Held and iN.Held[_mob])and(_hr.Position-_sp).Magnitude>18 then
+      c.ClearMobSkip(_mob);
+      return false
+    end;
+    return true
+  end;
+  c.SkipUnattackableMob=function(_mob,_pHrp,_ttl)
+    if not _mob then return false end;
+    local _isBoss=(iN and iN.IsBoss and iN.IsBoss(_mob))or(I3 and _mob.Name and I3[_mob.Name]~=nil);
+    local _now=os.clock();
+    if _isBoss then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      c._resyncBobUntil=_now+0.30;
+      return false
+    end;
+    local _dur=_ttl or 20.0;
+    local _hm=_mob:FindFirstChildOfClass(_K[318795]);
+    local _hr=_mob:FindFirstChild(_K[312770]);
+    local _tp=(_hr and _hr.Position)or(c.GetMobServerPos and c.GetMobServerPos(_mob,_hr));
+    c._skipMobUntil[_mob]=_now+_dur;
+    c._ghostMobUntil[_mob]=_now+_dur;
+    c._skipMobAt[_mob]=_now;
+    c._skipMobHp[_mob]=_hm and _hm.Health or nil;
+    c._skipMobPos[_mob]=_tp;
+    if iN then
+      if iN.Ghosts then iN.Ghosts[_mob]=_now+_dur end;
+      if iN.Held and iN.Held[_mob]and iN.ReleaseOne then
+        pcall(iN.ReleaseOne,_mob,iN.Held[_mob],true)
+      end;
+      if type(iN.Mobs)=="table"then
+        for _idx=#iN.Mobs,1,-1 do
+          if iN.Mobs[_idx]==_mob then table.remove(iN.Mobs,_idx)end
+        end
+      end;
+      if iN.Focus==_mob then iN.Focus=nil end;
+      iN.LockPos=nil;
+      iN.LockName=nil;
+      iN.Center=nil
+    end;
+    c._forceReanchor=true;
+    if type(c._lastMobMap)=="table"and _mob.Name then
+      c._lastMobMap[_mob.Name]=nil
+    end;
+    if _tp then
+      c._avoidSpawnPos=_tp;
+      c._avoidSpawnUntil=_now+12.0
+    end;
+    if c.SpawnCycle then
+      c.SpawnCycle.Index=(c.SpawnCycle.Index or 1)+1;
+      c.SpawnCycle.At=0
+    end;
+    local _hasOther=false;
+    local _ef=l and l:FindFirstChild("Enemies");
+    if _ef and _mob.Name then
+      for _,_om in ipairs(_ef:GetChildren())do
+        if _om~=_mob and _om.Name==_mob.Name and x(_om)and not c.IsMobSkipped(_om,_now)then
+          _hasOther=true;
+          break
+        end
+      end;
+      if not _hasOther then
+        c._skipMobTypeUntil[_mob.Name]=_now+7.5;
+        if c.StreamAround and _pHrp then c.StreamAround(_pHrp.Position,true)end
+      end
+    end;
+    return true
+  end;
+  c.IsMobServerDesynced=function(_mob)
+    if not _mob then return false,nil end;
+    local _st=c._mobSync[_mob];
+    if _st and(_st.useOrigUntil or 0)>os.clock()then
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _op=_st.origPos or(c._mobBirthPos and c._mobBirthPos[_mob])or(_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position);
+      if typeof(_op)=="Vector3"then return true,_op end
+    end;
+    return false,nil
+  end;
+  c.GetMobServerPos=function(_mob,_hrp)
+    _hrp=_hrp or(_mob and _mob:FindFirstChild(_K[312770]));
+    local _isDes,_orig=c.IsMobServerDesynced(_mob);
+    if _isDes and _orig then return _orig end;
+    return _hrp and _hrp.Position or nil
+  end;
+  c.TrackCombatSync=function(_mob,_mHrp,_pHrp)
+    if not _mob then return end;
+    local _hum=_mob:FindFirstChildOfClass(_K[318795]);
+    _mHrp=_mHrp or _mob:FindFirstChild(_K[312770]);
+    if not _hum or _hum.Health<=0 or not _mHrp or not _pHrp then return end;
+    if c.CaptureMobBirth then c.CaptureMobBirth(_mob)end;
+    local _now=os.clock();
+    local _tp=c.GetMobServerPos(_mob,_mHrp)or _mHrp.Position;
+    local _dist=(_pHrp.Position-_tp).Magnitude;
+    local _st=c._mobSync[_mob];
+    if not _st then
+      _st={hp=_hum.Health,dmgAt=_now,pulseAt=0,pulses=0,useOrigUntil=0,bestDist=_dist,progressAt=_now};
+      c._mobSync[_mob]=_st;
+      return
+    end;
+    if _hum.Health<_st.hp-0.001 then
+      _st.hp=_hum.Health;
+      _st.dmgAt=_now;
+      _st.progressAt=_now;
+      _st.bestDist=_dist;
+      _st.pulses=0;
+      _st.useOrigUntil=0;
+      _st.triedResync=nil;
+      _st.resyncArriveAt=nil;
+      c._mobBirthPos[_mob]=_tp;
+      c._lowYUntil[_mob]=nil;
+      c.ClearMobSkip(_mob);
+      return
+    end;
+    if _hum.Health>_st.hp then _st.hp=_hum.Health end;
+    if c._warpingPortalC or(c.FarmPause and c.FarmPause())or((_now-(Vl or 0))<2.2)then
+      _st.dmgAt=_now;
+      _st.progressAt=_now;
+      _st.bestDist=_dist;
+      return
+    end;
+    if _dist>130 then
+      _st.dmgAt=_now;
+      _st.progressAt=_now;
+      _st.bestDist=_dist;
+      return
+    end;
+    if _dist>55 then
+      if _dist<(_st.bestDist or math.huge)-4.0 then
+        _st.bestDist=_dist;
+        _st.progressAt=_now;
+        _st.dmgAt=_now;
+        return
+      end;
+      if(_now-(_st.progressAt or _now))>=1.85 then
+        c.SkipUnattackableMob(_mob,_pHrp,20.0)
+      end;
+      return
+    end;
+    _st.bestDist=_dist;
+    _st.progressAt=_now;
+    if(_st.useOrigUntil or 0)>_now and _st.origPos then
+      if(_pHrp.Position-_st.origPos).Magnitude<=45 then
+        _st.resyncArriveAt=_st.resyncArriveAt or _now
+      end
+    end;
+    local _noDmgSec=_now-_st.dmgAt;
+    if _noDmgSec>=0.65 then
+      c._lowYUntil[_mob]=_now+5.0;
+      c._forceCloseRangeUntil=_now+3.0;
+      local _chr=_pHrp.Parent;
+      if _chr and not _chr:FindFirstChild(_K[312122])and(_now-(c._busoNudgeAt or 0))>2.0 then
+        c._busoNudgeAt=_now;
+        if type(c.Invoke)=="function"then
+          task.spawn(function()pcall(c.Invoke,_K[318898])end)
+        end
+      end;
+      local _hq=iN and iN.Held and iN.Held[_mob];
+      local _birth=c._mobBirthPos and c._mobBirthPos[_mob];
+      local _hqOrig=_hq and typeof(_hq.OrigCF)=="CFrame"and _hq.OrigCF.Position or nil;
+      local _trueOrig=(_birth and(_birth-_mHrp.Position).Magnitude>6.5 and _birth)or(_hqOrig and(_hqOrig-_mHrp.Position).Magnitude>6.5 and _hqOrig)or nil;
+      if _trueOrig and not _st.triedResync then
+        _st.triedResync=true;
+        _st.resyncAt=_now;
+        _st.resyncArriveAt=nil;
+        _st.origPos=_trueOrig;
+        _st.useOrigUntil=_now+6.5;
+        if iN then
+          if iN.Ghosts then iN.Ghosts[_mob]=_now+6.5 end;
+          if _hq and iN.ReleaseOne then pcall(iN.ReleaseOne,_mob,_hq,false)end;
+          if iN.LockName==_mob.Name then
+            iN.LockPos=_trueOrig;
+            iN.LockAt=_now
+          end
+        end;
+        pcall(function()
+          _mHrp.AssemblyLinearVelocity=Vector3 .zero;
+          _mHrp.AssemblyAngularVelocity=Vector3 .zero;
+          _mHrp.CFrame=CFrame.new(_trueOrig)
+        end)
+      end;
+      if(_now-(_st.pulseAt or 0))>=0.70 then
+        _st.pulseAt=_now;
+        _st.pulses=(_st.pulses or 0)+1;
+        c._resyncBobUntil=_now+0.24
+      end;
+      local _shouldSkip=false;
+      if _st.triedResync and(_st.useOrigUntil or 0)>_now then
+        local _nearOrig=_st.origPos and(_pHrp.Position-_st.origPos).Magnitude<=45;
+        if(_nearOrig and(_now-(_st.resyncAt or _now))>=0.75)or(_st.resyncArriveAt and(_now-_st.resyncArriveAt)>=0.70)or _noDmgSec>=1.95 then
+          _shouldSkip=true
+        end
+      elseif _noDmgSec>=1.30 then
+        _shouldSkip=true
+      end;
+      if _shouldSkip then
+        c.SkipUnattackableMob(_mob,_pHrp,20.0)
+      end
+    end
+  end;
+  if type(ZP)=="table"and not ZP._lootoraSkipWrapped then
+    ZP._lootoraSkipWrapped=true;
+    local _origInside=ZP.Inside;
+    ZP.Inside=function(Zw,XR)
+      if c.IsMobSkipped and c.IsMobSkipped(Zw)then return false end;
+      return _origInside(Zw,XR)
+    end
+  end;
+  if type(Wd)=="table"then
+    Wd.Offset=function(Zw)
+      if not Zw then return 14.5 end;
+      if Zw.Name==_K[312979]or Zw.Name==_K[315216]then return-30 end;
+      local _isBoss=(iN and iN.IsBoss and iN.IsBoss(Zw))or false;
+      if not Wd.Offsets[Zw]then
+        local _okE,_ext=pcall(Zw.GetExtentsSize,Zw);
+        local _rawH=(_okE and typeof(_ext)=="Vector3"and _ext.Y*0.5)or 3.5;
+        Wd.Offsets[Zw]=math.clamp(_rawH,2.5,_isBoss and 10.0 or 6.0)
+      end;
+      local XR=math.clamp(Wd.Offsets[Zw]or 3.5,2.5,_isBoss and 10.0 or 6.0);
+      local _now=os.clock();
+      if(c._lowYUntil[Zw]or 0)>_now then
+        return math.clamp(XR+6.5,10.5,13.0)
+      end;
+      local _lowM1=(getgenv().__NuBfFruitShot~=nil)or(i==_K[313251])or(i==_K[319183]);
+      if not _lowM1 and v and v.isOn then
+        local _ch=game:GetService(_K[312940]).LocalPlayer.Character;
+        local _tl=_ch and _ch:FindFirstChildOfClass(_K[318550]);
+        local _tk=_tl and c.ToolKind and c.ToolKind(_tl);
+        if _tk==_K[319183]or _tk==_K[318889]or((v.weapon==_K[319183]or v.weapon==_K[313251])and(w.OnlyM1Farm or(c.MobHpPct and c.MobHpPct(Zw)<=(v.healthPercent or 40))))then
+          _lowM1=true
+        end
+      end;
+      if _lowM1 then return math.clamp(XR+6.5,11.0,14.5)end;
+      if _isBoss then return math.clamp(XR+8.5,14.0,18.0)end;
+      local _fy=tonumber(w and w.FarmY)or 15;
+      return math.clamp(math.min(_fy,XR+9.5),13.5,16.0)
+    end;
+    Wd.Lift=function()
+      local _now=os.clock();
+      if(c._forceCloseRangeUntil or 0)>_now then return 0 end;
+      if _now<(Wd.MobDodgeUntil or 0)then return 2.5 end;
+      return 0
+    end;
+    Wd.Follow=function(Zw)
+      local XR=Zw and Zw:FindFirstChildOfClass(_K[318795]);
+      if not XR then return end;
+      if XR.DisplayName:find(_K[319208])then Wd.Watch(Zw)end;
+      local _chr=game:GetService(_K[312940]).LocalPlayer.Character;
+      local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+      local _safe=_pHrp and Wd.Safe(_pHrp.Position);
+      if _safe then return B0(_safe,{Height=0,SmoothTime=0})end;
+      local _mHrp=Zw:FindFirstChild(_K[312770]);
+      local _tp=c.GetMobServerPos(Zw,_mHrp)or(_mHrp and _mHrp.Position)or Zw:GetPivot().Position;
+      local _now=os.clock();
+      local Vv;
+      if Wd.Watched==Zw and _now<(Wd.DodgeUntil or 0)then
+        if Zw.Name==_K[312979]then return B0(Wd.Escape(Zw),{Height=0,SmoothTime=0})end;
+        Vv=Wd.Offset(Zw)+(((c._forceCloseRangeUntil or 0)>_now)and 4 or 14)
+      else
+        Vv=Wd.Offset(Zw)+Wd.Lift()
+      end;
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _sm=(_pHrp and(_pHrp.Position-_tp).Magnitude>65)and 0.08 or 0;
+      return B0(Vector3 .new(_tp.X,_tp.Y+Vv+_bob,_tp.Z),{Height=0,SmoothTime=_sm})
+    end
+  end;
+  c.SyncFarmAnchor=function(sS,c_,zL,W7)
+    zL=zL or(c_ and c_:FindFirstChild(_K[312770]));
+    if not zL then return CFrame.new(),Vector3 .zero end;
+    c.TrackCombatSync(c_,zL,W7);
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if(_tp-zL.Position).Magnitude>6.5 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=_tp;
+        iN.LockAt=os.clock()
+      end;
+      return CFrame.new(_tp),_tp
+    end;
+    local _anch=iN.Anchor(sS,c_,zL);
+    if(zL.Position-_anch).Magnitude>14 and W7 and(W7.Position-zL.Position).Magnitude>28 then
+      if iN then
+        iN.LockName=sS;
+        iN.LockPos=zL.Position;
+        iN.LockAt=os.clock()
+      end;
+      _anch=zL.Position
+    end;
+    return CFrame.new(_anch),_tp
+  end;
+  c.HoverFarmMob=function(c_,zL,W7,AN)
+    local _tp=c.GetMobServerPos(c_,zL)or zL.Position;
+    if C and C.Enabled and iN and not iN.IsBoss(c_)and iN.CanPull(c_,zL)and not c.IsMobServerDesynced(c_)and AN and(_tp-AN.Position).Magnitude<=5.5 then
+      local _now=os.clock();
+      local _bob=(_now<(c._resyncBobUntil or 0))and(math.sin(_now*45)*1.25)or 0;
+      local _y=math.max(AN.Position.Y,_tp.Y)+Wd.Offset(c_)+Wd.Lift()+_bob;
+      local _sm=(W7 and(W7.Position-_tp).Magnitude>65)and 0.08 or 0;
+      B0(Vector3 .new(_tp.X,_y,_tp.Z),{Height=0,SmoothTime=_sm});
+      return true
+    end;
+    Wd.Follow(c_);
+    return false
+  end;
+  c.CanAttackFarmMob=function(c_,zL,W7,_tool)
+    local _tp=c.GetMobServerPos(c_,zL)or(zL and zL.Position);
+    if not _tp or not W7 then return false end;
+    local _d=(W7.Position-_tp).Magnitude;
+    local _tk=_tool and c.ToolKind and c.ToolKind(_tool);
+    local _lim=((_tk==_K[319183]or _tk==_K[318889])or(iN and iN.IsBoss and iN.IsBoss(c_)))and _K[311538]or 46;
+    return _d<=_lim
+  end;
+  c.PickBestPrimaryMob=function(_prim,_list,_chr)
+    local _pHrp=_chr and _chr:FindFirstChild(_K[312770]);
+    if not _pHrp then return _prim end;
+    local _pPos=_pHrp.Position;
+    local _now=os.clock();
+    local function _eval(_m)
+      if not _m or not x(_m)or not D(_m)then return nil end;
+      if c.IsMobSkipped and c.IsMobSkipped(_m,_now)then return nil end;
+      local _sp=c.GetMobServerPos(_m);
+      if not _sp then return nil end;
+      local _d=(_sp-_pPos).Magnitude;
+      local _des=c.IsMobServerDesynced(_m);
+      return _d+(_des and 400 or 0),_d,_des
+    end;
+    local _pSc,_pD,_pDes=_eval(_prim);
+    if _pSc and not _pDes and _pD<=26 then return _prim end;
+    local _best,_bestSc=_prim,(_pSc or math.huge);
+    for _,_m in pairs(_list or{})do
+      local _sc,_d,_des=_eval(_m);
+      if _sc and not _des and _d<=36 and _sc<_bestSc then
+        _best=_m;_bestSc=_sc
+      end
+    end;
+    if _best==_prim and(not _pSc or _pDes or not _pD or _pD>30)then
+      local _ef=l and l:FindFirstChild("Enemies");
+      if _ef then
+        for _,_m in ipairs(_ef:GetChildren())do
+          local _sc,_d,_des=_eval(_m);
+          if _sc and not _des and _d<=36 and _sc<_bestSc then
+            _best=_m;_bestSc=_sc
+          end
+        end
+      end
+    end;
+    return _best
+  end
+end;
+c.IsInRaid=function()]=],2))
+_lootoraReplace(154,string.sub([=[!  if #P9==0 then return nil end;
+  local PR=c.SpawnCycle;
+  if _peekOnly then
+    if PR.Name~=NP then
+      local _bestIdx=1;
+      if IM then
+        local _bd=math.huge;
+        for _i=1,#P9 do
+          local _d=(P9[_i]-IM.Position).Magnitude;
+          if _d<_bd then _bd=_d;_bestIdx=_i end
+        end
+      end;
+      return P9[_bestIdx]
+    end;
+    return P9[(PR.Index-1)%#P9+1]
+  end;
+  local _now=os.clock();
+  if PR.Name~=NP then
+    PR.Name=NP;
+    local _bestIdx=1;
+    if IM then
+      local _bd=math.huge;
+      for _i=1,#P9 do
+        local _d=(P9[_i]-IM.Position).Magnitude;
+        if _d<_bd then _bd=_d;_bestIdx=_i end
+      end
+    end;
+    PR.Index=_bestIdx;
+    PR.At=_now
+  end;
+  local H3=P9[(PR.Index-1)%#P9+1];
+  if IM then
+    local _hDist=F(IM.Position,H3);
+    local _yDiff=math.abs(IM.Position.Y-H3.Y);
+    if _hDist<=75 and _yDiff<=150 then
+      if c.StreamAround and(_now-(PR.StreamAt or 0))>0.55 then
+        PR.StreamAt=_now;
+        c.StreamAround(H3,true)
+      end;
+      if(_now-(PR.At or 0))>0.65 then
+        PR.Index=(PR.Index%#P9)+1;
+        PR.At=_now;
+        H3=P9[(PR.Index-1)%#P9+1]
+      end
+    elseif _hDist>110 then
+      PR.At=_now
+    end
+  end;
+  return H3
+end;c.PeekMobSpawn=]=],2),string.sub([=[!  if #P9>1 and c._avoidSpawnPos and(c._avoidSpawnUntil or 0)>os.clock()then
+    local _flt={};
+    for _i=1,#P9 do
+      if(P9[_i]-c._avoidSpawnPos).Magnitude>90 then _flt[#_flt+1]=P9[_i]end
+    end;
+    if #_flt>0 then P9=_flt end
+  end;
+  if #P9==0 then return nil end;
+  local PR=c.SpawnCycle;
+  if _peekOnly then
+    if PR.Name~=NP then
+      local _bestIdx=1;
+      if IM then
+        local _bd=math.huge;
+        for _i=1,#P9 do
+          local _d=(P9[_i]-IM.Position).Magnitude;
+          if _d<_bd then _bd=_d;_bestIdx=_i end
+        end
+      end;
+      return P9[_bestIdx]
+    end;
+    return P9[(PR.Index-1)%#P9+1]
+  end;
+  local _now=os.clock();
+  if PR.Name~=NP then
+    PR.Name=NP;
+    local _bestIdx=1;
+    if IM then
+      local _bd=math.huge;
+      for _i=1,#P9 do
+        local _d=(P9[_i]-IM.Position).Magnitude;
+        if _d<_bd then _bd=_d;_bestIdx=_i end
+      end
+    end;
+    PR.Index=_bestIdx;
+    PR.At=_now
+  end;
+  local H3=P9[(PR.Index-1)%#P9+1];
+  if IM then
+    local _hDist=F(IM.Position,H3);
+    local _yDiff=math.abs(IM.Position.Y-H3.Y);
+    if _hDist<=75 and _yDiff<=150 then
+      if c.StreamAround and(_now-(PR.StreamAt or 0))>0.55 then
+        PR.StreamAt=_now;
+        c.StreamAround(H3,true)
+      end;
+      if(_now-(PR.At or 0))>0.65 then
+        PR.Index=(PR.Index%#P9)+1;
+        PR.At=_now;
+        H3=P9[(PR.Index-1)%#P9+1]
+      end
+    elseif _hDist>110 then
+      PR.At=_now
+    end
+  end;
+  return H3
+end;c.PeekMobSpawn=]=],2))
+_lootoraReplace(155,string.sub([=[!local function SA(pn,aw,Ac)return(c.Nearest(l.Enemies:GetChildren(),pn,aw,function(YY)local sS,AM,W7=x(YY)if sS then local IO=W7 sS=Ac(YY)and IO.Position end return sS end))end]=],2),string.sub([=[!local function SA(pn,aw,Ac)return(c.Nearest((l:FindFirstChild("Enemies")and l.Enemies:GetChildren())or{},pn,aw,function(YY)if c.IsMobSkipped and c.IsMobSkipped(YY)then return nil end;local sS,_,W7=x(YY);if sS then return Ac(YY)and W7.Position end;return nil end))end]=],2))
+_lootoraReplace(156,string.sub([=[!if W9==sS then IO=zt if not AN then YY=2 continue end DG=AN.Position YY=3 else AN=nil table.clear(qE)IO=zt YY=2 end elseif YY==2 then]=],2),string.sub([=[!if c._forceReanchor then c._forceReanchor=nil;AN=nil end;if W9==sS then IO=zt if not AN then YY=2 continue end DG=AN.Position YY=3 else AN=nil table.clear(qE)IO=zt YY=2 end elseif YY==2 then]=],2))
+_lootoraReplace(157,string.sub([=[!elseif YY==15 then if not v.isOn and not c._warpingPortalC then pcall(B,M())end zL=c_.HumanoidRootPart if c.SyncFarmAnchor then local _newTp AN,_newTp=c.SyncFarmAnchor(sS,c_,zL,W7)H3[sS]=_newTp else H3[sS]=zL.Position AN=CFrame.new(iN.Anchor(sS,c_,zL))end local st=d local fm=(_K[318220]):format(sS,e(AN.Position))st(fm)W9=sS pcall(iN.Step,AN,sS)]=],2),string.sub([=[!elseif YY==15 then if not v.isOn and not c._warpingPortalC then pcall(B,M())end zL=c_:FindFirstChild(_K[312770])if not zL then AN=nil;return end;if c.SyncFarmAnchor then local _newTp AN,_newTp=c.SyncFarmAnchor(sS,c_,zL,W7)if c.IsMobSkipped and c.IsMobSkipped(c_)then AN=nil;W9=nil;return end;H3[sS]=_newTp else H3[sS]=zL.Position AN=CFrame.new(iN.Anchor(sS,c_,zL))end local st=d local fm=(_K[318220]):format(sS,e(AN.Position))st(fm)W9=sS pcall(iN.Step,AN,sS)]=],2))
+_lootoraReplace(158,string.sub([=[!local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if XR.Parent then if uR then if uR.Health>0 then if os.clock()-zY<_K[311393]then]=],2),string.sub([=[!local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if c.IsMobSkipped and c.IsMobSkipped(XR)and not((iN and iN.IsBoss and iN.IsBoss(XR))or(I3 and XR.Name and I3[XR.Name]~=nil))then break end;if XR.Parent then if uR then if uR.Health>0 then if os.clock()-zY<_K[311393]then]=],2))
+_lootoraReplace(159,string.sub([=[!PA.HazeMob=function(sW,NB)for Bd,wP in NB:GetChildren()do if string.find(wP.Name,sW,1,true)then if wP:FindFirstChild(_K[319122])then if x(wP)then return wP end end end end end]=],2),string.sub([=[!PA.HazeMob=function(sW,NB)local _fbH=nil;for _,wP in ipairs(NB:GetChildren())do if string.find(wP.Name,sW,1,true)and wP:FindFirstChild(_K[319122])and x(wP)then if not(c.IsMobSkipped and c.IsMobSkipped(wP))then return wP elseif not _fbH then _fbH=wP end end end;return _fbH end]=],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
