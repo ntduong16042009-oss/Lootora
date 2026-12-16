@@ -8877,6 +8877,1668 @@ _lootoraReplace(121,string.sub([=[!U=function()if getgenv().__NuBfFarm then d(_K
 _lootoraReplace(122,string.sub([=[!W=function(Zw)local XR=game:GetService(_K[312940]).LocalPlayer local fQ=game:GetService(_K[317698])local uR=g(fQ.GuideModule.GuideData).Data local Vv=XR.Character local zY,nv if Vv then local PR=fQ zY=XR.Character:FindFirstChild(_K[312770])nv=PR else local PR=fQ zY=Vv nv=PR end local WY=g(nv.Util.Realm).getCurrentSeaAsync()local qC=d local bM=(_K[312314]).format local gK=_K[312314]local uO=game.PlaceId local v5=game.JobId local ZI=XR.Data.Level.Value local nx,Zd,Tk,kl,er,c2,hO,mf if XR.Team then nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=XR.Team.Name else nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=_K[311773]end local NP=e local IM=zY if IM then zY=IM.Position end Zd(Tk(kl,er,c2,nx,hO,mf,NP(zY)),true)while getgenv().__NuBfSt==Zw do local PR=XR.Character local P9,LG,Bo=x(PR)local C6=uR.QuestData]=],2),string.sub([=[!W=function(Zw)local XR=game:GetService(_K[312940]).LocalPlayer local fQ=game:GetService(_K[317698])local uR=(c.GetGuideData and c.GetGuideData())or{}local Vv=XR.Character local zY,nv if Vv then local PR=fQ zY=XR.Character:FindFirstChild(_K[312770])nv=PR else local PR=fQ zY=Vv nv=PR end local WY=(c.FastSeaName and c.FastSeaName())or(Uv and Uv())or _K[317083]local qC=d local bM=(_K[312314]).format local gK=_K[312314]local uO=game.PlaceId local v5=game.JobId local ZI=XR.Data.Level.Value local nx,Zd,Tk,kl,er,c2,hO,mf if XR.Team then nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=XR.Team.Name else nx=WY Zd=qC Tk=bM kl=gK er=uO c2=v5 hO=ZI mf=_K[311773]end local NP=e local IM=zY if IM then zY=IM.Position end Zd(Tk(kl,er,c2,nx,hO,mf,NP(zY)),true)while getgenv().__NuBfSt==Zw do local PR=XR.Character local P9,LG,Bo=x(PR)local C6=(c.ReadLiveQuestData and c.ReadLiveQuestData())or(c.GetGuideData and c.GetGuideData().QuestData)or uR.QuestData]=],2))
 _lootoraReplace(123,string.sub([=[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end end]=],2),string.sub([=[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then local _curTok=getgenv().__NuBfFarm;if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15)then EE()end end end]=],2))
 _lootoraReplace(124,string.sub([=[!Quest=function()local sW,NB=pcall(function()return g(bJ.GuideModule.GuideData).Data.QuestData end)local Bd if sW then Bd=NB or nil else Bd=nil return Bd end return Bd end]=],2),string.sub([=[!Quest=function()return(c.ReadLiveQuestData and c.ReadLiveQuestData())or(c.GetGuideData and c.GetGuideData().QuestData)or nil end]=],2))
+_lootoraReplace(125,string.sub([=[!local function KJ()local Zw=game:GetService(_K[315893])local XR=game:GetService(_K[312940])local fQ=getgenv()local uR=nil local Vv={Enum.HumanoidStateType.Freefall,Enum.HumanoidStateType.FallingDown,Enum.HumanoidStateType.Ragdoll,Enum.HumanoidStateType.Swimming,Enum.HumanoidStateType.Seated,Enum.HumanoidStateType.Jumping,}local function zY(ZI)return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge end local function nv(ZI)return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)end local function WY(ZI)local nx=typeof(ZI)local Zd=XR.LocalPlayer if nx==_K[312512]then return ZI.Position,false end local Tk=nx local kl=Zd local er=Tk if er==_K[312575]then return ZI,false end if er==_K[315601]then if ZI==kl then return nil,false,_K[312738]end if kl then if kl.Character then if ZI==kl.Character then return nil,false,_K[312738]end if ZI:IsDescendantOf(kl.Character)then return nil,false,_K[312738]end end end local c2 if ZI:IsA(_K[315106])then if ZI.Parent~=XR then return nil,true,_K[318515]end c2=ZI.Character if not c2 then return nil,true,_K[316962]end else c2=ZI end if c2:IsDescendantOf(workspace)then if c2:IsA(_K[312265])then local hO=c2:FindFirstAncestorOfClass(_K[317797])hO=hO and hO:FindFirstChildOfClass(_K[318795])if hO then if hO.Health<=0 then return nil,true,_K[316951]end end return c2 .Position,hO~=nil end if c2:IsA(_K[317797])then local hO=c2:FindFirstChildOfClass(_K[318795])local mf=c2:FindFirstChild(_K[312770])if hO then local NP=mf if hO.Health<=0 then return nil,true,_K[316951]end if NP then if NP:IsA(_K[312265])then return NP.Position,true end return nil,true,_K[314880]end return nil,true,_K[314880]end if c2:FindFirstChildWhichIsA(_K[312265],true)then return c2:GetPivot().Position,false end return nil,false,_K[319349]end return nil,false,_K[318391]end return nil,false,_K[318515]end return nil,false,_K[318391]end local function qC(ZI)local nx=nil local function Zd(kl,...)local er=pcall local c2=table.pack(...)c2 .n=1+c2 .n table.move(c2,1,c2 .n,2,c2)c2[1]=kl if not er(table.unpack(c2,1,c2 .n))then nx=_K[315492]end end for kl,er in ZI.cs do Zd(er.Disconnect,er)end table.clear(ZI.cs)for kl,er in{_K[313211],_K[319353],_K[313308]}do local c2=ZI[er]if c2 then Zd(c2 .Destroy,c2)ZI[er]=nil end end for kl,er in ZI.pc do Zd(function()if not kl.CanCollide then kl.CanCollide=er end end)end table.clear(ZI.pc)local Tk=ZI.h if Tk then Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=ZI.ar end end)Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=ZI.pl end end)for kl,er in ZI.hs do Zd(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)end end table.clear(ZI.hs)ZI.c=nil ZI.h=nil ZI.r=nil ZI.q=nil return nx==nil,nx end local function bM(ZI,nx,Zd)if ZI.on then ZI.on=false if ZI.cn then ZI.cn:Disconnect()ZI.cn=nil end local Tk,kl=qC(ZI)local er if Tk then er=nx or _K[318399]else er=_K[318399]end kl=kl or Zd ZI.st=er ZI.er=kl if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end if ZI.st==_K[318399]then warn(ZI.er)end return Tk,ZI.er end return ZI.st~=_K[318399],ZI.er end local function gK(ZI,nx)if nx:IsA(_K[312265])then if nx:IsDescendantOf(ZI.c)then if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end nx.CanCollide=false return end return end end local function uO(ZI,nx,Zd,Tk)local kl=Zd.AutoRotate local er=Zd.PlatformStand ZI.c=nx ZI.h=Zd ZI.r=Tk ZI.ar=kl ZI.pl=er for GR,d4 in Vv do ZI.hs[d4]=Zd:GetStateEnabled(d4)Zd:SetStateEnabled(d4,false)end Zd.AutoRotate=false Zd.PlatformStand=false Zd:Move(Vector3 .zero,false)Zd:ChangeState(Enum.HumanoidStateType.Running)local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1)local hO if nv(c2)then local GR=c2 if GR.Magnitude>0.001 then hO=GR.Unit or Vector3 .new(0,0,-1)else hO=Vector3 .new(0,0,-1)end else hO=Vector3 .new(0,0,-1)end ZI.f=hO ZI.at=Instance.new(_K[315719])local mf=ZI.at ZI.at.Name=_K[312483]mf.Parent=Tk ZI.lv=Instance.new(_K[312014])local NP=ZI.lv local IM=ZI.at ZI.lv.Name=_K[311571]NP.Attachment0=IM local PR=ZI.lv local P9=Enum.VelocityConstraintMode.Vector ZI.lv.RelativeTo=Enum.ActuatorRelativeTo.World PR.VelocityConstraintMode=P9 local LG=ZI.lv local Bo=ZI.lv ZI.lv.ForceLimitsEnabled=false LG.VectorVelocity=Vector3 .zero Bo.Parent=Tk ZI.ao=Instance.new(_K[315351])local C6=ZI.ao local dv=ZI.at ZI.ao.Name=_K[314993]C6 .Attachment0=dv local H3=ZI.ao ZI.ao.Mode=Enum.OrientationAlignmentMode.OneAttachment H3 .RigidityEnabled=true local vd=ZI.ao ZI.ao.CFrame=CFrame.lookAt(Vector3 .zero,ZI.f)vd.Parent=Tk ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)if ZI.on then if ZI.c==nx then if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end return end return end end)for GR,d4 in nx:QueryDescendants(_K[312265])do gK(ZI,d4)end end local function v5(ZI,nx)if not(ZI.on)then return;end;if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return;end;if zY(nx)then if nx<=0 then return;end;else return;end;nx=math.min(nx,0.1);local Zd=XR.LocalPlayer;local Tk=Zd and Zd.Character;local kl,er=Tk and(Tk:FindFirstChildOfClass(_K[318795])),Tk and(Tk:FindFirstChild(_K[312770]));if er then if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then bM(ZI,_K[317827]);if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;return;end;if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then local _tpT=WY(ZI.t);if not _tpT or(_tpT-er.Position).Magnitude>240 then bM(ZI,_K[317827]);return;end;end;end;if kl then if kl.SeatPart then if os.clock()-(c.SailBeat or 0)>0.5 then if os.clock()-(ZI.us or 0)>0.5 then ZI.us=os.clock();Zd=kl.SeatPart:FindFirstChild(_K[316547]);kl.Sit=false;if Zd then Zd:Destroy();end;kl:ChangeState(Enum.HumanoidStateType.Jumping);if er then er.CFrame=er.CFrame+Vector3 .new(0,8,0);end;end;end;end;end;Zd=Tk and Tk:IsDescendantOf(workspace)and kl and kl.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not kl.SeatPart;if(if Zd then ZI.c~=Tk else not Zd)or ZI.h~=kl or ZI.r~=er then local IM,PR=qC(ZI);if not(IM)then bM(ZI,_K[318399],PR);return;end;if not Zd then ZI.st=_K[311480];ZI.er=_K[319111];return;end;uO(ZI,Tk,kl,er);ZI.lc=nil;end;Zd=ZI.at;if(if Zd then ZI.at.Parent~=er else not Zd)or not ZI.lv then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.lv.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.ao then if ZI.ao.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;end;else bM(ZI,_K[318399],_K[319332]);return;end;for IM,PR in ZI.pc,nil,nil do if IM:IsDescendantOf(Tk)then IM.CanCollide=false;else if not(IM.CanCollide)then IM.CanCollide=PR;end;ZI.pc[IM]=nil;end;end;kl.AutoRotate=false;kl.PlatformStand=false;for IM,PR in Vv,nil,nil do if kl:GetStateEnabled(PR)then kl:SetStateEnabled(PR,false);end;end;if kl:GetState()~=Enum.HumanoidStateType.Running then kl:ChangeState(Enum.HumanoidStateType.Running);end;kl:Move(Vector3 .new(0.0,0.0,0.0),false);Zd,kl,Tk=WY(ZI.t);if Zd then if not(nv(Zd))then bM(ZI,_K[318399],_K[311545]);return;end;end;if not(nv(er.Position))then bM(ZI,_K[318399],_K[312035]);return;end;if Zd then local IM,PR=Vector3 .new,ZI.ht~=nil and ZI.ht or kl and 25;Zd+=IM(0,PR or 0,0);if not(nv(Zd))then bM(ZI,_K[318399],_K[315482]);return;end;ZI.q=ZI.q and ZI.sm>0 and ZI.q:Lerp(Zd,1-math.exp(-nx/ZI.sm))or Zd;Zd=ZI.q;ZI.lg=Zd;ZI.er=nil;else Zd=(ZI.lg and nv(ZI.lg)and(er.Position-ZI.lg).Magnitude<600)and ZI.lg or er.Position;ZI.q=Zd;ZI.st=_K[316986];ZI.er=Tk;end;if ZI.lc then if nv(ZI.lc)then if(er.Position-ZI.lc).Magnitude>25 then if ZI.rb then if(er.Position-ZI.rb).Magnitude>_K[313043]then ZI.rb=er.Position;ZI.rbn=1;else ZI.rbn=ZI.rbn+1;if ZI.rbn>3 then ZI.slow=true;end;end;else ZI.rb=er.Position;ZI.rbn=1;end;end;end;end;kl,Tk=ZI.slow and math.min(ZI.sp,_K[316661])or ZI.sp,Zd-er.Position;local c2,hO=kl*nx,Tk.Magnitude;if not(zY(hO))then bM(ZI,_K[318399],_K[319338]);return;end;local mf,NP=hO<=c2 and Zd or er.Position+Tk*(c2/hO),Tk*Vector3 .new(1,0,1);if NP.Magnitude>1 then ZI.f=NP.Unit;end;Tk=CFrame.lookAt(Vector3 .new(0.0,0.0,0.0),ZI.f,(Vector3 .new(0.0,1.0,0.0)))+mf;ZI.lv.VectorVelocity,ZI.ao.CFrame=Vector3 .new(0.0,0.0,0.0),Tk.Rotation;er.AssemblyLinearVelocity,er.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0),Vector3 .new(0.0,0.0,0.0);er.CFrame=Tk;ZI.lc=mf;ZI._lp0=mf;if ZI.q then ZI.st=hO<=c2+0.001 and _K[311488]or _K[316486];end;end return function(ZI,nx)if ZI==nil then if uR then if uR.on then return bM(uR,_K[317827])end end return true end local Zd,Tk,kl,er if nx==nil then Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil else if type(nx)~=_K[315647]then return nil,_K[319402]end Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil end local c2 if er then c2=0.075 else c2=Zd.SmoothTime end if zY(Tk)then if Tk<=0 then return nil,_K[315021]end if kl~=nil then if not zY(kl)then return nil,_K[315751]end if not nv(Vector3 .new(0,kl,0))then return nil,_K[315751]end end if zY(c2)then if c2<0 then return nil,_K[317614]end local hO=typeof(ZI)if hO~=_K[312575]then if hO~=_K[312512]then if hO~=_K[315601]then return nil,_K[318391]end if not ZI:IsA(_K[315106])then if not ZI:IsA(_K[317797])then if not ZI:IsA(_K[312265])then return nil,_K[318391]end end end end end local mf,NP,IM,PR=pcall(WY,ZI)if mf then local P9=NP local LG=PR if LG==_K[312738]then return nil,LG end if P9 then if not nv(P9)then return nil,_K[311545]end if not nv(P9+Vector3 .new(0,kl or 0,0))then return nil,_K[311545]end end if Zw:IsClient()then if uR then if uR.on then if fQ.__BFCustomTween==uR.hd then if uR.t==ZI then if uR.ht~=kl then uR.q=nil end else uR.q=nil end if uR.st==_K[311488]then local f7=uR local qE=uR uR.rb=nil f7 .rbn=nil qE.slow=nil end local vd=uR local GR=uR local d4=uR uR.t=ZI vd.sp=Tk GR.ht=kl d4 .sm=c2 return uR.hd end end end local Bo=fQ.__BFCustomTween if Bo~=nil then if type(Bo)~=_K[315647]then return nil,_K[319138]end if type(Bo.Stop)~=_K[317186]then return nil,_K[319138]end local vd,GR=pcall(Bo.Stop,Bo)if not vd then return nil,_K[313200]end if not GR then return nil,_K[313200]end end local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil,}C6 .hd=table.freeze({Stop=function()return bM(C6,_K[317827])end,GetState=function()return C6 .st,C6 .er end,})local dv=fQ local H3=C6 .hd uR=C6 dv.__BFCustomTween=H3 if pcall(function()C6 .cn=Zw.PreSimulation:Connect(function(vd)if not(pcall(v5,C6,vd))then bM(C6,_K[318399],_K[318598]);end;end)end)then return C6 .hd end bM(C6,_K[318399],_K[315382])return nil,C6 .er end return nil,_K[318799]end return nil,_K[316851]end return nil,_K[317614]end return nil,_K[315021]end end h=KJ()]=],2),string.sub([=[!local function KJ()
+  local Zw=game:GetService(_K[315893]);
+  local XR=game:GetService(_K[312940]);
+  local fQ=getgenv();
+  local uR=nil;
+  local Vv={
+    Enum.HumanoidStateType.Freefall,
+    Enum.HumanoidStateType.FallingDown,
+    Enum.HumanoidStateType.Ragdoll,
+    Enum.HumanoidStateType.Swimming,
+    Enum.HumanoidStateType.Seated,
+    Enum.HumanoidStateType.Jumping,
+    Enum.HumanoidStateType.Climbing,
+    Enum.HumanoidStateType.Landed,
+  };
+  local _LOCO_FOLDERS={"walk","run","jump","fall","climb","swim"};
+  local function zY(ZI)
+    return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge
+  end;
+  local function nv(ZI)
+    return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)
+  end;
+  local function _isLocoTrack(ZI,_tr)
+    if not _tr or _tr==ZI._idleTrack then return false end;
+    local _pr=_tr.Priority;
+    if _pr==Enum.AnimationPriority.Action or _pr==Enum.AnimationPriority.Action2 or _pr==Enum.AnimationPriority.Action3 or _pr==Enum.AnimationPriority.Action4 then
+      return false
+    end;
+    local _an=_tr.Animation;
+    local _aid=(_an and tostring(_an.AnimationId or ""))or "";
+    if _aid~=""and ZI._locoIds and ZI._locoIds[_aid]then return true end;
+    if _aid~=""and ZI._idleIds and ZI._idleIds[_aid]then return false end;
+    local _nm=string.lower(tostring(_tr.Name or "").." "..tostring((_an and _an.Name)or ""));
+    if string.find(_nm,"tool",1,true)or string.find(_nm,"idle",1,true)then return false end;
+    if string.find(_nm,"walk",1,true)or string.find(_nm,"run",1,true)or string.find(_nm,"fall",1,true)or string.find(_nm,"jump",1,true)or string.find(_nm,"climb",1,true)or string.find(_nm,"swim",1,true)then
+      return true
+    end;
+    return false
+  end;
+  local function _enforceStillPose(ZI,_chr,_hum)
+    if not _hum then return end;
+    local _animScr=_chr and _chr:FindFirstChild("Animate");
+    if _animScr and _animScr:IsA("LocalScript")then
+      if ZI._animScr~=_animScr then
+        if ZI._animScr and ZI._animScr.Parent and ZI._animWasDisabled~=nil then
+          pcall(function()ZI._animScr.Disabled=ZI._animWasDisabled end)
+        end;
+        ZI._animScr=_animScr;
+        ZI._animWasDisabled=_animScr.Disabled
+      end;
+      if not _animScr.Disabled then
+        pcall(function()_animScr.Disabled=true end)
+      end
+    end;
+    local _am=_hum:FindFirstChildOfClass("Animator");
+    if not _am then return end;
+    if ZI._animChar~=_chr then
+      ZI._animChar=_chr;
+      ZI._locoIds={};
+      ZI._idleIds={};
+      if ZI._idleTrack then pcall(function()ZI._idleTrack:Stop(0);ZI._idleTrack:Destroy()end);ZI._idleTrack=nil end;
+      if ZI._idleAnimObj then pcall(function()ZI._idleAnimObj:Destroy()end);ZI._idleAnimObj=nil end;
+      local _idleId=nil;
+      if _animScr then
+        for _,_fn in ipairs(_LOCO_FOLDERS)do
+          local _fd=_animScr:FindFirstChild(_fn);
+          if _fd then
+            for _,_ch in ipairs(_fd:GetDescendants())do
+              if _ch:IsA("Animation")and type(_ch.AnimationId)=="string"and _ch.AnimationId~=""then
+                ZI._locoIds[_ch.AnimationId]=true
+              end
+            end
+          end
+        end;
+        local _idFd=_animScr:FindFirstChild("idle");
+        if _idFd then
+          local _a1=_idFd:FindFirstChild("Animation1")or _idFd:FindFirstChildOfClass("Animation");
+          if _a1 and _a1:IsA("Animation")and _a1.AnimationId~=""then _idleId=_a1.AnimationId end;
+          for _,_ch in ipairs(_idFd:GetDescendants())do
+            if _ch:IsA("Animation")and type(_ch.AnimationId)=="string"and _ch.AnimationId~=""then
+              ZI._idleIds[_ch.AnimationId]=true
+            end
+          end
+        end
+      end;
+      if not _idleId or _idleId==""then
+        _idleId=(_hum.RigType==Enum.HumanoidRigType.R6)and"rbxassetid://180435571"or"rbxassetid://507766388"
+      end;
+      ZI._idleIds[_idleId]=true;
+      pcall(function()
+        local _ao=Instance.new("Animation");
+        _ao.Name="BFCT_StillIdle";
+        _ao.AnimationId=_idleId;
+        ZI._idleAnimObj=_ao;
+        local _tr=_am:LoadAnimation(_ao);
+        _tr.Priority=Enum.AnimationPriority.Movement;
+        _tr.Looped=true;
+        _tr:Play(0.05,1,1);
+        ZI._idleTrack=_tr
+      end);
+      ZI.cs[#ZI.cs+1]=_am.AnimationPlayed:Connect(function(_tr)
+        if ZI.on and _isLocoTrack(ZI,_tr)then
+          pcall(function()_tr:AdjustWeight(0.0001,0);_tr:AdjustSpeed(0);_tr:Stop(0)end)
+        end
+      end)
+    end;
+    local _it=ZI._idleTrack;
+    if _it and not _it.IsPlaying then
+      pcall(function()_it:Play(0.05,1,1)end)
+    end;
+    local _okT,_tracks=pcall(_am.GetPlayingAnimationTracks,_am);
+    if _okT and type(_tracks)=="table"then
+      for _i=1,#_tracks do
+        local _tr=_tracks[_i];
+        if _isLocoTrack(ZI,_tr)then
+          pcall(function()_tr:AdjustSpeed(0);_tr:Stop(0)end)
+        end
+      end
+    end
+  end;
+  local function WY(ZI)
+    local nx=typeof(ZI);
+    local Zd=XR.LocalPlayer;
+    if nx==_K[312512]then return ZI.Position,false end;
+    if nx==_K[312575]then return ZI,false end;
+    if nx==_K[315601]then
+      if ZI==Zd then return nil,false,_K[312738]end;
+      if Zd and Zd.Character then
+        if ZI==Zd.Character or ZI:IsDescendantOf(Zd.Character)then return nil,false,_K[312738]end
+      end;
+      local c2;
+      if ZI:IsA(_K[315106])then
+        if ZI.Parent~=XR then return nil,true,_K[318515]end;
+        c2=ZI.Character;
+        if not c2 then return nil,true,_K[316962]end
+      else
+        c2=ZI
+      end;
+      if c2:IsDescendantOf(workspace)then
+        if c2:IsA(_K[312265])then
+          local hO=c2:FindFirstAncestorOfClass(_K[317797]);
+          hO=hO and hO:FindFirstChildOfClass(_K[318795]);
+          if hO and hO.Health<=0 then return nil,true,_K[316951]end;
+          return c2.Position,hO~=nil
+        end;
+        if c2:IsA(_K[317797])then
+          local hO=c2:FindFirstChildOfClass(_K[318795]);
+          local mf=c2:FindFirstChild(_K[312770]);
+          if hO then
+            if hO.Health<=0 then return nil,true,_K[316951]end;
+            if mf and mf:IsA(_K[312265])then return mf.Position,true end;
+            return nil,true,_K[314880]
+          end;
+          if c2:FindFirstChildWhichIsA(_K[312265],true)then return c2:GetPivot().Position,false end;
+          return nil,false,_K[319349]
+        end;
+        return nil,false,_K[318391]
+      end;
+      return nil,false,_K[318515]
+    end;
+    return nil,false,_K[318391]
+  end;
+  local function qC(ZI)
+    local nx=nil;
+    local function Zd(kl,...)
+      local c2=table.pack(...);
+      if not pcall(kl,table.unpack(c2,1,c2.n))then nx=_K[315492]end
+    end;
+    for _,er in pairs(ZI.cs)do Zd(er.Disconnect,er)end;
+    table.clear(ZI.cs);
+    if ZI._idleTrack then
+      pcall(function()ZI._idleTrack:Stop(0.1);ZI._idleTrack:Destroy()end);
+      ZI._idleTrack=nil
+    end;
+    if ZI._idleAnimObj then
+      pcall(function()ZI._idleAnimObj:Destroy()end);
+      ZI._idleAnimObj=nil
+    end;
+    if ZI._animScr and ZI._animScr.Parent and ZI._animWasDisabled~=nil then
+      pcall(function()ZI._animScr.Disabled=ZI._animWasDisabled end)
+    end;
+    ZI._animScr=nil;
+    ZI._animWasDisabled=nil;
+    ZI._animChar=nil;
+    ZI._locoIds=nil;
+    ZI._idleIds=nil;
+    local _root=ZI.r;
+    for _,er in ipairs({_K[313211],_K[319353],_K[313308]})do
+      local c2=ZI[er];
+      if c2 then Zd(c2.Destroy,c2);ZI[er]=nil end
+    end;
+    if _root and _root.Parent then
+      pcall(function()
+        if _root.AssemblyLinearVelocity.Magnitude>55 then _root.AssemblyLinearVelocity=Vector3 .zero end;
+        _root.AssemblyAngularVelocity=Vector3 .zero
+      end)
+    end;
+    for kl,er in pairs(ZI.pc)do
+      Zd(function()if kl and kl.Parent and not kl.CanCollide then kl.CanCollide=er end end)
+    end;
+    table.clear(ZI.pc);
+    local Tk=ZI.h;
+    if Tk then
+      Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=(ZI.ar~=false)end end);
+      Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=(ZI.pl==true)end end);
+      for kl,er in pairs(ZI.hs)do
+        Zd(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)
+      end;
+      pcall(function()
+        if Tk:GetState()==Enum.HumanoidStateType.Physics then
+          Tk:ChangeState(Enum.HumanoidStateType.Running)
+        end
+      end)
+    end;
+    table.clear(ZI.hs);
+    ZI.c=nil;ZI.h=nil;ZI.r=nil;ZI.q=nil;ZI._prevPos=nil;ZI._stall=0;
+    return nx==nil,nx
+  end;
+  local function bM(ZI,nx,Zd)
+    if ZI.on then
+      ZI.on=false;
+      if ZI.cn then ZI.cn:Disconnect();ZI.cn=nil end;
+      local Tk,kl=qC(ZI);
+      local er=(Tk and(nx or _K[318399]))or _K[318399];
+      kl=kl or Zd;
+      ZI.st=er;
+      ZI.er=kl;
+      if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end;
+      if ZI.st==_K[318399]then warn(ZI.er)end;
+      return Tk,ZI.er
+    end;
+    return ZI.st~=_K[318399],ZI.er
+  end;
+  local function gK(ZI,nx)
+    if nx:IsA(_K[312265])and nx:IsDescendantOf(ZI.c)then
+      if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end;
+      nx.CanCollide=false
+    end
+  end;
+  local function uO(ZI,nx,Zd,Tk)
+    ZI.c=nx;ZI.h=Zd;ZI.r=Tk;
+    ZI.ar=Zd.AutoRotate;
+    ZI.pl=Zd.PlatformStand;
+    for _,d4 in ipairs(Vv)do
+      ZI.hs[d4]=Zd:GetStateEnabled(d4);
+      Zd:SetStateEnabled(d4,false)
+    end;
+    Zd.AutoRotate=false;
+    Zd.PlatformStand=false;
+    Zd:Move(Vector3 .zero,false);
+    pcall(Zd.ChangeState,Zd,Enum.HumanoidStateType.Physics);
+    local _tPos=WY(ZI.t);
+    local _initDir=nil;
+    if _tPos and nv(_tPos)then
+      local _hdv=Vector3 .new(_tPos.X-Tk.Position.X,0,_tPos.Z-Tk.Position.Z);
+      if _hdv.Magnitude>2 then _initDir=_hdv.Unit end
+    end;
+    if not _initDir then
+      local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1);
+      if nv(c2)and c2.Magnitude>0.001 then _initDir=c2.Unit else _initDir=Vector3 .new(0,0,-1)end
+    end;
+    ZI.f=_initDir;
+    ZI._wantF=_initDir;
+    ZI._prevPos=Tk.Position;
+    ZI._stall=0;
+    ZI.at=Instance.new(_K[315719]);
+    ZI.at.Name=_K[312483];
+    pcall(function()
+      local _com=Tk.CFrame:PointToObjectSpace(Tk.AssemblyCenterOfMass);
+      if nv(_com)and _com.Magnitude<25 then ZI.at.CFrame=CFrame.new(_com)end
+    end);
+    ZI.at.Parent=Tk;
+    ZI.lv=Instance.new(_K[312014]);
+    ZI.lv.Name=_K[311571];
+    ZI.lv.Attachment0=ZI.at;
+    ZI.lv.RelativeTo=Enum.ActuatorRelativeTo.World;
+    ZI.lv.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector;
+    ZI.lv.ForceLimitsEnabled=false;
+    ZI.lv.VectorVelocity=Vector3 .zero;
+    ZI.lv.Parent=Tk;
+    ZI.ao=Instance.new(_K[315351]);
+    ZI.ao.Name=_K[314993];
+    ZI.ao.Attachment0=ZI.at;
+    ZI.ao.Mode=Enum.OrientationAlignmentMode.OneAttachment;
+    ZI.ao.RigidityEnabled=true;
+    pcall(function()ZI.ao.MaxTorque=math.huge;ZI.ao.ReactionTorqueEnabled=false;ZI.ao.Responsiveness=200 end);
+    local _rot0=CFrame.lookAt(Vector3 .zero,ZI.f,Vector3 .new(0,1,0));
+    ZI.ao.CFrame=_rot0;
+    ZI.ao.Parent=Tk;
+    Tk.AssemblyAngularVelocity=Vector3 .zero;
+    Tk.CFrame=CFrame.lookAt(Tk.Position,Tk.Position+ZI.f,Vector3 .new(0,1,0));
+    ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)
+      if ZI.on and ZI.c==nx then
+        if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end
+      end
+    end);
+    for _,d4 in ipairs(nx:QueryDescendants(_K[312265]))do gK(ZI,d4)end;
+    _enforceStillPose(ZI,nx,Zd)
+  end;
+  local function v5(ZI,nx)
+    if not ZI.on then return end;
+    if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return end;
+    if not zY(nx)or nx<=0 then return end;
+    nx=math.min(nx,0.1);
+    local Zd=XR.LocalPlayer;
+    local Tk=Zd and Zd.Character;
+    local _hum=Tk and Tk:FindFirstChildOfClass(_K[318795]);
+    local er=Tk and Tk:FindFirstChild(_K[312770]);
+    if er then
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then
+        bM(ZI,_K[317827]);
+        if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;
+        return
+      end;
+      if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then
+        local _tpT=WY(ZI.t);
+        if not _tpT or(_tpT-er.Position).Magnitude>240 then
+          bM(ZI,_K[317827]);
+          return
+        end
+      end
+    end;
+    if _hum and _hum.SeatPart then
+      if os.clock()-(c.SailBeat or 0)>0.5 and os.clock()-(ZI.us or 0)>0.5 then
+        ZI.us=os.clock();
+        local _sw=_hum.SeatPart:FindFirstChild(_K[316547]);
+        _hum.Sit=false;
+        if _sw then _sw:Destroy()end;
+        _hum:ChangeState(Enum.HumanoidStateType.Jumping);
+        if er then er.CFrame=er.CFrame+Vector3 .new(0,8,0)end
+      end
+    end;
+    local _okBody=Tk and Tk:IsDescendantOf(workspace)and _hum and _hum.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not _hum.SeatPart;
+    if(not _okBody)or ZI.c~=Tk or ZI.h~=_hum or ZI.r~=er then
+      local IM,PR=qC(ZI);
+      if not IM then bM(ZI,_K[318399],PR);return end;
+      if not _okBody then ZI.st=_K[311480];ZI.er=_K[319111];return end;
+      uO(ZI,Tk,_hum,er);
+      ZI.lc=nil
+    end;
+    if not ZI.at or ZI.at.Parent~=er or not ZI.lv or ZI.lv.Parent~=er or not ZI.ao or ZI.ao.Parent~=er then
+      bM(ZI,_K[318399],_K[319332]);
+      return
+    end;
+    for IM,PR in pairs(ZI.pc)do
+      if IM:IsDescendantOf(Tk)then
+        if IM.CanCollide then IM.CanCollide=false end
+      else
+        if not IM.CanCollide then IM.CanCollide=PR end;
+        ZI.pc[IM]=nil
+      end
+    end;
+    _hum.AutoRotate=false;
+    _hum.PlatformStand=false;
+    for _,PR in ipairs(Vv)do
+      if _hum:GetStateEnabled(PR)then _hum:SetStateEnabled(PR,false)end
+    end;
+    _hum:Move(Vector3 .zero,false);
+    if _hum:GetState()~=Enum.HumanoidStateType.Physics then
+      pcall(_hum.ChangeState,_hum,Enum.HumanoidStateType.Physics)
+    end;
+    _enforceStillPose(ZI,Tk,_hum);
+    local _tPos,_isHumTgt,_tErr=WY(ZI.t);
+    if _tPos and not nv(_tPos)then bM(ZI,_K[318399],_K[311545]);return end;
+    if not nv(er.Position)then bM(ZI,_K[318399],_K[312035]);return end;
+    local _rawGoal;
+    if _tPos then
+      local _hOff=(ZI.ht~=nil and ZI.ht)or(_isHumTgt and 25)or 0;
+      _rawGoal=_tPos+Vector3 .new(0,_hOff,0);
+      if not nv(_rawGoal)then bM(ZI,_K[318399],_K[315482]);return end;
+      ZI.q=(ZI.q and ZI.sm>0 and ZI.q:Lerp(_rawGoal,1-math.exp(-nx/ZI.sm)))or _rawGoal;
+      ZI.lg=_rawGoal;
+      ZI.er=nil
+    else
+      _rawGoal=(ZI.lg and nv(ZI.lg)and(er.Position-ZI.lg).Magnitude<600 and ZI.lg)or er.Position;
+      ZI.q=_rawGoal;
+      ZI.st=_K[316986];
+      ZI.er=_tErr
+    end;
+    local _goal=ZI.q or _rawGoal;
+    if ZI.lc and nv(ZI.lc)and(er.Position-ZI.lc).Magnitude>38 then
+      if ZI.rb and(er.Position-ZI.rb).Magnitude<=_K[313043]then
+        ZI.rbn=(ZI.rbn or 1)+1;
+        if ZI.rbn>4 then ZI.slow=true end
+      else
+        ZI.rb=er.Position;
+        ZI.rbn=1
+      end
+    end;
+    local _spd=(ZI.slow and math.min(ZI.sp,_K[316661]))or ZI.sp;
+    local _delta=_goal-er.Position;
+    local c2=_spd*nx;
+    local hO=_delta.Magnitude;
+    if not zY(hO)then bM(ZI,_K[318399],_K[319338]);return end;
+    local _rawHoriz=Vector3 .new(_rawGoal.X-er.Position.X,0,_rawGoal.Z-er.Position.Z);
+    local _hMag=_rawHoriz.Magnitude;
+    if _hMag>6.0 then
+      ZI._wantF=_rawHoriz/_hMag
+    end;
+    if ZI._wantF then
+      local _dot=ZI.f:Dot(ZI._wantF);
+      if _dot>=0.9996 then
+        ZI.f=ZI._wantF
+      else
+        local _seed=(_dot<-0.95)and(ZI.f+Vector3 .new(-ZI.f.Z,0,ZI.f.X)*0.4).Unit or ZI.f;
+        local _lf=_seed:Lerp(ZI._wantF,1-math.exp(-nx*16));
+        local _fl=Vector3 .new(_lf.X,0,_lf.Z);
+        if _fl.Magnitude>0.001 then ZI.f=_fl.Unit end
+      end
+    end;
+    pcall(function()
+      local _com=er.CFrame:PointToObjectSpace(er.AssemblyCenterOfMass);
+      if nv(_com)and _com.Magnitude<25 then ZI.at.CFrame=CFrame.new(_com)end
+    end);
+    local _rotCF=CFrame.lookAt(Vector3 .zero,ZI.f,Vector3 .new(0,1,0));
+    ZI.ao.CFrame=_rotCF;
+    er.AssemblyAngularVelocity=Vector3 .zero;
+    local _vel;
+    if hO>math.max(c2*1.15,2.0)then
+      _vel=(_delta/hO)*_spd
+    elseif hO>0.12 then
+      local _gSpd=math.min(_spd,hO*14,(hO/math.max(nx,0.016))*0.85);
+      _vel=(_delta/hO)*_gSpd
+    else
+      _vel=Vector3 .zero
+    end;
+    ZI.lv.VectorVelocity=_vel;
+    er.AssemblyLinearVelocity=_vel;
+    local _gpPaused=(Zd and Zd.GameplayPaused==true)or false;
+    if hO>3.5 and ZI._prevPos and(er.Position-ZI._prevPos).Magnitude<math.min(c2*0.12,0.25)and not _gpPaused then
+      ZI._stall=(ZI._stall or 0)+1;
+      if ZI._stall>=6 then
+        local _stepP=er.Position+(_delta/hO)*math.min(hO,c2);
+        er.CFrame=CFrame.lookAt(_stepP,_stepP+ZI.f,Vector3 .new(0,1,0))
+      end
+    else
+      ZI._stall=0
+    end;
+    ZI._prevPos=er.Position;
+    ZI.lc=er.Position+_vel*nx;
+    ZI._lp0=er.Position;
+    if ZI.q then
+      ZI.st=(hO<=math.max(c2+0.5,2.5))and _K[311488]or _K[316486]
+    end
+  end;
+  return function(ZI,nx)
+    if ZI==nil then
+      if uR and uR.on then return bM(uR,_K[317827])end;
+      return true
+    end;
+    if nx~=nil and type(nx)~=_K[315647]then return nil,_K[319402]end;
+    local Zd=nx or{};
+    local Tk=(Zd.Speed==nil and _K[314942])or Zd.Speed;
+    local kl=Zd.Height;
+    local c2=(Zd.SmoothTime==nil and 0.05)or Zd.SmoothTime;
+    if not zY(Tk)or Tk<=0 then return nil,_K[315021]end;
+    if kl~=nil and(not zY(kl)or not nv(Vector3 .new(0,kl,0)))then return nil,_K[315751]end;
+    if not zY(c2)or c2<0 then return nil,_K[317614]end;
+    local hO=typeof(ZI);
+    if hO~=_K[312575]and hO~=_K[312512]then
+      if hO~=_K[315601]then return nil,_K[318391]end;
+      if not ZI:IsA(_K[315106])and not ZI:IsA(_K[317797])and not ZI:IsA(_K[312265])then
+        return nil,_K[318391]
+      end
+    end;
+    local mf,P9,_,LG=pcall(WY,ZI);
+    if not mf then return nil,_K[316851]end;
+    if LG==_K[312738]then return nil,LG end;
+    if P9 then
+      if not nv(P9)or not nv(P9+Vector3 .new(0,kl or 0,0))then return nil,_K[311545]end
+    end;
+    if not Zw:IsClient()then return nil,_K[318799]end;
+    if uR and uR.on and fQ.__BFCustomTween==uR.hd then
+      if P9 and uR.q and nv(uR.q)then
+        local _hd=(Vector3 .new(P9.X,0,P9.Z)-Vector3 .new(uR.q.X,0,uR.q.Z)).Magnitude;
+        if _hd>350 then uR.q=nil end
+      elseif uR.t~=ZI or uR.ht~=kl then
+        uR.q=nil
+      end;
+      if uR.st==_K[311488]then
+        uR.rb=nil;uR.rbn=nil;uR.slow=nil
+      end;
+      uR.t=ZI;uR.sp=Tk;uR.ht=kl;uR.sm=c2;
+      return uR.hd
+    end;
+    local Bo=fQ.__BFCustomTween;
+    if Bo~=nil then
+      if type(Bo)~=_K[315647]or type(Bo.Stop)~=_K[317186]then return nil,_K[319138]end;
+      local vd,GR=pcall(Bo.Stop,Bo);
+      if not vd or not GR then return nil,_K[313200]end
+    end;
+    local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil};
+    C6.hd=table.freeze({
+      Stop=function()return bM(C6,_K[317827])end,
+      GetState=function()return C6.st,C6.er end,
+    });
+    uR=C6;
+    fQ.__BFCustomTween=C6.hd;
+    if pcall(function()
+      C6.cn=Zw.PreSimulation:Connect(function(vd)
+        if not pcall(v5,C6,vd)then bM(C6,_K[318399],_K[318598])end
+      end)
+    end)then
+      return C6.hd
+    end;
+    bM(C6,_K[318399],_K[315382]);
+    return nil,C6.er
+  end
+end h=KJ()]=],2))
+_lootoraReplace(126,string.sub([=[!if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then TF(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))))task.wait(0.2)return true end if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then bM(_K[317765])B0(Vector3 .new(-16269.4,24,1371.7),{Height=0})task.wait(0.2)return true end h(nil)bM(_K[317449])local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796])if er then pcall(er.InvokeServer,er,_K[317950])end task.wait(3)return true end end if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))task.wait(0.2)return true end end end local uO,v5,ZI,nx,Zd,Tk,kl]=],2),string.sub([=[!local function _smoothLongCruise(_dst,_hrp,_log,_msg)
+  local _hv=Vector3 .new(_dst.X-_hrp.Position.X,0,_dst.Z-_hrp.Position.Z);
+  local _hd=_hv.Magnitude;
+  local _cY=math.max(85,_dst.Y+30);
+  if _hrp.Position.Y<65 and _hd>300 then
+    _log(_K[311993]);
+    local _stepD=math.min(_hd,450);
+    local _fw=(_hv/_hd)*_stepD;
+    B0(Vector3 .new(_hrp.Position.X+_fw.X,_cY,_hrp.Position.Z+_fw.Z),{Height=0})
+  else
+    _log(_msg);
+    B0(Vector3 .new(_dst.X,_cY,_dst.Z),{Height=0})
+  end;
+  task.wait(0.15)
+end;
+if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then
+  if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then
+    _smoothLongCruise(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))));
+    return true
+  end;
+  if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then
+    bM(_K[317765]);
+    B0(Vector3 .new(-16269.4,24,1371.7),{Height=0});
+    task.wait(0.15);
+    return true
+  end;
+  h(nil);
+  bM(_K[317449]);
+  local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796]);
+  if er then pcall(er.InvokeServer,er,_K[317950])end;
+  task.wait(3);
+  return true
+end end;
+if F(nv,WY.Position)>_K[317923]and WY.Position.Y<_K[319403]and nv.Y<_K[319403]then
+  _smoothLongCruise(nv,WY,bM,(_K[313214]):format(gK,e(nv)));
+  return true
+end;
+local uO,v5,ZI,nx,Zd,Tk,kl]=],2))
+_lootoraReplace(127,string.sub([=[!["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+};
+c.KnownGiverSpots={]=],2),string.sub([=[!["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+  ["Factory Staff"]={Vector3 .new(-325.0,73.0,-325.0),Vector3 .new(-445.0,73.0,-245.0)},
+  ["Vampire"]={Vector3 .new(-6030.0,7.0,-1315.0),Vector3 .new(-5945.0,7.0,-1410.0)},
+  ["Snow Lurker"]={Vector3 .new(5587.0,58.0,-6608.0),Vector3 .new(5485.0,58.0,-6535.0)},
+  ["Arctic Warrior"]={Vector3 .new(5955.0,28.5,-6235.0),Vector3 .new(5865.0,28.5,-6340.0)},
+  ["Magma Ninja"]={Vector3 .new(-5428.0,78.0,-5237.0),Vector3 .new(-5520.0,78.0,-5340.0)},
+  ["Lava Pirate"]={Vector3 .new(-5235.0,42.0,-4705.0),Vector3 .new(-5155.0,42.0,-4815.0)},
+  ["Sea Soldier"]={Vector3 .new(-3032.0,16.0,-9775.0),Vector3 .new(-3140.0,16.0,-9850.0)},
+  ["Water Fighter"]={Vector3 .new(-3355.0,239.0,-10415.0),Vector3 .new(-3260.0,239.0,-10510.0)},
+  ["Pirate Millionaire"]={Vector3 .new(-435.0,44.0,5580.0),Vector3 .new(-340.0,44.0,5645.0)},
+  ["Pistol Billionaire"]={Vector3 .new(-380.0,74.0,5920.0),Vector3 .new(-475.0,74.0,5985.0)},
+  ["Dragon Crew Warrior"]={Vector3 .new(6442.0,52.0,-1104.0),Vector3 .new(6245.0,52.0,-1012.0),Vector3 .new(6585.0,52.0,-1195.0)},
+  ["Dragon Crew Archer"]={Vector3 .new(6625.0,378.0,-245.0),Vector3 .new(6740.0,378.0,-365.0),Vector3 .new(6550.0,378.0,-140.0)},
+  ["Fishman Raider"]={Vector3 .new(-10583.0,332.0,-8458.0),Vector3 .new(-10520.0,332.0,-8375.0),Vector3 .new(-10665.0,332.0,-8525.0)},
+  ["Fishman Captain"]={Vector3 .new(-10785.0,332.0,-8775.0),Vector3 .new(-10885.0,332.0,-8860.0),Vector3 .new(-10995.0,332.0,-8940.0)},
+  ["Forest Pirate"]={Vector3 .new(-13350.0,332.0,-7645.0),Vector3 .new(-13465.0,332.0,-7735.0)},
+  ["Mythological Pirate"]={Vector3 .new(-13510.0,470.0,-6985.0),Vector3 .new(-13615.0,470.0,-6890.0)},
+  ["Jungle Pirate"]={Vector3 .new(-11975.0,332.0,-10625.0),Vector3 .new(-11845.0,332.0,-10735.0)},
+  ["Musketeer Pirate"]={Vector3 .new(-13282.0,496.0,-9565.0),Vector3 .new(-13185.0,496.0,-9645.0)},
+  ["Cocoa Warrior"]={Vector3 .new(95.0,25.0,-12195.0),Vector3 .new(185.0,25.0,-12265.0)},
+  ["Chocolate Bar Battler"]={Vector3 .new(620.0,25.0,-12560.0),Vector3 .new(715.0,25.0,-12645.0)},
+};
+c.KnownGiverSpots={]=],2))
+_lootoraReplace(128,string.sub([=[!wP=function(uR,Vv,zY)
+  if type(zY)=="table"then c._lastMobMap=zY end;
+  local _qn=(Vv and Vv==c._curQuestGiver and c._curQuestName)or nil;
+  local nv=game:GetService(_K[317698]);
+  if I3 and I3[uR]~=nil then
+    for _,mf in ipairs(nv:GetChildren())do
+      local NP,_,PR=x(mf);
+      if NP and mf.Name==uR and c.IsValidMobWorldPos(PR.Position,uR,Vv,_qn,true)then
+        return PR.Position
+      end
+    end
+  end;
+  local uO=zY and zY[uR];
+  if uO and not c.IsValidMobWorldPos(uO,uR,Vv,_qn,false)then
+    zY[uR]=nil;
+    uO=nil
+  end;
+  local gK=nv:FindFirstChild(_K[316297]);
+  local nx=nil;
+  if gK then
+    local _pref=uR.._K[318841];
+    for _,mf in ipairs(gK:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf:IsA(_K[312265])and(mf.Name==uR or mf.Name:sub(1,#_pref)==_pref or _mBase==uR)then
+        local IM=mf.Position;
+        if c.IsValidMobWorldPos(IM,uR,Vv,_qn,true)then
+          if not nx or(uO and(IM-uO).Magnitude<(nx-uO).Magnitude)then nx=IM end
+        end
+      end
+    end
+  end;
+  if nx then return nx end;
+  local Zd=workspace:FindFirstChild(_K[319036]);
+  Zd=Zd and Zd:FindFirstChild(_K[316912]);
+  if Zd then
+    local Tk=uR.._K[318841];
+    for _,mf in ipairs(Zd:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf.Name==uR or mf.Name:sub(1,#Tk)==Tk or _mBase==uR then
+        local _ep=mf:IsA(_K[312265])and mf.Position or mf:GetPivot().Position;
+        if c.IsValidMobWorldPos(_ep,uR,Vv,_qn,true)then return _ep end
+      end
+    end
+  end;
+  if uO then return uO end;
+  local _ks=c.KnownMobSpawns and c.KnownMobSpawns[uR];
+  if _ks and _ks[1]and c.IsValidMobWorldPos(_ks[1],uR,Vv,_qn,true)then return _ks[1]end;
+  local _gp=c.ResolveGiverPos and c.ResolveGiverPos(Vv,_qn);
+  if _gp then
+    local _lp=game:GetService(_K[312940]).LocalPlayer;
+    local _hrp=_lp and _lp.Character and _lp.Character:FindFirstChild(_K[312770]);
+    if _hrp and(_hrp.Position-_gp).Magnitude<=110 then
+      local _ph=(math.floor(os.clock()/2.5)%4)*1.5707963;
+      return _gp+Vector3 .new(math.cos(_ph)*85,12,math.sin(_ph)*85)
+    end;
+    return _gp
+  end;
+  return nil
+end c.NoHoldEquip=function]=],2),string.sub([=[!c._fixMobSpawnPos=function(_mob,_pos)
+  if typeof(_pos)~="Vector3"then return nil end;
+  if _mob=="Fishman Raider"and(Vector3 .new(_pos.X,0,_pos.Z)-Vector3 .new(-10941,0,-8760)).Magnitude<235 then
+    return Vector3 .new(-10583.0,332.0,-8458.0)
+  end;
+  return _pos
+end;
+wP=function(uR,Vv,zY)
+  if type(zY)=="table"then c._lastMobMap=zY end;
+  local _qn=(Vv and Vv==c._curQuestGiver and c._curQuestName)or nil;
+  local nv=game:GetService(_K[317698]);
+  for _,mf in ipairs(nv:GetChildren())do
+    if mf.Name==uR and mf:IsA(_K[317797])then
+      local _hm=mf:FindFirstChildOfClass(_K[318795]);
+      if _hm and _hm.Health>0 then
+        local _hr=mf:FindFirstChild(_K[312770]);
+        local _okP,_pv=pcall(mf.GetPivot,mf);
+        local _rp=(_hr and _hr.Position)or(_okP and _pv and _pv.Position)or nil;
+        _rp=c._fixMobSpawnPos(uR,_rp);
+        if _rp and c.IsValidMobWorldPos(_rp,uR,Vv,_qn,true)then
+          return _rp
+        end
+      end
+    end
+  end;
+  local uO=zY and zY[uR];
+  if uO then
+    uO=c._fixMobSpawnPos(uR,uO);
+    if not c.IsValidMobWorldPos(uO,uR,Vv,_qn,false)then
+      zY[uR]=nil;
+      uO=nil
+    end
+  end;
+  local gK=nv:FindFirstChild(_K[316297]);
+  local nx=nil;
+  if gK then
+    local _pref=uR.._K[318841];
+    for _,mf in ipairs(gK:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf:IsA(_K[312265])and(mf.Name==uR or mf.Name:sub(1,#_pref)==_pref or _mBase==uR)then
+        local IM=c._fixMobSpawnPos(uR,mf.Position);
+        if IM and c.IsValidMobWorldPos(IM,uR,Vv,_qn,true)then
+          if not nx or(uO and(IM-uO).Magnitude<(nx-uO).Magnitude)then nx=IM end
+        end
+      end
+    end
+  end;
+  if nx then return nx end;
+  local Zd=workspace:FindFirstChild(_K[319036]);
+  Zd=Zd and Zd:FindFirstChild(_K[316912]);
+  if Zd then
+    local Tk=uR.._K[318841];
+    for _,mf in ipairs(Zd:GetChildren())do
+      local _mBase=string.match(mf.Name,"^(.-)%s*%[");
+      if mf.Name==uR or mf.Name:sub(1,#Tk)==Tk or _mBase==uR then
+        local _ep=mf:IsA(_K[312265])and mf.Position or mf:GetPivot().Position;
+        _ep=c._fixMobSpawnPos(uR,_ep);
+        if _ep and c.IsValidMobWorldPos(_ep,uR,Vv,_qn,true)then return _ep end
+      end
+    end
+  end;
+  if uO then return uO end;
+  local _ks=c.KnownMobSpawns and c.KnownMobSpawns[uR];
+  if _ks and _ks[1]and c.IsValidMobWorldPos(_ks[1],uR,Vv,_qn,true)then return _ks[1]end;
+  local _gp=c.ResolveGiverPos and c.ResolveGiverPos(Vv,_qn);
+  if _gp then
+    local _lp=game:GetService(_K[312940]).LocalPlayer;
+    local _hrp=_lp and _lp.Character and _lp.Character:FindFirstChild(_K[312770]);
+    if _hrp and(_hrp.Position-_gp).Magnitude<=110 then
+      local _ph=(math.floor(os.clock()/2.5)%4)*1.5707963;
+      return _gp+Vector3 .new(math.cos(_ph)*85,12,math.sin(_ph)*85)
+    end;
+    return _gp
+  end;
+  return nil
+end c.NoHoldEquip=function]=],2))
+_lootoraReplace(129,string.sub([=[!AN=nil nc:Disconnect()iN.Release()LX:Disconnect()yR:Disconnect()local sh=r.beastWatchers or{}for pn,aw in sh do aw:Disconnect()end r.beastWatchers={}if getgenv().__NuBfFarm==nil then h(nil)end]=],2),string.sub([=[!AN=nil nc:Disconnect()if getgenv().__NuBfFarm==nil then iN.Release()end LX:Disconnect()yR:Disconnect()local sh=r.beastWatchers or{}for pn,aw in sh do aw:Disconnect()end r.beastWatchers={}if getgenv().__NuBfFarm==nil then h(nil)end]=],2))
+_lootoraReplace(130,string.sub([=[!U=function()if getgenv().__NuBfFarm then d(_K[317539])end getgenv().__NuBfFarm=nil;c._baseFarmToken=nil;if iN and iN.Release then pcall(iN.Release)end end EE=function()if not m then if not cp then if not PA then if not q then if not z.isOn then if not A.isOn then if not sW.isOn then U()return end end end end end end end local _cur=getgenv().__NuBfFarm;if _cur~=nil then if _cur==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15 then getgenv().__NuBfFarm=nil else return end end local NP={}c._baseFarmToken=NP;c._baseFarmBeatAt=os.clock();d(_K[311592])getgenv().__NuBfFarm=NP task.spawn(function()local _okM,_errM=xpcall(mf,c.Trace or debug.traceback,NP);if c._baseFarmToken==NP then c._baseFarmToken=nil end;if not _okM then warn("Auto Farm Start Error: "..tostring(_errM));if getgenv().__NuBfFarm==NP then getgenv().__NuBfFarm=nil end end end)end end local function Lc(Zw)]=],2),string.sub([=[!U=function()
+  local _cur=getgenv().__NuBfFarm;
+  local _stCur=fZ and fZ.Stack and fZ.Stack.Current;
+  local _stTok=_stCur and _stCur.Job and _stCur.Job.Token;
+  if _cur~=nil and _stTok~=nil and _cur==_stTok then
+    c._baseFarmToken=nil;
+    return
+  end;
+  if _cur~=nil and fZ and fZ.Jobs then
+    for _,_jb in pairs(fZ.Jobs)do
+      if _jb and _jb.Token==_cur then
+        c._baseFarmToken=nil;
+        return
+      end
+    end
+  end;
+  if _cur then d(_K[317539])end;
+  getgenv().__NuBfFarm=nil;
+  c._baseFarmToken=nil;
+  if iN and iN.Release then pcall(iN.Release)end
+end EE=function()
+  if not m and not cp and not PA and not q and not z.isOn and not A.isOn and not sW.isOn then
+    U();
+    return
+  end;
+  local _stCur=fZ and fZ.Stack and fZ.Stack.Current;
+  if _stCur and _stCur.On then return end;
+  if fZ and fZ.Jobs and next(fZ.Jobs)~=nil then return end;
+  local _cur=getgenv().__NuBfFarm;
+  if _cur~=nil then
+    if _cur==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15 then
+      getgenv().__NuBfFarm=nil
+    else
+      return
+    end
+  end;
+  local NP={};
+  c._baseFarmToken=NP;
+  c._baseFarmBeatAt=os.clock();
+  d(_K[311592]);
+  getgenv().__NuBfFarm=NP;
+  task.spawn(function()
+    local _okM,_errM=xpcall(mf,c.Trace or debug.traceback,NP);
+    if c._baseFarmToken==NP then c._baseFarmToken=nil end;
+    if not _okM then
+      warn("Auto Farm Start Error: "..tostring(_errM));
+      if getgenv().__NuBfFarm==NP then getgenv().__NuBfFarm=nil end
+    end
+  end)
+end end local function Lc(Zw)]=],2))
+_lootoraReplace(131,string.sub([=[!_evG.__LootoraTyrantGuardConn=_rsG.Heartbeat:Connect(function()
+    if q or c.Sailing then _prevPos=nil;return end;
+    local _lp2=_plG.LocalPlayer;]=],2),string.sub([=[!_evG.__LootoraTyrantGuardConn=_rsG.Heartbeat:Connect(function()
+    if q or c.Sailing or _evG.__BFCustomTween~=nil then _prevPos=nil;return end;
+    local _lp2=_plG.LocalPlayer;]=],2))
+_lootoraReplace(132,string.sub([=[!  if _hasLv then
+    if _lv>0 or fZ._liveMatSeen[_wt]then return _lv,true end;
+    if fZ._srvMatCache and(os.clock()-(fZ._srvMatAt or 0))<=5.0 then
+      local _cv=fZ._lookupMatMap(fZ._srvMatCache,Zw,_wt);
+      if _cv>0 then return _cv,true end
+    end;
+    return 0,true
+  end;
+  local _sv,_okS,_freshS=fZ.ReadServerMaterial(Zw,false);
+  return _sv,(_freshS==true)
+end;]=],2),string.sub([=[!  if _hasLv then
+    if _lv>0 or fZ._liveMatSeen[_wt]then return _lv,true end;
+    local _sv0,_okS0,_freshS0=fZ.ReadServerMaterial(Zw,false);
+    if _okS0 and _sv0>0 then return _sv0,true end;
+    return 0,(_okS0 or _freshS0==true)
+  end;
+  local _sv,_okS,_freshS=fZ.ReadServerMaterial(Zw,false);
+  return _sv,(_freshS==true)
+end;]=],2))
+_lootoraReplace(133,string.sub([=[!fZ.FindTool=function(Zw)local XR=game:GetService(_K[312940]).LocalPlayer local fQ=XR.Character local uR=XR:FindFirstChildOfClass(_K[317478])local Vv if fQ then Vv=uR Vv=fQ:FindFirstChild(Zw)or Vv and Vv:FindFirstChild(Zw)else Vv=uR Vv=Vv and Vv:FindFirstChild(Zw)end return Vv end fZ.HasItem=function(Zw)]=],2),string.sub([=[!fZ._toolAliases={
+  ["blackleg"]={["blackleg"]=true,["darkstep"]=true,["haccuoc"]=true,["chanden"]=true},
+  ["electro"]={["electro"]=true,["dien"]=true,["dienquyen"]=true},
+  ["fishmankarate"]={["fishmankarate"]=true,["waterkungfu"]=true,["karatenguoica"]=true,["kungfunuoc"]=true,["vonguoica"]=true,["thuyquyen"]=true},
+  ["dragonclaw"]={["dragonclaw"]=true,["dragonbreath"]=true,["longtrao"]=true,["vuotrong"]=true,["longtuc"]=true,["hoithorong"]=true},
+  ["superhuman"]={["superhuman"]=true,["sieunhan"]=true},
+  ["deathstep"]={["deathstep"]=true,["tucuoc"]=true,["chantuthan"]=true,["buocchantuthan"]=true},
+  ["sharkmankarate"]={["sharkmankarate"]=true,["karatecamap"]=true,["nguoicakarate"]=true},
+  ["electricclaw"]={["electricclaw"]=true,["dientrao"]=true,["vuotdien"]=true},
+  ["dragontalon"]={["dragontalon"]=true,["longhoaquyen"]=true,["vuotronglua"]=true},
+  ["godhuman"]={["godhuman"]=true,["thandietquyen"]=true,["vothan"]=true,["nguoithan"]=true},
+  ["sanguineart"]={["sanguineart"]=true,["huyetquythuat"]=true,["nghethuathuyetquy"]=true},
+};
+fZ._normToolKey=function(_s)
+  if type(_s)~="string"or _s==""then return""end;
+  local _vi={["á"]="a",["à"]="a",["ả"]="a",["ã"]="a",["ạ"]="a",["ă"]="a",["ắ"]="a",["ằ"]="a",["ẳ"]="a",["ẵ"]="a",["ặ"]="a",["â"]="a",["ấ"]="a",["ầ"]="a",["ẩ"]="a",["ẫ"]="a",["ậ"]="a",["Á"]="a",["À"]="a",["Ả"]="a",["Ã"]="a",["Ạ"]="a",["Ă"]="a",["Ắ"]="a",["Ằ"]="a",["Ẳ"]="a",["Ẵ"]="a",["Ặ"]="a",["Â"]="a",["Ấ"]="a",["Ầ"]="a",["Ẩ"]="a",["Ẫ"]="a",["Ậ"]="a",["đ"]="d",["Đ"]="d",["é"]="e",["è"]="e",["ẻ"]="e",["ẽ"]="e",["ẹ"]="e",["ê"]="e",["ế"]="e",["ề"]="e",["ể"]="e",["ễ"]="e",["ệ"]="e",["É"]="e",["È"]="e",["Ẻ"]="e",["Ẽ"]="e",["Ẹ"]="e",["Ê"]="e",["Ế"]="e",["Ề"]="e",["Ể"]="e",["Ễ"]="e",["Ệ"]="e",["í"]="i",["ì"]="i",["ỉ"]="i",["ĩ"]="i",["ị"]="i",["Í"]="i",["Ì"]="i",["Ỉ"]="i",["Ĩ"]="i",["Ị"]="i",["ó"]="o",["ò"]="o",["ỏ"]="o",["õ"]="o",["ọ"]="o",["ô"]="o",["ố"]="o",["ồ"]="o",["ổ"]="o",["ỗ"]="o",["ộ"]="o",["ơ"]="o",["ớ"]="o",["ờ"]="o",["ở"]="o",["ỡ"]="o",["ợ"]="o",["Ó"]="o",["Ò"]="o",["Ỏ"]="o",["Õ"]="o",["Ọ"]="o",["Ô"]="o",["Ố"]="o",["Ồ"]="o",["Ổ"]="o",["Ỗ"]="o",["Ộ"]="o",["Ơ"]="o",["Ớ"]="o",["Ờ"]="o",["Ở"]="o",["Ỡ"]="o",["Ợ"]="o",["ú"]="u",["ù"]="u",["ủ"]="u",["ũ"]="u",["ụ"]="u",["ư"]="u",["ứ"]="u",["ừ"]="u",["ử"]="u",["ữ"]="u",["ự"]="u",["Ú"]="u",["Ù"]="u",["Ủ"]="u",["Ũ"]="u",["Ụ"]="u",["Ư"]="u",["Ứ"]="u",["Ừ"]="u",["Ử"]="u",["Ữ"]="u",["Ự"]="u",["ý"]="y",["ỳ"]="y",["ỷ"]="y",["ỹ"]="y",["ỵ"]="y",["Ý"]="y",["Ỳ"]="y",["Ỷ"]="y",["Ỹ"]="y",["Ỵ"]="y"};
+  local _r=_s:gsub("[\194-\244][\128-\191]*",function(_c)return _vi[_c]or _c end);
+  return(string.lower(_r):gsub("[%s_%-]+",""))
+end;
+fZ.FindTool=function(Zw)
+  if type(Zw)~="string"or Zw==""then return nil end;
+  local XR=game:GetService(_K[312940]).LocalPlayer;
+  if not XR then return nil end;
+  local fQ=XR.Character;
+  local uR=XR:FindFirstChildOfClass(_K[317478]);
+  local Vv=(fQ and fQ:FindFirstChild(Zw))or(uR and uR:FindFirstChild(Zw));
+  if Vv then return Vv end;
+  local _wk=fZ._normToolKey(Zw);
+  local _al=fZ._toolAliases[_wk];
+  for _,_bag in ipairs({fQ,uR})do
+    if _bag then
+      for _,_tl in ipairs(_bag:GetChildren())do
+        if _tl:IsA(_K[318550])then
+          local _orig=tostring(_tl:GetAttribute("OriginalName")or"");
+          if _orig==Zw then return _tl end;
+          local _ok=fZ._normToolKey(_orig);
+          local _nk=fZ._normToolKey(_tl.Name);
+          if(_ok~=""and(_ok==_wk or(_al and _al[_ok])))or(_nk~=""and(_nk==_wk or(_al and _al[_nk])))then
+            return _tl
+          end
+        end
+      end
+    end
+  end;
+  return nil
+end fZ.HasItem=function(Zw)]=],2))
+_lootoraReplace(134,string.sub([=[!  if mf and _atkLastLock and mf.AssemblyLinearVelocity.Magnitude>140 then
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero;
+    mf.CFrame=CFrame.new(_atkLastLock)
+  end
+end);
+local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  local NP=XR:FindFirstChild(_K[312770]);
+  if mf then if NP then if c.Hovering then return elseif Wd.Safe(mf.Position)then return end else return end else return end;
+  if Wd.Watched==XR then if os.clock()<Wd.DodgeUntil then return end end;
+  local _dist=(mf.Position-NP.Position).Magnitude;
+  if _dist>_K[311538]then
+    if _atkLastLock and(NP.Position-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.new(NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0))
+    end;
+    return
+  end;
+  Wd.WatchMob(XR);
+  local _goal=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);
+  _atkLastLock=_goal;
+  mf.CFrame=CFrame.new(_goal);
+  mf.AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);
+  mf.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0)
+end)local v5=fZ.GetBody()local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if XR.Parent then if uR then if uR.Health>0 then]=],2),string.sub([=[!  if mf and _atkLastLock and getgenv().__BFCustomTween==nil and mf.AssemblyLinearVelocity.Magnitude>140 then
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero;
+    local _fv0=mf.CFrame.LookVector*Vector3 .new(1,0,1);
+    _fv0=(_fv0.Magnitude>0.01 and _fv0.Unit)or Vector3 .new(0,0,-1);
+    mf.CFrame=CFrame.lookAt(_atkLastLock,_atkLastLock+_fv0,Vector3 .new(0,1,0))
+  end
+end);
+local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  if getgenv().__BFCustomTween~=nil then return end;
+  local NP=XR:FindFirstChild(_K[312770]);
+  if mf then if NP then if c.Hovering then return elseif Wd.Safe(mf.Position)then return end else return end else return end;
+  if Wd.Watched==XR then if os.clock()<Wd.DodgeUntil then return end end;
+  local _fv=mf.CFrame.LookVector*Vector3 .new(1,0,1);
+  _fv=(_fv.Magnitude>0.01 and _fv.Unit)or Vector3 .new(0,0,-1);
+  local _dist=(mf.Position-NP.Position).Magnitude;
+  if _dist>_K[311538]then
+    if _atkLastLock and(NP.Position-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+      local _g0=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.lookAt(_g0,_g0+_fv,Vector3 .new(0,1,0))
+    end;
+    return
+  end;
+  Wd.WatchMob(XR);
+  local _goal=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);
+  _atkLastLock=_goal;
+  mf.CFrame=CFrame.lookAt(_goal,_goal+_fv,Vector3 .new(0,1,0));
+  mf.AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);
+  mf.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0)
+end)local v5=fZ.GetBody()local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if XR.Parent and XR:IsDescendantOf(workspace)then if uR then if uR.Health>0 then]=],2))
+_lootoraReplace(135,string.sub([=[!fZ.Kill=function(Zw,XR,fQ)local uR=y(XR)if not uR then if fQ then if not fZ.MoveTo(Zw,fQ,XR,_K[312702])then return false end uR=y(XR)end end if uR then Zw.Log(_K[316504]..XR)local Vv=uR:FindFirstChild(_K[312770])if not uR:IsDescendantOf(workspace)then local nv=Vv if not nv then return false end if not fZ.MoveTo(Zw,nv.Position,XR,_K[312702])then return false end uR=y(XR)end local zY if uR then zY=fZ.Attack(Zw,uR)or false else zY=false return zY end return zY end return false end fZ.Talk=function(Zw,XR,fQ,...)]=],2),string.sub([=[!c.FindLiveEnemy=function(_name,_refPos)
+  local _ef=l:FindFirstChild(_K[319035]);
+  if not _ef then return nil end;
+  local _best,_bestD=nil,math.huge;
+  for _,_m in ipairs(_ef:GetChildren())do
+    if _m.Name==_name then
+      local _hm=_m:FindFirstChildOfClass(_K[318795]);
+      local _hr=_m:FindFirstChild(_K[312770]);
+      if _hm and _hm.Health>0 and _hr then
+        if not _refPos then return _m end;
+        local _d=(_hr.Position-_refPos).Magnitude;
+        if _d<_bestD then _bestD=_d;_best=_m end
+      end
+    end
+  end;
+  return _best
+end;
+fZ.Kill=function(Zw,XR,fQ)
+  local _,_,_myHrp=fZ.GetBody();
+  local _live=c.FindLiveEnemy(XR,_myHrp and _myHrp.Position or nil);
+  if not _live then
+    local _cand=y(XR);
+    local _goPos=nil;
+    if _cand then
+      local _ch=_cand:FindFirstChild(_K[312770]);
+      local _okP,_pv=pcall(_cand.GetPivot,_cand);
+      _goPos=(_ch and _ch.Position)or(_okP and _pv and _pv.Position)or nil;
+      if c._fixMobSpawnPos then _goPos=c._fixMobSpawnPos(XR,_goPos)end
+    end;
+    if not _goPos then _goPos=fQ end;
+    if _goPos then
+      if c.StreamAround then pcall(c.StreamAround,_goPos)end;
+      if not fZ.MoveTo(Zw,_goPos+Vector3 .new(0,18,0),XR,32)then return false end;
+      local _waitEnd=os.clock()+2.0;
+      while fZ.IsActive(Zw)and os.clock()<_waitEnd do
+        local _,_,_hNow=fZ.GetBody();
+        _live=c.FindLiveEnemy(XR,_hNow and _hNow.Position or _goPos);
+        if _live then break end;
+        if c.StreamAround then pcall(c.StreamAround,_goPos)end;
+        task.wait(0.12)
+      end
+    end
+  end;
+  if _live and _live:IsDescendantOf(workspace)then
+    Zw.Log(_K[316504]..XR);
+    pcall(B,M());
+    return fZ.Attack(Zw,_live)or false
+  end;
+  return false
+end fZ.Talk=function(Zw,XR,fQ,...)]=],2))
+_lootoraReplace(136,string.sub([=[!fZ.Pick=function()for zY,nv in ipairs(fZ.Stack.Entries)do if fZ.Locked(nv)then c.LockedAt=os.clock()return nv end end local Zw,XR,fQ=ipairs(fZ.Stack.Entries)local uR=-1 local Vv=nil for zY,nv in Zw,XR,fQ do local WY=fZ.Rank(nv)if WY then local qC=uR local bM=Vv local gK=WY local uO=qC if gK>uO then uR=gK Vv=nv elseif gK==uO then if nv.Seq<bM.Seq then uR=gK Vv=nv else local v5=bM uR=uO Vv=v5 end else local v5=bM uR=uO Vv=v5 end end end return Vv end fZ.Launch=function(Zw)local XR=fZ.NewJob(Zw.Name,Zw.Memory)local fQ=os.clock()local uR=Zw.Now Zw.Job=XR Zw.At=fQ Zw.Missing=nil Zw.Last=uR fZ.Stack.Current=Zw fZ.SetToken(XR.Token)d(_K[311318]..Zw.Name)task.spawn(fZ.RunEntry,Zw,XR)end fZ.Release=function()fZ.Stack.Current=nil fZ.Stack.Owed=true fZ.SetToken(nil)if iN and iN.Release then pcall(iN.Release)end if c.UnfreezeBody then pcall(c.UnfreezeBody)end end fZ.Finished=function(Zw,XR,fQ)if XR then if Zw.Options.Done then local uR,Vv=pcall(Zw.Options.Done,fQ)return uR and Vv==true end return true end return false end fZ.RunEntry=function(Zw,XR)local fQ,uR=xpcall(Zw.Options.Run,c.Trace,XR)if Zw.Options.After then pcall(Zw.Options.After)end if fZ.Stack.Current==Zw then if Zw.Job==XR then fZ.Release()if fZ.Finished(Zw,fQ,uR)then d(_K[315138]..Zw.Name)Zw.On=false fZ.Defer(function()Zw.Row:Set(false)end)return end local Vv=uR Zw.Memory={}local zY=os.clock()local nv=Zw.Options.Park local WY,qC if nv then WY=zY qC=nv else WY=zY qC=_K[311393]end Zw.ParkUntil=WY+qC Zw.ParkSign=fZ.Sign()local bM=string.match local gK=tostring local uO,v5,ZI if Vv then uO=bM v5=gK ZI=Vv else uO=bM v5=gK ZI=XR.Step or _K[317349]end Zw.ParkWhy=uO(v5(ZI),_K[315250])local nx=d local Zd=Zw.Name local Tk=tostring local kl=Vv local er,c2,hO,mf if kl then er=nx c2=Zd hO=Tk mf=kl else er=nx c2=Zd hO=Tk mf=XR.Step end er(_K[311560]..c2 .._K[312142]..hO(mf))return end return end end fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then local _curTok=getgenv().__NuBfFarm;if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15)then EE()end end end fZ.Show=function()local Zw=fZ.Stack.Status if Zw then if Zw.Label then local XR=fZ.Stack.Current local fQ={}local uR,Vv,zY=ipairs(fZ.Stack.Entries)for bM,gK in uR,Vv,zY do if gK.On then if gK~=XR then local uO=table.insert local v5=gK.Name local ZI,nx,Zd,Tk,kl,er,c2 if gK.Now then ZI=uO nx=v5 Zd=_K[317349]else ZI=uO nx=v5 Zd=_K[318712]end ZI(fQ,nx..Zd)end end end local nv if XR then if XR.Job then local bM=XR.Job.Progress local gK=XR.Name local uO,v5 if bM then uO=gK v5=_K[317736]..bM.._K[316398]else uO=gK v5=_K[317349]end nv=uO..v5 elseif XR then nv=XR.Name.._K[317349]elseif getgenv().__NuBfFarm then nv=_K[315700]else nv=_K[315031]end elseif XR then nv=XR.Name.._K[317349]elseif getgenv().__NuBfFarm then nv=_K[315700]else nv=_K[315031]end local WY if#fQ>0 then WY=table.concat(fQ,_K[315878])or _K[311773]else WY=_K[311773]end local qC=_K[318117]..nv.._K[312783]..WY if Zw.Label.Text==qC then return end fZ.Defer(function()Zw:Set(qC)end)return end end end fZ.StopAll=function()for Zw in pairs(fZ.Jobs)do fZ.StopJob(Zw)end for Zw,XR in ipairs(fZ.Stack.Entries)do if XR.On then XR.Row:Set(false)end end end fZ.StackUi=function()end fZ.Toggle=function(Zw,XR)local fQ=fZ.Stack fQ.Seq=fQ.Seq+1 local uR=fZ.Stack.Seq Zw.On=XR Zw.Seq=uR Zw.Memory={}Zw.ParkUntil=0 Zw.RestUntil=0 Zw.ReadAt=0 if XR then if c.ConfigLoaded and fZ.Tick then task.defer(fZ.Tick)end return end if fZ.Stack.Current==Zw then fZ.Release()if c.ConfigLoaded and fZ.Tick then task.defer(fZ.Tick)end return end end fZ.AddAuto=function(Zw,XR)fZ.StackUi()local fQ={Options=XR,Name=XR.Job or XR.Name,Seq=0,Memory={},ParkUntil=0,RestUntil=0,ReadAt=0,}fQ.Row=fZ.Add(Zw,_K[312221],{Name=XR.Name,Vietnamese=XR.Vietnamese,Desc=XR.Desc,Flag=XR.Flag,Default=false,Callback=function(uR)fZ.Toggle(fQ,uR)end,})table.insert(fZ.Stack.Entries,fQ)return fQ end fZ.Every(1,fZ.Tick)]=],2),string.sub([=[!fZ.Pick=function()
+  for _,nv in ipairs(fZ.Stack.Entries)do
+    if fZ.Locked(nv)then c.LockedAt=os.clock();return nv end
+  end;
+  local uR=-1;
+  local Vv=nil;
+  for _,nv in ipairs(fZ.Stack.Entries)do
+    local WY=fZ.Rank(nv);
+    if WY then
+      if WY>uR or(WY==uR and Vv and nv.Seq>Vv.Seq)then
+        uR=WY;
+        Vv=nv
+      end
+    end
+  end;
+  return Vv
+end;
+fZ.Launch=function(Zw)
+  local XR=fZ.NewJob(Zw.Name,Zw.Memory);
+  local fQ=os.clock();
+  local uR=Zw.Now;
+  Zw.Job=XR;
+  Zw.At=fQ;
+  Zw.Missing=nil;
+  Zw.Last=uR;
+  fZ.Stack.Current=Zw;
+  fZ.SetToken(XR.Token);
+  d(_K[311318]..Zw.Name);
+  task.spawn(fZ.RunEntry,Zw,XR)
+end;
+fZ.Release=function()
+  fZ.Stack.Current=nil;
+  fZ.Stack.Owed=true;
+  fZ.SetToken(nil);
+  if iN and iN.Release then pcall(iN.Release)end;
+  if c.UnfreezeBody then pcall(c.UnfreezeBody)end
+end;
+fZ.Finished=function(Zw,XR,fQ)
+  if XR then
+    if Zw.Options.Done then
+      local uR,Vv=pcall(Zw.Options.Done,fQ);
+      return uR and Vv==true
+    end;
+    return true
+  end;
+  return false
+end;
+fZ.RunEntry=function(Zw,XR)
+  local fQ,uR=xpcall(Zw.Options.Run,c.Trace,XR);
+  if Zw.Options.After then pcall(Zw.Options.After)end;
+  if fZ.Stack.Current==Zw and Zw.Job==XR then
+    local _wasPreempted=(getgenv().__NuBfFarm~=XR.Token);
+    fZ.Release();
+    if fZ.Finished(Zw,fQ,uR)then
+      d(_K[315138]..Zw.Name);
+      Zw.On=false;
+      fZ.Defer(function()Zw.Row:Set(false)end);
+      return
+    end;
+    local Vv=uR;
+    Zw.Memory={};
+    local zY=os.clock();
+    local qC;
+    if _wasPreempted then
+      qC=0.4
+    elseif Zw.Options.FastRetry and not XR._hardStop then
+      qC=1.2
+    else
+      qC=Zw.Options.Park or _K[311393]
+    end;
+    Zw.ParkUntil=zY+qC;
+    Zw.ParkSign=fZ.Sign();
+    local ZI=Vv or XR.Step or _K[317349];
+    Zw.ParkWhy=string.match(tostring(ZI),_K[315250]);
+    d(_K[311560]..Zw.Name.._K[312142]..tostring(Vv or XR.Step));
+    if qC<=2.0 and Zw.On and fZ.Tick then
+      task.delay(qC+0.05,function()if Zw.On and fZ.Tick then pcall(fZ.Tick)end end)
+    end
+  end
+end;
+fZ.Tick=function()
+  local Zw=fZ.Stack;
+  if Zw.Current then
+    local fQ=Zw.Current.Job.Token;
+    if getgenv().__NuBfFarm~=fQ then
+      Zw.Current=nil;
+      Zw.Owed=true
+    end
+  end;
+  if next(fZ.Jobs)then return end;
+  local XR=fZ.Pick();
+  if XR then
+    if XR==Zw.Current then return end;
+    Zw.Owed=false;
+    fZ.Launch(XR);
+    return
+  end;
+  if Zw.Current then fZ.Release()end;
+  if Zw.Owed then Zw.Owed=false;EE();return end;
+  if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then
+    local _curTok=getgenv().__NuBfFarm;
+    if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15)then
+      EE()
+    end
+  end
+end;
+fZ.Show=function()local Zw=fZ.Stack.Status if Zw then if Zw.Label then local XR=fZ.Stack.Current local fQ={}local uR,Vv,zY=ipairs(fZ.Stack.Entries)for bM,gK in uR,Vv,zY do if gK.On then if gK~=XR then local uO=table.insert local v5=gK.Name local ZI,nx,Zd if gK.Now then ZI=uO nx=v5 Zd=_K[317349]else ZI=uO nx=v5 Zd=_K[318712]end ZI(fQ,nx..Zd)end end end local nv if XR then if XR.Job then local bM=XR.Job.Progress local gK=XR.Name local uO,v5 if bM then uO=gK v5=_K[317736]..bM.._K[316398]else uO=gK v5=_K[317349]end nv=uO..v5 else nv=XR.Name.._K[317349]end elseif getgenv().__NuBfFarm then nv=_K[315700]else nv=_K[315031]end local WY if#fQ>0 then WY=table.concat(fQ,_K[315878])or _K[311773]else WY=_K[311773]end local qC=_K[318117]..nv.._K[312783]..WY if Zw.Label.Text==qC then return end fZ.Defer(function()Zw:Set(qC)end)return end end end;
+fZ.StopAll=function()for Zw in pairs(fZ.Jobs)do fZ.StopJob(Zw)end for _,XR in ipairs(fZ.Stack.Entries)do if XR.On then XR.Row:Set(false)end end end;
+fZ.StackUi=function()end;
+fZ.Toggle=function(Zw,XR)
+  local fQ=fZ.Stack;
+  fQ.Seq=fQ.Seq+1;
+  Zw.On=XR;
+  Zw.Seq=fQ.Seq;
+  Zw.Memory={};
+  Zw.ParkUntil=0;
+  Zw.RestUntil=0;
+  Zw.ReadAt=0;
+  Zw.Missing=nil;
+  if Gw and Gw.Wait then Gw.Wait[Zw.Name]=nil end;
+  if XR then
+    if c.ConfigLoaded then
+      local _cur=fQ.Current;
+      if _cur and _cur~=Zw and not fZ.Locked(_cur)then
+        local _pNew=fZ.Priority(Zw)or _K[313043];
+        local _pCur=fZ.Priority(_cur)or 0;
+        if _pNew>=_pCur then fZ.Release()end
+      end;
+      if fZ.Tick then task.defer(fZ.Tick)end
+    end;
+    return
+  end;
+  if fQ.Current==Zw then
+    fZ.Release();
+    if c.ConfigLoaded and fZ.Tick then
+      task.defer(fZ.Tick)
+    end
+  end
+end;
+fZ.AddAuto=function(Zw,XR)fZ.StackUi()local fQ={Options=XR,Name=XR.Job or XR.Name,Seq=0,Memory={},ParkUntil=0,RestUntil=0,ReadAt=0,}fQ.Row=fZ.Add(Zw,_K[312221],{Name=XR.Name,Vietnamese=XR.Vietnamese,Desc=XR.Desc,Flag=XR.Flag,Default=false,Callback=function(uR)fZ.Toggle(fQ,uR)end,})table.insert(fZ.Stack.Entries,fQ)return fQ end fZ.Every(1,fZ.Tick)]=],2))
+_lootoraReplace(137,string.sub([=[!iJ.FindMob=function(Zw)for XR,fQ in Zw do local uR=y(fQ)if uR then return uR end end end iJ.Spawn=function(Zw)return wP(Zw,_K[317349],iJ.Spawns)end iJ.Fight=function(Zw,XR)local fQ=iJ.FindMob(XR)if fQ then return fZ.Kill(Zw,fQ.Name)end local uR=iJ.Spawn(XR[1])if uR then if fZ.Kill(Zw,XR[1],uR)then return true end fZ.Wait(Zw,1)return false end Zw.Log(_K[311473]..XR[1])fZ.Wait(Zw,3)return false end iJ.Mobs=function(Zw)return(f.materialMobsBySea[fZ.GetSea()]or{})[Zw]end iJ.Farm=function(Zw,XR,fQ,uR)
+  local Vv=fZ.CountMaterial(XR);
+  if Vv>=fQ then return true end;
+  if XR==_K[316184]and type(fZ.RunBlazeEmber)==_K[317186]then
+    if fZ.GetSea()~=_K[317083]then return false end;
+    Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+    fZ.RunBlazeEmber(Zw);
+    return nil
+  end;
+  local zY=uR;
+  if not zY then
+    zY=iJ.Mobs(XR);
+    if not zY then return false end
+  end;
+  Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+  iJ.Fight(Zw,zY)
+end iJ.NpcSpot=function(Zw)]=],2),string.sub([=[!iJ._patrolIdx={};
+iJ.FindMob=function(Zw)
+  local _,_,_myHrp=fZ.GetBody();
+  local _ref=_myHrp and _myHrp.Position or nil;
+  local _bestLive,_bestD=nil,math.huge;
+  if c.FindLiveEnemy then
+    for _,_mn in ipairs(Zw)do
+      local _lm=c.FindLiveEnemy(_mn,_ref);
+      if _lm then
+        local _hr=_lm:FindFirstChild(_K[312770]);
+        local _d=(_ref and _hr and(_hr.Position-_ref).Magnitude)or 0;
+        if _d<_bestD then _bestD=_d;_bestLive=_lm end
+      end
+    end
+  end;
+  if _bestLive then return _bestLive,true end;
+  for _,_mn in ipairs(Zw)do
+    local uR=y(_mn);
+    if uR then return uR,false end
+  end;
+  return nil,false
+end;
+iJ.Spawn=function(Zw)return wP(Zw,_K[317349],iJ.Spawns)end;
+iJ.Fight=function(Zw,XR)
+  pcall(B,M());
+  local _live,_isWs=iJ.FindMob(XR);
+  if _live and _isWs then
+    return fZ.Kill(Zw,_live.Name)
+  end;
+  local _n=#XR;
+  if _n==0 then return false end;
+  local _key=table.concat(XR,"|");
+  local _start=((iJ._patrolIdx[_key]or 0)%_n)+1;
+  for _step=0,_n-1 do
+    if not fZ.IsActive(Zw)then return false end;
+    local _idx=((_start+_step-1)%_n)+1;
+    local _mobName=XR[_idx];
+    local _sp=iJ.Spawn(_mobName);
+    local _ks=c.KnownMobSpawns and c.KnownMobSpawns[_mobName];
+    if type(_ks)=="table"and #_ks>1 then
+      local _,_,_hNow=fZ.GetBody();
+      if _hNow and _sp and(_hNow.Position-_sp).Magnitude<55 then
+        local _sub=((iJ._patrolIdx[_mobName]or 0)%#_ks)+1;
+        iJ._patrolIdx[_mobName]=_sub;
+        _sp=_ks[_sub]
+      end
+    end;
+    if _sp then
+      iJ._patrolIdx[_key]=_idx;
+      if fZ.Kill(Zw,_mobName,_sp)then return true end;
+      local _lm2=c.FindLiveEnemy and c.FindLiveEnemy(_mobName);
+      if _lm2 then return fZ.Kill(Zw,_mobName,_sp)end
+    end
+  end;
+  local _anyLive,_anyWs=iJ.FindMob(XR);
+  if _anyLive and _anyWs then
+    return fZ.Kill(Zw,_anyLive.Name)
+  end;
+  if not iJ.Spawn(XR[1])then
+    Zw.Log(_K[311473]..XR[1]);
+    fZ.Wait(Zw,1.5);
+    return false
+  end;
+  fZ.Wait(Zw,0.35);
+  return false
+end;
+iJ.Mobs=function(Zw)return(f.materialMobsBySea[fZ.GetSea()]or{})[Zw]end;
+iJ.Farm=function(Zw,XR,fQ,uR)
+  local Vv=fZ.CountMaterial(XR);
+  if Vv>=fQ then return true end;
+  if XR==_K[316184]and type(fZ.RunBlazeEmber)==_K[317186]then
+    if fZ.GetSea()~=_K[317083]then return false end;
+    Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+    fZ.RunBlazeEmber(Zw);
+    return nil
+  end;
+  local zY=uR;
+  if not zY then
+    zY=iJ.Mobs(XR);
+    if not zY then return false end
+  end;
+  Zw.Log(XR.._K[312142]..Vv.._K[311971]..fQ);
+  iJ.Fight(Zw,zY)
+end iJ.NpcSpot=function(Zw)]=],2))
+_lootoraReplace(138,string.sub([=[!Gw.Talk=function(Zw,XR,fQ)
+  local uR=Gw.Styles[XR];
+  local _direct=fZ.Invoke(table.unpack(fQ));
+  if _direct==1 or _direct==2 or fZ.FindTool(XR)~=nil then
+    fZ.Wait(Zw,0.35);
+    Gw.Owned[XR]=nil;
+    return _direct or 1
+  end;
+  local _okSea,_curSea=Gw.CheckSeaAccess(Zw,XR);
+  if not _okSea then
+    Gw.Owned[XR]=nil;
+    return false
+  end;
+  local _spInfo=Gw.SeaSpots[XR];
+  local _spot=iJ.NpcSpot(uR.Npc)or(_spInfo and _spInfo[_curSea])or uR.Spot;
+  local Vv=_direct;
+  if _spot then
+    if c.StreamAround then pcall(c.StreamAround,_spot)end;
+    if fZ.MoveTo(Zw,_spot,uR.Npc,14)then
+      local _live=iJ.NpcSpot(uR.Npc);
+      if not _live and _spInfo then
+        local _alts=_spInfo["Alt"..tostring(_curSea)];
+        if type(_alts)=="table"then
+          for _,_ap in ipairs(_alts)do
+            if not fZ.IsActive(Zw)then break end;
+            if c.StreamAround then pcall(c.StreamAround,_ap)end;
+            if fZ.MoveTo(Zw,_ap,uR.Npc,14)then
+              _live=iJ.NpcSpot(uR.Npc);
+              if _live then break end
+            end
+          end
+        end
+      end;
+      if _live then
+        local _,_,_hrp=fZ.GetBody();
+        if not _hrp or(_hrp.Position-_live).Magnitude>12 then
+          fZ.MoveTo(Zw,_live,uR.Npc,10)
+        end
+      end;
+      Vv=fZ.Invoke(table.unpack(fQ));
+      if Vv==nil and not fZ.FindTool(XR)then
+        task.wait(0.3);
+        Vv=fZ.Invoke(table.unpack(fQ))
+      end
+    end
+  end;
+  fZ.Wait(Zw,0.5);
+  Gw.Owned[XR]=nil;
+  if Vv==4 and _curSea=="Sea1"and(XR=="Electro"or XR=="Fishman Karate")then
+    local _isVi=(Sh and Sh.Language=="Tiếng Việt");
+    return _isVi and"cần mở khóa nhiệm vụ ẩn thầy dạy võ Sea 1 (tab Story)"or"complete this Sea 1 teacher's secret quest first (Story tab)"
+  end;
+  return Vv
+end Gw.Check=function(Zw)return fZ.Invoke(table.unpack(Gw.Args(Zw,_K[318172])))end Gw.Owns=function(Zw)local XR=Gw.Owned[Zw]if XR then local uR=XR.At if os.clock()-uR<3 then return XR.Value end end local fQ=Gw.Check(Zw)==1 Gw.Owned[Zw]={At=os.clock(),Value=fQ}return fQ end Gw.Mastery=function(Zw)local XR=fZ.FindTool(Zw)if XR then local Vv=XR:FindFirstChild(_K[318351])if Vv then return Vv.Value end end local fQ=fZ.GetInventory()[Zw]local uR if fQ then uR=fQ.Mastery or 0 else uR=0 return uR end return uR end Gw.Missing=function(Zw)local XR={}for fQ,uR in{_K[312191],_K[311422]}do local Vv=fZ.GetData(uR)local zY,nv,WY,qC,bM,gK,uO if Vv then local v5=Vv if Zw[uR]then if v5<Zw[uR]then bM=table.insert gK=XR uO=Zw[uR]-v5 .._K[312142]..uR bM(gK,uO)else end else end else local v5=0 if Zw[uR]then if v5<Zw[uR]then bM=table.insert gK=XR uO=Zw[uR]-v5 .._K[312142]..uR bM(gK,uO)else end else end end end if#XR==0 then return end return table.concat(XR,_K[315878])end Gw.KillBoss=function(Zw,XR,fQ)while fZ.IsActive(Zw)do if fZ.Kill(Zw,XR,fQ)then return true end Zw.Log(_K[311680]..XR)fZ.Wait(Zw,10)end return false end Gw.FarmMaterial=function(Zw,XR,fQ)while fZ.IsActive(Zw)do local uR=iJ.Farm(Zw,XR,fQ)if uR then return true end if uR==false then iJ.GoSea(Zw,Gw.MaterialSea(XR))return false end end return false end Gw.MaterialSea=function(Zw)for XR,fQ in{_K[317083],_K[316018],_K[315116]}do local uR=f.materialMobsBySea[fQ]local Vv,zY,nv,WY,qC if uR then Vv=uR else Vv={}end if Vv[Zw]then return fQ end end return _K[317083]end Gw.Gather=function(Zw,XR)for fQ,uR in XR do if iJ.Mobs(uR[1])then if Gw.FarmMaterial(Zw,uR[1],uR[2])then continue end return false end end for fQ,uR in XR do if Gw.FarmMaterial(Zw,uR[1],uR[2])then continue end return false end return true end Gw.HasMaterials=function(Zw)for XR,fQ in Zw do local uR=fQ[2]if fZ.CountMaterial(fQ[1])<uR then return false end end return true end Gw.TrainStep=function(Zw,XR,fQ)if fZ.FindTool(XR)then Gw.Weapon=Gw.Weapon or i i=_K[312197]Zw.Log(_K[318089]..XR.._K[312142]..math.floor(Gw.Mastery(XR)).._K[311971]..fQ)local Vv=iJ.Fight local zY=Gw.TrainMobs[fZ.GetSea()]local nv,WY if zY then nv=Vv WY=zY else nv=Vv WY=Gw.TrainMobs.Sea3 end nv(Zw,WY)return true end Zw.Log(_K[316897]..XR)local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]))if fZ.FindTool(XR)then return true end return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))end Gw.Level=function(Zw,XR)local fQ=yj.Flags.AutoFarmLevel if fQ then if fQ.Value then if not fZ.FindTool(XR)then Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]))end Gw.Wait[Zw.Name]={Train=XR}return iJ.Stop(Zw,XR.._K[312142]..math.floor(Gw.Mastery(XR)).._K[318321])end end return Gw.Train(Zw,XR,_K[312137])end Gw.Train=function(Zw,XR,fQ)local uR=true while fZ.IsActive(Zw)do if Gw.Mastery(XR)<fQ then uR=Gw.TrainStep(Zw,XR,fQ)if uR then continue end end break end Gw.RestoreWeapon()return uR and fZ.IsActive(Zw)end Gw.RollEssence=function(Zw)local XR,fQ,uR=fZ.Invoke(_K[316030],_K[318172])if(tonumber(uR)or 0)<1 then return iJ.Stop(Zw,_K[312910])end if iJ.GoSea(Zw,_K[317083])then while fZ.IsActive(Zw)do if not iJ.RollBones(Zw)then task.wait()continue end break end return true end return false end Gw.Has=function(Zw,XR)return type(Zw)==_K[318857]and Zw:lower():find(XR,1,true)~=nil end Gw.Fixes={Library=function(Zw,XR,fQ)if fQ==3 then if fZ.Invoke(_K[312642])==true then return end if iJ.GoSea(Zw,_K[316018])then if fZ.HasItem(_K[316012])then if fZ.MoveTo(Zw,Gw.LibraryDoor,_K[315864],10)then iJ.Equip(_K[316012])fZ.Invoke(_K[312642])fZ.Wait(Zw,2)Gw.Owned[XR]=nil return true end return false end Zw.Log(_K[317346])return Gw.KillBoss(Zw,_K[315761],Gw.IceAdmiral)end return false end end,WaterKey=function(Zw,XR,fQ)if Gw.Has(fQ,_K[312196])then if fZ.HasItem(_K[319234])then iJ.Equip(_K[319234])Gw.Talk(Zw,XR,Gw.Args(XR,_K[318172]))return true end if iJ.GoSea(Zw,_K[316018])then Zw.Log(_K[317123])return Gw.KillBoss(Zw,_K[318236],Gw.TideKeeper)end return false end end,HeroRun=function(Zw,XR,fQ)if fQ==4 then Zw.Log(_K[311706])Gw.Talk(Zw,XR,{_K[317175],_K[319381]})if fZ.MoveTo(Zw,Gw.Mansion,_K[317384],20)then fZ.Invoke(_K[317175],_K[319381])fZ.Wait(Zw,1)Gw.Owned[XR]=nil return true end return false end end,Essence=function(Zw,XR,fQ)if Gw.Has(fQ,_K[318261])then if fZ.FindTool(_K[317464])then iJ.Equip(_K[317464])Gw.Talk(Zw,XR,Gw.Args(XR,_K[318172]))return true end if fZ.CountMaterial(_K[317464])<1 then return Gw.RollEssence(Zw)end fZ.Invoke(_K[318910],_K[317464])fZ.Wait(Zw,1)return true end end,}Gw.Prepare=function(Zw,XR,fQ)local uR=Gw.Styles[XR]local Vv,zY if uR.Materials then if not Gw.HasMaterials(uR.Materials)then return Gw.Gather(Zw,uR.Materials)end local nv=uR.Fix if nv then Vv=Gw.Fixes[uR.Fix]Vv=Vv and Vv(Zw,XR,fQ)zY=Vv==nil else Vv=nv Vv=Vv and Vv(Zw,XR,fQ)zY=Vv==nil end else local nv=uR.Fix if nv then Vv=Gw.Fixes[uR.Fix]Vv=Vv and Vv(Zw,XR,fQ)zY=Vv==nil else Vv=nv zY=Vv==nil end end if zY then if type(fQ)==_K[318857]then return iJ.Stop(Zw,XR.._K[315242]..fQ)end if fQ==3 then return iJ.Stop(Zw,XR.._K[315242]..iJ.Replies[3])end return end return Vv end Gw.Purchase=function(Zw,XR)
+  if not Gw.CheckSeaAccess(Zw,XR)then return false end;
+  local fQ=Gw.Missing(Gw.Styles[XR]);
+  if fQ then
+    local Vv=Gw.Styles[XR];
+    Gw.Wait[Zw.Name]={Beli=Vv.Beli or 0,Fragments=Vv.Fragments or 0};
+    Zw.Log(XR.._K[317743]..fQ);
+    return false
+  end;
+  Zw.Log(_K[315977]..XR);
+  local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]));
+  if uR==false then return false end;
+  if uR~=1 and uR~=2 and not fZ.FindTool(XR)then
+    return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))
+  end;
+  fZ.Notify(Zw.Name,_K[319110]..XR);
+  return true
+end;
+Gw.Learn=function(Zw,XR)
+  if not Gw.CheckSeaAccess(Zw,XR)then return false end;
+  for _=1,20 do
+    if not fZ.IsActive(Zw)then break end;
+    local zY=Gw.Check(XR);
+    Zw.Log(_K[312264]..XR.._K[311490]..tostring(zY));
+    if zY==1 then return true end;
+    local uO=Gw.Prepare(Zw,XR,zY);
+    if uO==false then return false end;
+    if uO==nil then return Gw.Purchase(Zw,XR)end
+  end;
+  return false
+end;
+Gw.Prereq=function(Zw,XR,fQ,uR)if not uR then if not Gw.Owns(XR)then return iJ.Stop(Zw,_K[315552]..XR.._K[313244])end end if Gw.Resolve(Zw,XR,uR)then return Gw.Train(Zw,XR,fQ)end return false end;
+Gw.Resolve=function(Zw,XR,fQ)
+  if Gw.Owns(XR)then return true end;
+  if not fQ and not Gw.CheckSeaAccess(Zw,XR)then return false end;
+  local uR=Gw.Styles[XR].Needs or{};
+  for _,zY in uR do
+    if not Gw.Prereq(Zw,zY[1],zY[2],fQ)then return false end
+  end;
+  return Gw.Learn(Zw,XR)
+end Gw.Run=function(Zw,XR,fQ)if fZ.FindTool(XR)then return iJ.Say(Zw,_K[317009]..XR)end if Gw.Owns(XR)then Zw.Log(_K[316897]..XR)local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]))if fZ.FindTool(XR)then return iJ.Say(Zw,_K[317009]..XR)end return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))end if Gw.Resolve(Zw,XR,fQ)then iJ.Say(Zw,XR.._K[319097])return end end Gw.ChainStep=function(Zw,XR)local fQ=Gw.Mastered[XR]if fQ then if Gw.Owns(fQ)then return true end end if Gw.Resolve(Zw,XR,true)then if fQ then if Gw.Mastery(XR)<_K[312137]then return Gw.Level(Zw,XR)end end return true end return false end Gw.RunChain=function(Zw)for XR,fQ in Gw.Chain do if Gw.ChainStep(Zw,fQ)then continue end return end Gw.Run(Zw,_K[315816],true)end Gw.SecretPhase=function()local Zw,XR=pcall(function()return g(Xw.Modules.Net):RemoteFunction(_K[319253]):InvokeServer({Type=_K[316637]})end)local fQ if Zw then local uR=XR if type(uR)==_K[315647]then fQ=uR.Phase or _K[312210]else fQ=_K[312210]return fQ end else fQ=_K[312210]return fQ end return fQ end Gw.RunAdvanced=function(Zw)if fZ.HasItem(_K[317206])then return iJ.Say(Zw,_K[315777])end local XR=Gw.SecretPhase()if XR==_K[311675]then iJ.Say(Zw,_K[312321]..iJ.Reply(iJ.Visit(Zw,_K[317780],nil,_K[315116],_K[311568],_K[317206])))return end return iJ.Say(Zw,_K[318979]..XR.._K[319220])end Gw.Ready=function(Zw)local XR=Gw.Wait[Zw]if XR then local fQ if XR.Sea then local uR=XR.Sea if fZ.GetSea()~=uR then return nil end fQ=XR.Train else fQ=XR.Train end if fQ then if Gw.Mastery(XR.Train)<_K[312137]then return nil end end if XR.Beli then if(fZ.GetData(_K[312191])or 0)<XR.Beli then return nil end if(fZ.GetData(_K[311422])or 0)<XR.Fragments then return nil end end Gw.Wait[Zw]=nil return _K[313043]end return _K[313043]end Gw.AddToggle=function(Zw,XR,fQ,uR,Vv,zY)fZ.AddAuto(Zw,{Name=XR,Vietnamese=fQ,Desc=uR,Flag=_K[312797]..XR:gsub(_K[315446],_K[317349]),Run=Vv,After=Gw.RestoreWeapon,Ready=function()return Gw.Ready(XR)end,Done=zY and function()local nv if Gw.Styles[zY]then nv=fZ.FindTool(zY)~=nil else nv=fZ.HasItem(zY)end return nv end,})end Gw.AddStyles=function(Zw,XR,fQ)for uR,Vv in XR do Gw.AddToggle(Zw,_K[317696]..Vv,_K[316156]..Vv,Gw.Styles[Vv].Desc,function(zY)return Gw.Run(zY,Vv,fQ)end,Vv)end end tq.KenAt=0]=],2),string.sub([=[!Gw.MasteryCache=Gw.MasteryCache or{};
+Gw._waitForStyleTool=function(Zw,XR,_maxWait)
+  local _endAt=os.clock()+(_maxWait or 2.5);
+  while fZ.IsActive(Zw)and os.clock()<_endAt do
+    local _tl=fZ.FindTool(XR);
+    if _tl then
+      local _lv=_tl:FindFirstChild(_K[318351]);
+      if _lv and tonumber(_lv.Value)then
+        Gw.MasteryCache[XR]=math.max(Gw.MasteryCache[XR]or 0,tonumber(_lv.Value))
+      end;
+      return _tl
+    end;
+    task.wait(0.1)
+  end;
+  return fZ.FindTool(XR)
+end;
+Gw.Talk=function(Zw,XR,fQ)
+  local uR=Gw.Styles[XR];
+  local _isBuy=(fQ[2]==nil or fQ[2]==_K[317006]);
+  local _direct=fZ.Invoke(table.unpack(fQ));
+  if _direct==1 or _direct==2 or fZ.FindTool(XR)~=nil then
+    if _isBuy then
+      Gw._waitForStyleTool(Zw,XR,2.2)
+    else
+      fZ.Wait(Zw,0.2)
+    end;
+    Gw.Owned[XR]=nil;
+    return _direct or 1
+  end;
+  local _okSea,_curSea=Gw.CheckSeaAccess(Zw,XR);
+  if not _okSea then
+    Zw._hardStop=true;
+    Gw.Owned[XR]=nil;
+    return false
+  end;
+  local _spInfo=Gw.SeaSpots[XR];
+  local _spot=iJ.NpcSpot(uR.Npc)or(_spInfo and _spInfo[_curSea])or uR.Spot;
+  local Vv=_direct;
+  if _spot then
+    if c.StreamAround then pcall(c.StreamAround,_spot)end;
+    if fZ.MoveTo(Zw,_spot,uR.Npc,14)then
+      local _live=iJ.NpcSpot(uR.Npc);
+      if not _live and _spInfo then
+        local _alts=_spInfo["Alt"..tostring(_curSea)];
+        if type(_alts)=="table"then
+          for _,_ap in ipairs(_alts)do
+            if not fZ.IsActive(Zw)then break end;
+            if c.StreamAround then pcall(c.StreamAround,_ap)end;
+            if fZ.MoveTo(Zw,_ap,uR.Npc,14)then
+              _live=iJ.NpcSpot(uR.Npc);
+              if _live then break end
+            end
+          end
+        end
+      end;
+      if _live then
+        local _,_,_hrp=fZ.GetBody();
+        if not _hrp or(_hrp.Position-_live).Magnitude>12 then
+          fZ.MoveTo(Zw,_live,uR.Npc,10)
+        end
+      end;
+      Vv=fZ.Invoke(table.unpack(fQ));
+      if Vv==nil and not fZ.FindTool(XR)then
+        task.wait(0.3);
+        Vv=fZ.Invoke(table.unpack(fQ))
+      end;
+      if _isBuy and(Vv==1 or Vv==2 or Vv==nil)then
+        Gw._waitForStyleTool(Zw,XR,2.5)
+      end
+    end
+  end;
+  if not _isBuy then fZ.Wait(Zw,0.25)end;
+  Gw.Owned[XR]=nil;
+  if Vv==4 and _curSea=="Sea1"and(XR=="Electro"or XR=="Fishman Karate")then
+    Zw._hardStop=true;
+    local _isVi=(Sh and Sh.Language=="Tiếng Việt");
+    return _isVi and"cần mở khóa nhiệm vụ ẩn thầy dạy võ Sea 1 (tab Story)"or"complete this Sea 1 teacher's secret quest first (Story tab)"
+  end;
+  return Vv
+end;
+Gw.Check=function(Zw)return fZ.Invoke(table.unpack(Gw.Args(Zw,_K[318172])))end;
+Gw.Owns=function(Zw)
+  if fZ.FindTool(Zw)then
+    Gw.Owned[Zw]={At=os.clock(),Value=true};
+    return true
+  end;
+  local XR=Gw.Owned[Zw];
+  if XR and(os.clock()-XR.At)<3 then return XR.Value end;
+  local fQ=(Gw.Check(Zw)==1);
+  Gw.Owned[Zw]={At=os.clock(),Value=fQ};
+  return fQ
+end;
+Gw.Mastery=function(Zw)
+  local XR=fZ.FindTool(Zw);
+  if XR then
+    local Vv=XR:FindFirstChild(_K[318351]);
+    if Vv and tonumber(Vv.Value)then
+      local _mv=tonumber(Vv.Value);
+      Gw.MasteryCache[Zw]=math.max(Gw.MasteryCache[Zw]or 0,_mv);
+      return _mv
+    end
+  end;
+  local _inv=fZ.GetInventory();
+  local _ns=tostring(Zw or""):gsub("%s+","");
+  local fQ=_inv[Zw]or _inv[_ns];
+  local _im=(fQ and tonumber(fQ.Mastery))or 0;
+  if _im>0 then
+    Gw.MasteryCache[Zw]=math.max(Gw.MasteryCache[Zw]or 0,_im)
+  end;
+  return math.max(_im,Gw.MasteryCache[Zw]or 0)
+end;
+Gw.GodhumanPrereqsMet=function(_chk)
+  if _chk==1 or _chk==0 or _chk==2 then return true end;
+  if type(_chk)=="string"then
+    local _low=string.lower(_chk);
+    if string.find(_low,"mastery",1,true)or string.find(_low,"400",1,true)or string.find(_low,"thông thạo",1,true)or string.find(_low,"thong thao",1,true)then
+      return false
+    end;
+    return true
+  end;
+  return false
+end;
+Gw.Missing=function(Zw)local XR={}for _,uR in ipairs({_K[312191],_K[311422]})do local Vv=fZ.GetData(uR)local v5=Vv or 0 if Zw[uR]and v5<Zw[uR]then table.insert(XR,(Zw[uR]-v5).._K[312142]..uR)end end if#XR==0 then return end return table.concat(XR,_K[315878])end;
+Gw.KillBoss=function(Zw,XR,fQ)while fZ.IsActive(Zw)do if fZ.Kill(Zw,XR,fQ)then return true end Zw.Log(_K[311680]..XR)fZ.Wait(Zw,10)end return false end;
+Gw.FarmMaterial=function(Zw,XR,fQ)
+  while fZ.IsActive(Zw)do
+    local uR=iJ.Farm(Zw,XR,fQ);
+    if uR then return true end;
+    if uR==false then
+      iJ.GoSea(Zw,Gw.MaterialSea(XR));
+      return false
+    end
+  end;
+  return false
+end;
+Gw.MaterialSea=function(Zw)for _,fQ in ipairs({_K[317083],_K[316018],_K[315116]})do local uR=f.materialMobsBySea[fQ]or{}if uR[Zw]then return fQ end end return _K[317083]end;
+Gw.Gather=function(Zw,XR)
+  for _,uR in ipairs(XR)do
+    if fZ.CountMaterial(uR[1])<uR[2]and iJ.Mobs(uR[1])then
+      if not Gw.FarmMaterial(Zw,uR[1],uR[2])then return false end
+    end
+  end;
+  for _,uR in ipairs(XR)do
+    if fZ.CountMaterial(uR[1])<uR[2]then
+      if not Gw.FarmMaterial(Zw,uR[1],uR[2])then return false end
+    end
+  end;
+  return true
+end;
+Gw.HasMaterials=function(Zw,_force)
+  for _,fQ in ipairs(Zw)do
+    if fZ.CountMaterial(fQ[1],_force==true)<fQ[2]then return false end
+  end;
+  return true
+end;
+Gw.HasNeededMatInCurrentSea=function(_mats)
+  if type(_mats)~="table"then return false end;
+  for _,_it in ipairs(_mats)do
+    if iJ.Mobs(_it[1])and fZ.CountMaterial(_it[1])<_it[2]then
+      return true
+    end
+  end;
+  return false
+end;
+Gw.TrainStep=function(Zw,XR,fQ)
+  if fZ.FindTool(XR)then
+    if Gw.Mastery(XR)>=fQ then return true end;
+    Gw.Weapon=Gw.Weapon or i;
+    i=_K[312197];
+    Zw.Log(_K[318089]..XR.._K[312142]..math.floor(Gw.Mastery(XR)).._K[311971]..fQ);
+    local zY=Gw.TrainMobs[fZ.GetSea()]or Gw.TrainMobs.Sea3;
+    iJ.Fight(Zw,zY);
+    return true
+  end;
+  Zw.Log(_K[316897]..XR);
+  local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]));
+  if fZ.FindTool(XR)or Gw._waitForStyleTool(Zw,XR,1.5)then
+    return true
+  end;
+  Zw._hardStop=(uR==false or uR==0 or uR==3 or uR==4);
+  return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))
+end;
+Gw.Level=function(Zw,XR)
+  return Gw.Train(Zw,XR,_K[312137])
+end;
+Gw.Train=function(Zw,XR,fQ)
+  local uR=true;
+  while fZ.IsActive(Zw)do
+    if Gw.Mastery(XR)>=fQ then break end;
+    uR=Gw.TrainStep(Zw,XR,fQ);
+    if not uR then break end
+  end;
+  Gw.RestoreWeapon();
+  return uR and fZ.IsActive(Zw)
+end;
+Gw.RollEssence=function(Zw)local _,_,uR=fZ.Invoke(_K[316030],_K[318172])if(tonumber(uR)or 0)<1 then Zw._hardStop=true;return iJ.Stop(Zw,_K[312910])end if iJ.GoSea(Zw,_K[317083])then while fZ.IsActive(Zw)do if iJ.RollBones(Zw)then break end;task.wait()end return true end return false end;
+Gw.Has=function(Zw,XR)return type(Zw)==_K[318857]and Zw:lower():find(XR,1,true)~=nil end;
+Gw.Fixes={Library=function(Zw,XR,fQ)if fQ==3 then if fZ.Invoke(_K[312642])==true then return end if iJ.GoSea(Zw,_K[316018])then if fZ.HasItem(_K[316012])then if fZ.MoveTo(Zw,Gw.LibraryDoor,_K[315864],10)then iJ.Equip(_K[316012])fZ.Invoke(_K[312642])fZ.Wait(Zw,2)Gw.Owned[XR]=nil return true end return false end Zw.Log(_K[317346])return Gw.KillBoss(Zw,_K[315761],Gw.IceAdmiral)end return false end end,WaterKey=function(Zw,XR,fQ)if Gw.Has(fQ,_K[312196])then if fZ.HasItem(_K[319234])then iJ.Equip(_K[319234])Gw.Talk(Zw,XR,Gw.Args(XR,_K[318172]))return true end if iJ.GoSea(Zw,_K[316018])then Zw.Log(_K[317123])return Gw.KillBoss(Zw,_K[318236],Gw.TideKeeper)end return false end end,HeroRun=function(Zw,XR,fQ)if fQ==4 then Zw.Log(_K[311706])Gw.Talk(Zw,XR,{_K[317175],_K[319381]})if fZ.MoveTo(Zw,Gw.Mansion,_K[317384],20)then fZ.Invoke(_K[317175],_K[319381])fZ.Wait(Zw,1)Gw.Owned[XR]=nil return true end return false end end,Essence=function(Zw,XR,fQ)if Gw.Has(fQ,_K[318261])then if fZ.FindTool(_K[317464])then iJ.Equip(_K[317464])Gw.Talk(Zw,XR,Gw.Args(XR,_K[318172]))return true end if fZ.CountMaterial(_K[317464])<1 then return Gw.RollEssence(Zw)end fZ.Invoke(_K[318910],_K[317464])fZ.Wait(Zw,1)return true end end,};
+Gw.Prepare=function(Zw,XR,fQ)
+  local uR=Gw.Styles[XR];
+  local Vv,zY;
+  if uR.Materials then
+    if not Gw.HasMaterials(uR.Materials,false)then
+      return Gw.Gather(Zw,uR.Materials)
+    end;
+    local nv=uR.Fix;
+    if nv then Vv=Gw.Fixes[nv];Vv=Vv and Vv(Zw,XR,fQ);zY=(Vv==nil)else zY=true end
+  else
+    local nv=uR.Fix;
+    if nv then Vv=Gw.Fixes[nv];Vv=Vv and Vv(Zw,XR,fQ);zY=(Vv==nil)else zY=true end
+  end;
+  if zY then
+    if type(fQ)==_K[318857]then
+      if uR.Materials and not Gw.HasMaterials(uR.Materials,true)then
+        return Gw.Gather(Zw,uR.Materials)
+      end;
+      Zw._hardStop=true;
+      return iJ.Stop(Zw,XR.._K[315242]..fQ)
+    end;
+    if fQ==3 then
+      Zw._hardStop=true;
+      return iJ.Stop(Zw,XR.._K[315242]..iJ.Replies[3])
+    end;
+    return nil
+  end;
+  return Vv
+end;
+Gw.Purchase=function(Zw,XR)
+  if not Gw.CheckSeaAccess(Zw,XR)then return false end;
+  local fQ=Gw.Missing(Gw.Styles[XR]);
+  if fQ then
+    local Vv=Gw.Styles[XR];
+    Gw.Wait[Zw.Name]={Beli=Vv.Beli or 0,Fragments=Vv.Fragments or 0};
+    Zw.Log(XR.._K[317743]..fQ);
+    return false
+  end;
+  Zw.Log(_K[315977]..XR);
+  local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]));
+  if uR==false then return false end;
+  if uR~=1 and uR~=2 and not fZ.FindTool(XR)then
+    Zw._hardStop=true;
+    return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))
+  end;
+  fZ.Notify(Zw.Name,_K[319110]..XR);
+  return true
+end;
+Gw.Learn=function(Zw,XR)
+  local _st=Gw.Styles[XR];
+  if _st and _st.Materials then
+    if fZ.InvalidateMatCache then pcall(fZ.InvalidateMatCache)end;
+    if not Gw.HasMaterials(_st.Materials,true)then
+      if Gw.HasNeededMatInCurrentSea(_st.Materials)or fZ.GetSea()~="Sea3"then
+        if not Gw.Gather(Zw,_st.Materials)then return false end
+      end
+    end
+  end;
+  if not Gw.CheckSeaAccess(Zw,XR)then return false end;
+  for _=1,20 do
+    if not fZ.IsActive(Zw)then break end;
+    local zY=Gw.Check(XR);
+    Zw.Log(_K[312264]..XR.._K[311490]..tostring(zY));
+    if zY==1 then return true end;
+    local uO=Gw.Prepare(Zw,XR,zY);
+    if uO==false then return false end;
+    if uO==nil then return Gw.Purchase(Zw,XR)end
+  end;
+  return false
+end;
+Gw.Prereq=function(Zw,XR,fQ,uR)
+  if not uR and not Gw.Owns(XR)then
+    Zw._hardStop=true;
+    return iJ.Stop(Zw,_K[315552]..XR.._K[313244])
+  end;
+  if Gw.Resolve(Zw,XR,uR)then
+    return Gw.Train(Zw,XR,fQ)
+  end;
+  return false
+end;
+Gw.Resolve=function(Zw,XR,fQ)
+  if Gw.Owns(XR)then return true end;
+  local _st=Gw.Styles[XR];
+  if XR==_K[315816]then
+    local _ghChk=Gw.Check(XR);
+    if _ghChk==1 then
+      Gw.Owned[XR]={At=os.clock(),Value=true};
+      return true
+    end;
+    if Gw.GodhumanPrereqsMet(_ghChk)then
+      for _,_nd in ipairs(_st.Needs or{})do
+        Gw.Owned[_nd[1]]={At=os.clock(),Value=true};
+        Gw.MasteryCache[_nd[1]]=math.max(Gw.MasteryCache[_nd[1]]or 0,_nd[2])
+      end;
+      return Gw.Learn(Zw,XR)
+    end;
+    if _ghChk==nil and fZ.GetSea()~="Sea3"and _st.Materials then
+      if fZ.InvalidateMatCache then pcall(fZ.InvalidateMatCache)end;
+      if not Gw.HasMaterials(_st.Materials,true)and Gw.HasNeededMatInCurrentSea(_st.Materials)then
+        if not fQ then
+          if not Gw.Gather(Zw,_st.Materials)then return false end
+        end
+      end
+    end;
+    if not fQ and _st.Materials and not Gw.HasNeededMatInCurrentSea(_st.Materials)then
+      if not Gw.CheckSeaAccess(Zw,XR)then return false end
+    end
+  elseif not fQ and not Gw.CheckSeaAccess(Zw,XR)then
+    return false
+  end;
+  local _prevStyle=nil;
+  for _sName in pairs(Gw.Styles)do
+    if fZ.FindTool(_sName)then _prevStyle=_sName;break end
+  end;
+  for _,zY in ipairs(_st.Needs or{})do
+    if not Gw.Prereq(Zw,zY[1],zY[2],fQ)then return false end
+  end;
+  if _prevStyle and not fZ.FindTool(_prevStyle)and fZ.IsActive(Zw)then
+    pcall(Gw.Talk,Zw,_prevStyle,Gw.Args(_prevStyle,_K[315105]))
+  end;
+  return Gw.Learn(Zw,XR)
+end;
+Gw.Run=function(Zw,XR,fQ)
+  Zw._hardStop=nil;
+  if fZ.FindTool(XR)then return iJ.Say(Zw,_K[317009]..XR)end;
+  if Gw.Owns(XR)then
+    Zw.Log(_K[316897]..XR);
+    local uR=Gw.Talk(Zw,XR,Gw.Args(XR,_K[315105]));
+    if fZ.FindTool(XR)or Gw._waitForStyleTool(Zw,XR,2.0)then
+      return iJ.Say(Zw,_K[317009]..XR)
+    end;
+    Zw._hardStop=true;
+    return iJ.Stop(Zw,XR.._K[315242]..iJ.Reply(uR))
+  end;
+  if Gw.Resolve(Zw,XR,fQ)then
+    if not fZ.FindTool(XR)and Gw.Owns(XR)then
+      pcall(Gw.Talk,Zw,XR,Gw.Args(XR,_K[315105]))
+    end;
+    iJ.Say(Zw,XR.._K[319097]);
+    return
+  end
+end;
+Gw.ChainStep=function(Zw,XR)
+  local fQ=Gw.Mastered[XR];
+  if fQ and Gw.Owns(fQ)then return true end;
+  if Gw.Resolve(Zw,XR,true)then
+    if fQ and Gw.Mastery(XR)<_K[312137]then
+      return Gw.Level(Zw,XR)
+    end;
+    return true
+  end;
+  return false
+end;
+Gw.RunChain=function(Zw)
+  Zw._hardStop=nil;
+  local _ghChk=Gw.Check(_K[315816]);
+  if _ghChk==1 or Gw.GodhumanPrereqsMet(_ghChk)then
+    return Gw.Run(Zw,_K[315816],true)
+  end;
+  for _,fQ in ipairs(Gw.Chain)do
+    if fQ==_K[315816]then break end;
+    if not Gw.ChainStep(Zw,fQ)then return end
+  end;
+  Gw.Run(Zw,_K[315816],true)
+end;
+Gw.SecretPhase=function()local Zw,XR=pcall(function()return g(Xw.Modules.Net):RemoteFunction(_K[319253]):InvokeServer({Type=_K[316637]})end)local fQ if Zw and type(XR)==_K[315647]then fQ=XR.Phase or _K[312210]else fQ=_K[312210]end return fQ end;
+Gw.RunAdvanced=function(Zw)if fZ.HasItem(_K[317206])then return iJ.Say(Zw,_K[315777])end local XR=Gw.SecretPhase()if XR==_K[311675]then iJ.Say(Zw,_K[312321]..iJ.Reply(iJ.Visit(Zw,_K[317780],nil,_K[315116],_K[311568],_K[317206])))return end return iJ.Say(Zw,_K[318979]..XR.._K[319220])end;
+Gw.Ready=function(Zw)local XR=Gw.Wait[Zw]if XR then local fQ if XR.Sea then local uR=XR.Sea if fZ.GetSea()~=uR then return nil end fQ=XR.Train else fQ=XR.Train end if fQ then if Gw.Mastery(XR.Train)<_K[312137]then return nil end end if XR.Beli then if(fZ.GetData(_K[312191])or 0)<XR.Beli then return nil end if(fZ.GetData(_K[311422])or 0)<XR.Fragments then return nil end end Gw.Wait[Zw]=nil return _K[313043]end return _K[313043]end;
+Gw.AddToggle=function(Zw,XR,fQ,uR,Vv,zY)
+  fZ.AddAuto(Zw,{
+    Name=XR,
+    Vietnamese=fQ,
+    Desc=uR,
+    Flag=_K[312797]..XR:gsub(_K[315446],_K[317349]),
+    Run=Vv,
+    After=Gw.RestoreWeapon,
+    FastRetry=true,
+    Ready=function()return Gw.Ready(XR)end,
+    Done=zY and function()
+      if Gw.Styles[zY]then return fZ.FindTool(zY)~=nil end;
+      return fZ.HasItem(zY)
+    end,
+  })
+end;
+Gw.AddStyles=function(Zw,XR,fQ)for _,Vv in ipairs(XR)do Gw.AddToggle(Zw,_K[317696]..Vv,_K[316156]..Vv,Gw.Styles[Vv].Desc,function(zY)return Gw.Run(zY,Vv,fQ)end,Vv)end end tq.KenAt=0]=],2))
+_lootoraReplace(139,string.sub([=[!PG.Last=PG.Signature();
+  PG.Loaded=true;
+  c.ConfigLoaded=true
+end end local qQ]=],2),string.sub([=[!PG.Last=PG.Signature();
+  PG.Loaded=true;
+  c.ConfigLoaded=true;
+  if fZ and fZ.Tick then task.defer(fZ.Tick)end
+end end local qQ]=],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
