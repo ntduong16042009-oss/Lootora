@@ -9572,7 +9572,198 @@ c.InitFarmContext=function(IM)
   local _bo=c.GetGuideData();
   local _c6=c.FastSeaName();
   return _p9,_qTbl,_bo,_c6
-end;]===],2),string.sub([===[!c.SyncGuideGivers=function(_gd)
+end;]===],2),string.sub([===[!c._vnFoldMap={
+  ["à"]="a",["á"]="a",["ả"]="a",["ã"]="a",["ạ"]="a",["ă"]="a",["ằ"]="a",["ắ"]="a",["ẳ"]="a",["ẵ"]="a",["ặ"]="a",["â"]="a",["ầ"]="a",["ấ"]="a",["ẩ"]="a",["ẫ"]="a",["ậ"]="a",
+  ["À"]="a",["Á"]="a",["Ả"]="a",["Ã"]="a",["Ạ"]="a",["Ă"]="a",["Ằ"]="a",["Ắ"]="a",["Ẳ"]="a",["Ẵ"]="a",["Ặ"]="a",["Â"]="a",["Ầ"]="a",["Ấ"]="a",["Ẩ"]="a",["Ẫ"]="a",["Ậ"]="a",
+  ["è"]="e",["é"]="e",["ẻ"]="e",["ẽ"]="e",["ẹ"]="e",["ê"]="e",["ề"]="e",["ế"]="e",["ể"]="e",["ễ"]="e",["ệ"]="e",
+  ["È"]="e",["É"]="e",["Ẻ"]="e",["Ẽ"]="e",["Ẹ"]="e",["Ê"]="e",["Ề"]="e",["Ế"]="e",["Ể"]="e",["Ễ"]="e",["Ệ"]="e",
+  ["ì"]="i",["í"]="i",["ỉ"]="i",["ĩ"]="i",["ị"]="i",["Ì"]="i",["Í"]="i",["Ỉ"]="i",["Ĩ"]="i",["Ị"]="i",
+  ["ò"]="o",["ó"]="o",["ỏ"]="o",["õ"]="o",["ọ"]="o",["ô"]="o",["ồ"]="o",["ố"]="o",["ổ"]="o",["ỗ"]="o",["ộ"]="o",["ơ"]="o",["ờ"]="o",["ớ"]="o",["ở"]="o",["ỡ"]="o",["ợ"]="o",
+  ["Ò"]="o",["Ó"]="o",["Ỏ"]="o",["Õ"]="o",["Ọ"]="o",["Ô"]="o",["Ồ"]="o",["Ố"]="o",["Ổ"]="o",["Ỗ"]="o",["Ộ"]="o",["Ơ"]="o",["Ờ"]="o",["Ớ"]="o",["Ở"]="o",["Ỡ"]="o",["Ợ"]="o",
+  ["ù"]="u",["ú"]="u",["ủ"]="u",["ũ"]="u",["ụ"]="u",["ư"]="u",["ừ"]="u",["ứ"]="u",["ử"]="u",["ữ"]="u",["ự"]="u",
+  ["Ù"]="u",["Ú"]="u",["Ủ"]="u",["Ũ"]="u",["Ụ"]="u",["Ư"]="u",["Ừ"]="u",["Ứ"]="u",["Ử"]="u",["Ữ"]="u",["Ự"]="u",
+  ["ỳ"]="y",["ý"]="y",["ỷ"]="y",["ỹ"]="y",["ỵ"]="y",["Ỳ"]="y",["Ý"]="y",["Ỷ"]="y",["Ỹ"]="y",["Ỵ"]="y",
+  ["đ"]="d",["Đ"]="d",
+};
+c._foldQuestText=function(_s)
+  if type(_s)~="string"or _s==""then return""end;
+  local _c=_s:gsub("<[^>]*>",""):gsub("&lt;","<"):gsub("&gt;",">");
+  _c=_c:gsub("[\194-\244][\128-\191]*",function(_u)return c._vnFoldMap[_u]or _u end);
+  return string.lower(_c)
+end;
+c._isQuestCompleteNotice=function(_s)
+  local _f=c._foldQuestText(_s);
+  if _f==""then return false end;
+  return string.find(_f,"quest complete",1,true)~=nil
+    or string.find(_f,"hoan thanh nhiem vu",1,true)~=nil
+    or string.find(_f,"nhiem vu hoan thanh",1,true)~=nil
+    or string.find(_f,"nhiem vu da hoan thanh",1,true)~=nil
+    or string.find(_f,"da hoan thanh nhiem vu",1,true)~=nil
+end;
+c._markQuestCompleted=function(_acc,_canResume)
+  local _now=os.clock();
+  c._lastQuestCompletedAt=_now;
+  if _canResume and type(_acc)=="table"and _acc.InternalQuestName and _acc.Index then
+    c._resumeQuestKey=tostring(_acc.InternalQuestName).."#"..tostring(_acc.Index);
+    c._resumeQuestAt=_now
+  else
+    c._resumeQuestKey=nil
+  end;
+  c._acceptedQuest=nil;
+  c._lastStartedQuestKey=nil
+end;
+c.EnsureQuestNotifyWatcher=function()
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _pg=_lp and _lp:FindFirstChild(_K[317275]);
+  if not _pg then return end;
+  if c._questNotifyPg==_pg and c._questNotifyReady then return end;
+  local _gv=(type(getgenv)=="function"and getgenv())or _G;
+  if _gv and type(_gv.__LootoraQuestNotifyConns)=="table"then
+    for _,_cn in ipairs(_gv.__LootoraQuestNotifyConns)do pcall(function()_cn:Disconnect()end)end
+  end;
+  local _conns={};
+  if _gv then _gv.__LootoraQuestNotifyConns=_conns end;
+  c._questNotifyPg=_pg;
+  c._questNotifyReady=true;
+  local _hooked=setmetatable({},{__mode="k"});
+  local function _onText(_lbl)
+    if not _lbl or not _lbl.Parent then return end;
+    local _tx=_lbl.Text;
+    if type(_tx)=="string"and _tx~=""and c._isQuestCompleteNotice(_tx)then
+      local _now=os.clock();
+      c._questDoneNotifyAt=_now;
+      local _acc=c._acceptedQuest;
+      if type(_acc)=="table"and(_now-(_acc.StartedAt or 0))>0.2 then
+        _acc.CompletedByNotify=true
+      end
+    end
+  end;
+  local function _hookDesc(_inst)
+    if not _inst or _hooked[_inst]then return end;
+    if _inst:IsA("TextLabel")or _inst:IsA("TextButton")then
+      _hooked[_inst]=true;
+      _onText(_inst);
+      if type(_inst.GetPropertyChangedSignal)=="function"then
+        local _ok,_sig=pcall(_inst.GetPropertyChangedSignal,_inst,"Text");
+        if _ok and _sig then _conns[#_conns+1]=_sig:Connect(function()_onText(_inst)end)end
+      end
+    end
+  end;
+  local function _bindContainer(_ct)
+    if not _ct or _hooked[_ct]then return end;
+    _hooked[_ct]=true;
+    for _,_d in ipairs(_ct:GetDescendants())do _hookDesc(_d)end;
+    if _ct.DescendantAdded then
+      _conns[#_conns+1]=_ct.DescendantAdded:Connect(_hookDesc)
+    end
+  end;
+  local _nf=_pg:FindFirstChild("Notifications");
+  if _nf then _bindContainer(_nf)end;
+  if _pg.ChildAdded then
+    _conns[#_conns+1]=_pg.ChildAdded:Connect(function(_ch)
+      if _ch and(_ch.Name=="Notifications"or string.find(string.lower(_ch.Name),"notif",1,true))then
+        _bindContainer(_ch)
+      end
+    end)
+  end
+end;
+c._normMobKey=function(_nm)
+  if type(_nm)~="string"or _nm==""then return""end;
+  return(string.lower(_nm):gsub("%s*%[lv%.?%s*%d+%]%s*$",""):gsub("^%s+",""):gsub("%s+$",""))
+end;
+c._isQuestTargetMob=function(_mob,_acc)
+  if not _mob or type(_acc)~="table"then return false end;
+  local _want=_acc.TargetMobLow;
+  if not _want or _want==""then return false end;
+  if c._normMobKey(_mob.Name)==_want then return true end;
+  if type(_mob.GetAttribute)=="function"then
+    local _on=_mob:GetAttribute("OriginalName")or _mob:GetAttribute("MobName");
+    if type(_on)=="string"and c._normMobKey(_on)==_want then return true end
+  end;
+  return false
+end;
+c._pollQuestMobDeaths=function()
+  local _acc=c._acceptedQuest;
+  if type(_acc)~="table"or not _acc.TargetMobLow or _acc.TargetMobLow==""then return end;
+  local _en=l and l:FindFirstChild("Enemies");
+  if not _en then return end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _ch=_lp and _lp.Character;
+  local _hrp=_ch and _ch:FindFirstChild(_K[312770]);
+  local _hPos=_hrp and _hrp.Position or nil;
+  local _now=os.clock();
+  local _fighting=(_now-(c.FightAt or 0))<2.5 or(_now-(Zh or 0))<2.5;
+  local _inPull=iN and type(iN.Mobs)=="table"and iN.Mobs or nil;
+  _acc.SeenAlive=_acc.SeenAlive or setmetatable({},{__mode="k"});
+  _acc.CountedDead=_acc.CountedDead or setmetatable({},{__mode="k"});
+  _acc.HookedDied=_acc.HookedDied or setmetatable({},{__mode="k"});
+  local function _recordKill(_m)
+    if _acc.CountedDead[_m]then return end;
+    _acc.CountedDead[_m]=true;
+    _acc.DeadMobs=(_acc.DeadMobs or 0)+1;
+    _acc.PendingDeadForBeli=(_acc.PendingDeadForBeli or 0)+1;
+    _acc.PendingDeadForExp=(_acc.PendingDeadForExp or 0)+1;
+    _acc.LastKillAt=_now
+  end;
+  for _,_m in ipairs(_en:GetChildren())do
+    if not _acc.CountedDead[_m]and c._isQuestTargetMob(_m,_acc)then
+      local _hm=_m:FindFirstChildOfClass(_K[318795]);
+      local _mr=_m:FindFirstChild(_K[312770]);
+      if _hm then
+        local _dist=(_hPos and _mr and(_mr.Position-_hPos).Magnitude)or 9999;
+        local _isTarget=(Hw~=nil and(_m==Hw or _mr==Hw))or(_inPull and table.find(_inPull,_m)~=nil);
+        local _engaged=_isTarget or(_dist<=95 and(_fighting or _hm.Health<_hm.MaxHealth))or(_dist<=55);
+        if _hm.Health>0 then
+          if _engaged then
+            _acc.SeenAlive[_m]=_now;
+            if not _acc.HookedDied[_m]and _hm.Died and type(_hm.Died.Connect)=="function"then
+              _acc.HookedDied[_m]=true;
+              _hm.Died:Connect(function()
+                if c._acceptedQuest==_acc then _recordKill(_m)end
+              end)
+            end
+          end
+        else
+          local _seenAt=_acc.SeenAlive[_m];
+          if(_seenAt and(_now-_seenAt)<12)or(_engaged and _dist<=85)then
+            _recordKill(_m)
+          end
+        end
+      end
+    end
+  end
+end;
+c.EnsureQuestKillWatcher=function()
+  if c._questKillWatcherReady then return end;
+  local _rs=game:GetService(_K[315893]);
+  if not _rs or not _rs.Heartbeat or type(_rs.Heartbeat.Connect)~="function"then return end;
+  local _gv=(type(getgenv)=="function"and getgenv())or _G;
+  if _gv and _gv.__LootoraQuestKillConn then
+    pcall(function()_gv.__LootoraQuestKillConn:Disconnect()end)
+  end;
+  c._questKillWatcherReady=true;
+  local _cn=_rs.Heartbeat:Connect(function()
+    if c._acceptedQuest~=nil then pcall(c._pollQuestMobDeaths)end
+  end);
+  if _gv then _gv.__LootoraQuestKillConn=_cn end
+end;
+c._isQuestDataDone=function(_qd)
+  if type(_qd)~="table"then return false end;
+  local _pr=_qd.Progress;
+  local _tk=(type(_qd.Info)=="table"and _qd.Info.Task)or _qd.Task;
+  if type(_pr)~="table"or type(_tk)~="table"or next(_tk)==nil then return false end;
+  local _hasAny=false;
+  for _k,_req in pairs(_tk)do
+    local _rn=tonumber(_req);
+    if _rn and _rn>=1 then
+      _hasAny=true;
+      local _cn=tonumber(_pr[_k])or 0;
+      if _cn<_rn then return false end
+    end
+  end;
+  return _hasAny
+end;
+c.SyncGuideGivers=function(_gd)
   if type(_gd)~="table"or type(_gd.NPCList)~="table"then return end;
   for _,_it in pairs(_gd.NPCList)do
     if type(_it)=="table"and type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then
@@ -9643,56 +9834,97 @@ c.LoadQuestsTable=function(IM)
   end;
   return type(_qTbl)=="table"and _qTbl or{}
 end;
+c._parseQuestProgRatio=function(_s,_expectMax)
+  if type(_s)~="string"or _s==""then return nil,nil end;
+  for _a,_b in string.gmatch(_s,"(%d+)%s*/%s*(%d+)")do
+    local _ca,_cb=tonumber(_a),tonumber(_b);
+    if _ca and _cb and _cb>=1 and _cb<=60 and _ca<=(_cb*2)then
+      if not _expectMax or _cb==_expectMax then return _ca,_cb end
+    end
+  end;
+  if _expectMax then
+    for _a,_b in string.gmatch(_s,"(%d+)%s*/%s*(%d+)")do
+      local _ca,_cb=tonumber(_a),tonumber(_b);
+      if _ca and _cb and _cb>=1 and _cb<=60 and _ca<=(_cb*2)then return _ca,_cb end
+    end
+  end;
+  return nil,nil
+end;
 c.GetQuestGuiInfo=function()
   local _lp=game:GetService(_K[312940]).LocalPlayer;
   local _pg=_lp and _lp:FindFirstChild(_K[317275]);
-  if not _pg then return false,"",false end;
+  if not _pg then return false,"",false,false,nil,nil end;
   local _foundGui=false;
+  local _doneUi=false;
+  local _acc=c._acceptedQuest;
+  local _expMax=type(_acc)=="table"and tonumber(_acc.OrigNeedKills or _acc.NeedKills)or nil;
   local function _checkQuestFrame(_qf)
-    if not _qf or not _qf:IsA("GuiObject")then return false,""end;
+    if not _qf or not _qf:IsA("GuiObject")then return false,"",nil,nil end;
     _foundGui=true;
-    if not _qf.Visible then return false,""end;
-    if c._isGuiTrulyVisible and not c._isGuiTrulyVisible(_qf,_pg)then return false,""end;
-    if _qf.Position.Y.Scale>1.02 or _qf.Position.Y.Scale<-0.45 or _qf.Position.X.Scale>1.02 or _qf.Position.X.Scale<-0.65 then
-      return false,""
+    if not _qf.Visible then return false,"",nil,nil end;
+    if c._isGuiTrulyVisible and not c._isGuiTrulyVisible(_qf,_pg)then return false,"",nil,nil end;
+    local _px=(_qf.Position and _qf.Position.X and _qf.Position.X.Scale)or 0;
+    local _py=(_qf.Position and _qf.Position.Y and _qf.Position.Y.Scale)or 0;
+    if _py>0.95 or _py<-0.35 or _px>0.98 or _px<-0.55 then
+      return false,"",nil,nil
+    end;
+    if type(_acc)=="table"and _acc.GuiRestFrame==_qf then
+      if(_acc.GuiRestY and math.abs(_py-_acc.GuiRestY)>0.065)or(_acc.GuiRestX and math.abs(_px-_acc.GuiRestX)>0.065)then
+        _doneUi=true;
+        return false,"",nil,nil
+      end
     end;
     local _ct=_qf:FindFirstChild(_K[318310]);
-    if _ct and _ct:IsA("GuiObject")and not _ct.Visible then return false,""end;
+    if _ct and _ct:IsA("GuiObject")and not _ct.Visible then return false,"",nil,nil end;
     local _qt=_ct and _ct:FindFirstChild(_K[317584]);
     local _tl=(_qt and _qt:FindFirstChild(_K[318959]))or _qf:FindFirstChild(_K[318959],true);
     local _tx=(_tl and type(_tl.Text)=="string"and _tl.Text)or"";
-    if _tx==""then
-      for _,_d in ipairs(_qf:GetDescendants())do
-        if _d:IsA("TextLabel")and _d.Visible and type(_d.Text)=="string"and(string.find(_d.Text,"%d+%s*/%s*%d+")or #_d.Text>=6)then
-          _tx=_d.Text;break
+    local _curP,_maxP=c._parseQuestProgRatio(_tx,_expMax);
+    for _,_d in ipairs(_qf:GetDescendants())do
+      if _d:IsA("TextLabel")and _d.Visible and type(_d.Text)=="string"and _d.Text~=""then
+        if _tx==""and(string.find(_d.Text,"%d+%s*/%s*%d+")or #_d.Text>=6)then
+          _tx=_d.Text
+        end;
+        if not _curP then
+          local _c1,_m1=c._parseQuestProgRatio(_d.Text,_expMax);
+          if _c1 then _curP,_maxP=_c1,_m1 end
         end
       end
     end;
     local _clean=(_tx:gsub("<[^>]*>",""):gsub("^%s+",""):gsub("%s+$",""));
     if _clean==""or string.lower(_clean)=="quest"or string.lower(_clean)=="title"then
-      return false,""
+      return false,"",nil,nil
     end;
-    return true,_clean
+    if _curP and _maxP and _curP>=_maxP then
+      _doneUi=true;
+      return false,_clean,_curP,_maxP
+    end;
+    if type(_acc)=="table"and not _acc.GuiRestFrame then
+      _acc.GuiRestFrame=_qf;_acc.GuiRestX=_px;_acc.GuiRestY=_py
+    end;
+    return true,_clean,_curP,_maxP
   end;
   for _,_gn in ipairs({_K[313031],"Main (minimal)"})do
     local _mn=_pg:FindFirstChild(_gn);
     if _mn and(not _mn:IsA("LayerCollector")or _mn.Enabled)then
       local _qf=_mn:FindFirstChild(_K[318970]);
-      local _okQ,_txQ=_checkQuestFrame(_qf);
-      if _okQ then return true,_txQ,true end
+      local _okQ,_txQ,_cP,_mP=_checkQuestFrame(_qf);
+      if _okQ then return true,_txQ,true,false,_cP,_mP end;
+      if _doneUi then return false,_txQ,true,true,_cP,_mP end
     end
   end;
   local _ign={Chat=true,TouchGui=true,Backpack=true,TopbarStandard=true,Popups=true,Notifications=true,BubbleChat=true,ExperienceChat=true,DialogueGui=true};
   for _,_sg in ipairs(_pg:GetChildren())do
     if _sg:IsA("ScreenGui")and _sg.Enabled and not _ign[_sg.Name]and not(yj and yj.Gui and _sg==yj.Gui)and _sg.Name~=_K[313031]and _sg.Name~="Main (minimal)"then
-      local _qf=_sg:FindFirstChild("Quest",true)or _sg:FindFirstChild("QuestTracker",true)or _sg:FindFirstChild("QuestFrame",true);
+      local _qf=_sg:FindFirstChild("Quest",true)or _sg:FindFirstChild("QuestTracker",true)or _sg:FindFirstChild("QuestFrame",true)or _sg:FindFirstChild("ActiveQuest",true);
       if _qf and _qf:IsA("GuiObject")then
-        local _okQ,_txQ=_checkQuestFrame(_qf);
-        if _okQ then return true,_txQ,true end
+        local _okQ,_txQ,_cP,_mP=_checkQuestFrame(_qf);
+        if _okQ then return true,_txQ,true,false,_cP,_mP end;
+        if _doneUi then return false,_txQ,true,true,_cP,_mP end
       end
     end
   end;
-  return false,"",_foundGui
+  return false,"",_foundGui,_doneUi,nil,nil
 end;
 c.IsQuestGuiVisible=function()
   local _v=c.GetQuestGuiInfo();
@@ -9706,9 +9938,16 @@ c._snapPlayerProg=function()
   local _bo=_dt and _dt:FindFirstChild(_K[312191]);
   return(_lo and tonumber(_lo.Value))or 0,(_eo and tonumber(_eo.Value))or 0,(_bo and tonumber(_bo.Value))or 0
 end;
-c._makeAcceptedQuest=function(_qName,_qIdx,_ent,_vis)
+c._makeAcceptedQuest=function(_qName,_qIdx,_ent,_vis,_overrideNeed)
+  c.EnsureQuestNotifyWatcher();
+  c.EnsureQuestKillWatcher();
   local _lv,_ex,_bl=c._snapPlayerProg();
-  local _,_need=next((type(_ent)=="table"and type(_ent.Task)=="table"and _ent.Task)or{});
+  local _tMob,_need=next((type(_ent)=="table"and type(_ent.Task)=="table"and _ent.Task)or{});
+  local _rew=(type(_ent)=="table"and type(_ent.Reward)=="table"and _ent.Reward)or nil;
+  local _rBeli=(_rew and(tonumber(_rew.Beli)or tonumber(_rew.Coins)or tonumber(_rew.Money)))or(type(_ent)=="table"and tonumber(_ent.RewardBeli))or nil;
+  local _rExp=(_rew and(tonumber(_rew.Exp)or tonumber(_rew.Experience)))or(type(_ent)=="table"and tonumber(_ent.RewardExp))or nil;
+  local _origNeed=tonumber(_need)or 8;
+  local _useNeed=tonumber(_overrideNeed)or _origNeed;
   local _now=os.clock();
   local _qObj={
     InternalQuestName=_qName,
@@ -9718,16 +9957,30 @@ c._makeAcceptedQuest=function(_qName,_qIdx,_ent,_vis)
     StartedAt=_now,
     SawGui=(_vis==true),
     GuiHiddenAt=nil,
-    NeedKills=tonumber(_need)or 8,
+    TargetMob=type(_tMob)=="string"and _tMob or(type(_ent)=="table"and _ent.Name)or"",
+    TargetMobLow=c._normMobKey((type(_tMob)=="string"and _tMob)or(type(_ent)=="table"and _ent.Name)or""),
+    OrigNeedKills=_origNeed,
+    NeedKills=_useNeed,
+    RewBeli=_rBeli,
+    RewExp=_rExp,
     StartLv=_lv,
+    StartExp=_ex,
+    StartBeli=_bl,
     LastLv=_lv,
     LastExp=_ex,
     LastBeli=_bl,
+    DeadMobs=0,
+    PendingDeadForBeli=0,
+    PendingDeadForExp=0,
+    UnitBeli=nil,
+    UnitExp=nil,
     BeliTicks=0,
+    CompletedByNotify=false,
   };
   c._acceptedQuest=_qObj;
   c._lastStartedQuestKey=tostring(_qName).."#"..tostring(_qIdx);
   c._lastStartedQuestAt=_now;
+  c._resumeQuestKey=nil;
   c._abandonedUiAt=nil;
   return _qObj
 end;
@@ -9735,7 +9988,7 @@ c.OnQuestStarted=function(_qName,_qIdx,_questsTbl,_ok,_ret)
   if not _qName or not _qIdx then return false end;
   local _ent=type(_questsTbl)=="table"and type(_questsTbl[_qName])=="table"and _questsTbl[_qName][_qIdx]or nil;
   local _qd=c.GetGuideData().QuestData;
-  if type(_qd)=="table"and _qd.InternalQuestName==_qName then
+  if type(_qd)=="table"and _qd.InternalQuestName==_qName and not c._isQuestDataDone(_qd)then
     c._makeAcceptedQuest(_qName,_qIdx,_qd.Info or _ent,c.IsQuestGuiVisible());
     return true
   end;
@@ -9744,12 +9997,12 @@ c.OnQuestStarted=function(_qName,_qIdx,_questsTbl,_ok,_ret)
       if c.IsQuestGuiVisible()then break end;
       local _qd2=c.GetGuideData().QuestData;
       if type(_qd2)=="table"and _qd2.InternalQuestName==_qName then break end;
-      task.wait(0.08)
+      task.wait(0.06)
     end
   end;
   local _vis=c.IsQuestGuiVisible();
   local _qd3=c.GetGuideData().QuestData;
-  if(type(_qd3)=="table"and _qd3.InternalQuestName==_qName)or _vis or(_ok and(_ret==0 or _ret==true))then
+  if(type(_qd3)=="table"and _qd3.InternalQuestName==_qName and not c._isQuestDataDone(_qd3))or _vis or(_ok and(_ret==0 or _ret==true))then
     if type(_ent)=="table"then
       c._makeAcceptedQuest(_qName,_qIdx,_ent,_vis);
       return true
@@ -9757,15 +10010,22 @@ c.OnQuestStarted=function(_qName,_qIdx,_questsTbl,_ok,_ret)
   end;
   return false
 end;
-c.ReadLiveQuestData=function(_questsTbl)
+c.ReadLiveQuestData=function(_questsTbl,_boFallback)
   if type(_questsTbl)=="table"and next(_questsTbl)~=nil then
     c._cachedQuestsTbl=_questsTbl
   else
     _questsTbl=c._cachedQuestsTbl
   end;
+  c.EnsureQuestNotifyWatcher();
+  c.EnsureQuestKillWatcher();
+  pcall(c._pollQuestMobDeaths);
   local _gd=c.GetGuideData();
-  local _qd=_gd and _gd.QuestData;
+  local _qd=(_gd and _gd.QuestData)or(type(_boFallback)=="table"and _boFallback.QuestData)or nil;
   if type(_qd)=="table"then
+    if c._isQuestDataDone(_qd)then
+      c._markQuestCompleted(c._acceptedQuest,false);
+      return nil
+    end;
     if type(_qd.InternalQuestName)=="string"and type(_qd.Info)=="table"and type(_qd.Info.Name)=="string"then
       c._acceptedQuest=_qd;
       return _qd
@@ -9776,25 +10036,45 @@ c.ReadLiveQuestData=function(_questsTbl)
       for _idx,_ent in pairs(_qBucket)do
         if type(_ent)=="table"and((_qd.Name and _ent.Name==_qd.Name)or(_tKey and type(_ent.Task)=="table"and _ent.Task[_tKey]~=nil))then
           local _syn={InternalQuestName=_qd.InternalQuestName,Index=_idx,Info=_ent,Progress=_qd.Progress or{},SawGui=true};
+          if c._isQuestDataDone(_syn)then
+            c._markQuestCompleted(_syn,false);
+            return nil
+          end;
           c._acceptedQuest=_syn;
           return _syn
         end
       end
     end
   end;
-  local _vis,_qTitle,_=c.GetQuestGuiInfo();
+  local _vis,_qTitle,_,_doneUi,_curP,_maxP=c.GetQuestGuiInfo();
   local _now=os.clock();
+  local _acc=c._acceptedQuest;
+  if _doneUi then
+    if _acc then c._markQuestCompleted(_acc,false)end;
+    return nil
+  end;
+  if type(_acc)=="table"and(_acc.CompletedByNotify or((c._questDoneNotifyAt or 0)>(_acc.StartedAt or 0)+0.2))then
+    c._markQuestCompleted(_acc,false);
+    return nil
+  end;
   if _vis then
-    local _acc=c._acceptedQuest;
     if type(_acc)=="table"and type(_acc.InternalQuestName)=="string"and type(_acc.Info)=="table"and type(_acc.Info.Name)=="string"then
       _acc.SawGui=true;
       _acc.GuiHiddenAt=nil;
+      if _curP and _maxP and _maxP>=1 then
+        if _curP>=_maxP then
+          c._markQuestCompleted(_acc,false);
+          return nil
+        end;
+        _acc.UiCur=_curP;
+        if(_acc.DeadMobs or 0)<_curP then _acc.DeadMobs=_curP end
+      end;
       return _acc
     end;
     if _qTitle~=""and type(_questsTbl)=="table"then
       local _bestQ,_bestIdx,_bestEnt,_bestLen=nil,nil,nil,0;
       local _tlLow=string.lower(_qTitle);
-      local _needCnt=tonumber(string.match(_qTitle,"%(%s*%d+%s*/%s*(%d+)%s*%)"))or tonumber(string.match(_qTitle,"%d+%s*/%s*(%d+)"))or tonumber(string.match(_qTitle,"(%d+)"));
+      local _needCnt=_maxP or tonumber(string.match(_qTitle,"%(%s*%d+%s*/%s*(%d+)%s*%)"))or tonumber(string.match(_qTitle,"%d+%s*/%s*(%d+)"))or tonumber(string.match(_qTitle,"(%d+)"));
       for _qn,_bucket in pairs(_questsTbl)do
         if type(_bucket)=="table"and(not f or not f.questGiverByQuest or f.questGiverByQuest[_qn])then
           for _idx,_ent in pairs(_bucket)do
@@ -9812,54 +10092,119 @@ c.ReadLiveQuestData=function(_questsTbl)
         end
       end;
       if _bestQ and _bestEnt then
-        return c._makeAcceptedQuest(_bestQ,_bestIdx,_bestEnt,true)
+        local _rem=(_curP and _maxP and _maxP>_curP)and(_maxP-_curP)or nil;
+        return c._makeAcceptedQuest(_bestQ,_bestIdx,_bestEnt,true,_rem)
       end
     end;
     return nil
   end;
-  local _acc=c._acceptedQuest;
   if type(_acc)=="table"and type(_acc.InternalQuestName)=="string"and type(_acc.Info)=="table"then
+    local _lv,_ex,_bl=c._snapPlayerProg();
+    local _age=_now-(_acc.StartedAt or _now);
     if _acc.SawGui then
+      local _progChanged=((_acc.DeadMobs or 0)>0)or(_bl~=(_acc.StartBeli or _bl))or(_ex~=(_acc.StartExp or _ex))or(_lv~=(_acc.StartLv or _lv))or(_age>0.9);
+      if _progChanged then
+        c._markQuestCompleted(_acc,false);
+        return nil
+      end;
       _acc.GuiHiddenAt=_acc.GuiHiddenAt or _now;
-      if(_now-_acc.GuiHiddenAt)>=0.30 then
-        c._acceptedQuest=nil;
-        c._lastStartedQuestKey=nil;
+      if(_now-_acc.GuiHiddenAt)>=0.12 then
+        c._markQuestCompleted(_acc,false);
         return nil
       end;
       return _acc
     end;
-    local _age=_now-(_acc.StartedAt or _now);
     if _age>65 then
-      c._acceptedQuest=nil;
-      c._lastStartedQuestKey=nil;
+      c._markQuestCompleted(_acc,false);
       return nil
     end;
     if Ar and type(Ar.Notes)=="table"then
       for _i=#Ar.Notes,math.max(1,#Ar.Notes-5),-1 do
         local _nt=Ar.Notes[_i];
-        if _nt and(_nt.At or 0)>(_acc.StartedAt or 0)then
-          local _nl=string.lower(tostring(_nt.Text or""));
-          if string.find(_nl,"quest completed",1,true)or string.find(_nl,"hoàn thành nhiệm vụ",1,true)or string.find(_nl,"nhiệm vụ hoàn thành",1,true)then
-            c._acceptedQuest=nil;
-            c._lastStartedQuestKey=nil;
-            return nil
-          end
+        if _nt and(_nt.At or 0)>(_acc.StartedAt or 0)and c._isQuestCompleteNotice(_nt.Text)then
+          c._markQuestCompleted(_acc,false);
+          return nil
         end
       end
     end;
-    local _lv,_ex,_bl=c._snapPlayerProg();
+    local _need=math.max(tonumber(_acc.NeedKills)or 8,1);
+    local _dead=tonumber(_acc.DeadMobs)or 0;
     local _dBeli=_bl-(_acc.LastBeli or _bl);
+    local _dExp=_ex-(_acc.LastExp or _ex);
     local _dLv=_lv-(_acc.LastLv or _lv);
+    local _totBeli=_bl-(_acc.StartBeli or _bl);
+    local _pendB=_acc.PendingDeadForBeli or 0;
+    local _pendE=_acc.PendingDeadForExp or 0;
+    local _earlyWave=(_need>2)and(_dead>0)and(_dead<(_need-1));
+    if _dExp>0 and _dLv==0 then
+      if _acc.RewExp and _acc.RewExp>0 then
+        local _expMobE=(_pendE>0 and _acc.UnitExp)and(_pendE*_acc.UnitExp)or 0;
+        if(_dExp-_expMobE)>=(_acc.RewExp*0.72)then
+          c._markQuestCompleted(_acc,false);
+          return nil
+        end
+      end;
+      if not _earlyWave and _acc.UnitExp and _acc.UnitExp>0 then
+        local _surE=_dExp-(math.max(_pendE,1)*_acc.UnitExp);
+        if _surE>=(_acc.UnitExp*5.5)then
+          c._markQuestCompleted(_acc,false);
+          return nil
+        end
+      end;
+      if _dead<_need then
+        local _divE=math.max(_pendE,1);
+        local _uE=_dExp/_divE;
+        _acc.UnitExp=(_acc.UnitExp and math.min(_acc.UnitExp,_uE))or _uE
+      end;
+      _acc.PendingDeadForExp=0
+    elseif _dLv>0 then
+      _acc.PendingDeadForExp=0
+    end;
     if _dBeli>0 then
       _acc.BeliTicks=(_acc.BeliTicks or 0)+1;
-      if(_acc.PrevTickBeli and _dBeli>(_acc.PrevTickBeli*3.2))or(_dBeli>=350 and(_dLv>=1 or(_acc.BeliTicks or 0)>=(_acc.NeedKills or 8)))then
-        c._acceptedQuest=nil;
-        c._lastStartedQuestKey=nil;
-        return nil
+      if not _earlyWave then
+        if _acc.RewBeli and _acc.RewBeli>0 then
+          local _expMobB=(_pendB>0 and _acc.UnitBeli)and(_pendB*_acc.UnitBeli)or 0;
+          if(_dBeli-_expMobB)>=(_acc.RewBeli*0.68)then
+            c._markQuestCompleted(_acc,false);
+            return nil
+          end
+        end;
+        if _acc.UnitBeli and _acc.UnitBeli>0 then
+          local _surB=_dBeli-(_pendB*_acc.UnitBeli);
+          if _surB>=math.max(_acc.UnitBeli*3.6,300)or _totBeli>=(_acc.UnitBeli*(_need+2.5))then
+            c._markQuestCompleted(_acc,false);
+            return nil
+          end
+        elseif _need==1 and _dBeli>=300 then
+          c._markQuestCompleted(_acc,false);
+          return nil
+        elseif _acc.PrevWaveBeli and _pendB==0 and _dBeli>=(_acc.PrevWaveBeli*1.75)then
+          c._markQuestCompleted(_acc,false);
+          return nil
+        end;
+        if(_acc.BeliTicks or 0)>=_need and(_dead==0 or _dead>=_need)then
+          c._markQuestCompleted(_acc,true);
+          return nil
+        end
       end;
-      _acc.PrevTickBeli=_dBeli
+      if _dead<_need or not _acc.UnitBeli then
+        if _pendB>0 then
+          local _uB=_dBeli/_pendB;
+          _acc.UnitBeli=(_acc.UnitBeli and math.min(_acc.UnitBeli,_uB))or _uB
+        else
+          _acc.PrevWaveBeli=(_acc.PrevWaveBeli and math.min(_acc.PrevWaveBeli,_dBeli))or _dBeli
+        end
+      end;
+      _acc.PendingDeadForBeli=0
     end;
     _acc.LastLv=_lv;_acc.LastExp=_ex;_acc.LastBeli=_bl;
+    if _dead>=_need then
+      if _need==1 or _dLv>0 or not _acc.UnitBeli or _totBeli>=(_acc.UnitBeli*(_need+1.8))or((_now-(_acc.LastKillAt or _now))>=0.18 and _totBeli>=(_acc.UnitBeli*math.max(_need-0.5,1)))then
+        c._markQuestCompleted(_acc,true);
+        return nil
+      end
+    end;
     return _acc
   end;
   return nil
@@ -9872,6 +10217,8 @@ c.InitFarmContext=function(IM)
     registerAttack=c.Remote(_K[313050]),
     comboIndex=0,
   };
+  c.EnsureQuestNotifyWatcher();
+  c.EnsureQuestKillWatcher();
   local _bo=c.GetGuideData();
   local _qTbl=c.LoadQuestsTable(IM);
   local _c6=c.FastSeaName();
@@ -9888,26 +10235,662 @@ c.RefreshFarmContext=function(IM,LG,Bo,C6)
   C6=(c.FastSeaName and c.FastSeaName())or C6;
   return LG,Bo,C6
 end;]===],2))
-_lootoraReplace(136,string.sub([===[!    if tl:FindFirstChild("EquipEvent") or tl:FindFirstChild("Cooldown") then
+_lootoraReplace(136,string.sub([===[!  local _meleeFolded = {
+    ["combat"] = true, ["advanced combat"] = true, ["black leg"] = true, ["dark step"] = true,
+    ["electro"] = true, ["fishman karate"] = true, ["water kung-fu"] = true, ["water kung fu"] = true,
+    ["dragon breath"] = true, ["dragon claw"] = true, ["superhuman"] = true, ["death step"] = true,
+    ["sharkman karate"] = true, ["electric claw"] = true, ["dragon talon"] = true,
+    ["godhuman"] = true, ["sanguine art"] = true, ["divine art"] = true,
+    ["chien dau"] = true, ["hac cuoc"] = true, ["chan den"] = true, ["dien"] = true,
+    ["dien quyen"] = true, ["karate nguoi ca"] = true, ["vo nguoi ca"] = true,
+    ["kung fu nuoc"] = true, ["kung-fu nuoc"] = true, ["thuy quyen"] = true,
+    ["long tuc"] = true, ["hoi tho rong"] = true, ["long trao"] = true, ["vuot rong"] = true,
+    ["sieu nhan"] = true, ["tu cuoc"] = true, ["chan tu than"] = true, ["buoc chan tu than"] = true,
+    ["karate ca map"] = true, ["nguoi ca karate"] = true, ["dien trao"] = true, ["vuot dien"] = true,
+    ["long hoa quyen"] = true, ["vuot rong lua"] = true, ["than diet quyen"] = true,
+    ["vo than"] = true, ["nguoi than"] = true, ["huyet quy thuat"] = true, ["nghe thuat huyet quy"] = true,
+  }
+  local _tipFolded = {
+    ["melee"] = "Melee", ["can chien"] = "Melee", ["vo"] = "Melee", ["vo thuat"] = "Melee", ["fighting style"] = "Melee",
+    ["sword"] = "Sword", ["kiem"] = "Sword",
+    ["gun"] = "Gun", ["sung"] = "Gun",
+    ["blox fruit"] = "Demon Fruit", ["blox fruits"] = "Demon Fruit", ["demon fruit"] = "Demon Fruit",
+    ["devil fruit"] = "Demon Fruit", ["trai ac quy"] = "Demon Fruit",
+  }
+  local _nonCombatFolded = {
+    ["awakening"] = true, ["thuc tinh"] = true, ["torch"] = true, ["duoc"] = true,
+    ["holy torch"] = true, ["duoc thanh"] = true, ["cup"] = true, ["coc"] = true,
+    ["relic"] = true, ["di vat"] = true, ["fist of darkness"] = true, ["nam dam bong toi"] = true,
+    ["god's chalice"] = true, ["chen thanh"] = true, ["sweet chalice"] = true, ["chen ngot"] = true,
+    ["flower 1"] = true, ["flower 2"] = true, ["flower 3"] = true,
+    ["hoa 1"] = true, ["hoa 2"] = true, ["hoa 3"] = true,
+    ["special microchip"] = true, ["core brain"] = true, ["volcanic magnet"] = true,
+    ["library key"] = true, ["water key"] = true, ["hidden key"] = true,
+    ["hallow essence"] = true, ["fire essence"] = true,
+    ["apple"] = true, ["banana"] = true, ["pineapple"] = true, ["fruit bowl"] = true,
+  }
+  c.ToolKind = function(tl)
+    if typeof(tl) ~= "Instance" or not tl:IsA("Tool") then return nil end
+    if tl:FindFirstChild("EatRemote", true) then return "PhysicalFruit" end
+    local wt = tl:GetAttribute("WeaponType")
+    if type(wt) == "string" and wt ~= "" then
+      local norm = (wt == "Blox Fruit" or wt == "Blox Fruits") and "Demon Fruit" or (_tipFolded[_foldLower(wt)] or wt)
+      _kindCache[tl] = norm
+      return norm
+    end
+    local tt = _foldLower(tl.ToolTip or "")
+    if _tipFolded[tt] then
+      _kindCache[tl] = _tipFolded[tt]
+      return _tipFolded[tt]
+    end
+    local rawName = tostring(tl.Name or "")
+    local foldName = _foldLower(rawName)
+    local orig = tostring(tl:GetAttribute("OriginalName") or "")
+    local foldOrig = _foldLower(orig ~= "" and orig or rawName)
+    if rawName:find("Fruit%s*$") or foldName:find("^trai ") or foldOrig:find(" fruit$") then
+      local df0 = game:GetService("Players").LocalPlayer:FindFirstChild("Data")
+      local dfi0 = df0 and df0:FindFirstChild("DevilFruit")
+      df0 = (dfi0 and tostring(dfi0.Value)) or ""
+      local foldDf0 = _foldLower(df0)
+      if df0 == "" or (foldOrig ~= foldDf0 and foldName ~= foldDf0) then
+        return "PhysicalFruit"
+      end
+    end
+    if _nonCombatFolded[foldOrig] or _nonCombatFolded[foldName] or foldName:find("fishing rod", 1, true) or foldName:find("can cau", 1, true) or foldOrig:find(" micro", 1, true) or foldOrig:find(" key$") then
+      return nil
+    end
+    if _kindCache[tl] then return _kindCache[tl] end
+    if _meleeFolded[foldOrig] or _meleeFolded[foldName] then
+      _kindCache[tl] = "Melee"
+      return "Melee"
+    end
+    local ok, cuType = pcall(function()
+      local cb = fZ and fZ.GetCombat and fZ.GetCombat()
+      local cu = cb and cb.combatUtil
+      if not cu then
+        local rs = game:GetService("ReplicatedStorage")
+        local mod = rs:FindFirstChild("Modules") and rs.Modules:FindFirstChild("CombatUtil")
+        cu = mod and c.Need(mod)
+      end
+      if cu then
+        for _, cand in ipairs({(cu.GetWeaponName and cu:GetWeaponName(tl)) or nil, orig ~= "" and orig or nil, rawName}) do
+          if type(cand) == "string" and cand ~= "" then
+            local wd2 = cu.GetWeaponData and cu:GetWeaponData(cand)
+            if type(wd2) == "table" and type(wd2.WeaponType) == "string" then
+              return wd2.WeaponType
+            end
+          end
+        end
+      end
+      return nil
+    end)
+    if ok and type(cuType) == "string" and cuType ~= "" then
+      local norm = (cuType == "Blox Fruit" or cuType == "Blox Fruits") and "Demon Fruit" or (_tipFolded[_foldLower(cuType)] or cuType)
+      _kindCache[tl] = norm
+      return norm
+    end
+    local plr = game:GetService("Players").LocalPlayer
+    local df = plr and plr:FindFirstChild("Data")
+    local dfi = df and df:FindFirstChild("DevilFruit")
+    df = (dfi and tostring(dfi.Value)) or ""
+    local foldDf = _foldLower(df)
+    if ((orig ~= "" and orig:find("^.+%-.+$") and not orig:find("Fruit%s*$")) or (rawName:find("^.+%-.+$") and not rawName:find("Fruit%s*$"))) or (df ~= "" and (foldOrig == foldDf or foldName == foldDf)) then
+      _kindCache[tl] = "Demon Fruit"
+      return "Demon Fruit"
+    end
+    if tl:FindFirstChild("GunClient", true) or tl:FindFirstChild("Reload", true) or tl:GetAttribute("Ammo") ~= nil or foldName:find("^sung ") or foldName:find("guitar", 1, true) or foldName:find("rifle", 1, true) or foldName:find("musket", 1, true) or foldName:find("flintlock", 1, true) or foldName:find("slingshot", 1, true) or foldName:find("kabucha", 1, true) or foldName:find("bazooka", 1, true) or foldName:find("cannon", 1, true) or foldName:find("dragonstorm", 1, true) then
+      _kindCache[tl] = "Gun"
+      return "Gun"
+    end
+    local pg = plr and plr:FindFirstChild("PlayerGui")
+    local mn = pg and (pg:FindFirstChild("Main") or pg:FindFirstChild("Main (minimal)"))
+    local sk = mn and mn:FindFirstChild("Skills")
+    local tf = sk and sk:FindFirstChild(rawName)
+    if tf then
+      local hasZ = tf:FindFirstChild("Z") ~= nil
+      local hasX = tf:FindFirstChild("X") ~= nil
+      local hasC = tf:FindFirstChild("C") ~= nil
+      local hasV = tf:FindFirstChild("V") ~= nil
+      local hasF = tf:FindFirstChild("F") ~= nil
+      if hasZ and hasX and not hasC and not hasV and not hasF then
+        _kindCache[tl] = "Sword"
+        return "Sword"
+      elseif hasF or (hasV and df ~= "") then
+        _kindCache[tl] = "Demon Fruit"
+        return "Demon Fruit"
+      elseif hasZ and hasX and hasC then
+        _kindCache[tl] = "Melee"
+        return "Melee"
+      end
+    end
+    if tl:FindFirstChild("LeftClickRemote") and df ~= "" then
+      return "Demon Fruit"
+    end
+    if tl:FindFirstChild("EquipEvent") or tl:FindFirstChild("Cooldown") then
       if foldName:find("^kiem ") or foldName:find("kiem ", 1, true) or foldName:find("katana", 1, true) or foldName:find("blade", 1, true) or foldName:find("saber", 1, true) or foldName:find("cutlass", 1, true) then
         _kindCache[tl] = "Sword"
       end
       return "Sword"
     end
     return nil
-  end]===],2),string.sub([===[!    if tl:FindFirstChild("EquipEvent", true) or tl:FindFirstChild("Cooldown", true) then
-      local knd = (not tl:FindFirstChild("Handle") and "Melee") or "Sword"
-      _kindCache[tl] = knd
-      return knd
+  end
+  c.ShouldSkipQuest = function(_qName, _mobName)
+    if w.QuestMode == "No Quest" then return true end
+    if w.BoneKataQuest == false and (j == "Bone" or j == "Katakuri") then return true end
+    return false
+  end
+end
+c.ReleaseStale=function(uR)
+  if w.NoHold or c.ForceNoHold or Zw then return end
+  local Vv=os.clock()
+  local zY=c.ReleasedAt
+  if zY then
+    if Vv-zY<5 then return end
+  elseif Vv<5 then
+    return
+  end
+  c.ReleasedAt=Vv
+  c.NoHoldItem=nil
+  local nv=game:GetService(_K[312940]).LocalPlayer:FindFirstChildOfClass(_K[317478])
+  local WY=nv and nv:GetChildren()or{}
+  for _,bM in ipairs(WY)do
+    if bM:IsA(_K[318550])and c.ToolKind(bM)~=uR then
+      local uO=bM:FindFirstChild(_K[315883])
+      if uO then pcall(uO.FireServer,uO,false)end
     end
-    if tl:FindFirstChildWhichIsA("RemoteEvent", true) or tl:FindFirstChildWhichIsA("RemoteFunction", true) or tl:FindFirstChildWhichIsA("Animation", true) then
-      if tl:FindFirstChild("Handle") then
-        return "Sword"
+  end
+end
+end
+c.NoHoldTool=function(Zw)
+  if not c.ForceNoHold then
+    if not w.NoHold or getgenv().__NuBfFarm~=nil then return nil end
+  end
+  if Zw==_K[318889]then return nil end
+  if os.clock()-(c.HeldAt or 0)<1 then return nil end
+  local XR=game:GetService(_K[312940]).LocalPlayer:FindFirstChildOfClass(_K[317478])
+  local fQ=XR and XR:GetChildren()or{}
+  for _,Vv in ipairs(fQ)do
+    if Vv:IsA(_K[318550])and c.ToolKind(Vv)==Zw and Vv:FindFirstChild(_K[315883])then
+      if os.clock()-(c.NoHoldAt or 0)>0.5 or c.NoHoldKind~=Zw then
+        c.NoHoldAt=os.clock()
+        c.NoHoldKind=Zw
+        c.NoHoldEquip(Vv)
       end
+      return Vv
+    end
+  end
+  return nil
+end
+B=function(Zw)
+  if c._warpingPortalC then return false end
+  local XR=game:GetService(_K[312940]).LocalPlayer
+  local fQ=XR and XR.Character
+  if not fQ then return false end
+  local uR=fQ:FindFirstChildOfClass(_K[318795])
+  if not uR or uR.Health<=0 then return false end
+  local Vv=fQ:FindFirstChildOfClass(_K[318550])
+  if Vv and c.ToolKind(Vv)==Zw then
+    c.HeldAt=os.clock()
+    c._equipFailCount=0
+    if c.NoHoldItem then c.NoHoldEquip(nil)end
+    c.ReleaseStale(Zw)
+    return true
+  end
+  if c.ForceNoHold and c.NoHoldTool(Zw)then return true end
+  local nv=XR:FindFirstChildOfClass(_K[317478])
+  local targetTool=nil
+  if nv then
+    for _,gK in ipairs(nv:GetChildren())do
+      if gK:IsA(_K[318550])and c.ToolKind(gK)==Zw then
+        targetTool=gK
+        break
+      end
+    end
+  end
+  if targetTool then
+    local _now=os.clock()
+    if c._equipTryTool~=targetTool or(_now-(c._equipTryAt or 0))>=0.2 then
+      local _same=(c._equipTryTool==targetTool)
+      c._equipTryTool=targetTool
+      c._equipTryAt=_now
+      c._equipFailCount=(_same and(c._equipFailCount or 0)or 0)+1
+      if uR.Sit and not c.Sailing then uR.Sit=false end
+      if Vv and Vv~=targetTool and(c._equipFailCount or 0)>=2 then
+        pcall(uR.UnequipTools,uR)
+      end
+      d((_K[315150]):format(targetTool.Name))
+      pcall(uR.EquipTool,uR,targetTool)
+      if targetTool.Parent~=fQ and(c._equipFailCount or 0)>=3 then
+        pcall(function()targetTool.Parent=fQ end)
+      end
+    end
+    if targetTool.Parent==fQ then
+      c.HeldAt=os.clock()
+      c._equipFailCount=0
+      return true
+    end
+    return false
+  end
+  if(os.clock()-(Vl or 0))<3.5 then
+    return false
+  end
+  return nil
+end]===],2),string.sub([===[!  local _meleeFolded = {
+    ["combat"] = true, ["advanced combat"] = true, ["black leg"] = true, ["dark step"] = true,
+    ["electro"] = true, ["electric"] = true, ["fishman karate"] = true, ["water kung-fu"] = true,
+    ["water kung fu"] = true, ["dragon breath"] = true, ["dragon claw"] = true, ["superhuman"] = true,
+    ["death step"] = true, ["sharkman karate"] = true, ["electric claw"] = true, ["dragon talon"] = true,
+    ["godhuman"] = true, ["sanguine art"] = true, ["divine art"] = true,
+    ["chien dau"] = true, ["chien dau nang cao"] = true, ["vo chien dau"] = true, ["can chien"] = true,
+    ["hac cuoc"] = true, ["chan den"] = true, ["buoc chan den"] = true, ["buoc toi"] = true, ["dap toi"] = true,
+    ["dien"] = true, ["dien quyen"] = true, ["loi quyen"] = true, ["dien quang"] = true,
+    ["karate nguoi ca"] = true, ["vo nguoi ca"] = true, ["kung fu nuoc"] = true, ["kung-fu nuoc"] = true,
+    ["thuy quyen"] = true, ["vo nuoc"] = true,
+    ["long tuc"] = true, ["hoi tho rong"] = true, ["hoi tho cua rong"] = true,
+    ["long trao"] = true, ["vuot rong"] = true, ["mong vuot rong"] = true,
+    ["sieu nhan"] = true, ["sieu pham"] = true,
+    ["tu cuoc"] = true, ["chan tu than"] = true, ["buoc chan tu than"] = true, ["buoc chan chet choc"] = true,
+    ["karate ca map"] = true, ["nguoi ca karate"] = true, ["vo ca map"] = true,
+    ["dien trao"] = true, ["vuot dien"] = true, ["mong vuot dien"] = true,
+    ["long hoa quyen"] = true, ["vuot rong lua"] = true,
+    ["than diet quyen"] = true, ["vo than"] = true, ["nguoi than"] = true, ["than quyen"] = true, ["ban tay than"] = true,
+    ["huyet quy thuat"] = true, ["nghe thuat huyet quy"] = true, ["huyet thuat"] = true, ["than thuat"] = true,
+  }
+  local _swordFolded = {
+    ["katana"] = true, ["cutlass"] = true, ["dual katana"] = true, ["iron mace"] = true, ["shark saw"] = true,
+    ["triple katana"] = true, ["twin hooks"] = true, ["dragon trident"] = true, ["dual-headed blade"] = true,
+    ["dual headed blade"] = true, ["flail"] = true, ["gravity blade"] = true, ["gravity cane"] = true,
+    ["jitte"] = true, ["longsword"] = true, ["long sword"] = true, ["pipe"] = true, ["soul cane"] = true,
+    ["trident"] = true, ["wardens sword"] = true, ["warden's sword"] = true, ["bisento"] = true,
+    ["buddy sword"] = true, ["canvander"] = true, ["cavander"] = true, ["dark dagger"] = true,
+    ["dragonheart"] = true, ["dragon heart"] = true, ["fox lamp"] = true, ["kitsune lamp"] = true,
+    ["koko"] = true, ["midnight blade"] = true, ["pole"] = true, ["pole (1st form)"] = true, ["pole (2nd form)"] = true,
+    ["pole v2"] = true, ["rengoku"] = true, ["saber"] = true, ["saishi"] = true, ["shark anchor"] = true,
+    ["shizu"] = true, ["shisui"] = true, ["wando"] = true, ["saddi"] = true, ["oroshi"] = true,
+    ["spikey trident"] = true, ["tushita"] = true, ["yama"] = true, ["cursed dual katana"] = true,
+    ["dark blade"] = true, ["yoru"] = true, ["hallow scythe"] = true, ["hollow scythe"] = true,
+    ["true triple katana"] = true, ["mini mace"] = true, ["pip-squeak"] = true, ["cutlass"] = true,
+    ["song kiem"] = true, ["tam kiem"] = true, ["song kiem oden"] = true, ["song kiem nguyen rua"] = true,
+    ["tam bao kiem"] = true, ["kiem den"] = true, ["luoi hai bong toi"] = true, ["luoi hai linh hon"] = true,
+    ["mo neo ca map"] = true, ["dinh ba gai"] = true, ["dinh ba rong"] = true, ["dinh ba"] = true,
+    ["ngon den cao"] = true, ["den cao"] = true, ["trai tim rong"] = true, ["long tam"] = true,
+    ["gay linh hon"] = true, ["gay trong luc"] = true, ["kiem trong luc"] = true, ["ong nuoc"] = true,
+    ["cua ca map"] = true, ["chuy sat"] = true, ["moc doi"] = true, ["cap doi"] = true, ["dao hai dau"] = true,
+    ["kiem hai dau"] = true, ["kiem bong dem"] = true, ["dao gam bong toi"] = true, ["kiem ban ban"] = true,
+    ["kiem cai nguc"] = true, ["truong kiem"] = true, ["doan dao"] = true,
+  }
+  local _swordKw = {
+    "katana", "cutlass", "blade", "sword", "saber", "scythe", "trident", "dagger", "bisento",
+    "rengoku", "tushita", "yama", "canvander", "cavander", "jitte", "koko", "saishi", "shizu",
+    "shisui", "oroshi", "wando", "saddi", "shark anchor", "shark saw", "twin hooks", "fox lamp",
+    "dragonheart", "soul cane", "gravity cane", "iron mace", "flail",
+    "kiem", "luoi hai", "dinh ba", "mo neo ca map", "cua ca map", "chuy sat", "gay linh hon",
+    "gay trong luc", "ong nuoc", "moc doi", "ngon den cao", "dao gam", "dai dao",
+  }
+  local _tipFolded = {
+    ["melee"] = "Melee", ["can chien"] = "Melee", ["vo"] = "Melee", ["vo thuat"] = "Melee", ["fighting style"] = "Melee",
+    ["sword"] = "Sword", ["kiem"] = "Sword",
+    ["gun"] = "Gun", ["sung"] = "Gun",
+    ["blox fruit"] = "Demon Fruit", ["blox fruits"] = "Demon Fruit", ["demon fruit"] = "Demon Fruit",
+    ["devil fruit"] = "Demon Fruit", ["trai ac quy"] = "Demon Fruit",
+  }
+  local _nonCombatFolded = {
+    -- Race V3 / Race V4 / Active Buff Tools (English & Vietnamese)
+    ["agility"] = true, ["nhanh nhen"] = true, ["linh hoat"] = true, ["toc do"] = true,
+    ["water body"] = true, ["co the nuoc"] = true, ["thuy the"] = true, ["minh nuoc"] = true,
+    ["last resort"] = true, ["phuong an cuoi"] = true, ["phuong an cuoi cung"] = true, ["don cuoi"] = true, ["no luc cuoi cung"] = true,
+    ["heavenly blood"] = true, ["dong mau thien than"] = true, ["mau thien duong"] = true, ["huyet than"] = true, ["mau troi"] = true,
+    ["energy core"] = true, ["loi nang luong"] = true,
+    ["heightened senses"] = true, ["giac quan nhay ben"] = true, ["tang cuong giac quan"] = true, ["giac quan thu sau"] = true,
+    ["primordial reign"] = true, ["trieu dai nguyen thuy"] = true, ["ancient power"] = true, ["suc manh co dai"] = true,
+    ["awakening"] = true, ["thuc tinh"] = true, ["instinct"] = true, ["quan sat"] = true, ["flash step"] = true, ["toc bien"] = true,
+    -- Quest / Raid / Event / Utility Tools
+    ["torch"] = true, ["duoc"] = true, ["holy torch"] = true, ["duoc thanh"] = true, ["cup"] = true, ["coc"] = true,
+    ["relic"] = true, ["di vat"] = true, ["fist of darkness"] = true, ["nam dam bong toi"] = true,
+    ["god's chalice"] = true, ["gods chalice"] = true, ["chen thanh"] = true, ["sweet chalice"] = true, ["chen ngot"] = true,
+    ["flower 1"] = true, ["flower 2"] = true, ["flower 3"] = true,
+    ["hoa 1"] = true, ["hoa 2"] = true, ["hoa 3"] = true, ["hoa do"] = true, ["hoa xanh"] = true, ["hoa vang"] = true,
+    ["special microchip"] = true, ["microchip"] = true, ["chip dac biet"] = true,
+    ["core brain"] = true, ["bo nao"] = true, ["volcanic magnet"] = true, ["nam cham nui lua"] = true,
+    ["library key"] = true, ["water key"] = true, ["hidden key"] = true, ["chia khoa thu vien"] = true, ["chia khoa nuoc"] = true, ["chia khoa an"] = true,
+    ["hallow essence"] = true, ["fire essence"] = true, ["tinh chat linh hon"] = true, ["tinh chat lua"] = true,
+    ["apple"] = true, ["tao"] = true, ["banana"] = true, ["chuoi"] = true, ["pineapple"] = true, ["dua"] = true, ["fruit bowl"] = true,
+  }
+  local function _matchTipSub(tt)
+    if tt == "" then return nil end
+    if _tipFolded[tt] then return _tipFolded[tt] end
+    if tt:find("blox fruit", 1, true) or tt:find("demon fruit", 1, true) or tt:find("devil fruit", 1, true) or tt:find("trai ac quy", 1, true) or tt:find("trai blox", 1, true) then
+      return "Demon Fruit"
+    end
+    if tt:find("melee", 1, true) or tt:find("can chien", 1, true) or tt:find("fighting style", 1, true) or tt:find("phong cach", 1, true) or tt:find("vo thuat", 1, true) then
       return "Melee"
     end
+    if tt:find("sword", 1, true) or tt:find("kiem", 1, true) then
+      return "Sword"
+    end
+    if tt:find("gun", 1, true) or tt:find("sung", 1, true) then
+      return "Gun"
+    end
     return nil
-  end]===],2))
+  end
+  local _itemCatMap = nil
+  local _itemCatAt = 0
+  local function _lookupItemConfigKind(foldOrig, foldName)
+    local now = os.clock()
+    if not _itemCatMap or (now - _itemCatAt) > 6 then
+      _itemCatAt = now
+      local newMap = {}
+      pcall(function()
+        local rs = game:GetService("ReplicatedStorage")
+        local irs = rs and rs:FindFirstChild("ItemReplicationService")
+        local ic = rs and rs:FindFirstChild("ItemConfig")
+        if not irs or not ic then return end
+        local irsMod = c.Need(irs) or g(irs)
+        local icMod = c.Need(ic) or g(ic)
+        if type(irsMod) ~= "table" or not icMod then return end
+        local keys = (type(irsMod.KEYS) == "table" and irsMod.KEYS) or (irs:FindFirstChild("KEYS") and (c.Need(irs.KEYS) or g(irs.KEYS)))
+        local ownedKey = type(keys) == "table" and (keys.IS_EQUIPPED or keys.IS_OWNED) or nil
+        if not ownedKey then return end
+        for _, entry in pairs(irsMod:GetItems(ownedKey) or {}) do
+          if entry and entry.Value then
+            local okI, uw = pcall(function() return icMod.match(entry.ItemId):unwrap() end)
+            if okI and type(uw) == "table" then
+              local cat = uw.Display and uw.Display.Category
+              local kind = (cat == "Sword" and "Sword") or (cat == "Gun" and "Gun") or (cat == "Melee" and "Melee") or ((cat == "Blox Fruit" or cat == "Fruit") and "Demon Fruit") or nil
+              if kind then
+                local sk = uw.Index and _foldLower(uw.Index.StorageKey or "")
+                local dn = uw.Display and _foldLower(uw.Display.Name or "")
+                local dl = uw.Index and _foldLower(uw.Index.DebugLabel or "")
+                if sk and sk ~= "" then newMap[sk] = kind end
+                if dn and dn ~= "" then newMap[dn] = kind end
+                if dl and dl ~= "" then newMap[dl] = kind end
+              end
+            end
+          end
+        end
+      end)
+      if next(newMap) ~= nil then _itemCatMap = newMap end
+    end
+    if _itemCatMap then
+      return _itemCatMap[foldOrig] or _itemCatMap[foldName]
+    end
+    return nil
+  end
+  local function _isRedupFruitName(s)
+    if type(s) ~= "string" or s == "" or s:find("Fruit%s*$") then return false end
+    local a, b = s:match("^%s*(.-)%-(.-)%s*$")
+    if a and b and a ~= "" and string.lower(a) == string.lower(b) then return true end
+    local a2, b2 = s:match("^%s*(.+%-.+)%-(.+%-.+)%s*$")
+    if a2 and b2 and string.lower(a2) == string.lower(b2) then return true end
+    return false
+  end
+  c.NormalizeWeaponPref = function(val)
+    local fv = _foldLower(val or "")
+    if fv == "" then return _K[312197] end
+    if fv == "blox fruit" or fv == "blox fruits" or fv == "demon fruit" or fv == "devil fruit" or fv == "fruit" or fv:find("trai", 1, true) then
+      return _K[318889]
+    end
+    if fv == "sword" or fv:find("kiem", 1, true) then return _K[315406] end
+    if fv == "gun" or fv:find("sung", 1, true) then return _K[319183] end
+    if fv == "melee" or fv:find("can chien", 1, true) or fv:find("vo", 1, true) then return _K[312197] end
+    return val
+  end
+  c.ToolKind = function(tl)
+    if typeof(tl) ~= "Instance" or not tl:IsA("Tool") then return nil end
+    if tl:FindFirstChild("EatRemote", true) then return "PhysicalFruit" end
+    local rawName = tostring(tl.Name or "")
+    local foldName = _foldLower(rawName)
+    local orig = tostring(tl:GetAttribute("OriginalName") or tl:GetAttribute("WeaponName") or "")
+    local foldOrig = _foldLower(orig ~= "" and orig or rawName)
+    if _nonCombatFolded[foldOrig] or _nonCombatFolded[foldName]
+      or foldName:find("fishing rod", 1, true) or foldName:find("can cau", 1, true)
+      or foldName:find("microchip", 1, true) or foldOrig:find("microchip", 1, true) or foldName:find("chip dac biet", 1, true)
+      or foldOrig:find(" key$") or foldName:find("^chia khoa")
+      or foldName:find("chalice", 1, true) or foldName:find("chen ", 1, true) then
+      return nil
+    end
+    local wt = tl:GetAttribute("WeaponType")
+    if type(wt) == "string" and wt ~= "" then
+      local norm = _matchTipSub(_foldLower(wt)) or ((wt == "Blox Fruit" or wt == "Blox Fruits") and "Demon Fruit" or wt)
+      _kindCache[tl] = norm
+      return norm
+    end
+    local ttKind = _matchTipSub(_foldLower(tl.ToolTip or ""))
+    if ttKind then
+      _kindCache[tl] = ttKind
+      return ttKind
+    end
+    local plr = game:GetService("Players").LocalPlayer
+    local dfObj = plr and plr:FindFirstChild("Data")
+    local dfi = dfObj and dfObj:FindFirstChild("DevilFruit")
+    local df = (dfi and tostring(dfi.Value)) or ""
+    local foldDf = _foldLower(df)
+    local foldDfHalf = (foldDf ~= "" and foldDf:match("^(.-)%-%1$")) or nil
+    if rawName:find("Fruit%s*$") or foldName:find("^trai ") or foldOrig:find(" fruit$") then
+      if df == "" or (foldOrig ~= foldDf and foldName ~= foldDf and (not foldDfHalf or (foldOrig ~= foldDfHalf and foldName ~= foldDfHalf))) then
+        return "PhysicalFruit"
+      end
+    end
+    if _kindCache[tl] then return _kindCache[tl] end
+    if _meleeFolded[foldOrig] or _meleeFolded[foldName] then
+      _kindCache[tl] = "Melee"
+      return "Melee"
+    end
+    if _swordFolded[foldOrig] or _swordFolded[foldName] then
+      _kindCache[tl] = "Sword"
+      return "Sword"
+    end
+    local ok, cuType = pcall(function()
+      local cb = fZ and fZ.GetCombat and fZ.GetCombat()
+      local cu = cb and cb.combatUtil
+      if not cu then
+        local rs = game:GetService("ReplicatedStorage")
+        local mod = rs:FindFirstChild("Modules") and rs.Modules:FindFirstChild("CombatUtil")
+        cu = mod and c.Need(mod)
+      end
+      if cu then
+        for _, cand in ipairs({(cu.GetWeaponName and cu:GetWeaponName(tl)) or nil, orig ~= "" and orig or nil, rawName}) do
+          if type(cand) == "string" and cand ~= "" then
+            local wd2 = cu.GetWeaponData and cu:GetWeaponData(cand)
+            if type(wd2) == "table" and type(wd2.WeaponType) == "string" then
+              return wd2.WeaponType
+            end
+          end
+        end
+      end
+      return nil
+    end)
+    if ok and type(cuType) == "string" and cuType ~= "" then
+      local norm = _matchTipSub(_foldLower(cuType)) or ((cuType == "Blox Fruit" or cuType == "Blox Fruits") and "Demon Fruit" or cuType)
+      _kindCache[tl] = norm
+      return norm
+    end
+    local icKind = _lookupItemConfigKind(foldOrig, foldName)
+    if icKind then
+      _kindCache[tl] = icKind
+      return icKind
+    end
+    if _isRedupFruitName(orig) or _isRedupFruitName(rawName)
+      or (foldDf ~= "" and (foldOrig == foldDf or foldName == foldDf or (foldDfHalf and (foldOrig == foldDfHalf or foldName == foldDfHalf)))) then
+      _kindCache[tl] = "Demon Fruit"
+      return "Demon Fruit"
+    end
+    if tl:FindFirstChild("GunClient", true) or tl:FindFirstChild("Reload", true) or tl:GetAttribute("Ammo") ~= nil
+      or foldName:find("^sung ") or foldName:find("guitar", 1, true) or foldName:find("dan ", 1, true)
+      or foldName:find("rifle", 1, true) or foldName:find("musket", 1, true) or foldName:find("flintlock", 1, true)
+      or foldName:find("slingshot", 1, true) or foldName:find("na cao su", 1, true) or foldName:find("kabucha", 1, true)
+      or foldName:find("bazooka", 1, true) or foldName:find("cannon", 1, true) or foldName:find("dai bac", 1, true)
+      or foldName:find("dragonstorm", 1, true) or foldName:find("bizarre revolver", 1, true) or foldName:find("serpent bow", 1, true) or foldName:find("cung ", 1, true) then
+      _kindCache[tl] = "Gun"
+      return "Gun"
+    end
+    for _, kw in ipairs(_swordKw) do
+      if foldOrig:find(kw, 1, true) or foldName:find(kw, 1, true) then
+        _kindCache[tl] = "Sword"
+        return "Sword"
+      end
+    end
+    local pg = plr and plr:FindFirstChild("PlayerGui")
+    local mn = pg and (pg:FindFirstChild("Main") or pg:FindFirstChild("Main (minimal)"))
+    local sk = mn and mn:FindFirstChild("Skills")
+    local tf = sk and sk:FindFirstChild(rawName)
+    if tf then
+      local hasZ = tf:FindFirstChild("Z") ~= nil
+      local hasX = tf:FindFirstChild("X") ~= nil
+      local hasC = tf:FindFirstChild("C") ~= nil
+      local hasV = tf:FindFirstChild("V") ~= nil
+      local hasF = tf:FindFirstChild("F") ~= nil
+      if hasZ and hasX and not hasC and not hasV and not hasF then
+        _kindCache[tl] = "Sword"
+        return "Sword"
+      elseif hasF or hasV then
+        _kindCache[tl] = "Demon Fruit"
+        return "Demon Fruit"
+      elseif hasZ and hasX and hasC then
+        _kindCache[tl] = "Melee"
+        return "Melee"
+      end
+    end
+    if tl:FindFirstChild("EquipEvent", true) then
+      return "Sword"
+    end
+    return nil
+  end
+  c.ShouldSkipQuest = function(_qName, _mobName)
+    if w.QuestMode == "No Quest" then return true end
+    if w.BoneKataQuest == false and (j == "Bone" or j == "Katakuri") then return true end
+    return false
+  end
+end
+c.ReleaseStale=function(uR)
+  if w.NoHold or c.ForceNoHold or Zw then return end
+  local Vv=os.clock()
+  local zY=c.ReleasedAt
+  if zY then
+    if Vv-zY<5 then return end
+  elseif Vv<5 then
+    return
+  end
+  c.ReleasedAt=Vv
+  c.NoHoldItem=nil
+  local nv=game:GetService(_K[312940]).LocalPlayer:FindFirstChildOfClass(_K[317478])
+  local WY=nv and nv:GetChildren()or{}
+  for _,bM in ipairs(WY)do
+    if bM:IsA(_K[318550])and c.ToolKind(bM)~=uR then
+      local uO=bM:FindFirstChild(_K[315883])
+      if uO then pcall(uO.FireServer,uO,false)end
+    end
+  end
+end
+end
+c.NoHoldTool=function(Zw)
+  if not c.ForceNoHold then
+    if not w.NoHold or getgenv().__NuBfFarm~=nil then return nil end
+  end
+  if Zw==_K[318889]then return nil end
+  if os.clock()-(c.HeldAt or 0)<1 then return nil end
+  local XR=game:GetService(_K[312940]).LocalPlayer:FindFirstChildOfClass(_K[317478])
+  local fQ=XR and XR:GetChildren()or{}
+  for _,Vv in ipairs(fQ)do
+    if Vv:IsA(_K[318550])and c.ToolKind(Vv)==Zw and Vv:FindFirstChild(_K[315883])then
+      if os.clock()-(c.NoHoldAt or 0)>0.5 or c.NoHoldKind~=Zw then
+        c.NoHoldAt=os.clock()
+        c.NoHoldKind=Zw
+        c.NoHoldEquip(Vv)
+      end
+      return Vv
+    end
+  end
+  return nil
+end
+c._clearEquipBlockers=function(chr,hum)
+  if not chr or not hum then return end
+  if hum.Sit and not c.Sailing then pcall(function()hum.Sit=false end)end
+  local st=chr:FindFirstChild("Stun")
+  if st and tonumber(st.Value)and st.Value>0 then pcall(function()st.Value=0 end)end
+  local bs=chr:FindFirstChild("Busy")
+  if bs and bs.Value==true then pcall(function()bs.Value=false end)end
+end
+B=function(Zw)
+  if c._warpingPortalC then return false end
+  Zw=(c.NormalizeWeaponPref and c.NormalizeWeaponPref(Zw))or Zw
+  local XR=game:GetService(_K[312940]).LocalPlayer
+  local fQ=XR and XR.Character
+  if not fQ then return false end
+  local uR=fQ:FindFirstChildOfClass(_K[318795])
+  if not uR or uR.Health<=0 then return false end
+  local Vv=fQ:FindFirstChildOfClass(_K[318550])
+  if Vv and c.ToolKind(Vv)==Zw then
+    c.HeldAt=os.clock()
+    c._equipFailCount=0
+    if c.NoHoldItem then c.NoHoldEquip(nil)end
+    c.ReleaseStale(Zw)
+    return true
+  end
+  local _inRaid=(c.IsInRaid and c.IsInRaid())or(jm and jm.InRaid and jm.InRaid())
+  if c.ForceNoHold and not _inRaid and c.NoHoldTool(Zw)then return true end
+  c._badEquipUntil=c._badEquipUntil or setmetatable({},{__mode="k"})
+  local _now=os.clock()
+  local nv=XR:FindFirstChildOfClass(_K[317478])
+  local targetTool=nil
+  local fallbackTool=nil
+  if nv then
+    for _,gK in ipairs(nv:GetChildren())do
+      if gK:IsA(_K[318550])and c.ToolKind(gK)==Zw then
+        fallbackTool=fallbackTool or gK
+        if(c._badEquipUntil[gK]or 0)<=_now then
+          targetTool=gK
+          break
+        end
+      end
+    end
+  end
+  targetTool=targetTool or fallbackTool
+  if targetTool then
+    if c._equipTryTool~=targetTool or(_now-(c._equipTryAt or 0))>=0.12 then
+      local _same=(c._equipTryTool==targetTool)
+      c._equipTryTool=targetTool
+      c._equipTryAt=_now
+      c._equipFailCount=(_same and(c._equipFailCount or 0)or 0)+1
+      c._clearEquipBlockers(fQ,uR)
+      if Vv and Vv~=targetTool then
+        pcall(uR.UnequipTools,uR)
+      end
+      d((_K[315150]):format(targetTool.Name))
+      pcall(uR.EquipTool,uR,targetTool)
+      for _=1,4 do
+        if targetTool.Parent==fQ then break end
+        task.wait(0.03)
+      end
+      if targetTool.Parent~=fQ then
+        c._clearEquipBlockers(fQ,uR)
+        pcall(uR.EquipTool,uR,targetTool)
+        if targetTool.Parent~=fQ then
+          pcall(function()targetTool.Parent=fQ end)
+          local _eqEv=targetTool:FindFirstChild(_K[315883],true)
+          if _eqEv and _eqEv:IsA("RemoteEvent")then pcall(_eqEv.FireServer,_eqEv,true)end
+        end
+        task.wait(0.03)
+      end
+      if targetTool.Parent~=fQ and(c._equipFailCount or 0)>=2 then
+        c._badEquipUntil[targetTool]=os.clock()+8
+        c._equipFailCount=0
+      end
+    end
+    if targetTool.Parent==fQ then
+      c.HeldAt=os.clock()
+      c._equipFailCount=0
+      c._badEquipUntil[targetTool]=nil
+      if c.NoHoldItem then c.NoHoldEquip(nil)end
+      return true
+    end
+    return false
+  end
+  if(os.clock()-(Vl or 0))<3.5 then
+    return false
+  end
+  return nil
+end]===],2))
 _lootoraReplace(137,string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
   if c.ShouldSkipQuest and c.ShouldSkipQuest(Ac,sS)then return false end;
   if not Ac or not YY or not LG[Ac]or not LG[Ac][YY]then return false end;
@@ -10012,19 +10995,23 @@ end]===],2),string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
     if pn.InternalQuestName==Ac and pn.Info and pn.Info.Name==LG[Ac][YY].Name then
       return false
     end;
+    AN=nil;W9=nil;
     GN=true;
     c._acceptedQuest=nil;
     c._lastStartedQuestKey=nil;
+    c._resumeQuestKey=nil;
     d((_K[311515]):format(tostring(aw),Ac,YY,sS));
     c.Invoke(_K[313012]);
-    task.wait(0.5);
+    task.wait(0.45);
     return true
   end;
+  AN=nil;W9=nil;
   if c.IsQuestGuiVisible and c.IsQuestGuiVisible()and(os.clock()-(c._abandonedUiAt or 0))>15 then
     c._abandonedUiAt=os.clock();
     GN=true;
     c._acceptedQuest=nil;
     c._lastStartedQuestKey=nil;
+    c._resumeQuestKey=nil;
     d((_K[311515]):format("ActiveQuestUI",Ac,YY,sS));
     c.Invoke(_K[313012]);
     task.wait(0.45);
@@ -10055,21 +11042,31 @@ end]===],2),string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
         wL((_K[312754]):format(AM or Ac));
         B0(_gPos+Vector3 .new(0,3,0),{Height=0})
       end;
-      task.wait(0.2);
+      task.wait(0.15);
       return true
     end;
     h(nil);
-    task.wait(0.2);
+    task.wait(0.15);
     local Ho,Oj,fJ=c.Invoke(_K[312047],Ac,YY);
+    if Ho and Oj==1 and(os.clock()-(c._lastQuestCompletedAt or 0))<2.4 then
+      task.wait(0.24);
+      Ho,Oj,fJ=c.Invoke(_K[312047],Ac,YY)
+    end;
     d((_K[313324]):format(Ac,YY,sS,fJ));
     local fm=Ac..YY;
     if c.OnQuestStarted and c.OnQuestStarted(Ac,YY,LG,Ho,Oj)then
       f7[fm]=nil;
-      task.wait(0.15);
+      task.wait(0.1);
       return true
     end;
     if Ho and Oj==1 then
       local _wantKey=tostring(Ac).."#"..tostring(YY);
+      if c._resumeQuestKey==_wantKey and(os.clock()-(c._resumeQuestAt or 0))<25 and c._makeAcceptedQuest then
+        c._resumeQuestKey=nil;
+        c._makeAcceptedQuest(Ac,YY,LG[Ac][YY],c.IsQuestGuiVisible and c.IsQuestGuiVisible()or false,1);
+        f7[fm]=nil;
+        return false
+      end;
       if c._lastStartedQuestKey==_wantKey and(os.clock()-(c._lastStartedQuestAt or 0))<65 and c._makeAcceptedQuest then
         c._makeAcceptedQuest(Ac,YY,LG[Ac][YY],c.IsQuestGuiVisible and c.IsQuestGuiVisible()or false);
         f7[fm]=nil;
@@ -10079,8 +11076,9 @@ end]===],2),string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
       if f7[fm]<=2 then
         c._acceptedQuest=nil;
         c._lastStartedQuestKey=nil;
+        c._resumeQuestKey=nil;
         c.Invoke(_K[313012]);
-        task.wait(0.45);
+        task.wait(0.4);
         return true
       end
     else
@@ -10095,7 +11093,7 @@ end]===],2),string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
       f7[fm]=nil;
       d((_K[313064]):format(Ac,YY,Oj))
     end;
-    task.wait(0.3);
+    task.wait(0.25);
     return true
   end;
   local xp=wP(sS,AM,H3)or c.MobSpawn(sS,z8);
@@ -10132,7 +11130,7 @@ end]===],2),string.sub([===[!local function X2(pn,aw,Ac,YY,sS)
   return false
 end]===],2))
 _lootoraReplace(138,string.sub([===[!elseif YY==13 then if c_ then YY=15 continue end local st=c.MobSpawn(sS,W7)if st then local fm=st local _dSp=(fm-W7.Position).Magnitude if _dSp>1100 and j5(fm,W7,NP,wL,sS)then AN=nil return end]===],2),string.sub([===[!elseif YY==13 then if c_ then YY=15 continue end local st=c.MobSpawn(sS,W7)if st then local fm=st local _dSp=(fm-W7.Position).Magnitude if(_dSp>1100 or(c.FindPortal and c.FindPortal(fm,W7.Position)~=nil))and j5(fm,W7,NP,wL,sS)then AN=nil return end]===],2))
-_lootoraReplace(139,string.sub([===[!local function LV()C6=(c.FastSeaName and c.FastSeaName())or C6;]===],2),string.sub([===[!local function LV()if c.RefreshFarmContext then LG,Bo,C6=c.RefreshFarmContext(IM,LG,Bo,C6)else C6=(c.FastSeaName and c.FastSeaName())or C6 end;]===],2))
+_lootoraReplace(139,string.sub([===[!local function LV()C6=(c.FastSeaName and c.FastSeaName())or C6;local pn,aw,Ac,YY if z.isOn then local Tg=z.loggedAt if os.clock()-Tg>=_K[311671]then z.loggedAt=os.clock()local VG=d local V5=(_K[318288]):format(z.selected,NB(z.selected))VG(V5)end pn=(c.ReadLiveQuestData and c.ReadLiveQuestData(LG))or(Bo and Bo.QuestData)aw=(pn and pn.InternalQuestName and pn.Info and pn.Info.Name)and(pn.InternalQuestName.._K[319078]..pn.Info.Name)or nil if Sp then if not aw then local VG=GN if not VG then em=not em Ac=d YY=(_K[311696]):format(Sp)Ac(YY)end end end else pn=(c.ReadLiveQuestData and c.ReadLiveQuestData(LG))or(Bo and Bo.QuestData)aw=(pn and pn.InternalQuestName and pn.Info and pn.Info.Name)and(pn.InternalQuestName.._K[319078]..pn.Info.Name)or nil if Sp then if not aw then if not GN then em=not em Ac=d YY=(_K[311696]):format(Sp)Ac(YY)end end end end Sp=aw GN=false]===],2),string.sub([===[!local function LV()if c.RefreshFarmContext then LG,Bo,C6=c.RefreshFarmContext(IM,LG,Bo,C6)else C6=(c.FastSeaName and c.FastSeaName())or C6 end;local pn,aw,Ac,YY if z.isOn then local Tg=z.loggedAt if os.clock()-Tg>=_K[311671]then z.loggedAt=os.clock()local VG=d local V5=(_K[318288]):format(z.selected,NB(z.selected))VG(V5)end pn=c.ReadLiveQuestData(LG,Bo)aw=(pn and pn.InternalQuestName and pn.Info and pn.Info.Name)and(pn.InternalQuestName.._K[319078]..pn.Info.Name)or nil if Sp then if not aw then AN=nil;W9=nil;local VG=GN if not VG then em=not em Ac=d YY=(_K[311696]):format(Sp)Ac(YY)end end end else pn=c.ReadLiveQuestData(LG,Bo)aw=(pn and pn.InternalQuestName and pn.Info and pn.Info.Name)and(pn.InternalQuestName.._K[319078]..pn.Info.Name)or nil if Sp then if not aw then AN=nil;W9=nil;if not GN then em=not em Ac=d YY=(_K[311696]):format(Sp)Ac(YY)end end end end Sp=aw GN=false]===],2))
 _lootoraReplace(140,string.sub([===[!U=function()if getgenv().__NuBfFarm then d(_K[317539])end getgenv().__NuBfFarm=nil;c._baseFarmToken=nil;if iN and iN.Release then pcall(iN.Release)end end EE=function()if not m then if not cp then if not PA then if not q then if not z.isOn then if not A.isOn then if not sW.isOn then U()return end end end end end end end local _cur=getgenv().__NuBfFarm;if _cur~=nil then if _cur==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15 then getgenv().__NuBfFarm=nil else return end end local NP={}c._baseFarmToken=NP;c._baseFarmBeatAt=os.clock();d(_K[311592])getgenv().__NuBfFarm=NP task.spawn(function()local _okM,_errM=xpcall(mf,c.Trace or debug.traceback,NP);if c._baseFarmToken==NP then c._baseFarmToken=nil end;if not _okM then warn("Auto Farm Start Error: "..tostring(_errM));if getgenv().__NuBfFarm==NP then getgenv().__NuBfFarm=nil end end end)end]===],2),string.sub([===[!c.IsValidExternalFarmToken=function(_tok)
   if _tok==nil then return false end;
   if fZ and fZ.Stack and fZ.Stack.Current and fZ.Stack.Current.Job and fZ.Stack.Current.Job.Token==_tok then
@@ -10194,6 +11192,336 @@ EE=function()
 end]===],2))
 _lootoraReplace(141,string.sub([===[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then local _curTok=getgenv().__NuBfFarm;if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>15)then EE()end end end]===],2),string.sub([===[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()if XR then if XR==Zw.Current then return end Zw.Owed=false fZ.Launch(XR)return end if Zw.Current then fZ.Release()end if Zw.Owed then Zw.Owed=false EE()return end if m or cp or PA or q or(z and z.isOn)or(A and A.isOn)or(sW and sW.isOn)then local _curTok=getgenv().__NuBfFarm;if _curTok==nil or(_curTok==c._baseFarmToken and(os.clock()-(c._baseFarmBeatAt or 0))>12)or(_curTok~=c._baseFarmToken and not(c.IsValidExternalFarmToken and c.IsValidExternalFarmToken(_curTok)))then EE()end end end]===],2))
 _lootoraReplace(142,string.sub([===[!To.mode=kq.Pick(Sh.Section,_K[319389],_K[315698],_K[319141],f.farmModes,_K[318351],function(Zw)j=Zw G()end)t=kq.Toggle(Sh.Section,_K[312282],_K[312670],_K[312879],function(Zw)m=Zw if not Zw then if not c.FarmByCode then c.FarmOffAt=os.clock()end end c.StopSeaEvent(Zw)EE()G()end)]===],2),string.sub([===[!To.mode=kq.Pick(Sh.Section,_K[319389],_K[315698],_K[319141],f.farmModes,_K[318351],function(Zw)j=(type(f)=="table"and type(f.farmModes)=="table"and table.find(f.farmModes,Zw)and Zw)or _K[318351];G()end)t=kq.Toggle(Sh.Section,_K[312282],_K[312670],_K[312879],function(Zw)m=(Zw==true);if m then if not c.FarmByCode then c.FarmOffAt=nil;if fZ and type(fZ.Jobs)=="table"and next(fZ.Jobs)~=nil then table.clear(fZ.Jobs);if not(fZ.Stack and fZ.Stack.Current)then getgenv().__NuBfFarm=nil end end end else if not c.FarmByCode then c.FarmOffAt=os.clock()end end;c.StopSeaEvent(m);EE();G()end)]===],2))
+_lootoraReplace(143,string.sub([===[!c.FastSeaName=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 then return"Sea1"elseif _pid==4442272183 then return"Sea2"elseif _pid==7449423635 then return"Sea3"end;
+  return(fZ and fZ.GetSea and fZ.GetSea())or"Sea3"
+end;]===],2),string.sub([===[!c.FastSeaName=function()
+  local _pid=tonumber(game.PlaceId);
+  if _pid==2753915549 or _pid==85211729168715 then return"Sea1"
+  elseif _pid==4442272183 or _pid==79091703265657 then return"Sea2"
+  elseif _pid==7449423635 or _pid==100117331123089 then return"Sea3"end;
+  local _mp=tostring(workspace:GetAttribute("MAP")or"");
+  local _sn=tonumber(string.match(_mp,"%d"));
+  if _sn==1 then return"Sea1"elseif _sn==2 then return"Sea2"elseif _sn==3 then return"Sea3"end;
+  local _wo=l and l:FindFirstChild("_WorldOrigin");
+  local _lc=_wo and _wo:FindFirstChild("Locations");
+  if _lc then
+    if _lc:FindFirstChild("Underwater City")or _lc:FindFirstChild("Whirlpool")or _lc:FindFirstChild("Jungle")or _lc:FindFirstChild("Pirate Village")then return"Sea1"end;
+    if _lc:FindFirstChild("Kingdom of Rose")or _lc:FindFirstChild("Green Zone")or _lc:FindFirstChild("Forgotten Island")then return"Sea2"end;
+    if _lc:FindFirstChild("Castle on the Sea")or _lc:FindFirstChild("Port Town")or _lc:FindFirstChild("Tiki Outpost")then return"Sea3"end
+  end;
+  return(fZ and fZ.GetSea and fZ.GetSea())or"Sea3"
+end;]===],2))
+_lootoraReplace(144,string.sub([===[!  local function _isSea1Now()
+    if game.PlaceId==2753915549 then return true end;
+    if fZ and fZ.GetSea and fZ.GetSea()==_K[315116]then return true end;
+    if c.FastSeaName and c.FastSeaName()==_K[315116]then return true end;
+    return false
+  end;]===],2),string.sub([===[!  local function _isSea1Now()
+    if game.PlaceId==2753915549 or game.PlaceId==85211729168715 then return true end;
+    if c.FastSeaName and c.FastSeaName()==_K[315116]then return true end;
+    if fZ and fZ.GetSea and fZ.GetSea()==_K[315116]then return true end;
+    return false
+  end;
+  c.StepClearOfUnderwaterPad=function(_hrp,_isExit)
+    if not _hrp or not _hrp.Parent then return end;
+    local _p=_hrp.Position;
+    if not _isExit and c.IsUnderwaterCity(_p)then
+      local _padIn=Vector3 .new(61163.8515625,11.6796875,1819.7841796875);
+      local _padEx=Vector3 .new(61170,5,1952);
+      if(_p-_padIn).Magnitude<72 or(_p-_padEx).Magnitude<155 or _p.Y<13.5 then
+        local _safeIn=Vector3 .new(61142.0,18.5,1748.0);
+        _hrp.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp.AssemblyAngularVelocity=Vector3 .zero;
+        _hrp.CFrame=CFrame.new(_safeIn)
+      end
+    elseif _isExit and not c.IsUnderwaterCity(_p)then
+      local _whirl=Vector3 .new(3864.69,6.74,-1926.21);
+      if(_p-_whirl).Magnitude<45 or _p.Y<12 then
+        local _safeOut=Vector3 .new(3864.69,38.0,-1890.0);
+        _hrp.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp.AssemblyAngularVelocity=Vector3 .zero;
+        _hrp.CFrame=CFrame.new(_safeOut)
+      end
+    end
+  end;]===],2))
+_lootoraReplace(145,string.sub([===[!  c.FindUnderwaterPortalInfo=function(_isExit,_refPos)
+    local _defDoor=_isExit and Vector3 .new(_K[312296],-2,_K[316306])or Vector3 .new(_K[316206],-1,-_K[311753]);]===],2),string.sub([===[!  c.FindUnderwaterPortalInfo=function(_isExit,_refPos)
+    local _defDoor=_isExit and Vector3 .new(61163.85,11.68,1819.78)or Vector3 .new(3864.6884765625,6.736950397491455,-1926.214111328125);]===],2))
+_lootoraReplace(146,string.sub([===[!      if not _isExit then
+        local _wp=_mp:FindFirstChild(_K[317556]);
+        if _wp then _collectNode(_wp,true)end
+      end;
+      if #_touchList==0 then
+        for _,_d in ipairs(_mp:GetDescendants())do
+          local _dn=_d.Name;
+          if _dn=="TeleportSpawn"then
+            local _sub=_d:FindFirstChild(_isExit and "Exit"or "Entrance");
+            if _sub and not _hasBadUwAncestor(_sub,_mp,_isExit)then _collectNode(_sub,true)end
+          elseif not _isExit and _dn==_K[317556]and not _hasBadUwAncestor(_d,_mp,false)then
+            _collectNode(_d,true)
+          end
+        end
+      end
+    end;
+    if not _isExit and not _primaryPos then
+      pcall(function()
+        local _locs=l:FindFirstChild("_WorldOrigin")and l._WorldOrigin:FindFirstChild("Locations");
+        local _wLoc=_locs and _locs:FindFirstChild(_K[317556]);
+        if _wLoc and _wLoc:IsA(_K[312265])and _validUwSide(_wLoc.Position,false)then
+          _primaryPos=Vector3 .new(_wLoc.Position.X,-1,_wLoc.Position.Z)
+        end
+      end)
+    end;]===],2),string.sub([===[!      if not _isExit then
+        local _wp=_mp:FindFirstChild(_K[317556]);
+        if _wp then _collectNode(_wp,false)end
+      end;
+      if #_touchList==0 then
+        for _,_d in ipairs(_mp:GetDescendants())do
+          local _dn=_d.Name;
+          if _dn=="TeleportSpawn"then
+            local _sub=_d:FindFirstChild(_isExit and "Exit"or "Entrance");
+            if _sub and not _hasBadUwAncestor(_sub,_mp,_isExit)then _collectNode(_sub,true)end
+          elseif not _isExit and _dn==_K[317556]and not _hasBadUwAncestor(_d,_mp,false)then
+            _collectNode(_d,false)
+          end
+        end
+      end
+    end;
+    if not _isExit and not _primaryPos then
+      if #_touchList>0 then
+        _primaryPos=_touchList[1].Position
+      else
+        pcall(function()
+          local _locs=l:FindFirstChild("_WorldOrigin")and l._WorldOrigin:FindFirstChild("Locations");
+          local _wLoc=_locs and _locs:FindFirstChild(_K[317556]);
+          if _wLoc and _wLoc:IsA(_K[312265])and _validUwSide(_wLoc.Position,false)then
+            _primaryPos=Vector3 .new(_wLoc.Position.X,6.74,_wLoc.Position.Z)
+          end
+        end)
+      end
+    end;]===],2))
+_lootoraReplace(147,string.sub([===[!    if _isExit then
+      _pushDest(Vector3 .new(3864.6884765625,6.736950397491455,-1926.214111328125));
+      _pushDest(Vector3 .new(3864.69,6.74,-1926.21));
+      _pushDest(Vector3 .new(3876.280517578125,35.10614013671875,-1939.3201904296875));
+      _pushDest(Vector3 .new(4050,6,-1814))
+    else
+      _pushDest(Vector3 .new(61163.85,5.39,1819.78));
+      _pushDest(Vector3 .new(61163.8515625,11.6796875,1819.7841796875));
+      _pushDest(Vector3 .new(61163.85,11.68,1819.78));
+      _pushDest(Vector3 .new(61165.19140625,0.18704631924629211,1819.7841796875))
+    end;]===],2),string.sub([===[!    if _isExit then
+      _pushDest(Vector3 .new(3864.6884765625,6.736950397491455,-1926.214111328125));
+      _pushDest(Vector3 .new(3876.280517578125,35.10614013671875,-1939.3201904296875));
+      _pushDest(Vector3 .new(3864.69,6.74,-1926.21))
+    else
+      _pushDest(Vector3 .new(61163.8515625,11.6796875,1819.7841796875));
+      _pushDest(Vector3 .new(61163.85,11.68,1819.78));
+      _pushDest(Vector3 .new(61163.85,5.39,1819.78))
+    end;]===],2))
+_lootoraReplace(148,string.sub([===[!    local _moved,_hrpNow=_hasArrived();
+    if not _moved and _dist>1.6 then
+      bM((_K[312149]):format(v5 .Name,e(Tk)));
+      if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+      B0(Tk,{Height=0});
+      local _glideEnd=os.clock()+math.min(0.6,math.max(0.2,_dist/140+0.15));
+      while os.clock()<_glideEnd do
+        if qC~=nil and getgenv().__NuBfFarm~=qC then break end;
+        if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+        _moved,_hrpNow=_hasArrived();
+        if _moved or not _hrpNow then break end;
+        if(_hrpNow.Position-Tk).Magnitude<=1.6 then break end;
+        B0(Tk,{Height=0});
+        task.wait(0.05)
+      end
+    end;]===],2),string.sub([===[!    local _moved,_hrpNow=_hasArrived();
+    if not _moved and(os.clock()-(c._uwDirectReqAt or 0))>2.0 then
+      c._uwDirectReqAt=os.clock();
+      h(nil);
+      for _di=1,math.min(#_dests,2)do
+        local _dPos=_dests[_di];
+        if c.StreamAround then pcall(c.StreamAround,_dPos)end;
+        if hO then pcall(hO.AddTag,hO,_K[315378])end;
+        local _okD,_retD=c.Invoke(_K[316261],_dPos);
+        if _okD and typeof(_retD)==_K[312575]then
+          local _hd=(hO and hO.Character and hO.Character:FindFirstChild(_K[312770]))or WY;
+          if _hd and _hd.Parent then _hd.CFrame=CFrame.new(_retD)end
+        end;
+        local _tD=os.clock()+0.35;
+        while os.clock()<_tD do
+          _moved,_hrpNow=_hasArrived();
+          if _moved then break end;
+          task.wait(0.05)
+        end;
+        if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+        if _moved then break end
+      end
+    end;
+    if not _moved and _dist>2.5 then
+      bM((_K[312149]):format(v5 .Name,e(Tk)));
+      c.SetWaterPortalPass(true,12);
+      if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+      B0(Tk,{Height=0,SmoothTime=0});
+      local _glideEnd=os.clock()+math.min(0.45,math.max(0.16,_dist/160+0.12));
+      while os.clock()<_glideEnd do
+        if qC~=nil and getgenv().__NuBfFarm~=qC then break end;
+        if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+        _moved,_hrpNow=_hasArrived();
+        if _moved or not _hrpNow then break end;
+        if(_hrpNow.Position-Tk).Magnitude<=2.5 then break end;
+        B0(Tk,{Height=0,SmoothTime=0});
+        task.wait(0.05)
+      end
+    end;]===],2))
+_lootoraReplace(149,string.sub([===[!    if _moved and _hrpNow and _hrpNow.Parent then
+      if c._walkOnlyBoundary then
+        c._walkOnlyBoundary[v5 .Name..(ZI and "_Out"or "_In")]=nil
+      end;
+      c.SetWaterPortalPass(false);
+      local _settle=os.clock()+0.3;
+      while os.clock()<_settle do
+        if not _hrpNow.Parent then break end;
+        _hrpNow.AssemblyLinearVelocity=Vector3 .zero;
+        _hrpNow.AssemblyAngularVelocity=Vector3 .zero;
+        if _landed and(_hrpNow.Position-_landed).Magnitude>220 then
+          _hrpNow.CFrame=CFrame.new(_landed)
+        end;
+        task.wait(0.06)
+      end;
+      if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+      return true
+    end;]===],2),string.sub([===[!    if _moved and _hrpNow and _hrpNow.Parent then
+      if c._walkOnlyBoundary then
+        c._walkOnlyBoundary[v5 .Name..(ZI and "_Out"or "_In")]=nil
+      end;
+      if hO then pcall(hO.RemoveTag,hO,_K[315378])end;
+      if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad,_hrpNow,ZI)end;
+      local _settle=os.clock()+0.18;
+      while os.clock()<_settle do
+        if not _hrpNow.Parent then break end;
+        _hrpNow.AssemblyLinearVelocity=Vector3 .zero;
+        _hrpNow.AssemblyAngularVelocity=Vector3 .zero;
+        if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad,_hrpNow,ZI)end;
+        task.wait(0.05)
+      end;
+      c.SetWaterPortalPass(false);
+      return true
+    end;]===],2))
+_lootoraReplace(150,string.sub([===[!{Name=_K[311791],Contains=c.IsUnderwaterCity,EntrancePortal={Path=_K[315440],Fallback=Vector3 .new(_K[316206],-1,-_K[311753]),Offset=Vector3 .zero,AllowFar=true,},ExitPortal={Path=_K[318285],Fallback=Vector3 .new(_K[312296],-2,_K[316306]),Offset=Vector3 .zero,AllowFar=true,},EntranceDestination={Path=_K[319409],Fallback=Vector3 .new(61163.85,5.39,1819.78),AllowFar=true,},ExitDestination={Path=_K[317554],Fallback=Vector3 .new(3864.69,6.74,-1926.21),AllowFar=true,},}]===],2),string.sub([===[!{Name=_K[311791],Contains=c.IsUnderwaterCity,EntrancePortal={Path=_K[315440],Fallback=Vector3 .new(3864.69,6.74,-1926.21),Offset=Vector3 .zero,AllowFar=true,},ExitPortal={Path=_K[318285],Fallback=Vector3 .new(61163.85,11.68,1819.78),Offset=Vector3 .zero,AllowFar=true,},EntranceDestination={Path=_K[319409],Fallback=Vector3 .new(61163.8515625,11.6796875,1819.7841796875),AllowFar=true,},ExitDestination={Path=_K[317554],Fallback=Vector3 .new(3864.6884765625,6.736950397491455,-1926.214111328125),AllowFar=true,},}]===],2))
+_lootoraReplace(151,string.sub([===[!    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local doorPos, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      if doorPos and (doorPos - WY.Position).Magnitude <= 340 then
+        return false
+      end
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      bM(("Portal -> %*"):format(gK.Name))
+      for _, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed and WY.Parent then
+            h(nil)
+            WY.CFrame = CFrame.new(landed)
+          end
+          local tEnd = os.clock() + (landed and 0.35 or 0.12)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              _settleAfterPortal(plr, aHrp, landed)
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 30
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 30
+      end
+      return false
+    end]===],2),string.sub([===[!    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local _, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      h(nil)
+      local chr0 = plr and plr.Character
+      local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+      if hum0 and (hum0.SeatPart or hum0.Sit) then
+        if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+        pcall(function() hum0.Sit = false end)
+      end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+      bM(("Portal -> %*"):format(gK.Name))
+      for idxD, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed then
+            local curHrp = (plr and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")) or WY
+            if curHrp and curHrp.Parent then curHrp.CFrame = CFrame.new(landed) end
+          end
+          local tEnd = os.clock() + ((idxD == 1 or landed) and 0.65 or 0.25)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+              if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+              local settleEnd = os.clock() + 0.2
+              while os.clock() < settleEnd and aHrp.Parent do
+                aHrp.AssemblyLinearVelocity = Vector3.zero
+                aHrp.AssemblyAngularVelocity = Vector3.zero
+                if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+                task.wait(0.05)
+              end
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 3.5
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 6
+      end
+      return false
+    end]===],2))
+_lootoraReplace(152,string.sub([===[!          local toTarget = Vector3.new(nv.X - WY.Position.X, 0, nv.Z - WY.Position.Z)
+          local hStep = (toTarget.Magnitude > 1) and (toTarget.Unit * 25) or Vector3.new(22, 0, 0)
+          local safeExit = WY.Position + Vector3.new(hStep.X, 45, hStep.Z)
+          WY.AssemblyLinearVelocity = Vector3.zero
+          WY.AssemblyAngularVelocity = Vector3.zero
+          WY.CFrame = CFrame.new(safeExit)]===],2),string.sub([===[!          if c.IsUnderwaterCity and c.IsUnderwaterCity(WY.Position) and c.StepClearOfUnderwaterPad then
+            c.StepClearOfUnderwaterPad(WY, false)
+          else
+            local toTarget = Vector3.new(nv.X - WY.Position.X, 0, nv.Z - WY.Position.Z)
+            local hStep = (toTarget.Magnitude > 1) and (toTarget.Unit * 25) or Vector3.new(22, 0, 0)
+            local safeExit = WY.Position + Vector3.new(hStep.X, 45, hStep.Z)
+            WY.AssemblyLinearVelocity = Vector3.zero
+            WY.AssemblyAngularVelocity = Vector3.zero
+            WY.CFrame = CFrame.new(safeExit)
+          end]===],2))
+_lootoraReplace(153,string.sub([===[!  local IM
+  if i==_K[313251]then IM=_K[318889]elseif type(i)=="string"and i~=""then IM=i else IM=_K[312197]end]===],2),string.sub([===[!  local IM=(c.NormalizeWeaponPref and c.NormalizeWeaponPref(i))or((i==_K[313251]and _K[318889])or(type(i)=="string"and i~=""and i)or _K[312197])]===],2))
+_lootoraReplace(154,string.sub([===[!c.Equip=function(NP,IM)local PR=d local P9=(_K[315150]):format(IM.Name)PR(P9)NP:EquipTool(IM)task.wait(0.15)end]===],2),string.sub([===[!c.Equip=function(NP,IM)if not NP or not IM then return end;local _ch=NP.Parent;if c._clearEquipBlockers then c._clearEquipBlockers(_ch,NP)end;d((_K[315150]):format(IM.Name));pcall(NP.EquipTool,NP,IM);for _=1,4 do if _ch and IM.Parent==_ch then break end;task.wait(0.035)end;if _ch and IM.Parent~=_ch then pcall(function()IM.Parent=_ch end);local _ev=IM:FindFirstChild(_K[315883],true);if _ev and _ev:IsA("RemoteEvent")then pcall(_ev.FireServer,_ev,true)end;task.wait(0.03)end end]===],2))
+_lootoraReplace(155,string.sub([===[!jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;local bJ,KJ,cp=fZ.GetBody()]===],2),string.sub([===[!jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;c.ForceNoHold=false;if not v.isOn then pcall(B,M())end;local bJ,KJ,cp=fZ.GetBody()]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
