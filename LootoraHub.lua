@@ -11522,6 +11522,965 @@ _lootoraReplace(153,string.sub([===[!  local IM
   if i==_K[313251]then IM=_K[318889]elseif type(i)=="string"and i~=""then IM=i else IM=_K[312197]end]===],2),string.sub([===[!  local IM=(c.NormalizeWeaponPref and c.NormalizeWeaponPref(i))or((i==_K[313251]and _K[318889])or(type(i)=="string"and i~=""and i)or _K[312197])]===],2))
 _lootoraReplace(154,string.sub([===[!c.Equip=function(NP,IM)local PR=d local P9=(_K[315150]):format(IM.Name)PR(P9)NP:EquipTool(IM)task.wait(0.15)end]===],2),string.sub([===[!c.Equip=function(NP,IM)if not NP or not IM then return end;local _ch=NP.Parent;if c._clearEquipBlockers then c._clearEquipBlockers(_ch,NP)end;d((_K[315150]):format(IM.Name));pcall(NP.EquipTool,NP,IM);for _=1,4 do if _ch and IM.Parent==_ch then break end;task.wait(0.035)end;if _ch and IM.Parent~=_ch then pcall(function()IM.Parent=_ch end);local _ev=IM:FindFirstChild(_K[315883],true);if _ev and _ev:IsA("RemoteEvent")then pcall(_ev.FireServer,_ev,true)end;task.wait(0.03)end end]===],2))
 _lootoraReplace(155,string.sub([===[!jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;local bJ,KJ,cp=fZ.GetBody()]===],2),string.sub([===[!jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;c.ForceNoHold=false;if not v.isOn then pcall(B,M())end;local bJ,KJ,cp=fZ.GetBody()]===],2))
+_lootoraReplace(156,string.sub([===[!SubmergedQuest1=_K[315000],SubmergedQuest2=_K[317782],SubmergedQuest3=_K[319252],},}]===],2),string.sub([===[!SubmergedQuest1=_K[315000],SubmergedQuest2=_K[317782],SubmergedQuest3=_K[319252],CitizenQuest=_K[315705],BartiloQuest=_K[311660],},}]===],2))
+_lootoraReplace(157,string.sub([===[!y=function(uR)local Vv,zY={},l.Enemies;do(function(nv,WY,...)local qC=table.pack(...);table.move(qC,1,qC.n,WY+1,nv);end)(Vv,0,zY,game:GetService(_K[317698]))end;for nv,WY in Vv,nil,nil do for qC,bM in WY:GetChildren()do zY=bM.Name==uR and bM:FindFirstChildOfClass(_K[318795]);if zY then if zY.Health>0 then if not(c.StaleDimension(bM,WY))then return bM;end;end;end;end;end;return nil;end]===],2),string.sub([===[!c.StripMobLv=function(_nm)
+  if type(_nm)~="string"or _nm==""then return""end;
+  local _r=_nm:gsub("%s*%[Lv%.?%s*%d+%]%s*",""):gsub("%s*%[Raid Boss%]%s*",""):gsub("%s*%[Boss%]%s*","");
+  return(_r:gsub("^%s+",""):gsub("%s+$",""))
+end;
+c.IsEliteName=function(_nm)
+  local _b=string.lower(c.StripMobLv(_nm));
+  if _b=="diablo"then return _K[312371]elseif _b=="deandre"then return _K[317160]elseif _b=="urban"then return _K[316849]end;
+  return nil
+end;
+c.MatchMobName=function(_m,_want)
+  if not _m or type(_want)~="string"or _want==""then return false end;
+  if _m.Name==_want then return true end;
+  local _wb=c.StripMobLv(_want);
+  if _wb~=""and c.StripMobLv(_m.Name)==_wb then return true end;
+  if type(_m.GetAttribute)=="function"then
+    local _on=_m:GetAttribute("OriginalName")or _m:GetAttribute("MobName");
+    if type(_on)=="string"and(_on==_want or c.StripMobLv(_on)==_wb)then return true end
+  end;
+  return false
+end;
+c.FindEnemyIn=function(_fld,_want)
+  if not _fld or type(_want)~="string"or _want==""then return nil end;
+  local _kids=_fld:GetChildren();
+  local _fb=nil;
+  for _i=1,#_kids do
+    local _m=_kids[_i];
+    if _m.Name==_want or c.MatchMobName(_m,_want)then
+      local _hm=_m:FindFirstChildOfClass(_K[318795]);
+      local _rp=_m:FindFirstChild(_K[312770]);
+      if _hm and _hm.Health>0 and _hm:GetState()~=Enum.HumanoidStateType.Dead and(not _rp or _rp.Position.X==_rp.Position.X)and not c.StaleDimension(_m,_fld)then
+        if _m.Name==_want then return _m end;
+        _fb=_fb or _m
+      end
+    end
+  end;
+  return _fb
+end;
+y=function(uR)
+  local _en=l and l:FindFirstChild("Enemies");
+  local _hit=_en and c.FindEnemyIn(_en,uR)or nil;
+  if _hit then return _hit end;
+  return c.FindEnemyIn(game:GetService(_K[317698]),uR)
+end]===],2))
+_lootoraReplace(158,string.sub([===[!for nv,WY in l.Enemies:GetChildren()do if WY.Name==uR and x(WY)then]===],2),string.sub([===[!for nv,WY in l.Enemies:GetChildren()do if(WY.Name==uR or(c.MatchMobName and c.MatchMobName(WY,uR)))and x(WY)then]===],2))
+_lootoraReplace(159,string.sub([===[!  ["Ship Steward"]={Vector3 .new(919.4,125.1,33436.0)},
+  ["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+};
+c.KnownGiverSpots={]===],2),string.sub([===[!  ["Ship Steward"]={Vector3 .new(919.4,125.1,33436.0)},
+  ["Ship Officer"]={Vector3 .new(916.5,181.1,33335.5)},
+  ["Forest Pirate"]={Vector3 .new(-13345.0,332.4,-7645.0),Vector3 .new(-13480.0,332.4,-7820.0)},
+  ["Captain Elephant"]={Vector3 .new(-13375.0,319.0,-8425.0)},
+  ["Stone"]={Vector3 .new(-1049.0,40.0,6791.0)},
+  ["Island Empress"]={Vector3 .new(5730.0,602.0,200.0)},
+  ["Hydra Leader"]={Vector3 .new(5730.0,602.0,200.0)},
+  ["Kilo Admiral"]={Vector3 .new(2889.0,424.0,-7233.0)},
+  ["Beautiful Pirate"]={Vector3 .new(5310.81,160.45,129.39)},
+  ["Don Swan"]={Vector3 .new(2288.8,15.2,863.0)},
+};
+c.KnownGiverSpots={
+  ["Citizen"]=Vector3 .new(-12445.1,332.4,-7672.4),
+  ["Bartilo"]=Vector3 .new(-456.29,73.02,299.9),
+  ["Horned Man"]=Vector3 .new(-11894.0,930.0,-8761.0),
+  ["Elite Hunter"]=Vector3 .new(-5418.89,313.74,-2826.23),]===],2))
+_lootoraReplace(160,string.sub([===[!c.SyncGuideGivers=function(_gd)
+  if type(_gd)~="table"or type(_gd.NPCList)~="table"then return end;
+  for _,_it in pairs(_gd.NPCList)do
+    if type(_it)=="table"and type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then
+      local _qn=_it.InternalQuestName;
+      if type(_it.NPCName)=="string"and _it.NPCName~=""and f and f.questGiverByQuest and not f.questGiverByQuest[_qn]then
+        f.questGiverByQuest[_qn]=_it.NPCName
+      end;
+      if typeof(_it.Position)=="Vector3"and _it.Position.Y>-120 and f and f.giverSpots and not f.giverSpots[_qn]then
+        f.giverSpots[_qn]=_it.Position
+      end
+    end
+  end
+end;]===],2),string.sub([===[!c._isValidGiverPos=function(_p)
+  if typeof(_p)~="Vector3"or _p.X~=_p.X or _p.Y~=_p.Y or _p.Z~=_p.Z then return false end;
+  if math.abs(_p.X)<25 and math.abs(_p.Z)<25 then return false end;
+  if _p.Y>-120 then return true end;
+  return c.FastSeaName()=="Sea3"and _p.Y>-4500 and F(_p,Vector3 .new(10900,0,9700))<=4500
+end;
+c.SyncGuideGivers=function(_gd)
+  if type(_gd)~="table"or type(_gd.NPCList)~="table"then return end;
+  for _,_it in pairs(_gd.NPCList)do
+    if type(_it)=="table"and type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then
+      local _qn=_it.InternalQuestName;
+      if type(_it.NPCName)=="string"and _it.NPCName~=""and f and f.questGiverByQuest and not f.questGiverByQuest[_qn]then
+        f.questGiverByQuest[_qn]=_it.NPCName
+      end;
+      if c._isValidGiverPos(_it.Position)and f and f.giverSpots and not f.giverSpots[_qn]then
+        f.giverSpots[_qn]=_it.Position
+      end
+    end
+  end
+end;]===],2))
+_lootoraReplace(161,string.sub([===[!c.ResolveGiverPos=function(_giverName,_questName)
+  if _questName and f and f.giverSpots and f.giverSpots[_questName]then
+    local _gp=f.giverSpots[_questName];
+    if typeof(_gp)=="Vector3"and _gp.Y>-120 then return _gp end
+  end;
+  local _rs=game:GetService(_K[317698]);
+  if _giverName and _giverName~=""then
+    local _npc=(l.NPCs and l.NPCs:FindFirstChild(_giverName))or(_rs:FindFirstChild("NPCs")and _rs.NPCs:FindFirstChild(_giverName));
+    if _npc then
+      local _ok,_pv=pcall(_npc.GetPivot,_npc);
+      if _ok and typeof(_pv)=="CFrame"and _pv.Position.Y>-120 and(math.abs(_pv.Position.X)>25 or math.abs(_pv.Position.Z)>25)then
+        if _questName and f and f.giverSpots then f.giverSpots[_questName]=_pv.Position end;
+        return _pv.Position
+      end
+    end
+  end;
+  local _now=os.clock();
+  if not c._guideNpcCache or(_now-(c._guideNpcAt or 0))>30 then
+    c._guideNpcAt=_now;
+    local _byName,_byQuest={},{};
+    pcall(function()
+      local _gd=c.GetGuideData();
+      local _list=type(_gd)=="table"and _gd.NPCList;
+      if type(_list)=="table"then
+        for _,_it in pairs(_list)do
+          if type(_it)=="table"and typeof(_it.Position)=="Vector3"and _it.Position.Y>-120 then
+            if type(_it.NPCName)=="string"and _it.NPCName~=""then _byName[_it.NPCName]=_it.Position end;
+            if type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then _byQuest[_it.InternalQuestName]=_it.Position end
+          end
+        end
+      end
+    end);
+    c._guideNpcCache={ByName=_byName,ByQuest=_byQuest}
+  end;]===],2),string.sub([===[!c.ResolveGiverPos=function(_giverName,_questName)
+  if _questName and f and f.giverSpots and f.giverSpots[_questName]then
+    local _gp=f.giverSpots[_questName];
+    if c._isValidGiverPos(_gp)then return _gp end
+  end;
+  local _rs=game:GetService(_K[317698]);
+  if _giverName and _giverName~=""then
+    local _npc=(l.NPCs and l.NPCs:FindFirstChild(_giverName))or(_rs:FindFirstChild("NPCs")and _rs.NPCs:FindFirstChild(_giverName));
+    if _npc then
+      local _ok,_pv=pcall(_npc.GetPivot,_npc);
+      if _ok and typeof(_pv)=="CFrame"and c._isValidGiverPos(_pv.Position)then
+        if _questName and f and f.giverSpots then f.giverSpots[_questName]=_pv.Position end;
+        return _pv.Position
+      end
+    end
+  end;
+  local _now=os.clock();
+  if not c._guideNpcCache or(_now-(c._guideNpcAt or 0))>30 then
+    c._guideNpcAt=_now;
+    local _byName,_byQuest={},{};
+    pcall(function()
+      local _gd=c.GetGuideData();
+      local _list=type(_gd)=="table"and _gd.NPCList;
+      if type(_list)=="table"then
+        for _,_it in pairs(_list)do
+          if type(_it)=="table"and c._isValidGiverPos(_it.Position)then
+            if type(_it.NPCName)=="string"and _it.NPCName~=""then _byName[_it.NPCName]=_it.Position end;
+            if type(_it.InternalQuestName)=="string"and _it.InternalQuestName~=""then _byQuest[_it.InternalQuestName]=_it.Position end
+          end
+        end
+      end
+    end);
+    c._guideNpcCache={ByName=_byName,ByQuest=_byQuest}
+  end;]===],2))
+_lootoraReplace(162,string.sub([===[!  if I3 and I3[uR]~=nil then
+    for _,mf in ipairs(nv:GetChildren())do
+      local NP,_,PR=x(mf);
+      if NP and mf.Name==uR and c.IsValidMobWorldPos(PR.Position,uR,Vv,_qn,true)then
+        return PR.Position
+      end
+    end
+  end;]===],2),string.sub([===[!  for _,mf in ipairs(nv:GetChildren())do
+    if mf.Name==uR or(c.MatchMobName and c.MatchMobName(mf,uR))then
+      local NP,_,PR=x(mf);
+      if NP and PR and c.IsValidMobWorldPos(PR.Position,uR,Vv,_qn,true)then
+        return PR.Position
+      end
+    end
+  end;]===],2))
+_lootoraReplace(163,string.sub([===[!c.FightAt=0 c.HurtAt=0 c.LockedAt=0]===],2),string.sub([===[!do
+  local _origWatch=Wd.Watch;
+  local _origFollow=Wd.Follow;
+  Wd.Watch=function(Zw)
+    if Zw and c.IsEliteName and c.IsEliteName(Zw.Name)then
+      if Wd.Watched==Zw then Wd.Watched=nil;Wd.DodgeUntil=0 end;
+      return
+    end;
+    return _origWatch(Zw)
+  end;
+  Wd.Follow=function(Zw)
+    if typeof(Zw)=="Instance"and not Zw:IsDescendantOf(workspace)then
+      local _rp=Zw:FindFirstChild(_K[312770])or(Zw:IsA(_K[317797])and Zw.PrimaryPart);
+      local _pos=(_rp and _rp.Position)or(Zw:IsA(_K[317797])and Zw:GetPivot().Position)or nil;
+      if _pos then
+        if c.StreamAround then c.StreamAround(_pos)end;
+        return B0(_pos+Vector3 .new(0,Wd.Offset(Zw)+Wd.Lift(),0),{Height=0,SmoothTime=0})
+      end;
+      return
+    end;
+    return _origFollow(Zw)
+  end;
+  local _elitePatrolSpots={
+    {Name="Castle On The Sea",Pos=Vector3 .new(-5026.36,323.52,-2996.28)},
+    {Name="Port Town",Pos=Vector3 .new(-447.47,73.0,5306.37)},
+    {Name="Hydra Island",Pos=Vector3 .new(5335.89,1004.78,241.5)},
+    {Name="Hydra Town",Pos=Vector3 .new(5229.0,604.0,345.0)},
+    {Name="Great Tree",Pos=Vector3 .new(2253.06,120.0,-6405.67)},
+    {Name="Great Tree Back",Pos=Vector3 .new(3050.0,228.0,-7320.0)},
+    {Name="Floating Turtle",Pos=Vector3 .new(-12001.62,338.0,-8789.04)},
+    {Name="Mansion Outskirts",Pos=Vector3 .new(-13275.0,332.4,-7760.0)},
+    {Name="Turtle Forest",Pos=Vector3 .new(-11250.0,332.4,-9650.0)},
+  };
+  c.GetActiveQuestTitle=function()
+    if c.GetQuestGuiInfo then
+      local _v,_t=c.GetQuestGuiInfo();
+      if _v and type(_t)=="string"and _t~=""then return _t,true end
+    end;
+    local _lp=game:GetService(_K[312940]).LocalPlayer;
+    local _pg=_lp and _lp:FindFirstChild(_K[317275]);
+    if _pg then
+      for _,_gn in ipairs({_K[313031],"Main (minimal)"})do
+        local _mn=_pg:FindFirstChild(_gn);
+        local _qf=_mn and _mn:FindFirstChild(_K[318970]);
+        if _qf and _qf:IsA("GuiObject")and _qf.Visible then
+          local _ct=_qf:FindFirstChild(_K[318310]);
+          if not _ct or not _ct:IsA("GuiObject")or _ct.Visible then
+            local _qt=_ct and _ct:FindFirstChild(_K[317584]);
+            local _tl=(_qt and _qt:FindFirstChild(_K[318959]))or _qf:FindFirstChild(_K[318959],true);
+            local _tx=(_tl and type(_tl.Text)=="string"and _tl.Text)or"";
+            _tx=(_tx:gsub("<[^>]*>",""):gsub("^%s+",""):gsub("%s+$",""));
+            if _tx~=""and string.lower(_tx)~="quest"and string.lower(_tx)~="title"then
+              return _tx,true
+            end
+          end
+        end
+      end
+    end;
+    return"",false
+  end;
+  c.ParseEliteFromText=function(_tx)
+    if type(_tx)~="string"or _tx==""then return nil end;
+    local _low=(c._foldQuestText and c._foldQuestText(_tx))or string.lower(_tx);
+    if string.find(_low,"diablo",1,true)then return _K[312371]end;
+    if string.find(_low,"deandre",1,true)then return _K[317160]end;
+    if string.find(_low,"urban",1,true)then return _K[316849]end;
+    return nil
+  end;
+  c.ParseEliteIsland=function(_tx)
+    if type(_tx)~="string"or _tx==""then return nil end;
+    local _low=(c._foldQuestText and c._foldQuestText(_tx))or string.lower(_tx);
+    if string.find(_low,"hydra",1,true)then return Vector3 .new(5335.89,1004.78,241.5)end;
+    if string.find(_low,"turtle",1,true)or string.find(_low,"rua",1,true)then return Vector3 .new(-12001.62,338.0,-8789.04)end;
+    if string.find(_low,"great tree",1,true)or string.find(_low,"tree",1,true)or string.find(_low,"cay dai thu",1,true)then return Vector3 .new(2253.06,120.0,-6405.67)end;
+    if string.find(_low,"port",1,true)or string.find(_low,"cang",1,true)then return Vector3 .new(-447.47,73.0,5306.37)end;
+    if string.find(_low,"castle",1,true)or string.find(_low,"lau dai",1,true)then return Vector3 .new(-5026.36,323.52,-2996.28)end;
+    return nil
+  end;
+  c.GetEliteNpcPos=function()
+    local _rs=game:GetService(_K[317698]);
+    for _,_fld in ipairs({l and l:FindFirstChild("NPCs"),_rs and _rs:FindFirstChild("NPCs")})do
+      local _np=_fld and(_fld:FindFirstChild("Elite Hunter")or _fld:FindFirstChild("EliteHunter"));
+      if _np then
+        local _ok,_pv=pcall(_np.GetPivot,_np);
+        if _ok and typeof(_pv)=="CFrame"and _pv.Position.Y>-100 then return _pv.Position end
+      end
+    end;
+    return Vector3 .new(-5418.89,313.74,-2826.23)
+  end;
+  local function _isEliteRefusal(_s)
+    if type(_s)~="string"or _s==""then return false end;
+    local _low=(c._foldQuestText and c._foldQuestText(_s))or string.lower(_s);
+    return string.find(_low,"come back",1,true)~=nil
+      or string.find(_low,"later",1,true)~=nil
+      or string.find(_low,"don't think",1,true)~=nil
+      or string.find(_low,"not ready",1,true)~=nil
+      or string.find(_low,"quay lai",1,true)~=nil
+      or string.find(_low,"chua san sang",1,true)~=nil
+      or string.find(_low,"khong co",1,true)~=nil
+  end;
+  c.EnsureEliteQuest=function(_job,_want,_allowWalk)
+    if c.FastSeaName()~="Sea3"then return _want,nil,"sea"end;
+    local _lp=game:GetService(_K[312940]).LocalPlayer;
+    local _dt=_lp and _lp:FindFirstChild(_K[315481]);
+    local _lv=(_dt and _dt:FindFirstChild(_K[318351])and tonumber(_dt.Level.Value))or 0;
+    if _lv<1500 then return _want,nil,"level"end;
+    local _wCanon=_want and c.IsEliteName(_want)or _want;
+    local _qt,_qVis=c.GetActiveQuestTitle();
+    local _qEl=_qVis and c.ParseEliteFromText(_qt)or nil;
+    if _qEl then
+      local _hPos=c.ParseEliteIsland(_qt)or c._lastEliteHintPos;
+      if not _wCanon or _qEl==_wCanon or y(_qEl)~=nil then
+        c._lastEliteTarget=_qEl;
+        c._lastEliteHintPos=_hPos;
+        return _qEl,_hPos,"active"
+      end
+    end;
+    local _now=os.clock();
+    if not _wCanon and _now<(c._noEliteUntil or 0)then
+      return nil,nil,"cooldown"
+    end;
+    if _qVis then
+      c._acceptedQuest=nil;
+      c._lastStartedQuestKey=nil;
+      c._resumeQuestKey=nil;
+      c.Invoke(_K[313012]);
+      task.wait(0.35)
+    end;
+    local _,_rep=c.Invoke(_K[317057]);
+    local _repStr=type(_rep)=="string"and _rep or"";
+    local _hint=c.ParseEliteIsland(_repStr);
+    local _repEl=c.ParseEliteFromText(_repStr);
+    for _=1,7 do
+      _qt,_qVis=c.GetActiveQuestTitle();
+      _qEl=_qVis and c.ParseEliteFromText(_qt)or nil;
+      if _qEl then break end;
+      task.wait(0.06)
+    end;
+    if not _qEl and _isEliteRefusal(_repStr)and not _wCanon then
+      c._noEliteUntil=os.clock()+6;
+      return nil,nil,"none"
+    end;
+    if not _qEl and _allowWalk~=false and _job and fZ and fZ.MoveTo and fZ.IsActive(_job)then
+      local _npcP=c.GetEliteNpcPos();
+      if c.StreamAround then c.StreamAround(_npcP)end;
+      if fZ.MoveTo(_job,_npcP,"Elite Hunter",10)then
+        local _qt2,_qVis2=c.GetActiveQuestTitle();
+        if _qVis2 and not c.ParseEliteFromText(_qt2)then
+          c._acceptedQuest=nil;
+          c.Invoke(_K[313012]);
+          task.wait(0.3)
+        end;
+        local _,_rep2=c.Invoke(_K[317057]);
+        if type(_rep2)=="string"and _rep2~=""then
+          _repStr=_rep2;
+          _hint=c.ParseEliteIsland(_rep2)or _hint;
+          _repEl=c.ParseEliteFromText(_rep2)or _repEl
+        end;
+        for _=1,8 do
+          _qt,_qVis=c.GetActiveQuestTitle();
+          _qEl=_qVis and c.ParseEliteFromText(_qt)or nil;
+          if _qEl then break end;
+          task.wait(0.06)
+        end
+      end
+    end;
+    local _finalEl=_qEl or _repEl;
+    if not _finalEl and _isEliteRefusal(_repStr)then
+      c._noEliteUntil=os.clock()+6;
+      return _wCanon,nil,"none"
+    end;
+    c._noEliteUntil=0;
+    c._lastEliteTarget=_finalEl or _wCanon;
+    c._lastEliteHintPos=_hint or c.ParseEliteIsland(_qt);
+    return c._lastEliteTarget,c._lastEliteHintPos,"ok"
+  end;
+  c.FindAnyAliveElite=function()
+    for _,_en in ipairs({_K[312371],_K[317160],_K[316849]})do
+      local _m=y(_en);
+      if _m then return _m end
+    end;
+    return nil
+  end;
+  c.TryHuntUnstreamedElite=function(_job)
+    if not _job or not fZ or not fZ.IsActive(_job)or c.FastSeaName()~="Sea3"then return false end;
+    local _alive=c.FindAnyAliveElite();
+    if _alive then
+      if fZ.Hunt and fZ.Hunt.Elite then fZ.Hunt.Elite(_job,_alive)end;
+      return true
+    end;
+    local _qt,_qVis=c.GetActiveQuestTitle();
+    local _qEl=_qVis and c.ParseEliteFromText(_qt)or nil;
+    local _hint=_qVis and c.ParseEliteIsland(_qt)or c._lastEliteHintPos;
+    if not _qEl then
+      local _now=os.clock();
+      if _now<(c._noEliteUntil or 0)or(_now-(c._eliteProbeAt or 0))<5.5 then
+        return false
+      end;
+      c._eliteProbeAt=_now;
+      local _el,_hp,_st=c.EnsureEliteQuest(_job,nil,true);
+      if _st=="none"or _st=="level"or _st=="sea"or not _el then
+        return false
+      end;
+      if not c.ParseEliteFromText((c.GetActiveQuestTitle()))and not _hp then
+        return false
+      end;
+      _qEl=_el;
+      _hint=_hp
+    end;
+    local _spots={};
+    if _hint then _spots[#_spots+1]={Name=_qEl,Pos=_hint}end;
+    for _i=1,#_elitePatrolSpots do _spots[#_spots+1]=_elitePatrolSpots[_i]end;
+    for _i=1,#_spots do
+      if not fZ.IsActive(_job)then return true end;
+      local _found=(_qEl and y(_qEl))or c.FindAnyAliveElite();
+      if _found then
+        if fZ.Hunt and fZ.Hunt.Elite then fZ.Hunt.Elite(_job,_found)end;
+        return true
+      end;
+      local _sp=_spots[_i];
+      if c.StreamAround then c.StreamAround(_sp.Pos)end;
+      if _job.Log then _job.Log("Find Elite "..tostring(_qEl).." @ ".._sp.Name)end;
+      fZ.MoveTo(_job,_sp.Pos,_qEl or"Elite",65);
+      for _=1,5 do
+        if not fZ.IsActive(_job)then return true end;
+        if c.StreamAround then c.StreamAround(_sp.Pos)end;
+        _found=(_qEl and y(_qEl))or c.FindAnyAliveElite();
+        if _found then
+          if fZ.Hunt and fZ.Hunt.Elite then fZ.Hunt.Elite(_job,_found)end;
+          return true
+        end;
+        task.wait(0.12)
+      end
+    end;
+    c._noEliteUntil=os.clock()+6;
+    return false
+  end
+end;c.FightAt=0 c.HurtAt=0 c.LockedAt=0]===],2))
+_lootoraReplace(164,string.sub([===[!{Name=_K[317626],Route=_K[317626]},{Name=_K[316583],Route=_K[316583]},},}]===],2),string.sub([===[!{Name=_K[317626],Route=_K[317626]},{Name=_K[316583],Route=_K[316583]},{Name=_K[312371],Route=_K[312917]},{Name=_K[317160],Route=_K[312917]},{Name=_K[316849],Route=_K[312917]},},}]===],2))
+_lootoraReplace(165,string.sub([===[!  if W7 then
+    local _okP,_pv=pcall(W7.GetPivot,W7);
+    if _okP and typeof(_pv)=="CFrame"then
+      _gPos=_pv.Position;
+      f.giverSpots[Ac]=_gPos
+    end
+  end;]===],2),string.sub([===[!  if W7 then
+    local _okP,_pv=pcall(W7.GetPivot,W7);
+    if _okP and typeof(_pv)=="CFrame"and(not c._isValidGiverPos or c._isValidGiverPos(_pv.Position))then
+      _gPos=_pv.Position;
+      f.giverSpots[Ac]=_gPos
+    end
+  end;]===],2))
+_lootoraReplace(166,string.sub([===[!    if(os.clock()-_t0)<0.8 then
+      if c.StreamAround then c.StreamAround(xp)end;
+      B0(xp+Vector3 .new(0,10,0),{Height=0});
+      task.wait(0.2);
+      return true
+    end]===],2),string.sub([===[!    if(os.clock()-_t0)<2.2 then
+      if c.StreamAround then c.StreamAround(xp)end;
+      B0(xp+Vector3 .new(0,10,0),{Height=0});
+      task.wait(0.2);
+      return true
+    end]===],2))
+_lootoraReplace(167,string.sub([===[!local function fG(pn)local aw if cp then if not y(cp)then if W9==cp then local Ac=d local YY=(_K[314966]):format(cp)Ac(YY)W9=nil end AN=nil TL(NP,cp,wL,true)return nil,true end if cp then return cp end]===],2),string.sub([===[!local function fG(pn)local aw if cp then if not y(cp)then if W9==cp then local Ac=d local YY=(_K[314966]):format(cp)Ac(YY)W9=nil end AN=nil TL(NP,cp,wL,true)return nil,true end if cp then if C6==_K[317083]and c.IsEliteName and c.IsEliteName(cp)and(os.clock()-(c._cpEliteQAt or 0))>2.5 then c._cpEliteQAt=os.clock();if c.EnsureEliteQuest then pcall(c.EnsureEliteQuest,nil,cp,false)end end;return cp end]===],2))
+_lootoraReplace(168,string.sub([===[!fZ.Attack=function(Zw,XR,fQ)if fZ.GetBody()then local uR=XR:FindFirstChildOfClass(_K[318795])local Vv=XR:FindFirstChild(_K[312770])local zY=os.clock()local nv=nil local WY=not fQ if not fQ then WY=Vv~=nil end local qC,bM if WY then local c2=CFrame.new(Vv.Position)local function hO()pcall(iN.Step,nv and CFrame.new(nv)or c2,XR.Name)return iN.Mobs end qC=WY bM=hO else qC=WY bM=fQ end iN.Radius(math.huge)local gK=game:GetService(_K[315893]).Heartbeat:Connect(function()local c2=XR:FindFirstChild(_K[312770]);if not(c2)then return;end;if nv then if c2 .Position.Y>nv.Y+5 then nv=c2 .Position;end;else nv=c2 .Position;end;if WY then pcall(iN.Step,CFrame.new(nv),XR.Name);end;if c2 .Position.Y>nv.Y-15 then return;end;if not(iN.Owns(c2))then return;end;c2 .CFrame=CFrame.new(nv);c2 .AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);end)local _atkLastLock=nil;
+local _ncChar=nil;
+local _ncParts={};
+local _ncScanAt=0;
+local _stHum=nil;
+local _stAt=0;
+local _uO_step=game:GetService(_K[315893]).Stepped:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  local _now=os.clock();
+  if c2 then
+    if c2~=_ncChar or(_now-_ncScanAt)>0.5 then
+      _ncChar=c2;
+      _ncScanAt=_now;
+      table.clear(_ncParts);
+      for _,_bp in ipairs(c2:GetDescendants())do
+        if _bp:IsA("BasePart")then _ncParts[#_ncParts+1]=_bp end
+      end
+    end;
+    for _i=1,#_ncParts do
+      local _bp=_ncParts[_i];
+      if _bp.Parent and _bp.CanCollide then _bp.CanCollide=false end
+    end
+  end;
+  if hO and(hO~=_stHum or(_now-_stAt)>1.5)then
+    _stHum=hO;
+    _stAt=_now;
+    pcall(hO.SetStateEnabled,hO,Enum.HumanoidStateType.Ragdoll,false);
+    pcall(hO.SetStateEnabled,hO,Enum.HumanoidStateType.FallingDown,false)
+  end;
+  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  if mf and _atkLastLock and mf.AssemblyLinearVelocity.Magnitude>140 then
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero;
+    mf.CFrame=CFrame.new(_atkLastLock)
+  end
+end);
+local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+  local c2,hO,mf=fZ.GetBody();
+  if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+  local NP=XR:FindFirstChild(_K[312770]);
+  if mf then if NP then if c.Hovering then return elseif Wd.Safe(mf.Position)then return end else return end else return end;
+  if Wd.Watched==XR then if os.clock()<Wd.DodgeUntil then return end end;
+  local _dist=(mf.Position-NP.Position).Magnitude;
+  if _dist>_K[311538]then
+    if _atkLastLock and(NP.Position-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.new(NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0))
+    end;
+    return
+  end;
+  Wd.WatchMob(XR);
+  local _goal=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);
+  _atkLastLock=_goal;
+  mf.CFrame=CFrame.new(_goal);
+  mf.AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);
+  mf.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0)
+end)local v5=fZ.GetBody()local ZI,nx=pcall(function()while fZ.IsActive(Zw)do if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;if XR.Parent then if uR then if uR.Health>0 then if os.clock()-zY<_K[311393]then local c2,hO,mf=fZ.GetBody()if c2==v5 then local NP=mf if hO then if hO.Health<=0 then Zw.Died=true break else local IM=XR:FindFirstChild(_K[312770])if c.FarmExtra then c.FarmExtra()end local PR,P9,LG,Bo,C6,dv,H3,vd if c.KillPause then if c.KillPause()then PR=0.1 elseif NP then if IM then if(NP.Position-IM.Position).Magnitude>_K[311538]then if j5(IM.Position,NP,Zw.Token,Zw.Log,XR.Name)then PR=0.2 else Wd.Follow(XR)PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end elseif NP then if IM then if(NP.Position-IM.Position).Magnitude>_K[311538]then if j5(IM.Position,NP,Zw.Token,Zw.Log,XR.Name)then PR=0.2 else Wd.Follow(XR)PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end elseif NP then if IM then P9=uR.DisplayName if P9:find(_K[319208])then Wd.Watch(XR)end if Wd.Watched==XR then LG=Wd.DodgeUntil if os.clock()<LG then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end elseif Wd.Safe(NP.Position)then Wd.Follow(XR)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end else h(nil)Bo=v.isOn and c.MasteryFinish if Bo then if c.MasteryFinish(XR,NP)then PR=0.1 elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end elseif B(M())then C6=N dv=fZ.GetCombat()H3=XR if bM then vd=bM()else vd=nil end PR=C6(dv,H3,vd)else PR=0.2 end end else PR=0.2 end else PR=0.2 end task.wait(PR)continue end else Zw.Died=true break end else Zw.Died=true break end end end end end break end end)gK:Disconnect()_uO_step:Disconnect()uO:Disconnect()table.clear(_ncParts)h(nil)if c._restoreAttackBody then pcall(c._restoreAttackBody)end local Zd if qC then Zd=nx iN.Release()if not ZI then error(Zd,0)end else Zd=nx if not ZI then error(Zd,0)end end local Tk=XR.Parent local kl=not Tk local er if Tk then er=not uR or uR.Health<=0 else er=kl end return er end return false end fZ.Kill=function(Zw,XR,fQ)local uR=y(XR)if not uR then if fQ then if not fZ.MoveTo(Zw,fQ,XR,_K[312702])then return false end uR=y(XR)end end if uR then Zw.Log(_K[316504]..XR)local Vv=uR:FindFirstChild(_K[312770])if not uR:IsDescendantOf(workspace)then local nv=Vv if not nv then return false end if not fZ.MoveTo(Zw,nv.Position,XR,_K[312702])then return false end uR=y(XR)end local zY if uR then zY=fZ.Attack(Zw,uR)or false else zY=false return zY end return zY end return false end ]===],2),string.sub([===[!fZ.Attack=function(Zw,XR,fQ)
+  if not fZ.GetBody()or not XR then return false end;
+  c.ForceNoHold=false;
+  if not v.isOn and not c._warpingPortalC then pcall(B,M())end;
+  local _wantName=(c.StripMobLv and c.StripMobLv(XR.Name))or XR.Name;
+  local _enFld=l and l:FindFirstChild("Enemies");
+  if _enFld and not XR:IsDescendantOf(_enFld)and c.FindEnemyIn then
+    local _lv0=c.FindEnemyIn(_enFld,XR.Name)or c.FindEnemyIn(_enFld,_wantName);
+    if _lv0 then XR=_lv0 end
+  end;
+  local uR=XR:FindFirstChildOfClass(_K[318795]);
+  local Vv=XR:FindFirstChild(_K[312770]);
+  local zY=os.clock();
+  local nv=nil;
+  local WY=(not fQ)and(Vv~=nil)or false;
+  local qC=WY;
+  local bM=fQ;
+  if WY then
+    local c2=CFrame.new(Vv.Position);
+    bM=function()
+      pcall(iN.Step,nv and CFrame.new(nv)or c2,_wantName);
+      return iN.Mobs
+    end
+  end;
+  iN.Radius(math.huge);
+  local gK=game:GetService(_K[315893]).Heartbeat:Connect(function()
+    if not XR or not XR:IsDescendantOf(workspace)then return end;
+    local c2=XR:FindFirstChild(_K[312770]);
+    if not c2 then return end;
+    if nv then
+      if c2.Position.Y>nv.Y+5 then nv=c2.Position end
+    else
+      nv=c2.Position
+    end;
+    if WY then pcall(iN.Step,CFrame.new(nv),_wantName)end;
+    if c2.Position.Y>nv.Y-15 then return end;
+    if not iN.Owns(c2)then return end;
+    c2.CFrame=CFrame.new(nv);
+    c2.AssemblyLinearVelocity=Vector3 .zero
+  end);
+  local _atkLastLock=nil;
+  local _ncChar=nil;
+  local _ncParts={};
+  local _ncScanAt=0;
+  local _stHum=nil;
+  local _stAt=0;
+  local _uO_step=game:GetService(_K[315893]).Stepped:Connect(function()
+    local c2,hO,mf=fZ.GetBody();
+    local _now=os.clock();
+    if c2 then
+      if c2~=_ncChar or(_now-_ncScanAt)>0.5 then
+        _ncChar=c2;
+        _ncScanAt=_now;
+        table.clear(_ncParts);
+        for _,_bp in ipairs(c2:GetDescendants())do
+          if _bp:IsA("BasePart")then _ncParts[#_ncParts+1]=_bp end
+        end
+      end;
+      for _i=1,#_ncParts do
+        local _bp=_ncParts[_i];
+        if _bp.Parent and _bp.CanCollide then _bp.CanCollide=false end
+      end
+    end;
+    if hO and(hO~=_stHum or(_now-_stAt)>1.5)then
+      _stHum=hO;
+      _stAt=_now;
+      pcall(hO.SetStateEnabled,hO,Enum.HumanoidStateType.Ragdoll,false);
+      pcall(hO.SetStateEnabled,hO,Enum.HumanoidStateType.FallingDown,false)
+    end;
+    if mf and c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+    if mf and _atkLastLock and mf.AssemblyLinearVelocity.Magnitude>140 then
+      mf.AssemblyLinearVelocity=Vector3 .zero;
+      mf.AssemblyAngularVelocity=Vector3 .zero;
+      mf.CFrame=CFrame.new(_atkLastLock)
+    end
+  end);
+  local uO=game:GetService(_K[315893]).Heartbeat:Connect(function()
+    local _,_,mf=fZ.GetBody();
+    if not mf then return end;
+    if c.IsInAwakeningRoom and c.IsInAwakeningRoom(mf.Position)then _atkLastLock=nil;return end;
+    if not XR or not XR:IsDescendantOf(workspace)then return end;
+    local NP=XR:FindFirstChild(_K[312770]);
+    if not NP or c.Hovering or Wd.Safe(mf.Position)then return end;
+    local _isEl=c.IsEliteName and c.IsEliteName(XR.Name)~=nil;
+    if not _isEl and Wd.Watched==XR and os.clock()<Wd.DodgeUntil then return end;
+    local _dist=(mf.Position-NP.Position).Magnitude;
+    if _dist>_K[311538]then
+      if _atkLastLock and(NP.Position-_atkLastLock).Magnitude<=120 and(_dist<600 or mf.AssemblyLinearVelocity.Magnitude>90)then
+        mf.AssemblyLinearVelocity=Vector3 .zero;
+        mf.AssemblyAngularVelocity=Vector3 .zero;
+        mf.CFrame=CFrame.new(NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0))
+      end;
+      return
+    end;
+    if not _isEl then Wd.WatchMob(XR)end;
+    local _goal=NP.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0);
+    _atkLastLock=_goal;
+    mf.CFrame=CFrame.new(_goal);
+    mf.AssemblyLinearVelocity=Vector3 .zero;
+    mf.AssemblyAngularVelocity=Vector3 .zero
+  end);
+  local v5=fZ.GetBody();
+  local _unstreamedNearAt=nil;
+  local _killed=false;
+  local ZI,nx=pcall(function()
+    while fZ.IsActive(Zw)do
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then break end;
+      _enFld=l and l:FindFirstChild("Enemies");
+      if _enFld and(not XR or not XR.Parent or not XR:IsDescendantOf(_enFld))and c.FindEnemyIn then
+        local _lv=c.FindEnemyIn(_enFld,XR and XR.Name or _wantName)or c.FindEnemyIn(_enFld,_wantName);
+        if _lv then
+          XR=_lv;
+          uR=XR:FindFirstChildOfClass(_K[318795]);
+          Vv=XR:FindFirstChild(_K[312770]);
+          _unstreamedNearAt=nil
+        end
+      end;
+      if not XR or not XR.Parent or not uR or uR.Health<=0 then
+        if XR and XR:IsDescendantOf(workspace)and(not XR.Parent or not uR or uR.Health<=0)then
+          _killed=true
+        end;
+        break
+      end;
+      if os.clock()-zY>=_K[311393]then break end;
+      local c2,hO,mf=fZ.GetBody();
+      if c2~=v5 or not hO or hO.Health<=0 then
+        Zw.Died=true;
+        break
+      end;
+      c.ForceNoHold=false;
+      if c.FarmExtra then c.FarmExtra()end;
+      local IM=XR:FindFirstChild(_K[312770]);
+      local PR=0.15;
+      if c.KillPause and c.KillPause()then
+        PR=0.1
+      elseif mf and IM then
+        if not XR:IsDescendantOf(workspace)then
+          if c.StreamAround then c.StreamAround(IM.Position)end;
+          local _d0=(mf.Position-IM.Position).Magnitude;
+          if _d0>38 then
+            _unstreamedNearAt=nil;
+            if not j5(IM.Position,mf,Zw.Token,Zw.Log,_wantName)then
+              B0(IM.Position+Vector3 .new(0,22,0),{Height=0})
+            end;
+            PR=0.15
+          else
+            _unstreamedNearAt=_unstreamedNearAt or os.clock();
+            B0(IM.Position+Vector3 .new(0,22,0),{Height=0});
+            if(os.clock()-_unstreamedNearAt)>4.5 then break end;
+            PR=0.15
+          end
+        else
+          _unstreamedNearAt=nil;
+          local _dist=(mf.Position-IM.Position).Magnitude;
+          if _dist>_K[311538]then
+            if c.StreamAround and _dist<1800 then c.StreamAround(IM.Position)end;
+            if not j5(IM.Position,mf,Zw.Token,Zw.Log,_wantName)then
+              B0(IM.Position+Vector3 .new(0,Wd.Offset(XR)+Wd.Lift(),0),{Height=0,SmoothTime=0})
+            end;
+            PR=0.15
+          else
+            local _isEl=c.IsEliteName and c.IsEliteName(XR.Name)~=nil;
+            if not _isEl and tostring(uR.DisplayName):find(_K[319208])then
+              Wd.Watch(XR)
+            elseif _isEl and Wd.Watched==XR then
+              Wd.Watched=nil;
+              Wd.DodgeUntil=0
+            end;
+            local _dodging=(not _isEl)and(Wd.Watched==XR)and(os.clock()<Wd.DodgeUntil);
+            local _safePos=Wd.Safe(mf.Position);
+            if _dodging or _safePos then
+              Wd.Follow(XR)
+            else
+              h(nil)
+            end;
+            if v.isOn and c.MasteryFinish and c.MasteryFinish(XR,mf)then
+              PR=0.1
+            elseif B(M())then
+              ku(IM);
+              local _mobs=bM and bM()or nil;
+              PR=N(fZ.GetCombat(),XR,_mobs)or 0.1
+            else
+              PR=0.15
+            end
+          end
+        end
+      end;
+      task.wait(PR)
+    end
+  end);
+  gK:Disconnect();
+  _uO_step:Disconnect();
+  uO:Disconnect();
+  table.clear(_ncParts);
+  h(nil);
+  if c._restoreAttackBody then pcall(c._restoreAttackBody)end;
+  if qC then iN.Release()end;
+  if not ZI then error(nx,0)end;
+  if _killed then return true end;
+  if not XR.Parent then return true end;
+  return(not uR or uR.Health<=0)and XR:IsDescendantOf(workspace)
+end;
+fZ.Kill=function(Zw,XR,fQ)
+  c.ForceNoHold=false;
+  local _enFld=l and l:FindFirstChild("Enemies");
+  local uR=(_enFld and c.FindEnemyIn and c.FindEnemyIn(_enFld,XR))or y(XR);
+  if not uR and fQ then
+    if c.StreamAround then c.StreamAround(fQ)end;
+    if not fZ.MoveTo(Zw,fQ+Vector3 .new(0,20,0),XR,45)then return false end;
+    local _t0=os.clock()+1.2;
+    while fZ.IsActive(Zw)and os.clock()<_t0 do
+      _enFld=l and l:FindFirstChild("Enemies");
+      uR=(_enFld and c.FindEnemyIn and c.FindEnemyIn(_enFld,XR))or y(XR);
+      if uR then break end;
+      if c.StreamAround then c.StreamAround(fQ)end;
+      task.wait(0.12)
+    end
+  end;
+  if not uR then return false end;
+  Zw.Log(_K[316504]..XR);
+  if not uR:IsDescendantOf(workspace)then
+    local Vv=uR:FindFirstChild(_K[312770]);
+    local _tPos=(Vv and Vv.Position)or(uR:IsA(_K[317797])and uR:GetPivot().Position)or fQ;
+    if not _tPos then return false end;
+    if c.StreamAround then c.StreamAround(_tPos)end;
+    if not fZ.MoveTo(Zw,_tPos+Vector3 .new(0,20,0),XR,35)then return false end;
+    local _tStream=os.clock()+2.5;
+    while fZ.IsActive(Zw)and os.clock()<_tStream do
+      _enFld=l and l:FindFirstChild("Enemies");
+      local _live=_enFld and c.FindEnemyIn and c.FindEnemyIn(_enFld,XR);
+      if _live then uR=_live;break end;
+      if c.StreamAround then c.StreamAround(_tPos)end;
+      local _fresh=y(XR);
+      if _fresh and _fresh:IsDescendantOf(workspace)then uR=_fresh;break end;
+      local _frp=_fresh and _fresh:FindFirstChild(_K[312770]);
+      if _frp and(_frp.Position-_tPos).Magnitude>90 then
+        _tPos=_frp.Position;
+        if not fZ.MoveTo(Zw,_tPos+Vector3 .new(0,20,0),XR,35)then return false end
+      end;
+      task.wait(0.12)
+    end;
+    _enFld=l and l:FindFirstChild("Enemies");
+    uR=(_enFld and c.FindEnemyIn and c.FindEnemyIn(_enFld,XR))or y(XR);
+    if not uR then return false end
+  end;
+  return fZ.Attack(Zw,uR)or false
+end ]===],2))
+_lootoraReplace(169,string.sub([===[!tq.QuestTitle=function()local Zw,XR=pcall(function()local uR=lR.LocalPlayer.PlayerGui.Main.Quest local Vv if uR.Visible then Vv=uR.Container.QuestTitle.Title.Text or _K[317349]else Vv=_K[317349]return Vv end return Vv end)local fQ if Zw then fQ=XR or _K[317349]else fQ=_K[317349]return fQ end return fQ end tq.FindBoss=function(Zw)for XR,fQ in tq.RainbowBosses do if Zw:find(fQ,1,true)then return fQ end end end tq.RainbowStep=function(Zw)local XR=fZ.Invoke(_K[312148])if XR==1 then return iJ.Stop(Zw,_K[316652])end local fQ=tq.FindBoss(tq.QuestTitle())if fQ then local uR=fQ return Gw.KillBoss(Zw,uR,iJ.Spawn(uR)or tq.HornedMan)end if type(XR)==_K[318857]then if not tq.FindBoss(XR)then return iJ.Stop(Zw,XR)end end Zw.Log(_K[316394])fZ.Talk(Zw,tq.HornedMan,_K[318283],_K[312148],_K[311432])fZ.Wait(Zw,2)return true end]===],2),string.sub([===[!tq.QuestTitle=function()
+  if c.GetActiveQuestTitle then return(c.GetActiveQuestTitle())end;
+  return _K[317349]
+end;
+tq.FindBoss=function(Zw)
+  if type(Zw)~="string"or Zw==""then return nil end;
+  local _low=string.lower(Zw);
+  for _,fQ in ipairs(tq.RainbowBosses)do
+    if string.find(_low,string.lower(fQ),1,true)then return fQ end
+  end;
+  return nil
+end;
+tq.RainbowStep=function(Zw)
+  local XR=fZ.Invoke(_K[312148]);
+  if XR==1 then return iJ.Stop(Zw,_K[316652])end;
+  local fQ=tq.FindBoss(tq.QuestTitle());
+  if fQ then
+    local _cands=(fQ==_K[317626]or fQ==_K[315240])and{_K[315240],_K[317626]}or{fQ};
+    local _pick=_cands[1];
+    for _,_bn in ipairs(_cands)do
+      if y(_bn)then _pick=_bn;break end
+    end;
+    local _sp=iJ.Spawn(_pick)or(c.KnownMobSpawns and c.KnownMobSpawns[_pick]and c.KnownMobSpawns[_pick][1])or tq.HornedMan;
+    if fZ.Kill(Zw,_pick,_sp)then
+      fZ.Wait(Zw,1.5);
+      return true
+    end;
+    if c.AllowHop then
+      Zw.Log("Hop For ".._pick);
+      TL(Zw.Token,fQ,Zw.Log,true);
+      fZ.Wait(Zw,3);
+      return true
+    end;
+    Zw.Log(_K[311680].._pick);
+    fZ.Wait(Zw,6);
+    return true
+  end;
+  if type(XR)==_K[318857]and not tq.FindBoss(XR)then
+    return iJ.Stop(Zw,XR)
+  end;
+  local _qt,_qVis=c.GetActiveQuestTitle and c.GetActiveQuestTitle()or"",false;
+  if _qVis and not tq.FindBoss(_qt)then
+    fZ.Invoke(_K[313012]);
+    task.wait(0.35)
+  end;
+  Zw.Log(_K[316394]);
+  fZ.Talk(Zw,tq.HornedMan,_K[318283],_K[312148],_K[311432]);
+  fZ.Wait(Zw,1.5);
+  return true
+end]===],2))
+_lootoraReplace(170,string.sub([===[!QG.Elite=function(sW,NB)sW.Log(_K[313054]..NB.._K[315573])local Bd=cp.FindMob(QG.Elites)if Bd then local wP=o0 .Quest()if wP then local GL=wP.Info if GL then local ZP=wP.Info.Task if ZP then if not ZP[Bd.Name]then fZ.Invoke(_K[313012])fZ.Invoke(_K[317057])fZ.Wait(sW,1)end else fZ.Invoke(_K[313012])fZ.Invoke(_K[317057])fZ.Wait(sW,1)fZ.Kill(sW,Bd.Name)return end else wP=GL fZ.Invoke(_K[313012])fZ.Invoke(_K[317057])fZ.Wait(sW,1)fZ.Kill(sW,Bd.Name)return end else fZ.Invoke(_K[313012])fZ.Invoke(_K[317057])fZ.Wait(sW,1)fZ.Kill(sW,Bd.Name)return end fZ.Kill(sW,Bd.Name)return end sW.Log(_K[317279])return fZ.Wait(sW,10)end]===],2),string.sub([===[!QG.Elite=function(sW,NB)
+  sW.Log(_K[313054]..NB.._K[315573]);
+  local Bd=cp.FindMob(QG.Elites);
+  if Bd then
+    if fZ.Hunt and fZ.Hunt.Elite then return fZ.Hunt.Elite(sW,Bd)end;
+    local _qEl,_hPos=c.EnsureEliteQuest and c.EnsureEliteQuest(sW,Bd.Name,true)or Bd.Name,nil;
+    local _kn=(_qEl and y(_qEl)and _qEl)or(c.IsEliteName and c.IsEliteName(Bd.Name))or Bd.Name;
+    fZ.Kill(sW,_kn,_hPos);
+    return
+  end;
+  if c.TryHuntUnstreamedElite and c.TryHuntUnstreamedElite(sW)then return end;
+  if c.AllowHop and fZ.HopTo then
+    sW.Log("Hop Elite Server");
+    if fZ.HopTo({_K[312917]})then return fZ.Wait(sW,12)end
+  end;
+  sW.Log(_K[317279]);
+  return fZ.Wait(sW,8)
+end]===],2))
+_lootoraReplace(171,string.sub([===[!vj.TakeQuest=function(sW,NB,Bd,wP,GL)local ZP=o0 .Quest()if ZP then if ZP.InternalQuestName==NB then return cp.Fight(sW,{GL})end end sW.Log(_K[315234]..Bd.._K[315221])fZ.Talk(sW,wP,Bd,_K[312047],NB,1)fZ.Wait(sW,1)end]===],2),string.sub([===[!vj.TakeQuest=function(sW,NB,Bd,wP,GL)
+  local ZP=o0 .Quest();
+  local _qt,_qVis=c.GetActiveQuestTitle and c.GetActiveQuestTitle()or"",false;
+  local _hasTarget=_qVis and string.find(string.lower(_qt),string.lower(GL),1,true)~=nil;
+  if(ZP and ZP.InternalQuestName==NB)or _hasTarget then
+    return cp.Fight(sW,{GL})
+  end;
+  if _qVis then
+    c._acceptedQuest=nil;
+    fZ.Invoke(_K[313012]);
+    task.wait(0.35)
+  end;
+  sW.Log(_K[315234]..Bd.._K[315221]);
+  local _ret=fZ.Talk(sW,wP,Bd,_K[312047],NB,1);
+  if c.OnQuestStarted then
+    pcall(c.OnQuestStarted,NB,1,c.LoadQuestsTable and c.LoadQuestsTable()or nil,true,_ret)
+  end;
+  fZ.Wait(sW,0.6)
+end]===],2))
+_lootoraReplace(172,string.sub([===[!hY.QuestTitle=function()local pV=hY.Path(Um.LocalPlayer,_K[317275],_K[313031],_K[318970])local bJ=hY.Path(pV,_K[318310],_K[317584],_K[318959])if pV then local KJ=pV local cp=bJ if KJ.Visible then if cp then return cp.Text end return _K[317349]end return _K[317349]end return _K[317349]end hY.Elite=function(pV,bJ)if not string.find(string.lower(hY.QuestTitle()),string.lower(bJ.Name),1,true)then fZ.Invoke(_K[313012])fZ.Invoke(_K[317057])fZ.Wait(pV,1)end fZ.Kill(pV,bJ.Name)end]===],2),string.sub([===[!hY.QuestTitle=function()
+  if c.GetActiveQuestTitle then return(c.GetActiveQuestTitle())end;
+  return _K[317349]
+end;
+hY.Elite=function(pV,bJ)
+  local _bName=(type(bJ)=="table"or typeof(bJ)=="Instance")and bJ.Name or tostring(bJ or"");
+  local _canon=(c.IsEliteName and c.IsEliteName(_bName))or _bName;
+  local _qEl,_hPos=nil,nil;
+  if c.EnsureEliteQuest then
+    _qEl,_hPos=c.EnsureEliteQuest(pV,_canon,true)
+  end;
+  local _target=(_qEl and y(_qEl)and _qEl)or _canon or _qEl;
+  if _target and _target~=""then
+    fZ.Kill(pV,_target,_hPos)
+  end
+end]===],2))
+_lootoraReplace(173,string.sub([===[!bk.Sea3=function(pV)if fZ.GetSea()==_K[317083]then return _K[315007]end if fZ.GetSea()==_K[315116]then return _K[316252]end local bJ=fZ.GetData(_K[318351])if bJ then if bJ<_K[318057]then return _K[311816]end local KJ=fZ.Invoke(_K[318029],_K[318172])if KJ==1 then fZ.Invoke(_K[312163])fZ.Wait(pV,20)return _K[318544]end if fZ.Invoke(_K[314897],_K[311660])==3 then if fZ.Invoke(_K[311901],_K[316647])==0 then if KJ==0 then if y(_K[312003])then fZ.Kill(pV,_K[312003])elseif KJ==0 then fZ.Talk(pV,Vector3 .new(-1926.8,12.2,1739.8),_K[318003],_K[318029],_K[318677])fZ.Wait(pV,5)else hY.KillAny(pV,{_K[317835]})end elseif KJ==0 then fZ.Talk(pV,Vector3 .new(-1926.8,12.2,1739.8),_K[318003],_K[318029],_K[318677])fZ.Wait(pV,5)else hY.KillAny(pV,{_K[317835]})end else local cp=bk.Trevor(pV)if cp then return cp end end else bk.Bartilo(pV)end fZ.Wait(pV,1)return end return _K[311816]end]===],2),string.sub([===[!bk.Sea3=function(pV)
+  if fZ.GetSea()==_K[317083]then return _K[315007]end;
+  if fZ.GetSea()==_K[315116]then return _K[316252]end;
+  local bJ=fZ.GetData(_K[318351]);
+  if not bJ or bJ<_K[318057]then return _K[311816]end;
+  local KJ=fZ.Invoke(_K[318029],_K[318172]);
+  if KJ==1 then
+    fZ.Invoke(_K[312163]);
+    fZ.Wait(pV,20);
+    return _K[318544]
+  end;
+  if fZ.Invoke(_K[314897],_K[311660])==3 then
+    if fZ.Invoke(_K[311901],_K[316647])==0 then
+      if KJ==0 then
+        if y(_K[312003])then
+          fZ.Kill(pV,_K[312003])
+        else
+          fZ.Talk(pV,Vector3 .new(-1926.8,12.2,1739.8),_K[318003],_K[318029],_K[318677]);
+          fZ.Wait(pV,3);
+          if y(_K[312003])then fZ.Kill(pV,_K[312003])end
+        end
+      else
+        local _swanPos=Vector3 .new(2288.8,15.2,863.0);
+        if y(_K[317835])then
+          fZ.Kill(pV,_K[317835],_swanPos)
+        else
+          local _,_,_hrp=fZ.GetBody();
+          if _hrp and(_hrp.Position-_swanPos).Magnitude>350 then
+            fZ.MoveTo(pV,Vector3 .new(-390.1,331.89,673.46),_K[317835],12);
+            pcall(c.Invoke,_K[316261],_swanPos);
+            fZ.MoveTo(pV,_swanPos,_K[317835],45);
+            fZ.Wait(pV,1.2)
+          end;
+          if y(_K[317835])then
+            fZ.Kill(pV,_K[317835],_swanPos)
+          elseif c.AllowHop then
+            TL(pV.Token,_K[317835],pV.Log,true);
+            fZ.Wait(pV,3)
+          else
+            hY.KillAny(pV,{_K[317835]},_swanPos)
+          end
+        end
+      end
+    else
+      local cp=bk.Trevor(pV);
+      if cp then return cp end
+    end
+  else
+    bk.Bartilo(pV)
+  end;
+  fZ.Wait(pV,1)
+end]===],2))
+_lootoraReplace(174,string.sub([===[!rA.EliteUp=function()return oR.FindAlive(oR.Data.Elites)end rA.Elite=function(Hw)local Zh=rA.EliteUp()if Zh then return oR.Elite(Hw,Zh)end return _K[313074]end]===],2),string.sub([===[!rA.EliteUp=function()
+  local _hit=oR.FindAlive(oR.Data.Elites);
+  if _hit then return _hit end;
+  if c.GetActiveQuestTitle and c.ParseEliteFromText then
+    local _qt,_qv=c.GetActiveQuestTitle();
+    if _qv and c.ParseEliteFromText(_qt)then return true end
+  end;
+  return nil
+end;
+rA.Elite=function(Hw)
+  local Zh=oR.FindAlive(oR.Data.Elites);
+  if Zh then return oR.Elite(Hw,Zh)end;
+  if c.TryHuntUnstreamedElite and c.TryHuntUnstreamedElite(Hw)then return end;
+  return _K[313074]
+end]===],2))
+_lootoraReplace(175,string.sub([===[!  for _,_bn in ipairs(Oq)do
+    if type(_bn)==_K[318857]and not table.find(xY,_bn)and _bn~=_K[318733]and _bn~=_K[312917]and _bn~=_K[316276]then
+      table.insert(xY,_bn)
+    end
+  end;
+  return xY,Oq
+end,
+RunHop=function(eZ,Oq)
+  local xY,vj=Bg.PickedBosses();
+  local bP=Oq.Bosses or xY;
+  local s_=iN.FindAlive(bP);
+  if s_ then
+    if Oq.Quest or table.find(iN.Data.Elites,s_.Name)then return iN.Elite(eZ,s_)end;
+    return fZ.Kill(eZ,s_.Name)
+  end;
+  if not Oq.Bosses and #vj==0 then return _K[312361]end;]===],2),string.sub([===[!  if table.find(Oq,_K[312917])then
+    for _,_el in ipairs(iN.Data.Elites)do
+      if not table.find(xY,_el)then table.insert(xY,_el)end
+    end
+  end;
+  for _,_bn in ipairs(Oq)do
+    if type(_bn)==_K[318857]and not table.find(xY,_bn)and _bn~=_K[318733]and _bn~=_K[312917]and _bn~=_K[316276]then
+      table.insert(xY,_bn)
+    end
+  end;
+  return xY,Oq
+end,
+RunHop=function(eZ,Oq)
+  local xY,vj=Bg.PickedBosses();
+  local bP=Oq.Bosses or xY;
+  local s_=iN.FindAlive(bP);
+  if s_ then
+    if Oq.Quest or table.find(iN.Data.Elites,s_.Name)or(c.IsEliteName and c.IsEliteName(s_.Name))then
+      return iN.Elite(eZ,s_)
+    end;
+    return fZ.Kill(eZ,s_.Name)
+  end;
+  if(Oq.Quest or table.find(vj,_K[312917]))and c.TryHuntUnstreamedElite and c.TryHuntUnstreamedElite(eZ)then
+    return
+  end;
+  if not Oq.Bosses and #vj==0 then return _K[312361]end;]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
