@@ -13977,6 +13977,1628 @@ Y4 .Prehistoric=function(Hw)
   fZ.MoveTo(Hw,_relicPos+Vector3 .new(0,16,0),_K[316326],45);
   fZ.Wait(Hw,0.35)
 end;]===],2))
+_lootoraReplace(182,string.sub([===[!local function KJ()local Zw=game:GetService(_K[315893])local XR=game:GetService(_K[312940])local fQ=getgenv()local uR=nil local Vv={Enum.HumanoidStateType.Freefall,Enum.HumanoidStateType.FallingDown,Enum.HumanoidStateType.Ragdoll,Enum.HumanoidStateType.Swimming,Enum.HumanoidStateType.Seated,Enum.HumanoidStateType.Jumping,}local function zY(ZI)return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge end local function nv(ZI)return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)end local function WY(ZI)local nx=typeof(ZI)local Zd=XR.LocalPlayer if nx==_K[312512]then return ZI.Position,false end local Tk=nx local kl=Zd local er=Tk if er==_K[312575]then return ZI,false end if er==_K[315601]then if ZI==kl then return nil,false,_K[312738]end if kl then if kl.Character then if ZI==kl.Character then return nil,false,_K[312738]end if ZI:IsDescendantOf(kl.Character)then return nil,false,_K[312738]end end end local c2 if ZI:IsA(_K[315106])then if ZI.Parent~=XR then return nil,true,_K[318515]end c2=ZI.Character if not c2 then return nil,true,_K[316962]end else c2=ZI end if c2:IsDescendantOf(workspace)then if c2:IsA(_K[312265])then local hO=c2:FindFirstAncestorOfClass(_K[317797])hO=hO and hO:FindFirstChildOfClass(_K[318795])if hO then if hO.Health<=0 then return nil,true,_K[316951]end end return c2 .Position,hO~=nil end if c2:IsA(_K[317797])then local hO=c2:FindFirstChildOfClass(_K[318795])local mf=c2:FindFirstChild(_K[312770])if hO then local NP=mf if hO.Health<=0 then return nil,true,_K[316951]end if NP then if NP:IsA(_K[312265])then return NP.Position,true end return nil,true,_K[314880]end return nil,true,_K[314880]end if c2:FindFirstChildWhichIsA(_K[312265],true)then return c2:GetPivot().Position,false end return nil,false,_K[319349]end return nil,false,_K[318391]end return nil,false,_K[318515]end return nil,false,_K[318391]end local function qC(ZI)local nx=nil local function Zd(kl,...)local er=pcall local c2=table.pack(...)c2 .n=1+c2 .n table.move(c2,1,c2 .n,2,c2)c2[1]=kl if not er(table.unpack(c2,1,c2 .n))then nx=_K[315492]end end for kl,er in ZI.cs do Zd(er.Disconnect,er)end table.clear(ZI.cs)for kl,er in{_K[313211],_K[319353],_K[313308]}do local c2=ZI[er]if c2 then Zd(c2 .Destroy,c2)ZI[er]=nil end end for kl,er in ZI.pc do Zd(function()if not kl.CanCollide then kl.CanCollide=er end end)end table.clear(ZI.pc)local Tk=ZI.h if Tk then Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=ZI.ar end end)Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=ZI.pl end end)for kl,er in ZI.hs do Zd(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)end end table.clear(ZI.hs)ZI.c=nil ZI.h=nil ZI.r=nil ZI.q=nil ZI.lc=nil ZI._lp0=nil return nx==nil,nx end local function bM(ZI,nx,Zd)if ZI.on then ZI.on=false if ZI.cn then ZI.cn:Disconnect()ZI.cn=nil end local Tk,kl=qC(ZI)local er if Tk then er=nx or _K[318399]else er=_K[318399]end kl=kl or Zd ZI.st=er ZI.er=kl if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end if ZI.st==_K[318399]then warn(ZI.er)end return Tk,ZI.er end return ZI.st~=_K[318399],ZI.er end local function gK(ZI,nx)if nx:IsA(_K[312265])then if nx:IsDescendantOf(ZI.c)then if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end nx.CanCollide=false return end return end end local function uO(ZI,nx,Zd,Tk)local kl=Zd.AutoRotate local er=Zd.PlatformStand ZI.c=nx ZI.h=Zd ZI.r=Tk ZI.ar=kl ZI.pl=er for GR,d4 in Vv do ZI.hs[d4]=Zd:GetStateEnabled(d4)Zd:SetStateEnabled(d4,false)end Zd.AutoRotate=false Zd.PlatformStand=false Zd:Move(Vector3 .zero,false)Zd:ChangeState(Enum.HumanoidStateType.Running)local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1)local hO if nv(c2)then local GR=c2 if GR.Magnitude>0.001 then hO=GR.Unit or Vector3 .new(0,0,-1)else hO=Vector3 .new(0,0,-1)end else hO=Vector3 .new(0,0,-1)end ZI.f=hO ZI.at=Instance.new(_K[315719])local mf=ZI.at ZI.at.Name=_K[312483]mf.Parent=Tk ZI.lv=Instance.new(_K[312014])local NP=ZI.lv local IM=ZI.at ZI.lv.Name=_K[311571]NP.Attachment0=IM local PR=ZI.lv local P9=Enum.VelocityConstraintMode.Vector ZI.lv.RelativeTo=Enum.ActuatorRelativeTo.World PR.VelocityConstraintMode=P9 local LG=ZI.lv local Bo=ZI.lv ZI.lv.ForceLimitsEnabled=false LG.VectorVelocity=Vector3 .zero Bo.Parent=Tk ZI.ao=Instance.new(_K[315351])local C6=ZI.ao local dv=ZI.at ZI.ao.Name=_K[314993]C6 .Attachment0=dv local H3=ZI.ao ZI.ao.Mode=Enum.OrientationAlignmentMode.OneAttachment H3 .RigidityEnabled=true local vd=ZI.ao ZI.ao.CFrame=CFrame.lookAt(Vector3 .zero,ZI.f)vd.Parent=Tk ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)if ZI.on then if ZI.c==nx then if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end return end return end end)for _,d4 in ipairs(nx:GetDescendants())do gK(ZI,d4)end end local function v5(ZI,nx)if not(ZI.on)then return;end;if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return;end;if zY(nx)then if nx<=0 then return;end;else return;end;nx=math.min(nx,0.1);local Zd=XR.LocalPlayer;local Tk=Zd and Zd.Character;local kl,er=Tk and(Tk:FindFirstChildOfClass(_K[318795])),Tk and(Tk:FindFirstChild(_K[312770]));if er then if c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then bM(ZI,_K[317827]);if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;return;end;if ZI._lp0 and(er.Position-ZI._lp0).Magnitude>240 then local _tpT=WY(ZI.t);if not _tpT or(_tpT-er.Position).Magnitude>240 then bM(ZI,_K[317827]);return;end;end;end;if kl then if kl.SeatPart then if os.clock()-(c.SailBeat or 0)>0.5 then if os.clock()-(ZI.us or 0)>0.5 then ZI.us=os.clock();Zd=kl.SeatPart:FindFirstChild(_K[316547]);kl.Sit=false;if Zd then Zd:Destroy();end;kl:ChangeState(Enum.HumanoidStateType.Jumping);if er then er.CFrame=er.CFrame+Vector3 .new(0,8,0);end;end;end;end;end;Zd=Tk and Tk:IsDescendantOf(workspace)and kl and kl.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not kl.SeatPart;if(if Zd then ZI.c~=Tk else not Zd)or ZI.h~=kl or ZI.r~=er then local IM,PR=qC(ZI);if not(IM)then bM(ZI,_K[318399],PR);return;end;if not Zd then ZI.st=_K[311480];ZI.er=_K[319111];return;end;uO(ZI,Tk,kl,er);ZI.lc=nil;end;Zd=ZI.at;if(if Zd then ZI.at.Parent~=er else not Zd)or not ZI.lv then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.lv.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;elseif ZI.ao then if ZI.ao.Parent~=er then bM(ZI,_K[318399],_K[319332]);return;end;else bM(ZI,_K[318399],_K[319332]);return;end;for IM,PR in ZI.pc,nil,nil do if IM:IsDescendantOf(Tk)then IM.CanCollide=false;else if not(IM.CanCollide)then IM.CanCollide=PR;end;ZI.pc[IM]=nil;end;end;kl.AutoRotate=false;kl.PlatformStand=false;for IM,PR in Vv,nil,nil do if kl:GetStateEnabled(PR)then kl:SetStateEnabled(PR,false);end;end;if kl:GetState()~=Enum.HumanoidStateType.Running then kl:ChangeState(Enum.HumanoidStateType.Running);end;kl:Move(Vector3 .new(0.0,0.0,0.0),false);Zd,kl,Tk=WY(ZI.t);if Zd then if not(nv(Zd))then bM(ZI,_K[318399],_K[311545]);return;end;end;if not(nv(er.Position))then bM(ZI,_K[318399],_K[312035]);return;end;if Zd then local IM,PR=Vector3 .new,ZI.ht~=nil and ZI.ht or kl and 25;Zd+=IM(0,PR or 0,0);if not(nv(Zd))then bM(ZI,_K[318399],_K[315482]);return;end;ZI.q=ZI.q and ZI.sm>0 and ZI.q:Lerp(Zd,1-math.exp(-nx/ZI.sm))or Zd;Zd=ZI.q;ZI.lg=Zd;ZI.er=nil;else Zd=(ZI.lg and nv(ZI.lg)and(er.Position-ZI.lg).Magnitude<600)and ZI.lg or er.Position;ZI.q=Zd;ZI.st=_K[316986];ZI.er=Tk;end;if ZI.lc then if nv(ZI.lc)then if(er.Position-ZI.lc).Magnitude>25 then if ZI.rb then if(er.Position-ZI.rb).Magnitude>_K[313043]then ZI.rb=er.Position;ZI.rbn=1;else ZI.rbn=ZI.rbn+1;if ZI.rbn>3 then ZI.slow=true;end;end;else ZI.rb=er.Position;ZI.rbn=1;end;end;end;end;kl,Tk=ZI.slow and math.min(ZI.sp,_K[316661])or ZI.sp,Zd-er.Position;local c2,hO=kl*nx,Tk.Magnitude;if not(zY(hO))then bM(ZI,_K[318399],_K[319338]);return;end;local mf,NP=hO<=c2 and Zd or er.Position+Tk*(c2/hO),Tk*Vector3 .new(1,0,1);if NP.Magnitude>1 then ZI.f=NP.Unit;end;Tk=CFrame.lookAt(Vector3 .new(0.0,0.0,0.0),ZI.f,(Vector3 .new(0.0,1.0,0.0)))+mf;ZI.lv.VectorVelocity,ZI.ao.CFrame=Vector3 .new(0.0,0.0,0.0),Tk.Rotation;er.AssemblyLinearVelocity,er.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0),Vector3 .new(0.0,0.0,0.0);er.CFrame=Tk;ZI.lc=mf;ZI._lp0=mf;if ZI.q then ZI.st=hO<=c2+0.001 and _K[311488]or _K[316486];end;end return function(ZI,nx)if ZI==nil then if uR then if uR.on then return bM(uR,_K[317827])end end return true end local Zd,Tk,kl,er if nx==nil then Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil else if type(nx)~=_K[315647]then return nil,_K[319402]end Zd=nx or{}if Zd.Speed==nil then Tk=_K[314942]else Tk=Zd.Speed end kl=Zd.Height er=Zd.SmoothTime==nil end local c2 if er then c2=0.075 else c2=Zd.SmoothTime end if zY(Tk)then if Tk<=0 then return nil,_K[315021]end if kl~=nil then if not zY(kl)then return nil,_K[315751]end if not nv(Vector3 .new(0,kl,0))then return nil,_K[315751]end end if zY(c2)then if c2<0 then return nil,_K[317614]end local hO=typeof(ZI)if hO~=_K[312575]then if hO~=_K[312512]then if hO~=_K[315601]then return nil,_K[318391]end if not ZI:IsA(_K[315106])then if not ZI:IsA(_K[317797])then if not ZI:IsA(_K[312265])then return nil,_K[318391]end end end end end local mf,NP,IM,PR=pcall(WY,ZI)if mf then local P9=NP local LG=PR if LG==_K[312738]then return nil,LG end if P9 then if not nv(P9)then return nil,_K[311545]end if not nv(P9+Vector3 .new(0,kl or 0,0))then return nil,_K[311545]end end if Zw:IsClient()then if uR then if uR.on then if fQ.__BFCustomTween==uR.hd then if uR.t==ZI then if uR.ht~=kl then uR.q=nil end else uR.q=nil end if uR.st==_K[311488]then local f7=uR local qE=uR uR.rb=nil f7 .rbn=nil qE.slow=nil end local vd=uR local GR=uR local d4=uR uR.t=ZI vd.sp=Tk GR.ht=kl d4 .sm=c2 return uR.hd end end end local Bo=fQ.__BFCustomTween if Bo~=nil then if type(Bo)==_K[315647]and type(Bo.Stop)==_K[317186]then pcall(Bo.Stop,Bo)end fQ.__BFCustomTween=nil end local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil,}C6 .hd=table.freeze({Stop=function()return bM(C6,_K[317827])end,GetState=function()return C6 .st,C6 .er end,})local dv=fQ local H3=C6 .hd uR=C6 dv.__BFCustomTween=H3 local _simEv=Zw.PreSimulation or Zw.Heartbeat if pcall(function()C6 .cn=_simEv:Connect(function(vd)if not(pcall(v5,C6,vd))then bM(C6,_K[318399],_K[318598]);end;end)end)then return C6 .hd end bM(C6,_K[318399],_K[315382])return nil,C6 .er end return nil,_K[318799]end return nil,_K[316851]end return nil,_K[317614]end return nil,_K[315021]end end ]===],2),string.sub([===[!local function KJ()
+  local Zw=game:GetService(_K[315893]);
+  local XR=game:GetService(_K[312940]);
+  local fQ=getgenv();
+  local uR=nil;
+  local Vv={
+    Enum.HumanoidStateType.Freefall,
+    Enum.HumanoidStateType.FallingDown,
+    Enum.HumanoidStateType.Ragdoll,
+    Enum.HumanoidStateType.Swimming,
+    Enum.HumanoidStateType.Seated,
+    Enum.HumanoidStateType.Jumping,
+  };
+  local function zY(ZI)
+    return type(ZI)==_K[312595]and ZI==ZI and math.abs(ZI)<math.huge
+  end;
+  local function nv(ZI)
+    return typeof(ZI)==_K[312575]and zY(ZI.X)and zY(ZI.Y)and zY(ZI.Z)and zY(ZI.Magnitude)
+  end;
+  local function WY(ZI)
+    local nx=typeof(ZI);
+    local Zd=XR.LocalPlayer;
+    if nx==_K[312512]then return ZI.Position,false end;
+    if nx==_K[312575]then return ZI,false end;
+    if nx==_K[315601]then
+      if ZI==Zd then return nil,false,_K[312738]end;
+      if Zd and Zd.Character then
+        if ZI==Zd.Character or ZI:IsDescendantOf(Zd.Character)then
+          return nil,false,_K[312738]
+        end
+      end;
+      local c2;
+      if ZI:IsA(_K[315106])then
+        if ZI.Parent~=XR then return nil,true,_K[318515]end;
+        c2=ZI.Character;
+        if not c2 then return nil,true,_K[316962]end
+      else
+        c2=ZI
+      end;
+      if c2:IsDescendantOf(workspace)then
+        if c2:IsA(_K[312265])then
+          local hO=c2:FindFirstAncestorOfClass(_K[317797]);
+          hO=hO and hO:FindFirstChildOfClass(_K[318795]);
+          if hO and hO.Health<=0 then return nil,true,_K[316951]end;
+          return c2.Position,hO~=nil
+        end;
+        if c2:IsA(_K[317797])then
+          local hO=c2:FindFirstChildOfClass(_K[318795]);
+          local mf=c2:FindFirstChild(_K[312770]);
+          if hO then
+            if hO.Health<=0 then return nil,true,_K[316951]end;
+            if mf and mf:IsA(_K[312265])then return mf.Position,true end;
+            return nil,true,_K[314880]
+          end;
+          if c2:FindFirstChildWhichIsA(_K[312265],true)then
+            return c2:GetPivot().Position,false
+          end;
+          return nil,false,_K[319349]
+        end;
+        return nil,false,_K[318391]
+      end;
+      return nil,false,_K[318515]
+    end;
+    return nil,false,_K[318391]
+  end;
+  local function qC(ZI)
+    local nx=nil;
+    local function Zd(kl,...)
+      local c2=table.pack(...);
+      c2.n=1+c2.n;
+      table.move(c2,1,c2.n,2,c2);
+      c2[1]=kl;
+      if not pcall(table.unpack(c2,1,c2.n))then nx=_K[315492]end
+    end;
+    for _,er in pairs(ZI.cs)do Zd(er.Disconnect,er)end;
+    table.clear(ZI.cs);
+    for _,er in ipairs({_K[313211],_K[319353],_K[313308]})do
+      local c2=ZI[er];
+      if c2 then Zd(c2.Destroy,c2);ZI[er]=nil end
+    end;
+    for kl,er in pairs(ZI.pc)do
+      Zd(function()if not kl.CanCollide then kl.CanCollide=er end end)
+    end;
+    table.clear(ZI.pc);
+    local Tk=ZI.h;
+    if Tk then
+      Zd(function()if not Tk.AutoRotate then Tk.AutoRotate=ZI.ar end end);
+      Zd(function()if not Tk.PlatformStand then Tk.PlatformStand=ZI.pl end end);
+      for kl,er in pairs(ZI.hs)do
+        Zd(function()if not Tk:GetStateEnabled(kl)then Tk:SetStateEnabled(kl,er)end end)
+      end
+    end;
+    table.clear(ZI.hs);
+    ZI.c=nil;
+    ZI.h=nil;
+    ZI.r=nil;
+    ZI.q=nil;
+    ZI.lc=nil;
+    ZI._lp0=nil;
+    ZI.ap=nil;
+    ZI._lastCF=nil;
+    ZI.slowUntil=nil;
+    return nx==nil,nx
+  end;
+  local function bM(ZI,nx,Zd)
+    if ZI.on then
+      ZI.on=false;
+      if ZI.cn then ZI.cn:Disconnect();ZI.cn=nil end;
+      if ZI.hb then ZI.hb:Disconnect();ZI.hb=nil end;
+      local Tk,kl=qC(ZI);
+      local er=Tk and(nx or _K[318399])or _K[318399];
+      kl=kl or Zd;
+      ZI.st=er;
+      ZI.er=kl;
+      if fQ.__BFCustomTween==ZI.hd then fQ.__BFCustomTween=nil end;
+      if ZI.st==_K[318399]then warn(ZI.er)end;
+      return Tk,ZI.er
+    end;
+    return ZI.st~=_K[318399],ZI.er
+  end;
+  local function gK(ZI,nx)
+    if nx:IsA(_K[312265])and nx:IsDescendantOf(ZI.c)then
+      if ZI.pc[nx]==nil then ZI.pc[nx]=nx.CanCollide end;
+      nx.CanCollide=false
+    end
+  end;
+  local function uO(ZI,nx,Zd,Tk)
+    pcall(Zw.UnbindFromRenderStep,Zw,_K[312632]);
+    ZI.c=nx;
+    ZI.h=Zd;
+    ZI.r=Tk;
+    ZI.ar=Zd.AutoRotate;
+    ZI.pl=Zd.PlatformStand;
+    for _,d4 in ipairs(Vv)do
+      ZI.hs[d4]=Zd:GetStateEnabled(d4);
+      Zd:SetStateEnabled(d4,false)
+    end;
+    Zd.AutoRotate=false;
+    Zd.PlatformStand=false;
+    Zd:Move(Vector3 .zero,false);
+    Zd:ChangeState(Enum.HumanoidStateType.Running);
+    local c2=Tk.CFrame.LookVector*Vector3 .new(1,0,1);
+    local hO=(nv(c2)and c2.Magnitude>0.001)and c2.Unit or Vector3 .new(0,0,-1);
+    ZI.f=hO;
+    ZI.ap=Tk.Position;
+    ZI._ncAt=os.clock();
+    local mf=Instance.new(_K[315719]);
+    mf.Name=_K[312483];
+    mf.Parent=Tk;
+    ZI.at=mf;
+    local NP=Instance.new(_K[312014]);
+    NP.Name=_K[311571];
+    NP.Attachment0=mf;
+    NP.RelativeTo=Enum.ActuatorRelativeTo.World;
+    NP.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector;
+    NP.ForceLimitsEnabled=false;
+    NP.VectorVelocity=Vector3 .zero;
+    NP.Parent=Tk;
+    ZI.lv=NP;
+    local C6=Instance.new(_K[315351]);
+    C6.Name=_K[314993];
+    C6.Attachment0=mf;
+    C6.Mode=Enum.OrientationAlignmentMode.OneAttachment;
+    C6.RigidityEnabled=true;
+    C6.CFrame=CFrame.lookAt(Vector3 .zero,ZI.f);
+    C6.Parent=Tk;
+    ZI.ao=C6;
+    ZI.cs[#ZI.cs+1]=nx.DescendantAdded:Connect(function(GR)
+      if ZI.on and ZI.c==nx then
+        if not pcall(gK,ZI,GR)then bM(ZI,_K[318399],_K[317689])end
+      end
+    end);
+    for _,d4 in ipairs(nx:GetDescendants())do gK(ZI,d4)end
+  end;
+  local function v5(ZI,nx)
+    if not ZI.on then return end;
+    if fQ.__BFCustomTween~=ZI.hd then bM(ZI,_K[317682]);return end;
+    if not zY(nx)or nx<=0 then return end;
+    local _dt=math.min(nx,0.045);
+    local _now=os.clock();
+    local Zd=XR.LocalPlayer;
+    local Tk=Zd and Zd.Character;
+    local kl=Tk and Tk:FindFirstChildOfClass(_K[318795]);
+    local er=Tk and Tk:FindFirstChild(_K[312770]);
+    if er and c and c.IsInAwakeningRoom and c.IsInAwakeningRoom(er.Position)and not(jm and jm._movingInsideAwakenRoom)then
+      bM(ZI,_K[317827]);
+      if c.UnfreezeBody then task.defer(c.UnfreezeBody,true)end;
+      return
+    end;
+    if kl and kl.SeatPart then
+      if _now-(c and c.SailBeat or 0)>0.5 and _now-(ZI.us or 0)>0.5 then
+        ZI.us=_now;
+        local _sw=kl.SeatPart:FindFirstChild(_K[316547]);
+        kl.Sit=false;
+        if _sw then _sw:Destroy()end;
+        kl:ChangeState(Enum.HumanoidStateType.Jumping);
+        if er then
+          er.CFrame=er.CFrame+Vector3 .new(0,8,0);
+          ZI.ap=nil;
+          ZI._lastCF=nil
+        end
+      end
+    end;
+    local _bodyOk=Tk and Tk:IsDescendantOf(workspace)and kl and kl.Health>0 and er and er:IsA(_K[312265])and not er.Anchored and not kl.SeatPart;
+    if(_bodyOk and ZI.c~=Tk or not _bodyOk)or ZI.h~=kl or ZI.r~=er then
+      local IM,PR=qC(ZI);
+      if not IM then bM(ZI,_K[318399],PR);return end;
+      if not _bodyOk then
+        ZI.st=_K[311480];
+        ZI.er=_K[319111];
+        return
+      end;
+      uO(ZI,Tk,kl,er);
+      ZI.lc=nil
+    end;
+    if not ZI.at or ZI.at.Parent~=er or not ZI.lv or ZI.lv.Parent~=er or not ZI.ao or ZI.ao.Parent~=er then
+      bM(ZI,_K[318399],_K[319332]);
+      return
+    end;
+    if(_now-(ZI._ncAt or 0))>=0.20 then
+      ZI._ncAt=_now;
+      pcall(Zw.UnbindFromRenderStep,Zw,_K[312632]);
+      for IM,PR in pairs(ZI.pc)do
+        if IM:IsDescendantOf(Tk)then
+          IM.CanCollide=false
+        else
+          if not IM.CanCollide then IM.CanCollide=PR end;
+          ZI.pc[IM]=nil
+        end
+      end;
+      for _,PR in ipairs(Vv)do
+        if kl:GetStateEnabled(PR)then kl:SetStateEnabled(PR,false)end
+      end
+    end;
+    kl.AutoRotate=false;
+    kl.PlatformStand=false;
+    if kl:GetState()~=Enum.HumanoidStateType.Running then
+      kl:ChangeState(Enum.HumanoidStateType.Running)
+    end;
+    kl:Move(Vector3 .zero,false);
+    local _tPos,_hasHum,_tErr=WY(ZI.t);
+    if _tPos and not nv(_tPos)then bM(ZI,_K[318399],_K[311545]);return end;
+    local _realPos=er.Position;
+    if not nv(_realPos)then bM(ZI,_K[318399],_K[312035]);return end;
+    if _tPos then
+      local PR=(ZI.ht~=nil and ZI.ht)or(_hasHum and 25)or 0;
+      _tPos=_tPos+Vector3 .new(0,PR,0);
+      if not nv(_tPos)then bM(ZI,_K[318399],_K[315482]);return end;
+      if ZI.q and ZI.sm>0 then
+        ZI.q=ZI.q:Lerp(_tPos,1-math.exp(-_dt/ZI.sm))
+      else
+        ZI.q=_tPos
+      end;
+      _tPos=ZI.q;
+      ZI.lg=_tPos;
+      ZI.er=nil
+    else
+      _tPos=(ZI.lg and nv(ZI.lg)and(_realPos-ZI.lg).Magnitude<600)and ZI.lg or _realPos;
+      ZI.q=_tPos;
+      ZI.st=_K[316986];
+      ZI.er=_tErr
+    end;
+    if not ZI.ap or not nv(ZI.ap)then
+      ZI.ap=_realPos
+    else
+      local _drift=(_realPos-ZI.ap).Magnitude;
+      if _drift>40 then
+        ZI.ap=_realPos;
+        if _drift<260 then
+          ZI.rbn=((_now-(ZI._rbAt or 0))<2.8 and(ZI.rbn or 0)or 0)+1;
+          ZI._rbAt=_now;
+          if ZI.rbn>=2 then
+            ZI.slowUntil=_now+1.35
+          end
+        else
+          ZI.rbn=0;
+          ZI.slowUntil=nil
+        end
+      end
+    end;
+    local _spd=(ZI.slowUntil and _now<ZI.slowUntil)and math.min(ZI.sp,235)or ZI.sp;
+    local _vec=_tPos-ZI.ap;
+    local _step=_spd*_dt;
+    local hO=_vec.Magnitude;
+    if not zY(hO)then bM(ZI,_K[318399],_K[319338]);return end;
+    local mf=(hO<=_step)and _tPos or(ZI.ap+_vec*(_step/hO));
+    if hO>260 and c and c.StreamAround and(_now-(ZI._stAt or 0))>0.75 then
+      ZI._stAt=_now;
+      pcall(c.StreamAround,mf+_vec*(math.min(hO,360)/hO))
+    end;
+    local _hz=_vec*Vector3 .new(1,0,1);
+    if _hz.Magnitude>4.0 and hO>_step+0.25 then
+      local _u=_hz.Unit;
+      if ZI.f:Dot(_u)<-0.35 then
+        ZI.f=_u
+      else
+        local _bl=ZI.f:Lerp(_u,math.min(1,_dt*16));
+        if _bl.Magnitude>0.001 then ZI.f=_bl.Unit end
+      end
+    end;
+    local _cf=CFrame.lookAt(Vector3 .zero,ZI.f,Vector3 .new(0,1,0))+mf;
+    ZI.lv.VectorVelocity=Vector3 .zero;
+    ZI.ao.CFrame=_cf.Rotation;
+    er.AssemblyLinearVelocity=Vector3 .zero;
+    er.AssemblyAngularVelocity=Vector3 .zero;
+    er.CFrame=_cf;
+    ZI.ap=mf;
+    ZI.lc=mf;
+    ZI._lp0=mf;
+    ZI._lastCF=_cf;
+    if ZI.q then
+      ZI.st=(hO<=_step+0.001)and _K[311488]or _K[316486]
+    end
+  end;
+  return function(ZI,nx)
+    if ZI==nil then
+      if uR and uR.on then return bM(uR,_K[317827])end;
+      return true
+    end;
+    if nx~=nil and type(nx)~=_K[315647]then return nil,_K[319402]end;
+    local Zd=nx or{};
+    local Tk=(Zd.Speed==nil)and _K[314942]or Zd.Speed;
+    local kl=Zd.Height;
+    local c2=(Zd.SmoothTime==nil)and 0 or Zd.SmoothTime;
+    if not zY(Tk)or Tk<=0 then return nil,_K[315021]end;
+    if kl~=nil and(not zY(kl)or not nv(Vector3 .new(0,kl,0)))then
+      return nil,_K[315751]
+    end;
+    if not zY(c2)or c2<0 then return nil,_K[317614]end;
+    local hO=typeof(ZI);
+    if hO~=_K[312575]and hO~=_K[312512]then
+      if hO~=_K[315601]then return nil,_K[318391]end;
+      if not ZI:IsA(_K[315106])and not ZI:IsA(_K[317797])and not ZI:IsA(_K[312265])then
+        return nil,_K[318391]
+      end
+    end;
+    local mf,NP,_,PR=pcall(WY,ZI);
+    if not mf then return nil,_K[316851]end;
+    if PR==_K[312738]then return nil,PR end;
+    if NP then
+      if not nv(NP)or not nv(NP+Vector3 .new(0,kl or 0,0))then
+        return nil,_K[311545]
+      end
+    end;
+    if not Zw:IsClient()then return nil,_K[318799]end;
+    if uR and uR.on and fQ.__BFCustomTween==uR.hd then
+      if uR.t~=ZI or uR.ht~=kl then uR.q=nil end;
+      if uR.st==_K[311488]then
+        uR.rb=nil;
+        uR.rbn=nil;
+        uR.slowUntil=nil
+      end;
+      uR.t=ZI;
+      uR.sp=Tk;
+      uR.ht=kl;
+      uR.sm=c2;
+      return uR.hd
+    end;
+    local Bo=fQ.__BFCustomTween;
+    if Bo~=nil then
+      if type(Bo)==_K[315647]and type(Bo.Stop)==_K[317186]then pcall(Bo.Stop,Bo)end;
+      fQ.__BFCustomTween=nil
+    end;
+    local C6={on=true,t=ZI,sp=Tk,ht=kl,sm=c2,cs={},pc={},hs={},st=_K[311879],er=nil};
+    C6.hd=table.freeze({
+      Stop=function()return bM(C6,_K[317827])end,
+      GetState=function()return C6.st,C6.er end,
+    });
+    uR=C6;
+    fQ.__BFCustomTween=C6.hd;
+    local _simEv=Zw.PreSimulation or Zw.Heartbeat;
+    if pcall(function()
+      C6.cn=_simEv:Connect(function(vd)
+        if not pcall(v5,C6,vd)then bM(C6,_K[318399],_K[318598])end
+      end);
+      if Zw.PreSimulation then
+        C6.hb=Zw.Heartbeat:Connect(function()
+          if C6.on and C6._lastCF and C6.r and C6.r.Parent then
+            C6.r.AssemblyLinearVelocity=Vector3 .zero;
+            C6.r.AssemblyAngularVelocity=Vector3 .zero;
+            C6.r.CFrame=C6._lastCF
+          end
+        end)
+      end
+    end)then
+      return C6.hd
+    end;
+    bM(C6,_K[318399],_K[315382]);
+    return nil,C6.er
+  end
+end ]===],2))
+_lootoraReplace(183,string.sub([===[!c.WatchHurt=function(Vv)if Vv then local zY=Vv:WaitForChild(_K[318795],10)if zY then local nv=zY.Health zY.HealthChanged:Connect(function(WY)if WY<nv then c.HurtAt=os.clock()end nv=WY end)return end end end ]===],2),string.sub([===[!do
+  TF=function(Zw,XR,fQ,uR)
+    if not XR or not XR.Parent then return end;
+    local _cur=XR.Position;
+    local _hVec=Vector3 .new(Zw.X-_cur.X,0,Zw.Z-_cur.Z);
+    local _hDist=_hVec.Magnitude;
+    local _cy=math.clamp(math.max(_cur.Y,Zw.Y,85),85,460);
+    if _hDist>100 then
+      if fQ and uR then fQ(uR)end;
+      if _cur.Y<56 then
+        local _adv=_hVec.Unit*math.min(_hDist,145);
+        B0(Vector3 .new(_cur.X+_adv.X,_cy,_cur.Z+_adv.Z),{Height=0,SmoothTime=0})
+      else
+        B0(Vector3 .new(Zw.X,_cy,Zw.Z),{Height=0,SmoothTime=0})
+      end
+    else
+      if fQ and uR then fQ(uR)end;
+      B0(Zw,{Height=0,SmoothTime=0})
+    end;
+    task.wait(0.08)
+  end;
+
+  local _gv=(type(getgenv)=="function"and getgenv())or _G;
+  if _gv.__LootoraCamGuard and type(_gv.__LootoraCamGuard.Cleanup)=="function"then
+    pcall(_gv.__LootoraCamGuard.Cleanup)
+  end;
+  local _rs=game:GetService(_K[315893]);
+  local _pl=game:GetService(_K[312940]);
+  local _uis=game:GetService(_K[312796]);
+  local _ugs=nil;
+  pcall(function()_ugs=UserSettings():GetService("UserGameSettings")end);
+  local _conns={};
+  local _camTouches={};
+  local _lastTouchMoveAt=0;
+  local _userCamUntil=0;
+  local _gpStickMag=0;
+  local _lastAutoAt=0;
+  local _savedRot=nil;
+  local _lastPostRot=nil;
+  local _overrodeModes=false;
+  local _origTouchMode=nil;
+  local _origCompMode=nil;
+
+  local function _restoreCamModes()
+    if _overrodeModes and _ugs then
+      pcall(function()
+        if _origTouchMode~=nil then _ugs.TouchCameraMovementMode=_origTouchMode end;
+        if _origCompMode~=nil then _ugs.ComputerCameraMovementMode=_origCompMode end
+      end);
+      _overrodeModes=false;
+      _origTouchMode=nil;
+      _origCompMode=nil
+    end
+  end;
+
+  local function _applyClassicCamModes()
+    if not _ugs then return end;
+    if not _overrodeModes then
+      pcall(function()
+        _origTouchMode=_ugs.TouchCameraMovementMode;
+        _origCompMode=_ugs.ComputerCameraMovementMode
+      end);
+      _overrodeModes=true
+    end;
+    pcall(function()
+      if _ugs.TouchCameraMovementMode~=Enum.TouchCameraMovementMode.Classic then
+        _ugs.TouchCameraMovementMode=Enum.TouchCameraMovementMode.Classic
+      end;
+      if _ugs.ComputerCameraMovementMode~=Enum.ComputerCameraMovementMode.Classic then
+        _ugs.ComputerCameraMovementMode=Enum.ComputerCameraMovementMode.Classic
+      end
+    end)
+  end;
+
+  local function _inGuiRect(gObj,px,py,pad)
+    if not gObj or not gObj:IsA("GuiObject")or not gObj.Visible then return false end;
+    local ap=gObj.AbsolutePosition;
+    local as=gObj.AbsoluteSize;
+    local p=pad or 0;
+    return px>=(ap.X-p)and px<=(ap.X+as.X+p)and py>=(ap.Y-p)and py<=(ap.Y+as.Y+p)
+  end;
+
+  local function _isThumbstickOrHubTouch(pos)
+    local px,py=pos.X,pos.Y;
+    if yj and yj.Root and _inGuiRect(yj.Root,px,py,4)then
+      return true
+    end;
+    local lp=_pl.LocalPlayer;
+    local pg=lp and lp:FindFirstChildOfClass("PlayerGui");
+    local tg=pg and pg:FindFirstChild("TouchGui");
+    local tcf=tg and tg:FindFirstChild("TouchControlFrame");
+    if tcf then
+      local dyn=tcf:FindFirstChild("DynamicThumbstickFrame");
+      local thm=tcf:FindFirstChild("ThumbstickFrame");
+      if _inGuiRect(dyn,px,py,6)or _inGuiRect(thm,px,py,10)then
+        return true
+      end
+    end;
+    return false
+  end;
+
+  _conns[#_conns+1]=_uis.InputBegan:Connect(function(inp,gpe)
+    if inp.UserInputType==Enum.UserInputType.Touch then
+      if not gpe and not _isThumbstickOrHubTouch(inp.Position)then
+        _camTouches[inp]={last=inp.Position,moved=false}
+      end
+    end
+  end);
+
+  _conns[#_conns+1]=_uis.InputChanged:Connect(function(inp)
+    if inp.UserInputType==Enum.UserInputType.Touch then
+      local st=_camTouches[inp];
+      if st then
+        if(inp.Position-st.last).Magnitude>=0.75 then
+          st.moved=true;
+          st.last=inp.Position;
+          _lastTouchMoveAt=os.clock()
+        end
+      end
+    elseif inp.KeyCode==Enum.KeyCode.Thumbstick2 then
+      _gpStickMag=inp.Position.Magnitude
+    elseif inp.UserInputType==Enum.UserInputType.MouseMovement then
+      if _uis:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)or _uis.MouseBehavior==Enum.MouseBehavior.LockCenter then
+        _userCamUntil=os.clock()+0.08
+      end
+    end
+  end);
+
+  _conns[#_conns+1]=_uis.InputEnded:Connect(function(inp)
+    if inp.UserInputType==Enum.UserInputType.Touch then
+      _camTouches[inp]=nil
+    elseif inp.KeyCode==Enum.KeyCode.Thumbstick2 then
+      _gpStickMag=0
+    end
+  end);
+
+  local function _isUserRotatingCam(_now)
+    if _now<_userCamUntil then return true end;
+    for inp,st in pairs(_camTouches)do
+      if inp.UserInputState==Enum.UserInputState.End or inp.UserInputState==Enum.UserInputState.Cancel then
+        _camTouches[inp]=nil
+      elseif st.moved and(_now-_lastTouchMoveAt)<0.35 then
+        return true
+      end
+    end;
+    if _uis:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)then
+      if _uis.MouseBehavior==Enum.MouseBehavior.LockCurrentPosition or _uis:GetMouseDelta().Magnitude>0 then
+        _userCamUntil=_now+0.08;
+        return true
+      end
+    end;
+    if _uis.MouseBehavior==Enum.MouseBehavior.LockCenter and _uis:GetMouseDelta().Magnitude>0 then
+      _userCamUntil=_now+0.08;
+      return true
+    end;
+    if _uis:IsKeyDown(Enum.KeyCode.Left)or _uis:IsKeyDown(Enum.KeyCode.Right)then
+      return true
+    end;
+    if _gpStickMag>0.12 then return true end;
+    return false
+  end;
+
+  local function _rotSame(r1,r2,eps)
+    if not r1 or not r2 then return false end;
+    local th=eps or 0.99998;
+    return r1.LookVector:Dot(r2.LookVector)>=th and r1.RightVector:Dot(r2.RightVector)>=th
+  end;
+
+  local function _shouldLockCam(_cam,_now)
+    if not _cam or _cam.CameraType~=Enum.CameraType.Custom then return false end;
+    if c and c._pvpCamLock then return false end;
+    local lp=_pl.LocalPlayer;
+    local chr=lp and lp.Character;
+    local hm=chr and chr:FindFirstChildOfClass(_K[318795]);
+    if chr and _cam.CameraSubject and not _cam.CameraSubject:IsDescendantOf(chr)then
+      return false
+    end;
+    local _flying=(_gv.__BFCustomTween~=nil)or(c and c.Sailing==true);
+    local _farming=(_gv.__NuBfFarm~=nil);
+    if _flying or _farming then
+      _lastAutoAt=_now
+    end;
+    local _inAuto=_flying or _farming or((_now-_lastAutoAt)<0.45);
+    if not _inAuto then return false end;
+    if not _flying and hm and hm.MoveDirection.Magnitude>0.08 then
+      return false
+    end;
+    return true
+  end;
+
+  local function _cleanupCamGuard()
+    pcall(_rs.UnbindFromRenderStep,_rs,"LootoraCamPre");
+    pcall(_rs.UnbindFromRenderStep,_rs,"LootoraCamPost");
+    for _,cn in ipairs(_conns)do pcall(cn.Disconnect,cn)end;
+    table.clear(_conns);
+    table.clear(_camTouches);
+    _restoreCamModes()
+  end;
+
+  _gv.__LootoraCamGuard={Cleanup=_cleanupCamGuard};
+
+  _rs:BindToRenderStep("LootoraCamPre",Enum.RenderPriority.Camera.Value-1,function()
+    if yj and yj.Gui and not yj.Gui.Parent then
+      _cleanupCamGuard();
+      return
+    end;
+    local _cam=workspace.CurrentCamera;
+    if not _cam then return end;
+    local _curRot=_cam.CFrame.Rotation;
+    if _savedRot and _lastPostRot and not _rotSame(_curRot,_lastPostRot,0.9994)then
+      _savedRot=_curRot
+    end
+  end);
+
+  _rs:BindToRenderStep("LootoraCamPost",Enum.RenderPriority.Camera.Value+1,function()
+    local _cam=workspace.CurrentCamera;
+    if not _cam then return end;
+    local _now=os.clock();
+    if not _shouldLockCam(_cam,_now)then
+      _restoreCamModes();
+      _savedRot=_cam.CFrame.Rotation;
+      _lastPostRot=_savedRot;
+      return
+    end;
+    _applyClassicCamModes();
+    local _curCF=_cam.CFrame;
+    local _curRot=_curCF.Rotation;
+    if not _savedRot then _savedRot=_curRot end;
+    if _isUserRotatingCam(_now)then
+      _savedRot=_curRot;
+      _lastPostRot=_curRot;
+      return
+    end;
+    if not _rotSame(_curRot,_savedRot,0.99998)then
+      local _foc=_cam.Focus.Position;
+      local _dist=(_curCF.Position-_foc).Magnitude;
+      local _fixedCF=CFrame.new(_foc-_savedRot.LookVector*_dist)*_savedRot;
+      _cam.CFrame=_fixedCF;
+      _lastPostRot=_savedRot
+    else
+      _lastPostRot=_curRot
+    end
+  end)
+end;
+c.WatchHurt=function(Vv)if Vv then local zY=Vv:WaitForChild(_K[318795],10)if zY then local nv=zY.Health zY.HealthChanged:Connect(function(WY)if WY<nv then c.HurtAt=os.clock()end nv=WY end)return end end end ]===],2))
+_lootoraReplace(184,string.sub([===[!local function zY(nv,WY,qC,bM)if F(nv,WY.Position)<_K[319403]then return false end if WY.Position.Y<-_K[318280]then return false end if nv.Y<-_K[318280]then return false end local gK,uO=true,((c.FastSeaName and c.FastSeaName())or(fZ and fZ.GetSea and fZ.GetSea())or _K[317083])if gK then if uO==_K[317083]then if c.HasHelm()then local v5=(nv-WY.Position).Magnitude-_K[318057]local ZI=nil for Zd,Tk in f.seaThreePortals do local kl=v5 local er=ZI local c2=kl local hO=(Tk.From-WY.Position).Magnitude+_K[311960]+(nv-Tk.To).Magnitude if hO<c2 then local mf=er v5=hO local NP=mf if F(Tk.From,WY.Position)<=_K[319403]then ZI=Tk else v5=c2 ZI=NP end else local mf=er v5=c2 ZI=mf end end local nx=ZI if nx then if(nx.From-WY.Position).Magnitude>10 then if F(nx.From,WY.Position)>_K[319403]then TF(nx.From,WY,bM,(_K[312149]):format(nx.Name,e(nx.From)))task.wait(0.2)return true end local NP=(_K[312149]):format(nx.Name,e(nx.From))bM(NP)B0(nx.From,{Height=0})task.wait(0.3)return true end local Zd=game:GetService(_K[312940]).LocalPlayer h(nil)Zd:AddTag(_K[315378])local Tk,kl,er=c.Invoke(_K[316261],nx.To)local c2=d local hO=(_K[316330]):format(nx.Name,er)c2(hO)local mf if Tk then mf=Zd local NP=kl if typeof(NP)==_K[312575]then WY.CFrame=CFrame.new(NP)end else mf=Zd end task.wait(3)mf:RemoveTag(_K[315378])return true end return false end return false end return false end return false end ]===],2),string.sub([===[!local function zY(nv,WY,qC,bM)return false end ]===],2))
+_lootoraReplace(185,string.sub([===[!  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    h(nil)
+    local chr0 = plr.Character
+    local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+    if hum0 and (hum0.SeatPart or hum0.Sit) then
+      if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+      pcall(function() hum0.Sit = false end)
+    end
+    WY.AssemblyLinearVelocity = Vector3.zero
+    WY.AssemblyAngularVelocity = Vector3.zero
+    if c.StreamAround then pcall(c.StreamAround, destPos) end
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + 1.8
+    local moved = false
+    local activeHrp = WY
+    while os.clock() < deadline do
+      local chr = plr.Character
+      activeHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not activeHrp or not activeHrp.Parent then break end
+      if (activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.08)
+    end
+    if moved and activeHrp and activeHrp.Parent and ((activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 350) then
+      _settleAfterPortal(plr, activeHrp, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(activeHrp.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if not WY or not WY.Parent or not nv then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    if w.UsePortals == false and gK.Name ~= _K[317028] and gK.Name ~= _K[311791] then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local _, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      h(nil)
+      local chr0 = plr and plr.Character
+      local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+      if hum0 and (hum0.SeatPart or hum0.Sit) then
+        if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+        pcall(function() hum0.Sit = false end)
+      end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+      bM(("Portal -> %*"):format(gK.Name))
+      for idxD, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed then
+            local curHrp = (plr and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")) or WY
+            if curHrp and curHrp.Parent then curHrp.CFrame = CFrame.new(landed) end
+          end
+          local tEnd = os.clock() + ((idxD == 1 or landed) and 0.65 or 0.25)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+              if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+              local settleEnd = os.clock() + 0.2
+              while os.clock() < settleEnd and aHrp.Parent do
+                aHrp.AssemblyLinearVelocity = Vector3.zero
+                aHrp.AssemblyAngularVelocity = Vector3.zero
+                if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+                task.wait(0.05)
+              end
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 3.5
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 6
+      end
+      return false
+    end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 20
+    return false
+  end
+
+  local function _enterPhysicalPortalEdge(WY, edge, bM)
+    local distToPad = (edge.From - WY.Position).Magnitude
+    if distToPad > 9 then
+      bM(("Fly To Portal %* %*"):format(edge.Name, e(edge.From)))
+      B0(edge.From, {Height = 0})
+      task.wait(0.25)
+      return true
+    end
+    local plr = _Players.LocalPlayer
+    local startPos = WY.Position
+    h(nil)
+    WY.AssemblyLinearVelocity = Vector3.zero
+    bM(("Enter Portal %*"):format(edge.Name))
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", edge.To)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    if not landedTarget then
+      pcall(function()
+        for _, bp in ipairs(workspace:GetPartBoundsInRadius(edge.From, 24)) do
+          if bp:IsA("BasePart") and bp:FindFirstChildOfClass("TouchTransmitter") then
+            WY.CFrame = CFrame.new(bp.Position)
+            if type(firetouchinterest) == "function" then
+              firetouchinterest(WY, bp, 0)
+              task.wait()
+              firetouchinterest(WY, bp, 1)
+            end
+            break
+          end
+        end
+      end)
+    end
+    local tEnd = os.clock() + 1.8
+    local jumped = false
+    while os.clock() < tEnd do
+      if not WY.Parent then break end
+      if (WY.Position - startPos).Magnitude > 400 then
+        jumped = true
+        break
+      end
+      task.wait(0.1)
+    end
+    if jumped and WY.Parent then
+      _settleAfterPortal(plr, WY, landedTarget)
+      d(("[Move] Portal Jump %* -> %*"):format(edge.Name, e(WY.Position)))
+      return true
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    c._portalEdgeBlocked[edge.Key] = os.clock() + 180
+    d(("[Move] Portal Locked/Unavailable %* (%*), Fallback"):format(edge.Name, tostring(msg or "no move")))
+    return false
+  end
+
+  local function _pickBestSea3Edge(nv, curPos, maxWalkDist)
+    local edges = _getSea3PortalEdges()
+    local now = os.clock()
+    local direct = _travelDist(nv, curPos, "Sea3")
+    local bestCost = direct - 1100
+    local bestFirstEdge = nil
+    local maxWalk = maxWalkDist or 3000
+    for _, e1 in ipairs(edges) do
+      if (c._portalEdgeBlocked[e1.Key] or 0) < now then
+        local walk1 = _travelDist(e1.From, curPos, "Sea3")
+        if walk1 <= maxWalk then
+          local c1 = walk1 + 450 + _travelDist(nv, e1.To, "Sea3")
+          if c1 < bestCost then
+            bestCost = c1
+            bestFirstEdge = e1
+          end
+          for _, e2 in ipairs(edges) do
+            if e2.Key ~= e1.Key and (c._portalEdgeBlocked[e2.Key] or 0) < now then
+              local hubGap = (e1.To - e2.From).Magnitude
+              if hubGap < 150 then
+                local c2 = walk1 + 450 + hubGap + 450 + _travelDist(nv, e2.To, "Sea3")
+                if c2 < bestCost then
+                  bestCost = c2
+                  bestFirstEdge = e1
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+    return bestFirstEdge
+  end
+
+  -- Zero-walk instant requestEntrance when a portal destination is already right at `nv` (<= maxRem studs)
+  c.TryInstantRequestPortal = function(nv, WY, bM, maxRem)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    local curPos = WY.Position
+    local sea = _curSea()
+    local direct = _travelDist(nv, curPos, sea)
+    if direct < 1100 or curPos.Y < -500 or nv.Y < -500 then return false end
+    local now = os.clock()
+    local list = _reqEntBySea[sea] or {}
+    local bestDest, bestPos = nil, nil
+    local bestRem = math.min(maxRem or (direct - 1050), direct - 800)
+    for _, dEnt in ipairs(list) do
+      if (c._portalDestBlocked[dEnt.Key] or 0) < now then
+        local dPos = _resolveMapSpec(dEnt)
+        if dPos and _travelDist(curPos, dPos, sea) > 350 then
+          local rem = _travelDist(nv, dPos, sea)
+          if rem < bestRem then
+            bestRem = rem
+            bestDest = dEnt
+            bestPos = dPos
+          end
+        end
+      end
+    end
+    if bestDest and bestPos then
+      bM(("Portal -> %*"):format(bestDest.Name))
+      local okTp = _tryRequestEntrance(WY, bestPos, bestDest.Name)
+      if okTp then return true end
+      c._portalDestBlocked[bestDest.Key] = os.clock() + 90
+    end
+    return false
+  end
+
+  c.SmartPortalTravel = function(nv, WY, qC, bM, gK)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    local curPos = WY.Position
+    local sea = _curSea()
+    if _travelDist(nv, curPos, sea) < 1400 or curPos.Y < -500 or nv.Y < -500 then return false end
+    if c.TryInstantRequestPortal(nv, WY, bM, nil) then return true end
+    if sea == "Sea3" then
+      local nearEdge = _pickBestSea3Edge(nv, curPos, 1100)
+      if nearEdge then
+        return _enterPhysicalPortalEdge(WY, nearEdge, bM)
+      end
+    end
+    return false
+  end
+
+  c.WalkPortalTravel = function(nv, WY, qC, bM, gK)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    local curPos = WY.Position
+    if _curSea() ~= "Sea3" then return false end
+    if _travelDist(nv, curPos, "Sea3") < 1800 or curPos.Y < -500 or nv.Y < -500 then return false end
+    local bestEdge = _pickBestSea3Edge(nv, curPos, 2800)
+    if bestEdge then
+      return _enterPhysicalPortalEdge(WY, bestEdge, bM)
+    end
+    return false
+  end
+
+]===],2),string.sub([===[!  local function _isInCombatForPortal(plr)
+    if plr and plr:GetAttribute("InCombat") == true then return true end
+    local lastCombat = math.max(c.FightAt or 0, c.HurtAt or 0)
+    if lastCombat > 0 and (os.clock() - lastCombat) < 9.5 then return true end
+    return false
+  end
+  c.IsInCombatForPortal = _isInCombatForPortal
+
+  local function _tryRequestEntrance(WY, destPos, label)
+    if c.IsInRaid and c.IsInRaid() then return false, "InRaid" end
+    local plr = _Players.LocalPlayer
+    if not plr or not WY or not WY.Parent or not destPos then return false, nil end
+    local beforePos = WY.Position
+    local chr0 = plr.Character
+    local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+    if hum0 and (hum0.SeatPart or hum0.Sit) then
+      h(nil)
+      if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+      pcall(function() hum0.Sit = false end)
+    end
+    if c.StreamAround then pcall(c.StreamAround, destPos) end
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", destPos)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      h(nil)
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+      WY.CFrame = CFrame.new(ret)
+    end
+    local deadline = os.clock() + (landedTarget and 1.25 or 0.10)
+    local moved = false
+    local activeHrp = WY
+    while os.clock() < deadline do
+      local chr = plr.Character
+      activeHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+      if not activeHrp or not activeHrp.Parent then break end
+      if (activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 500 then
+        moved = true
+        break
+      end
+      task.wait(0.05)
+    end
+    if moved and activeHrp and activeHrp.Parent and ((activeHrp.Position - destPos).Magnitude < 450 or (activeHrp.Position - beforePos).Magnitude > 350) then
+      h(nil)
+      _settleAfterPortal(plr, activeHrp, landedTarget)
+      d(("[Move] Fast Portal %* -> %*"):format(label, e(activeHrp.Position)))
+      return true, msg
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    return false, tostring(msg or ret or "")
+  end
+
+  -- Fast instant requestEntrance for enclosed boundary portals (Underwater City, Cursed Ship, Upper Skylands)
+  c.FastBoundaryPortal = function(nv, WY, qC, bM)
+    if not WY or not WY.Parent or not nv then return false end
+    local gK, isExit = c.FindPortal(nv, WY.Position)
+    if not gK or gK.Name == "Mirror Dimension" then return false end
+    if w.UsePortals == false and gK.Name ~= _K[317028] and gK.Name ~= _K[311791] then return false end
+    local bKey = gK.Name .. (isExit and "_Out" or "_In")
+    if (c._walkOnlyBoundary[bKey] or 0) > os.clock() then return false end
+    if gK.Name == _K[311791] and c.FindUnderwaterPortalInfo then
+      local _, _, destList = c.FindUnderwaterPortalInfo(isExit, WY.Position)
+      local plr = _Players.LocalPlayer
+      local beforePos = WY.Position
+      h(nil)
+      local chr0 = plr and plr.Character
+      local hum0 = chr0 and chr0:FindFirstChildOfClass("Humanoid")
+      if hum0 and (hum0.SeatPart or hum0.Sit) then
+        if c.LeaveSeat then pcall(c.LeaveSeat, hum0) end
+        pcall(function() hum0.Sit = false end)
+      end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+      bM(("Portal -> %*"):format(gK.Name))
+      for idxD, dPos in ipairs(destList or {}) do
+        if (beforePos - dPos).Magnitude >= 200 then
+          if c.StreamAround then pcall(c.StreamAround, dPos) end
+          if plr then pcall(plr.AddTag, plr, "Teleporting") end
+          local ok, ret = c.Invoke("requestEntrance", dPos)
+          local landed = (ok and typeof(ret) == "Vector3") and ret or nil
+          if landed then
+            local curHrp = (plr and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")) or WY
+            if curHrp and curHrp.Parent then curHrp.CFrame = CFrame.new(landed) end
+          end
+          local tEnd = os.clock() + ((idxD == 1 or landed) and 0.65 or 0.25)
+          while os.clock() < tEnd do
+            local chr = plr and plr.Character
+            local aHrp = (chr and chr:FindFirstChild("HumanoidRootPart")) or WY
+            if not aHrp or not aHrp.Parent then break end
+            if c.IsUnderwaterCity(aHrp.Position) == (not isExit) or (aHrp.Position - beforePos).Magnitude > 450 then
+              if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+              if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+              local settleEnd = os.clock() + 0.2
+              while os.clock() < settleEnd and aHrp.Parent do
+                aHrp.AssemblyLinearVelocity = Vector3.zero
+                aHrp.AssemblyAngularVelocity = Vector3.zero
+                if c.StepClearOfUnderwaterPad then pcall(c.StepClearOfUnderwaterPad, aHrp, isExit) end
+                task.wait(0.05)
+              end
+              d(("[Move] Fast Portal %* -> %*"):format(gK.Name, e(aHrp.Position)))
+              return true
+            end
+            task.wait(0.05)
+          end
+          if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+        end
+      end
+      if plr then pcall(plr.RemoveTag, plr, "Teleporting") end
+      c._walkOnlyBoundary[bKey] = os.clock() + 3.5
+      if not isExit and c._portalDestBlocked then
+        c._portalDestBlocked["S1_Underwater"] = os.clock() + 6
+      end
+      return false
+    end
+    local destSpec = isExit and gK.ExitDestination or gK.EntranceDestination
+    local destPos = _resolveMapSpec(destSpec)
+    if not destPos or (WY.Position - destPos).Magnitude < 200 then return false end
+    bM(("Portal -> %*"):format(gK.Name))
+    local okTp = _tryRequestEntrance(WY, destPos, gK.Name)
+    if okTp then return true end
+    c._walkOnlyBoundary[bKey] = os.clock() + 20
+    return false
+  end
+
+  local function _enterPhysicalPortalEdge(WY, edge, bM)
+    local distToPad = (edge.From - WY.Position).Magnitude
+    if distToPad > 9 then
+      bM(("Fly To Portal %* %*"):format(edge.Name, e(edge.From)))
+      B0(edge.From, {Height = 0, SmoothTime = 0})
+      task.wait(0.12)
+      return true
+    end
+    local plr = _Players.LocalPlayer
+    local startPos = WY.Position
+    h(nil)
+    WY.AssemblyLinearVelocity = Vector3.zero
+    bM(("Enter Portal %*"):format(edge.Name))
+    plr:AddTag("Teleporting")
+    local ok, ret, msg = c.Invoke("requestEntrance", edge.To)
+    local landedTarget = nil
+    if ok and typeof(ret) == "Vector3" then
+      landedTarget = ret
+      WY.CFrame = CFrame.new(ret)
+    end
+    if not landedTarget then
+      pcall(function()
+        for _, bp in ipairs(workspace:GetPartBoundsInRadius(edge.From, 24)) do
+          if bp:IsA("BasePart") and bp:FindFirstChildOfClass("TouchTransmitter") then
+            WY.CFrame = CFrame.new(bp.Position)
+            if type(firetouchinterest) == "function" then
+              firetouchinterest(WY, bp, 0)
+              task.wait()
+              firetouchinterest(WY, bp, 1)
+            end
+            break
+          end
+        end
+      end)
+    end
+    local tEnd = os.clock() + (landedTarget and 1.25 or 0.55)
+    local jumped = false
+    while os.clock() < tEnd do
+      if not WY.Parent then break end
+      if (WY.Position - startPos).Magnitude > 400 then
+        jumped = true
+        break
+      end
+      task.wait(0.06)
+    end
+    if jumped and WY.Parent then
+      _settleAfterPortal(plr, WY, landedTarget)
+      d(("[Move] Portal Jump %* -> %*"):format(edge.Name, e(WY.Position)))
+      return true
+    end
+    pcall(plr.RemoveTag, plr, "Teleporting")
+    c._portalEdgeBlocked[edge.Key] = os.clock() + 240
+    d(("[Move] Portal Locked/Unavailable %* (%*), Fallback"):format(edge.Name, tostring(msg or "no move")))
+    return false
+  end
+
+  local function _pickBestSea3Edge(nv, curPos, maxWalkDist)
+    if not (c.HasHelm and c.HasHelm()) then return nil end
+    local edges = _getSea3PortalEdges()
+    local now = os.clock()
+    local direct = _travelDist(nv, curPos, "Sea3")
+    local bestCost = direct - 1300
+    local bestFirstEdge = nil
+    local maxWalk = math.min(maxWalkDist or 220, 220)
+    local goalXZ = Vector3.new(nv.X - curPos.X, 0, nv.Z - curPos.Z)
+    for _, e1 in ipairs(edges) do
+      if (c._portalEdgeBlocked[e1.Key] or 0) < now then
+        local walk1 = _travelDist(e1.From, curPos, "Sea3")
+        if walk1 <= maxWalk then
+          local padXZ = Vector3.new(e1.From.X - curPos.X, 0, e1.From.Z - curPos.Z)
+          local forwardOk = (walk1 <= 36) or (goalXZ.Magnitude < 1) or (padXZ.Magnitude > 0.1 and padXZ.Unit:Dot(goalXZ.Unit) >= -0.15)
+          if forwardOk then
+            local c1 = walk1 + 450 + _travelDist(nv, e1.To, "Sea3")
+            if c1 < bestCost then
+              bestCost = c1
+              bestFirstEdge = e1
+            end
+            for _, e2 in ipairs(edges) do
+              if e2.Key ~= e1.Key and (c._portalEdgeBlocked[e2.Key] or 0) < now then
+                local hubGap = (e1.To - e2.From).Magnitude
+                if hubGap < 150 then
+                  local c2 = walk1 + 450 + hubGap + 450 + _travelDist(nv, e2.To, "Sea3")
+                  if c2 < bestCost then
+                    bestCost = c2
+                    bestFirstEdge = e1
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+    return bestFirstEdge
+  end
+
+  -- Zero-walk instant requestEntrance when a portal destination is already right at `nv` (<= maxRem studs)
+  c.TryInstantRequestPortal = function(nv, WY, bM, maxRem)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    local plr = _Players.LocalPlayer
+    if _isInCombatForPortal(plr) then return false end
+    local curPos = WY.Position
+    local sea = _curSea()
+    local direct = _travelDist(nv, curPos, sea)
+    if direct < 1200 or curPos.Y < -500 or nv.Y < -500 then return false end
+    local now = os.clock()
+    local list = _reqEntBySea[sea] or {}
+    local bestDest, bestPos = nil, nil
+    local bestRem = math.min(maxRem or (direct - 1050), direct - 850)
+    for _, dEnt in ipairs(list) do
+      if (c._portalDestBlocked[dEnt.Key] or 0) < now then
+        local dPos = _resolveMapSpec(dEnt)
+        if dPos and _travelDist(curPos, dPos, sea) > 350 then
+          local rem = _travelDist(nv, dPos, sea)
+          if rem < bestRem then
+            bestRem = rem
+            bestDest = dEnt
+            bestPos = dPos
+          end
+        end
+      end
+    end
+    if bestDest and bestPos then
+      bM(("Portal -> %*"):format(bestDest.Name))
+      local okTp = _tryRequestEntrance(WY, bestPos, bestDest.Name)
+      if okTp then return true end
+      c._portalDestBlocked[bestDest.Key] = os.clock() + 120
+    end
+    return false
+  end
+
+  c.SmartPortalTravel = function(nv, WY, qC, bM, gK)
+    if w.UsePortals == false or not WY or not WY.Parent then return false end
+    if _isInCombatForPortal(_Players.LocalPlayer) then return false end
+    local curPos = WY.Position
+    local sea = _curSea()
+    if _travelDist(nv, curPos, sea) < 1500 or curPos.Y < -500 or nv.Y < -500 then return false end
+    if c.TryInstantRequestPortal(nv, WY, bM, nil) then return true end
+    if sea == "Sea3" then
+      local nearEdge = _pickBestSea3Edge(nv, curPos, 220)
+      if nearEdge then
+        return _enterPhysicalPortalEdge(WY, nearEdge, bM)
+      end
+    end
+    return false
+  end
+
+  c.WalkPortalTravel = function(nv, WY, qC, bM, gK)
+    return false
+  end
+
+]===],2))
+_lootoraReplace(186,string.sub([===[!  c.PortalFruitWarp = function(nv, WY, qC, bM, gK)
+    if w.UsePortalC == false or c._warpingPortalC then return false end
+    if not WY or not WY.Parent or not nv then return false end
+    local now = os.clock()
+    if now < (c._portalCReadyAt or 0) then return false end
+    local curPos = WY.Position
+    local sea = _curSea()
+    if _travelDist(nv, curPos, sea) < 1100 or curPos.Y < -500 or nv.Y < -500 then return false end
+    if c.MirrorTarget and (c.MirrorTarget(nv) or c.MirrorTarget(curPos)) then return false end
+
+    local plr = _Players.LocalPlayer
+    local chr = plr and plr.Character
+    local hum = chr and chr:FindFirstChildOfClass("Humanoid")
+    if not chr or not hum or hum.Health <= 0 then return false end
+    local enVal = chr:FindFirstChild("Energy")
+    if enVal and tonumber(enVal.Value) and tonumber(enVal.Value) < 100 then return false end
+
+    local portalTool = c.FindPortalFruitTool()
+    if not portalTool then return false end
+
+    local ranked = _rankedWarpCandidates(nv, curPos)
+    if #ranked == 0 then return false end
+
+    c._warpingPortalC = true
+    local warpedOk = false
+    local okRun, errRun = pcall(function()
+      local pgui = plr:FindFirstChildOfClass("PlayerGui")
+      if not pgui then return end
+
+      h(nil)
+      if hum.SeatPart or hum.Sit then
+        if c.LeaveSeat then pcall(c.LeaveSeat, hum) end
+        pcall(function()
+          local sw = hum.SeatPart and hum.SeatPart:FindFirstChild("SeatWeld")
+          if sw then sw:Destroy() end
+          hum.Sit = false
+        end)
+        task.wait(0.1)
+      end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+
+      if portalTool.Parent ~= chr then
+        pcall(hum.EquipTool, hum, portalTool)
+        local eqEnd = os.clock() + 0.9
+        while os.clock() < eqEnd and portalTool.Parent ~= chr do
+          task.wait(0.05)
+        end
+      end
+      if portalTool.Parent ~= chr then
+        c._portalCReadyAt = os.clock() + 4
+        return
+      end
+
+      -- Wait for Portal-Portal client script to bind ContextActionService / Skills HUD
+      local mainGui = pgui:FindFirstChild("Main")
+      local skRoot = mainGui and mainGui:FindFirstChild("Skills")
+      local toolSk = nil
+      local skWaitEnd = os.clock() + 0.45
+      while os.clock() < skWaitEnd do
+        mainGui = mainGui or pgui:FindFirstChild("Main")
+        skRoot = skRoot or (mainGui and mainGui:FindFirstChild("Skills"))
+        toolSk = skRoot and skRoot:FindFirstChild(portalTool.Name)
+        if toolSk then break end
+        task.wait(0.05)
+      end
+      task.wait(0.18)
+
+      -- Genuine [C] cooldown check: NEVER abort on nil ReadSkillFrame! Only defer if visible Cooldown bar > 4%
+      local cSk = toolSk and toolSk:FindFirstChild("C")
+      local cdBar = cSk and cSk:FindFirstChild("Cooldown")
+      if cdBar and cdBar:IsA("GuiObject") and cdBar.Visible and cdBar.Size.X.Scale > 0.04 then
+        c._portalCReadyAt = os.clock() + math.clamp(cdBar.Size.X.Scale * 16.5, 2.5, 16.5)
+        return
+      end
+
+      -- Snapshot ONLY genuinely on-screen GuiButtons BEFORE pressing [C] (plus Skills HUD buttons)
+      local preButtons = setmetatable({}, {__mode = "k"})
+      for _, sg in ipairs(pgui:GetChildren()) do
+        if not _isIgnoredGui(sg) then
+          for _, dObj in ipairs(sg:GetDescendants()) do
+            if dObj:IsA("GuiButton") and _isActuallyVisibleOnScreen(dObj) then
+              preButtons[dObj] = true
+            end
+          end
+        end
+      end
+      if skRoot then
+        for _, dObj in ipairs(skRoot:GetDescendants()) do
+          if dObj:IsA("GuiButton") then preButtons[dObj] = true end
+        end
+      end
+
+      bM(("Portal [C] -> %*"):format(ranked[1].Island.Key))
+
+      -- Ensure Mouse.Hit is valid before invoking DevilFruit casFunc
+      pcall(function()
+        local ms = g(_RS.Mouse)
+        if type(ms) == "table" then
+          local fwd = WY.Position + Vector3.new(0, 0, -20)
+          ms.Hit = CFrame.lookAt(fwd, fwd + Vector3.new(0, 0, -1))
+        end
+      end)
+
+      local H3 = c.Need(_RS.Global)
+      local function _fireCasC()
+        if H3 and type(H3.casFunc) == "function" then
+          local bindEv = Instance.new("BindableEvent")
+          local fakeInput = {
+            KeyCode = Enum.KeyCode.C,
+            UserInputState = Enum.UserInputState.Begin,
+            Changed = bindEv.Event,
+            Position = Vector2.new(400, 300),
+          }
+          task.spawn(function()
+            pcall(H3.casFunc, "DevilFruit", Enum.UserInputState.Begin, fakeInput, Enum.KeyCode.C)
+          end)
+          task.wait(0.1)
+          fakeInput.UserInputState = Enum.UserInputState.End
+          bindEv:Fire("UserInputState")
+          bindEv:Destroy()
+          return true
+        end
+        return false
+      end
+
+      local function _fireVimC()
+        pcall(function()
+          _VIM:SendKeyEvent(true, Enum.KeyCode.C, false, game)
+          task.wait(0.08)
+          _VIM:SendKeyEvent(false, Enum.KeyCode.C, false, game)
+        end)
+      end
+
+      local function _fireMobileHudC()
+        pcall(function()
+          if cSk then
+            if cSk:IsA("GuiButton") then _activateGuiButton(cSk) end
+            for _, ch in ipairs(cSk:GetDescendants()) do
+              if ch:IsA("GuiButton") then _activateGuiButton(ch) end
+            end
+          end
+        end)
+        _fireCasC()
+      end
+
+      if not _fireCasC() then
+        _fireVimC()
+      end
+
+      -- Poll up to 1.85s for World Warp island buttons across PC & Mobile UIs
+      local matchedBtn, matchedIsland, warpGui = nil, nil, nil
+      local sentVimAt, sentMobAt = false, false
+      local t0 = os.clock()
+      local uiDeadline = t0 + 1.85
+      while os.clock() < uiDeadline and not matchedBtn do
+        local elapsed = os.clock() - t0
+        if elapsed > 0.30 and not sentVimAt then
+          sentVimAt = true
+          _fireVimC()
+        elseif elapsed > 0.65 and not sentMobAt then
+          sentMobAt = true
+          _fireMobileHudC()
+        end
+
+        local newBtns = {}
+        for _, sg in ipairs(pgui:GetChildren()) do
+          if not _isIgnoredGui(sg) then
+            for _, dObj in ipairs(sg:GetDescendants()) do
+              if dObj:IsA("GuiButton") and not preButtons[dObj] and (not skRoot or not dObj:IsDescendantOf(skRoot)) and _isActuallyVisibleOnScreen(dObj) then
+                local ownT, cardT = _extractButtonTexts(dObj)
+                newBtns[#newBtns + 1] = {Btn = dObj, Own = ownT, Card = cardT, Gui = sg}
+              end
+            end
+          end
+        end
+
+        if #newBtns > 0 then
+          for _, cand in ipairs(ranked) do
+            -- Pass 1: direct button text match
+            for _, alias in ipairs(cand.Island.Aliases) do
+              local normAlias = _normStr(alias)
+              for _, nb in ipairs(newBtns) do
+                if normAlias ~= "" and string.find(nb.Own, normAlias, 1, true) then
+                  matchedBtn = nb.Btn
+                  matchedIsland = cand.Island
+                  warpGui = nb.Gui
+                  break
+                end
+              end
+              if matchedBtn then break end
+            end
+            if matchedBtn then break end
+            -- Pass 2: card container text match (when button says "Teleport"/"Select"/icon inside an island row)
+            for _, alias in ipairs(cand.Island.Aliases) do
+              local normAlias = _normStr(alias)
+              for _, nb in ipairs(newBtns) do
+                if normAlias ~= "" and string.find(nb.Card, normAlias, 1, true) then
+                  matchedBtn = nb.Btn
+                  matchedIsland = cand.Island
+                  warpGui = nb.Gui
+                  break
+                end
+              end
+              if matchedBtn then break end
+            end
+            if matchedBtn then break end
+          end
+        end
+        if not matchedBtn then task.wait(0.07) end
+      end
+
+      if not matchedBtn then
+        pcall(hum.UnequipTools, hum)
+        c._portalCReadyAt = os.clock() + 8
+        return
+      end]===],2),string.sub([===[!  c.PortalFruitWarp = function(nv, WY, qC, bM, gK)
+    if w.UsePortalC == false or c._warpingPortalC then return false end
+    if not WY or not WY.Parent or not nv then return false end
+    local now = os.clock()
+    if now < (c._portalCReadyAt or 0) then return false end
+    if c.IsInCombatForPortal and c.IsInCombatForPortal(_Players.LocalPlayer) then return false end
+    if c._portalCFailPos and (c._portalCFailPos - nv).Magnitude < 550 and now < (c._portalCFailUntil or 0) then
+      return false
+    end
+    local curPos = WY.Position
+    local sea = _curSea()
+    if _travelDist(nv, curPos, sea) < 1100 or curPos.Y < -500 or nv.Y < -500 then return false end
+    if c.MirrorTarget and (c.MirrorTarget(nv) or c.MirrorTarget(curPos)) then return false end
+
+    local plr = _Players.LocalPlayer
+    local chr = plr and plr.Character
+    local hum = chr and chr:FindFirstChildOfClass("Humanoid")
+    if not chr or not hum or hum.Health <= 0 then return false end
+    local enVal = chr:FindFirstChild("Energy")
+    if enVal and tonumber(enVal.Value) and tonumber(enVal.Value) < 100 then return false end
+
+    local portalTool = c.FindPortalFruitTool()
+    if not portalTool then return false end
+
+    local ranked = _rankedWarpCandidates(nv, curPos)
+    if #ranked == 0 then return false end
+
+    c._warpingPortalC = true
+    local warpedOk = false
+    local okRun, errRun = pcall(function()
+      local pgui = plr:FindFirstChildOfClass("PlayerGui")
+      if not pgui then return end
+
+      h(nil)
+      if hum.SeatPart or hum.Sit then
+        if c.LeaveSeat then pcall(c.LeaveSeat, hum) end
+        pcall(function()
+          local sw = hum.SeatPart and hum.SeatPart:FindFirstChild("SeatWeld")
+          if sw then sw:Destroy() end
+          hum.Sit = false
+        end)
+        task.wait(0.1)
+      end
+      WY.AssemblyLinearVelocity = Vector3.zero
+      WY.AssemblyAngularVelocity = Vector3.zero
+
+      if portalTool.Parent ~= chr then
+        pcall(hum.EquipTool, hum, portalTool)
+        local eqEnd = os.clock() + 0.9
+        while os.clock() < eqEnd and portalTool.Parent ~= chr do
+          task.wait(0.05)
+        end
+      end
+      if portalTool.Parent ~= chr then
+        c._portalCReadyAt = os.clock() + 4
+        return
+      end
+
+      -- Wait for Portal-Portal client script to bind ContextActionService / Skills HUD
+      local mainGui = pgui:FindFirstChild("Main")
+      local skRoot = mainGui and mainGui:FindFirstChild("Skills")
+      local toolSk = nil
+      local skWaitEnd = os.clock() + 0.45
+      while os.clock() < skWaitEnd do
+        mainGui = mainGui or pgui:FindFirstChild("Main")
+        skRoot = skRoot or (mainGui and mainGui:FindFirstChild("Skills"))
+        toolSk = skRoot and skRoot:FindFirstChild(portalTool.Name)
+        if toolSk then break end
+        task.wait(0.05)
+      end
+      task.wait(0.18)
+
+      -- Genuine [C] cooldown check: NEVER abort on nil ReadSkillFrame! Only defer if visible Cooldown bar > 4%
+      local cSk = toolSk and toolSk:FindFirstChild("C")
+      local cdBar = cSk and cSk:FindFirstChild("Cooldown")
+      if cdBar and cdBar:IsA("GuiObject") and cdBar.Visible and cdBar.Size.X.Scale > 0.04 then
+        c._portalCReadyAt = os.clock() + math.clamp(cdBar.Size.X.Scale * 16.5, 2.5, 16.5)
+        return
+      end
+
+      -- Snapshot ONLY genuinely on-screen GuiButtons BEFORE pressing [C] (plus Skills HUD buttons)
+      local preButtons = setmetatable({}, {__mode = "k"})
+      for _, sg in ipairs(pgui:GetChildren()) do
+        if not _isIgnoredGui(sg) then
+          for _, dObj in ipairs(sg:GetDescendants()) do
+            if dObj:IsA("GuiButton") and _isActuallyVisibleOnScreen(dObj) then
+              preButtons[dObj] = true
+            end
+          end
+        end
+      end
+      if skRoot then
+        for _, dObj in ipairs(skRoot:GetDescendants()) do
+          if dObj:IsA("GuiButton") then preButtons[dObj] = true end
+        end
+      end
+
+      bM(("Portal [C] -> %*"):format(ranked[1].Island.Key))
+
+      -- Ensure Mouse.Hit is valid before invoking DevilFruit casFunc
+      pcall(function()
+        local ms = g(_RS.Mouse)
+        if type(ms) == "table" then
+          local fwd = WY.Position + Vector3.new(0, 0, -20)
+          ms.Hit = CFrame.lookAt(fwd, fwd + Vector3.new(0, 0, -1))
+        end
+      end)
+
+      local H3 = c.Need(_RS.Global)
+      local function _fireCasC()
+        if H3 and type(H3.casFunc) == "function" then
+          local bindEv = Instance.new("BindableEvent")
+          local fakeInput = {
+            KeyCode = Enum.KeyCode.C,
+            UserInputState = Enum.UserInputState.Begin,
+            Changed = bindEv.Event,
+            Position = Vector2.new(400, 300),
+          }
+          task.spawn(function()
+            pcall(H3.casFunc, "DevilFruit", Enum.UserInputState.Begin, fakeInput, Enum.KeyCode.C)
+          end)
+          task.wait(0.1)
+          fakeInput.UserInputState = Enum.UserInputState.End
+          bindEv:Fire("UserInputState")
+          bindEv:Destroy()
+          return true
+        end
+        return false
+      end
+
+      local function _fireVimC()
+        pcall(function()
+          _VIM:SendKeyEvent(true, Enum.KeyCode.C, false, game)
+          task.wait(0.08)
+          _VIM:SendKeyEvent(false, Enum.KeyCode.C, false, game)
+        end)
+      end
+
+      local function _fireMobileHudC()
+        pcall(function()
+          if cSk then
+            if cSk:IsA("GuiButton") then _activateGuiButton(cSk) end
+            for _, ch in ipairs(cSk:GetDescendants()) do
+              if ch:IsA("GuiButton") then _activateGuiButton(ch) end
+            end
+          end
+        end)
+        _fireCasC()
+      end
+
+      if not _fireCasC() then
+        _fireVimC()
+      end
+
+      -- Poll up to 1.85s for World Warp island buttons across PC & Mobile UIs
+      local matchedBtn, matchedIsland, warpGui = nil, nil, nil
+      local sentVimAt, sentMobAt = false, false
+      local t0 = os.clock()
+      local uiDeadline = t0 + 1.85
+      while os.clock() < uiDeadline and not matchedBtn do
+        local elapsed = os.clock() - t0
+        if elapsed > 0.30 and not sentVimAt then
+          sentVimAt = true
+          _fireVimC()
+        elseif elapsed > 0.65 and not sentMobAt then
+          sentMobAt = true
+          _fireMobileHudC()
+        end
+
+        local newBtns = {}
+        for _, sg in ipairs(pgui:GetChildren()) do
+          if not _isIgnoredGui(sg) then
+            for _, dObj in ipairs(sg:GetDescendants()) do
+              if dObj:IsA("GuiButton") and not preButtons[dObj] and (not skRoot or not dObj:IsDescendantOf(skRoot)) and _isActuallyVisibleOnScreen(dObj) then
+                local ownT, cardT = _extractButtonTexts(dObj)
+                newBtns[#newBtns + 1] = {Btn = dObj, Own = ownT, Card = cardT, Gui = sg}
+              end
+            end
+          end
+        end
+
+        if #newBtns > 0 then
+          for _, cand in ipairs(ranked) do
+            -- Pass 1: direct button text match
+            for _, alias in ipairs(cand.Island.Aliases) do
+              local normAlias = _normStr(alias)
+              for _, nb in ipairs(newBtns) do
+                if normAlias ~= "" and string.find(nb.Own, normAlias, 1, true) then
+                  matchedBtn = nb.Btn
+                  matchedIsland = cand.Island
+                  warpGui = nb.Gui
+                  break
+                end
+              end
+              if matchedBtn then break end
+            end
+            if matchedBtn then break end
+            -- Pass 2: card container text match (when button says "Teleport"/"Select"/icon inside an island row)
+            for _, alias in ipairs(cand.Island.Aliases) do
+              local normAlias = _normStr(alias)
+              for _, nb in ipairs(newBtns) do
+                if normAlias ~= "" and string.find(nb.Card, normAlias, 1, true) then
+                  matchedBtn = nb.Btn
+                  matchedIsland = cand.Island
+                  warpGui = nb.Gui
+                  break
+                end
+              end
+              if matchedBtn then break end
+            end
+            if matchedBtn then break end
+          end
+        end
+        if not matchedBtn then task.wait(0.07) end
+      end
+
+      if not matchedBtn then
+        pcall(hum.UnequipTools, hum)
+        c._portalCFailPos = nv
+        c._portalCFailUntil = os.clock() + 65
+        c._portalCReadyAt = os.clock() + 14
+        return
+      end]===],2))
+_lootoraReplace(187,string.sub([===[!if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then TF(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))))task.wait(0.2)return true end if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then bM(_K[317765])B0(Vector3 .new(-16269.4,24,1371.7),{Height=0})task.wait(0.2)return true end h(nil)bM(_K[317449])local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796])if er then pcall(er.InvokeServer,er,_K[317950])end task.wait(3)return true end end if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))task.wait(0.2)return true end end end ]===],2),string.sub([===[!if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then TF(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))))return true end if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then bM(_K[317765])B0(Vector3 .new(-16269.4,24,1371.7),{Height=0})task.wait(0.12)return true end h(nil)bM(_K[317449])local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796])if er then pcall(er.InvokeServer,er,_K[317950])end task.wait(3)return true end end if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))return true end end end ]===],2))
+_lootoraReplace(188,string.sub([===[!C8 .Lock=function(vK)f3:UnbindFromRenderStep(_K[318685])if vK then f3:BindToRenderStep(_K[318685],Enum.RenderPriority.Camera.Value+1,function()local Bg=C8 .Root()if Bg then local j5=workspace.CurrentCamera j5 .CFrame=CFrame.lookAt(j5 .CFrame.Position,Bg.Position)return end end)return end end ]===],2),string.sub([===[!C8 .Lock=function(vK)if c then c._pvpCamLock=(vK==true)end f3:UnbindFromRenderStep(_K[318685])if vK then f3:BindToRenderStep(_K[318685],Enum.RenderPriority.Camera.Value+1,function()local Bg=C8 .Root()if Bg then local j5=workspace.CurrentCamera j5 .CFrame=CFrame.lookAt(j5 .CFrame.Position,Bg.Position)return end end)return end end ]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
