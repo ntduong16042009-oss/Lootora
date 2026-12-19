@@ -16432,6 +16432,23 @@ if c.IsMobFarming and c.IsMobFarming() then
   end
 end
 if v.isOn and Bg]===],2))
+_lootoraReplace(207,string.sub([===[!c.FindPortalFruitTool = function()]===],2),string.sub([===[!c.FindPortalFruitTool = function(_identifyOnly)]===],2))
+_lootoraReplace(208,string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))]===],2),string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))
+            if _identifyOnly then norm = norm .. " " .. _normStr(tl:GetAttribute("WeaponName")) end]===],2))
+_lootoraReplace(209,string.sub([===[!if lvNum and lvNum < 200 then]===],2),string.sub([===[!if not _identifyOnly and lvNum and lvNum < 200 then]===],2))
+_lootoraReplace(210,string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex)]===],2),string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex,true)]===],2))
+_lootoraReplace(211,string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts)]===],2),string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts,_coolingRock)]===],2))
+_lootoraReplace(212,string.sub([===[!  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2),string.sub([===[!  -- Portal C and V move the player away from the vent. Keep saved skills intact.
+  if _coolingRock and c.FindPortalFruitTool(true) then
+    for _,map in ipairs({_kMap,_fullMap}) do
+      local allowed={}
+      for _,key in ipairs(map["Blox Fruit"] or {}) do
+        if key~="C" and key~="V" then allowed[#allowed+1]=key end
+      end
+      map["Blox Fruit"]=allowed
+    end
+  end
+  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
