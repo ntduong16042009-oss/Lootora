@@ -15672,6 +15672,659 @@ rA.PirateRaid=function(Hw)
   end
 end ]===],2))
 _lootoraReplace(190,string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],}]===],2),string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],Every=1,Park=2,}]===],2))
+_lootoraReplace(191,string.sub([===[!c.IsGuitarGun=function(_tl,_cu)
+  if not _tl or not _tl:IsA(_K[318550])then return false end;
+  local _s=(tostring(_tl.Name).."|"..tostring(_tl:GetAttribute("OriginalName")or"").."|"..tostring(_tl:GetAttribute("WeaponName")or"")):lower();
+  if _cu and _cu.GetWeaponName then
+    local _ok,_wn=pcall(_cu.GetWeaponName,_cu,_tl);
+    if _ok and _wn then _s=_s.."|"..tostring(_wn):lower()end
+  end;
+  if string.find(_s,"guitar",1,true)or string.find(_s,"đàn",1,true)or string.find(_s,"dan linh hon",1,true)or string.find(_s,"dan dau lau",1,true)then
+    return true
+  end;
+  if c.ToolKind and c.ToolKind(_tl)==_K[319183]then
+    local _re=_tl:FindFirstChild("RemoteEvent");
+    if _re and _re:IsA("RemoteEvent")then return true end
+  end;
+  return false
+end;
+R=function(NP,IM,_seaStormM1)
+  c.FightAt=os.clock();
+  if not NP or not IM then return 0.15,nil,false end;
+  local PR=game:GetService(_K[317698]);
+  local P9=c.Need(PR.Modules.CombatUtil);
+  local LG=c.Need(PR.Controllers.CombatController);
+  if _seaStormM1 and not _seaStormM1() then return 0.15,nil,false end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _hr=_chr and _chr:FindFirstChild(_K[312770]);
+  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+  if not _chr or not _hr or not _hm or _hm.Health<=0 then return 0.15,nil,false end;
+  if NP.Parent~=_chr then
+    c.Equip(_hm,NP);
+    if NP.Parent~=_chr then return 0.12,nil,false end
+  end;
+  if _seaStormM1 and not _seaStormM1() then return 0.15,nil,false end;
+  local _isGuitar=not (_seaStormM1 and NP.Name=="Dragonstorm") and c.IsGuitarGun(NP,P9);
+  local _hasBasic=false;
+  local _cd=0.15;
+  if P9 then
+    pcall(function()
+      local _wd=P9:GetWeaponData(P9:GetWeaponName(NP));
+      if _wd then
+        if type(_wd.Cooldown)==_K[312595]then _cd=math.clamp(_wd.Cooldown,0.08,0.6)end;
+        if _wd.Moveset and type(_wd.Moveset.Basic)==_K[315647]and #_wd.Moveset.Basic>0 then _hasBasic=true end
+      end
+    end)
+  end;
+  if _isGuitar then
+    local _tPos=(typeof(IM)==_K[312575])and IM or IM.Position;
+    local _diff=_tPos-_hr.Position;
+    if _diff.Magnitude>18.5 and _diff.Magnitude<110 and c.IsMobFarming and c.IsMobFarming()then
+      _hr.AssemblyLinearVelocity=Vector3 .zero;
+      _hr.AssemblyAngularVelocity=Vector3 .zero;
+      B0(_tPos+Vector3 .new(5.5,12.5,0),{Height=0,SmoothTime=0});
+      _diff=_tPos-_hr.Position
+    end;
+    local _hx,_hz=_tPos.X-_hr.Position.X,_tPos.Z-_hr.Position.Z;
+    if math.abs(_hx)+math.abs(_hz)<0.25 then _hx=1;_hz=0 end;
+    pcall(function()_hr.CFrame=CFrame.lookAt(_hr.Position,Vector3 .new(_hr.Position.X+_hx,_hr.Position.Y,_hr.Position.Z+_hz))end);
+    local _uDir=(_diff.Magnitude>0.2)and _diff.Unit or Vector3 .new(0,-1,0);
+    local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
+    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
+    local _unpin=nil;
+    if _ms then
+      _unpin=Tk(_ms,_aim);
+      pcall(function()_ms.Hit=_aim end)
+    end;
+    local _firedG=false;
+    for _,_ch in ipairs(NP:GetChildren())do
+      if _ch:IsA("RemoteEvent")then
+        if _ch.Name==_K[318408]then
+          pcall(_ch.FireServer,_ch,_uDir,1);
+          _firedG=true
+        elseif _ch.Name~="EquipEvent"then
+          pcall(_ch.FireServer,_ch,_K[313303],_tPos);
+          _firedG=true
+        end
+      elseif _ch:IsA(_K[317071])and _ch.Name~="EquipEvent"then
+        if not c._guitarRfBusy then
+          c._guitarRfBusy=true;
+          local _rf=_ch;
+          task.spawn(function()
+            pcall(_rf.InvokeServer,_rf,_K[313303],_tPos);
+            c._guitarRfBusy=false
+          end)
+        end;
+        _firedG=true
+      end
+    end;
+    local _hRf=_hm:FindFirstChildOfClass(_K[317071]);
+    if _hRf and _hRf.Name~="Awakening"and not c._guitarHumBusy then
+      c._guitarHumBusy=true;
+      task.spawn(function()
+        pcall(_hRf.InvokeServer,_hRf,_K[313303],_tPos);
+        c._guitarHumBusy=false
+      end);
+      _firedG=true
+    end;
+    if _hasBasic and typeof(IM)==_K[315601]and IM.Parent and IM.Parent:IsDescendantOf(l.Enemies)then
+      local _cb=fZ and fZ.GetCombat and fZ.GetCombat();
+      if _cb then pcall(L,_cb,IM.Parent,iN and iN.Mobs,_K[319183]);_firedG=true end
+    end;
+    if LG and type(LG.Attack)==_K[317186]then
+      if pcall(LG.Attack,LG)then _firedG=true end
+    end;
+    pcall(NP.Activate,NP);
+    if _unpin then pcall(_unpin)end;
+    return math.max(_cd,0.22),nil,_firedG or true
+  end;
+  if P9 and P9.IsGunReloading then
+    local _rok,_rel=pcall(P9.IsGunReloading,P9,NP);
+    if _rok and _rel then return 0.08,nil,false end
+  end;
+  if P9 and LG and type(debug.getupvalue)==_K[317186]and type(debug.setupvalue)==_K[317186]then
+    local _ok,_r1,_r2,_r3=pcall(function()
+      local Bo=debug.getupvalue(LG.Attack,9);
+      if type(Bo)~=_K[317186]or debug.info(Bo,_K[315129])~=_K[318337]then
+        Bo=nil;
+        for _ui=1,25 do
+          local _uv=debug.getupvalue(LG.Attack,_ui);
+          if type(_uv)==_K[317186]and debug.info(_uv,_K[315129])==_K[318337]then Bo=_uv;break end
+        end
+      end;
+      if not Bo then return nil end;
+      local _bi=nil;
+      if type(debug.getupvalue(Bo,13))==_K[312595]and type(debug.getupvalue(Bo,19))==_K[312595]then
+        local _ok7=true;
+        for GR=13,19 do if type(debug.getupvalue(Bo,GR))~=_K[312595]then _ok7=false;break end end;
+        if _ok7 then _bi=13 end
+      end;
+      if not _bi then
+        for _st=1,20 do
+          local _ok7=true;
+          for _of=0,6 do if type(debug.getupvalue(Bo,_st+_of))~=_K[312595]then _ok7=false;break end end;
+          if _ok7 then _bi=_st;break end
+        end
+      end;
+      if not _bi then return nil end;
+      local f7=debug.getupvalue(Bo,_bi);
+      local qE=debug.getupvalue(Bo,_bi+1);
+      local AN=debug.getupvalue(Bo,_bi+2);
+      local W9=debug.getupvalue(Bo,_bi+3);
+      local Sp=debug.getupvalue(Bo,_bi+4);
+      local X4=debug.getupvalue(Bo,_bi+5);
+      local Ws=debug.getupvalue(Bo,_bi+6)+1;
+      local em=((AN*qE+f7*W9)%Sp*Sp+f7*qE)%X4;
+      local GN=math.floor(em/Sp);
+      local _shotNet;
+      if _seaStormM1 then _shotNet=g(PR.Modules.Net);
+        if not _seaStormM1() then return 0.15,nil,false end end;
+      debug.setupvalue(Bo,_bi,em-GN*Sp);
+      debug.setupvalue(Bo,_bi+2,GN);
+      debug.setupvalue(Bo,_bi+6,Ws);
+      PR.Remotes.Validator2:FireServer(math.floor(em/X4*_K[317981]),Ws);
+      (_shotNet or g(PR.Modules.Net)):RemoteEvent(_K[319416]):FireServer(IM.Position,{IM});
+      return _cd,nil,true
+    end);
+    if _ok and _r3==true then return _r1,nil,true end
+  end;
+  local _fbOk=false;
+  pcall(function()
+    local _tPos=IM.Position;
+    local _dir=_hr and(_tPos-_hr.Position)or Vector3 .new(0,-1,0);
+    local _aim=(_dir.Magnitude>0.5)and CFrame.lookAt(_tPos,_tPos+_dir.Unit)or CFrame.new(_tPos);
+    if _seaStormM1 and not _seaStormM1() then return end;
+    local _lcr=NP:FindFirstChild(_K[318408]);
+    if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.5 then
+      pcall(_lcr.FireServer,_lcr,_dir.Unit,1);
+      _fbOk=true
+    end;
+    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
+    if _seaStormM1 and not _seaStormM1() then return end;
+    local _unpin=nil;
+    if _ms then
+      _unpin=Tk(_ms,_aim);
+      pcall(function()_ms.Hit=_aim end)
+    end;
+    if LG and type(LG.Attack)==_K[317186]and _chr and NP.Parent==_chr then
+      if pcall(LG.Attack,LG)then _fbOk=true end
+    end;
+    if _chr and NP.Parent==_chr then
+      pcall(NP.Activate,NP);
+      if _seaStormM1 then pcall(NP.Deactivate,NP) end;
+      _fbOk=true
+    end;
+    if _unpin then pcall(_unpin)end
+  end);
+  if _fbOk then return _cd,nil,true end;
+  return 0.15,nil,false
+end;c.FireGun=R]===],2),string.sub([===[!c.IsGuitarGun=function(_tl,_cu)
+  if not _tl or not _tl:IsA(_K[318550])then return false end;
+  local _s=(tostring(_tl.Name).."|"..tostring(_tl:GetAttribute("OriginalName")or"").."|"..tostring(_tl:GetAttribute("WeaponName")or"")):lower();
+  if _cu and _cu.GetWeaponName then
+    local _ok,_wn=pcall(_cu.GetWeaponName,_cu,_tl);
+    if _ok and _wn then _s=_s.."|"..tostring(_wn):lower()end
+  end;
+  if string.find(_s,"dragonstorm",1,true)or string.find(_s,"dragon storm",1,true)or string.find(_s,"long bao",1,true)or string.find(_s,"bao rong",1,true)then
+    return false
+  end;
+  if string.find(_s,"guitar",1,true)or string.find(_s,"đàn",1,true)or string.find(_s,"dan linh hon",1,true)or string.find(_s,"dan dau lau",1,true)then
+    return true
+  end;
+  if c.ToolKind and c.ToolKind(_tl)==_K[319183]then
+    local _re=_tl:FindFirstChild("RemoteEvent");
+    if _re and _re:IsA("RemoteEvent")then return true end
+  end;
+  return false
+end;
+R=function(NP,IM,_seaStormM1)
+  local _nowG=os.clock();
+  c.FightAt=_nowG;
+  c._lastGunFireAt=_nowG;
+  if not NP or not IM then return 0.15,nil,false end;
+  local PR=game:GetService(_K[317698]);
+  local P9=c.Need(PR.Modules.CombatUtil);
+  local LG=c.Need(PR.Controllers.CombatController);
+  if _seaStormM1 and not _seaStormM1()then return 0.15,nil,false end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _hr=_chr and _chr:FindFirstChild(_K[312770]);
+  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+  if not _chr or not _hr or not _hm or _hm.Health<=0 then return 0.15,nil,false end;
+  if NP.Parent~=_chr then
+    c.Equip(_hm,NP);
+    if NP.Parent~=_chr then return 0.10,nil,false end
+  end;
+  if _seaStormM1 and not _seaStormM1()then return 0.15,nil,false end;
+  local _ln=tostring(NP.Name):lower();
+  local _isStorm=string.find(_ln,"dragonstorm",1,true)~=nil or string.find(_ln,"dragon storm",1,true)~=nil;
+  local _isGuitar=(not _isStorm)and c.IsGuitarGun(NP,P9);
+  local _hasBasic=false;
+  local _cd=_isStorm and 0.08 or 0.14;
+  if P9 then
+    pcall(function()
+      local _wd=P9:GetWeaponData(P9:GetWeaponName(NP));
+      if _wd then
+        if type(_wd.Cooldown)==_K[312595]then _cd=math.clamp(_wd.Cooldown,0.08,0.45)end;
+        if _wd.Moveset and type(_wd.Moveset.Basic)==_K[315647]and #_wd.Moveset.Basic>0 then _hasBasic=true end
+      end
+    end)
+  end;
+  local _tIsVec=(typeof(IM)==_K[312575]);
+  local _tPos=_tIsVec and IM or IM.Position;
+  local _tInst=(not _tIsVec and typeof(IM)==_K[315601])and IM or nil;
+  if _isGuitar then
+    local _diff=_tPos-_hr.Position;
+    if _diff.Magnitude>18.5 and _diff.Magnitude<110 and c.IsMobFarming and c.IsMobFarming()then
+      _hr.AssemblyLinearVelocity=Vector3 .zero;
+      _hr.AssemblyAngularVelocity=Vector3 .zero;
+      B0(_tPos+Vector3 .new(5.5,12.5,0),{Height=0,SmoothTime=0});
+      _diff=_tPos-_hr.Position
+    end;
+    local _hx,_hz=_tPos.X-_hr.Position.X,_tPos.Z-_hr.Position.Z;
+    if math.abs(_hx)+math.abs(_hz)<0.25 then _hx=1;_hz=0 end;
+    pcall(function()_hr.CFrame=CFrame.lookAt(_hr.Position,Vector3 .new(_hr.Position.X+_hx,_hr.Position.Y,_hr.Position.Z+_hz))end);
+    local _uDir=(_diff.Magnitude>0.2)and _diff.Unit or Vector3 .new(0,-1,0);
+    local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
+    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
+    local _unpin=nil;
+    if _ms then
+      _unpin=Tk(_ms,_aim);
+      pcall(function()_ms.Hit=_aim end)
+    end;
+    local _firedG=false;
+    for _,_ch in ipairs(NP:GetChildren())do
+      if _ch:IsA("RemoteEvent")then
+        if _ch.Name==_K[318408]then
+          pcall(_ch.FireServer,_ch,_uDir,1);
+          _firedG=true
+        elseif _ch.Name~="EquipEvent"then
+          pcall(_ch.FireServer,_ch,_K[313303],_tPos);
+          _firedG=true
+        end
+      elseif _ch:IsA(_K[317071])and _ch.Name~="EquipEvent"then
+        if not c._guitarRfBusy then
+          c._guitarRfBusy=true;
+          local _rf=_ch;
+          task.spawn(function()
+            pcall(_rf.InvokeServer,_rf,_K[313303],_tPos);
+            c._guitarRfBusy=false
+          end)
+        end;
+        _firedG=true
+      end
+    end;
+    local _hRf=_hm:FindFirstChildOfClass(_K[317071]);
+    if _hRf and _hRf.Name~="Awakening"and not c._guitarHumBusy then
+      c._guitarHumBusy=true;
+      task.spawn(function()
+        pcall(_hRf.InvokeServer,_hRf,_K[313303],_tPos);
+        c._guitarHumBusy=false
+      end);
+      _firedG=true
+    end;
+    if _hasBasic and _tInst and _tInst.Parent and _tInst.Parent:IsDescendantOf(l.Enemies)then
+      local _cb=fZ and fZ.GetCombat and fZ.GetCombat();
+      if _cb then pcall(L,_cb,_tInst.Parent,iN and iN.Mobs,_K[319183]);_firedG=true end
+    end;
+    if LG and type(LG.Attack)==_K[317186]then
+      if pcall(LG.Attack,LG)then _firedG=true end
+    end;
+    pcall(NP.Activate,NP);
+    if _unpin then pcall(_unpin)end;
+    return math.max(_cd,0.20),nil,_firedG or true
+  end;
+  if P9 and P9.IsGunReloading then
+    local _rok,_rel=pcall(P9.IsGunReloading,P9,NP);
+    if _rok and _rel then return 0.06,nil,false end
+  end;
+  local _didRemote=false;
+  local _didClient=false;
+  local _dir=_tPos-_hr.Position;
+  local _uDir=(_dir.Magnitude>0.25)and _dir.Unit or _hr.CFrame.LookVector;
+  local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
+  -- 1) Direct ShootGunEvent + Validator2 (when target is an Instance and shootGun upvalues match)
+  if _tInst and P9 and LG and type(debug.getupvalue)==_K[317186]and type(debug.setupvalue)==_K[317186]then
+    local _ok,_r3=pcall(function()
+      local Bo=debug.getupvalue(LG.Attack,9);
+      if type(Bo)~=_K[317186]or debug.info(Bo,_K[315129])~=_K[318337]then
+        Bo=nil;
+        for _ui=1,25 do
+          local _uv=debug.getupvalue(LG.Attack,_ui);
+          if type(_uv)==_K[317186]and debug.info(_uv,_K[315129])==_K[318337]then Bo=_uv;break end
+        end
+      end;
+      if not Bo then return false end;
+      local _bi=nil;
+      if type(debug.getupvalue(Bo,13))==_K[312595]and type(debug.getupvalue(Bo,19))==_K[312595]then
+        local _ok7=true;
+        for GR=13,19 do if type(debug.getupvalue(Bo,GR))~=_K[312595]then _ok7=false;break end end;
+        if _ok7 then _bi=13 end
+      end;
+      if not _bi then
+        for _st=1,20 do
+          local _ok7=true;
+          for _of=0,6 do if type(debug.getupvalue(Bo,_st+_of))~=_K[312595]then _ok7=false;break end end;
+          if _ok7 then _bi=_st;break end
+        end
+      end;
+      if not _bi then return false end;
+      local f7=debug.getupvalue(Bo,_bi);
+      local qE=debug.getupvalue(Bo,_bi+1);
+      local AN=debug.getupvalue(Bo,_bi+2);
+      local W9=debug.getupvalue(Bo,_bi+3);
+      local Sp=debug.getupvalue(Bo,_bi+4);
+      local X4=debug.getupvalue(Bo,_bi+5);
+      local Ws=debug.getupvalue(Bo,_bi+6)+1;
+      local em=((AN*qE+f7*W9)%Sp*Sp+f7*qE)%X4;
+      local GN=math.floor(em/Sp);
+      local _shotNet;
+      if _seaStormM1 then
+        _shotNet=g(PR.Modules.Net);
+        if not _seaStormM1()then return false end
+      end;
+      debug.setupvalue(Bo,_bi,em-GN*Sp);
+      debug.setupvalue(Bo,_bi+2,GN);
+      debug.setupvalue(Bo,_bi+6,Ws);
+      PR.Remotes.Validator2:FireServer(math.floor(em/X4*_K[317981]),Ws);
+      (_shotNet or g(PR.Modules.Net)):RemoteEvent(_K[319416]):FireServer(_tPos,{_tInst});
+      return true
+    end);
+    if _ok and _r3==true then _didRemote=true end
+  end;
+  -- 2) ALWAYS also trigger client gun fire (Mouse.Hit aim + LeftClickRemote + CombatController:Attack + Tool:Activate + VirtualUser ClickButton1)
+  -- so Auto Mastery Gun & Dragonstorm fire reliably even when ShootGunEvent upvalues change or executor rejects Validator2!
+  pcall(function()
+    if _seaStormM1 and not _seaStormM1()then return end;
+    local _lcr=NP:FindFirstChild(_K[318408]);
+    if _lcr and _lcr:IsA("RemoteEvent")then
+      pcall(_lcr.FireServer,_lcr,_uDir,1);
+      _didClient=true
+    end;
+    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
+    local _unpin=nil;
+    if _ms then
+      _unpin=Tk(_ms,_aim);
+      pcall(function()_ms.Hit=_aim end)
+    end;
+    if LG and type(LG.Attack)==_K[317186]and NP.Parent==_chr then
+      if pcall(LG.Attack,LG)then _didClient=true end
+    end;
+    if NP.Parent==_chr then
+      pcall(NP.Activate,NP);
+      if _seaStormM1 then pcall(NP.Deactivate,NP)end;
+      _didClient=true
+    end;
+    if _unpin then pcall(_unpin)end
+  end);
+  if not _didRemote and not _seaStormM1 then
+    pcall(function()
+      local _vu=game:GetService("VirtualUser");
+      if _vu and NP.Parent==_chr then
+        _vu:CaptureController();
+        local _cam=workspace.CurrentCamera;
+        _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or _aim);
+        _didClient=true
+      end
+    end)
+  elseif not _seaStormM1 and _tInst then
+    -- Pulse VirtualUser lightly for guns that require a real client click event (without touching GUI buttons)
+    if _nowG-(c._lastVuGunAt or 0)>=math.max(_cd,0.12)then
+      c._lastVuGunAt=_nowG;
+      pcall(function()
+        local _vu=game:GetService("VirtualUser");
+        if _vu and NP.Parent==_chr then
+          _vu:CaptureController();
+          local _cam=workspace.CurrentCamera;
+          _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or _aim)
+        end
+      end)
+    end
+  end;
+  if _didRemote or _didClient then return _cd,nil,true end;
+  return 0.12,nil,false
+end;c.FireGun=R]===],2))
+_lootoraReplace(192,string.sub([===[!task.spawn(W,getgenv().__NuBfSt)task.spawn(X,getgenv().__NuBfSt)return end return end return end]===],2),string.sub([===[!do
+  local _gv=(type(getgenv)=="function"and getgenv())or _G;
+  local _gen={};
+  _gv.__LootoraStormM1Gen=_gen;
+  task.spawn(function()
+    local _pl=game:GetService(_K[312940]);
+    local _rs=game:GetService(_K[317698]);
+    while _gv.__LootoraStormM1Gen==_gen do
+      if yj and yj.Gui and not yj.Gui.Parent then break end;
+      local _lp=_pl.LocalPlayer;
+      local _chr=_lp and _lp.Character;
+      local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+      local _hr=_chr and _chr:FindFirstChild(_K[312770]);
+      local _tl=_chr and _chr:FindFirstChildOfClass(_K[318550]);
+      local _isStorm=false;
+      if _tl then
+        local _ln=tostring(_tl.Name):lower();
+        _isStorm=(string.find(_ln,"dragonstorm",1,true)~=nil or string.find(_ln,"dragon storm",1,true)~=nil)
+      end;
+      if _isStorm and _hm and _hm.Health>0 and _hr then
+        local _now=os.clock();
+        if(_now-(c._lastGunFireAt or 0))>=0.075 then
+          local _target=nil;
+          local _bestD=320;
+          local _en=workspace:FindFirstChild("Enemies");
+          if _en then
+            for _,_m in ipairs(_en:GetChildren())do
+              local _mh=_m:FindFirstChildOfClass(_K[318795]);
+              local _mp=_m:FindFirstChild(_K[312770]);
+              if _mh and _mh.Health>0 and _mp then
+                local _d=(_mp.Position-_hr.Position).Magnitude;
+                if _d<_bestD then _bestD=_d;_target=_mp end
+              end
+            end
+          end;
+          if not _target then
+            local _cam=workspace.CurrentCamera;
+            local _look=(_cam and _cam.CFrame.LookVector)or _hr.CFrame.LookVector;
+            _target=_hr.Position+_look*120
+          end;
+          local _cd=select(1,pcall(c.FireGun,_tl,_target));
+          local _vuOk=true;
+          if not _cd then _vuOk=false end;
+          -- Also trigger direct client M1 pulse so Dragonstorm continuously shoots even without any target
+          pcall(function()
+            if _tl.Parent==_chr then
+              local _lcr=_tl:FindFirstChild(_K[318408]);
+              if _lcr and _lcr:IsA("RemoteEvent")then
+                local _tP=(typeof(_target)==_K[312575])and _target or _target.Position;
+                local _dV=_tP-_hr.Position;
+                if _dV.Magnitude>0.2 then _lcr:FireServer(_dV.Unit,1)end
+              end;
+              local _cc=c.Need and _rs:FindFirstChild("Controllers")and _rs.Controllers:FindFirstChild("CombatController")and c.Need(_rs.Controllers.CombatController);
+              if _cc and type(_cc.Attack)==_K[317186]then pcall(_cc.Attack,_cc)end;
+              pcall(_tl.Activate,_tl)
+            end
+          end);
+          if _vuOk then
+            pcall(function()
+              local _vu=game:GetService("VirtualUser");
+              if _vu and _tl.Parent==_chr then
+                _vu:CaptureController();
+                local _cam=workspace.CurrentCamera;
+                _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or CFrame.identity)
+              end
+            end)
+          end
+        end;
+        task.wait(0.08)
+      else
+        task.wait(0.20)
+      end
+    end
+  end)
+end;
+task.spawn(W,getgenv().__NuBfSt)task.spawn(X,getgenv().__NuBfSt)return end return end return end]===],2))
+_lootoraReplace(193,string.sub([===[!  if NP and v.swordOnV4 then
+    local C6=NP:FindFirstChild(_K[315045])
+    if C6 and C6.Value then
+      for _,bag in ipairs({NP,PR})do
+        if bag then
+          for _,tl in ipairs(bag:GetChildren())do
+            if c.ToolKind(tl)==_K[315406]then return _K[315406]end
+          end
+        end
+      end
+    end
+  end
+]===],2),string.sub([===[!  if NP and v.swordOnV4 and i~=_K[313251]and i~=_K[319183]then
+    local C6=NP:FindFirstChild(_K[315045])
+    if C6 and C6.Value then
+      for _,bag in ipairs({NP,PR})do
+        if bag then
+          for _,tl in ipairs(bag:GetChildren())do
+            if c.ToolKind(tl)==_K[315406]then return _K[315406]end
+          end
+        end
+      end
+    end
+  end
+]===],2))
+_lootoraReplace(194,string.sub([===[!c.DoFruitM1=function(_cb,_tl,_mob,_hr,_tr,_mobs)
+  if not _tl or not _mob or not _hr or not _tr then return 0.15,false end;
+  local _kd=c.HasFruitM1(_tl);
+  if not _kd then return 0.12,false end;
+  c.FightAt=os.clock();
+  local _did=false;
+  local _dt=0.12;
+  local _dir=_tr.Position-_hr.Position;
+  local _lcr=_tl:FindFirstChild(_K[318408]);
+  if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.5 then
+    pcall(_lcr.FireServer,_lcr,_dir.Unit,1);
+    _did=true
+  end;
+  if _kd=="basic"and _mob:IsDescendantOf(l.Enemies)then
+    _dt=L(_cb,_mob,_mobs,_K[318889])or 0.1;
+    _did=true
+  elseif _kd=="tap"then
+    c.FruitTap(_tl);
+    _did=true
+  end;
+  pcall(_tl.Activate,_tl);
+  return _dt,_did
+end;
+]===],2),string.sub([===[!c.DoFruitM1=function(_cb,_tl,_mob,_hr,_tr,_mobs)
+  if not _tl or not _mob or not _hr or not _tr then return 0.15,false end;
+  local _kd=c.HasFruitM1(_tl);
+  if not _kd then return 0.12,false end;
+  c.FightAt=os.clock();
+  local _did=false;
+  local _dt=0.10;
+  local _dir=_tr.Position-_hr.Position;
+  local _uDir=(_dir.Magnitude>0.25)and _dir.Unit or _hr.CFrame.LookVector;
+  local _aim=CFrame.lookAt(_tr.Position,_tr.Position+_uDir);
+  local _rs=game:GetService(_K[317698]);
+  local _ms=_rs:FindFirstChild("Mouse")and g(_rs.Mouse)or nil;
+  local _unpin=nil;
+  if _ms then
+    _unpin=Tk(_ms,_aim);
+    pcall(function()_ms.Hit=_aim end)
+  end;
+  local _lcr=_tl:FindFirstChild(_K[318408]);
+  if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.25 then
+    pcall(_lcr.FireServer,_lcr,_uDir,1);
+    _did=true
+  end;
+  if _kd=="basic"and _mob:IsDescendantOf(l.Enemies)then
+    _dt=L(_cb,_mob,_mobs,_K[318889])or 0.10;
+    _did=true
+  elseif _kd=="tap"then
+    c.FruitTap(_tl);
+    _did=true
+  end;
+  local _cc=_rs:FindFirstChild("Controllers")and _rs.Controllers:FindFirstChild("CombatController")and c.Need(_rs.Controllers.CombatController);
+  if _cc and type(_cc.Attack)==_K[317186]then pcall(_cc.Attack,_cc)end;
+  pcall(_tl.Activate,_tl);
+  if _unpin then pcall(_unpin)end;
+  return _dt,_did
+end;
+]===],2))
+_lootoraReplace(195,string.sub([===[!c.BasicM1=function(NP,IM,PR,P9,LG)
+  local Bo=LG and LG:FindFirstChildOfClass(_K[318550]);
+  if P9==_K[319183]then
+    local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
+    local _gn=Cw(_K[319183]);
+    if _tr and _gn then
+      if LG and _gn.Parent~=LG then
+        local _hm=LG:FindFirstChildOfClass(_K[318795]);
+        if _hm then c.Equip(_hm,_gn)end
+      end;
+      if os.clock()>=(v.gunReadyAt or 0)then
+        local _ok,_cd=pcall(R,_gn,_tr);
+        if _ok and type(_cd)==_K[312595]then
+          v.gunReadyAt=os.clock()+_cd;
+          return math.clamp(_cd,0.05,1)
+        end
+      end;
+      return 0.08
+    end;
+    return 0.2
+  end;
+  local C6=w.FastAttack and(P9==_K[312197]or P9==_K[315406]);
+  if C6 and Bo and c.ToolKind(Bo)==P9 and IM:IsDescendantOf(l.Enemies)then
+    return L(NP,IM,PR,P9)
+  end;
+  if P9==_K[318889]and Bo and c.ToolKind(Bo)==P9 then
+    local _hr=LG and LG:FindFirstChild(_K[312770]);
+    local _tr=IM and IM:FindFirstChild(_K[312770]);
+    if not _hr or not _tr then return 0.2 end;
+    local _dt,_did=c.DoFruitM1(NP,Bo,IM,_hr,_tr,PR);
+    if _did then return _dt end;
+    return L(NP,IM,PR,P9)
+  end;
+  return L(NP,IM,PR,P9)
+end;
+]===],2),string.sub([===[!c.BasicM1=function(NP,IM,PR,P9,LG)
+  local Bo=LG and LG:FindFirstChildOfClass(_K[318550]);
+  if P9==_K[319183]then
+    local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
+    local _gn=(Bo and c.ToolKind(Bo)==P9 and Bo)or Cw(_K[319183]);
+    if _tr and _gn then
+      if LG and _gn.Parent~=LG then
+        local _hm=LG:FindFirstChildOfClass(_K[318795]);
+        if _hm then c.Equip(_hm,_gn)end
+      end;
+      if os.clock()>=(v.gunReadyAt or 0)then
+        local _ok,_cd=pcall(R,_gn,_tr);
+        if _ok and type(_cd)==_K[312595]then
+          v.gunReadyAt=os.clock()+_cd;
+          return math.clamp(_cd,0.05,0.6)
+        end
+      end;
+      return 0.08
+    end;
+    return 0.2
+  end;
+  local C6=w.FastAttack and(P9==_K[312197]or P9==_K[315406]);
+  if C6 and Bo and c.ToolKind(Bo)==P9 and IM:IsDescendantOf(l.Enemies)then
+    return L(NP,IM,PR,P9)
+  end;
+  if P9==_K[318889]then
+    local _fr=(Bo and c.ToolKind(Bo)==P9 and Bo)or Cw(_K[313251]);
+    if _fr then
+      if LG and _fr.Parent~=LG then
+        local _hm=LG:FindFirstChildOfClass(_K[318795]);
+        if _hm then c.Equip(_hm,_fr)end
+      end;
+      local _hr=LG and LG:FindFirstChild(_K[312770]);
+      local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
+      if not _hr or not _tr then return 0.15 end;
+      local _dt,_did=c.DoFruitM1(NP,_fr,IM,_hr,_tr,PR);
+      if _did then return _dt end;
+      if c.HasFruitM1(_fr)then return 0.10 end;
+      return L(NP,IM,PR,P9)
+    end;
+    return 0.15
+  end;
+  return L(NP,IM,PR,P9)
+end;
+]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
