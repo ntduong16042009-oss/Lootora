@@ -16375,7 +16375,7 @@ do
     end)
     return period
   end
-  c.SelectedM1=function(kind,char,mob)
+  c.SelectedM1=function(kind,char,mob,mobs)
     local tool=char and char:FindFirstChildOfClass("Tool")
     local target=mob and mob:FindFirstChild("HumanoidRootPart")
     if not target or not tool or c.ToolKind(tool)~=kind then return 0.1 end
@@ -16386,6 +16386,8 @@ do
       end
       return 0.3
     end
+    -- With a mob list, let the original M1 handler process the entire group.
+    if mobs and #mobs>0 then return nil end
     return c.PulseM1(tool,target)
   end
 end;
@@ -16396,49 +16398,33 @@ M=function()
 _lootoraReplace(197,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},_K[312197],function(Zw)i=Zw G()end)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},_K[312197],function(Zw)c.SelectFarmWeapon(Zw) G()end)]===],2))
 _lootoraReplace(198,string.sub([===[!Mode=j,On=m,Weapon=i,OnlyM1Farm=]===],2),string.sub([===[!Mode=j,On=m,Weapon=w.M1Choice or i,OnlyM1Farm=]===],2))
 _lootoraReplace(199,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},I3 .Weapon)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},I3 .Weapon)]===],2))
-_lootoraReplace(200,string.sub([===[!if c.ForceNoHold and not _inRaid and c.NoHoldTool(Zw)then return true end]===],2),string.sub([===[!if c.ForceNoHold and not _inRaid and Zw~=c.StrictM1() and c.NoHoldTool(Zw)then return true end]===],2))
-_lootoraReplace(201,string.sub([===[!N=function(NP,IM,PR)
-  local P9,LG=M(),game:GetService(_K[312940]).LocalPlayer.Character;]===],2),string.sub([===[!N=function(NP,IM,PR)
-  local P9,LG=M(),game:GetService(_K[312940]).LocalPlayer.Character;
-  if c.StrictM1() then return c.SelectedM1(P9,LG,IM) end;]===],2))
-_lootoraReplace(202,string.sub([===[!local function O6(pn,aw)]===],2),string.sub([===[!local function O6(pn,aw)
+_lootoraReplace(200,string.sub([===[!  if w.OnlyM1Farm then
+    return c.BasicM1(NP,IM,PR,P9,LG)
+  end;]===],2),string.sub([===[!  local selected=c.StrictM1()
+  if selected then
+    local delay=c.SelectedM1(selected,LG,IM,PR)
+    if delay then return delay end
+  end
+  if w.OnlyM1Farm or selected then
+    return c.BasicM1(NP,IM,PR,P9,LG)
+  end;]===],2))
+_lootoraReplace(201,string.sub([===[!local function O6(pn,aw)]===],2),string.sub([===[!local function O6(pn,aw)
   if c.StrictM1() then return false end;]===],2))
-_lootoraReplace(203,string.sub([===[!      if os.clock()<(v.gunReadyAt or 0)then
-        if not _noWait then task.wait(0.06)end;
-        return true
-      end;
-      local he,Ho=R(kx,D(W7)or D9);
-      if Ho and Ho~=v.shotFailure then d((_K[312443]):format(Ho))end;
-      v.shotFailure=Ho;
-      v.gunReadyAt=os.clock()+(he or 0.12);
-      if not _noWait then task.wait(math.min(he or 0.1,0.1))end;
-]===],2),string.sub([===[!      local delay=c.PulseM1(kx,D9);
-      if not _noWait then task.wait(delay)end;
-]===],2))
-_lootoraReplace(204,string.sub([===[!  if w.OnlyM1Farm then
+_lootoraReplace(202,string.sub([===[!  if w.OnlyM1Farm then
     if Eg then return _masM1(false)end;]===],2),string.sub([===[!  -- Start gun M1 as soon as the mastery target is in range, even with skills ready.
-  if Eg and z8==_K[319183] and not w.OnlyM1Farm and not w.WeakM1Spam then
-    c.PulseM1(kx,D9)
+  if Eg and z8==_K[319183] then
+    pcall(c.PulseM1,kx,D9)
   end;
   if w.OnlyM1Farm then
     if Eg then return _masM1(false)end;]===],2))
-_lootoraReplace(205,string.sub([===[!local function Lc(Zw)if i==_K[313251]then return end]===],2),string.sub([===[!local function Lc(Zw)if i==_K[313251] or c.StrictM1() then return end]===],2))
-_lootoraReplace(206,string.sub([===[!local Bg,j5=qQ.Mobs(iN,_K[311538])if v.isOn and Bg]===],2),string.sub([===[!local Bg,j5=qQ.Mobs(iN,_K[311538])
-if c.IsMobFarming and c.IsMobFarming() then
-  if c.StrictM1() then return end
-  if v.isOn and v.weapon=="Gun" and vK=="Gun" and Bg and c.MobHpPct(Bg)<=(v.healthPercent or 40) then
-    c.PulseM1(Wq,Bg:FindFirstChild("HumanoidRootPart"))
-    return
-  end
-end
-if v.isOn and Bg]===],2))
-_lootoraReplace(207,string.sub([===[!c.FindPortalFruitTool = function()]===],2),string.sub([===[!c.FindPortalFruitTool = function(_identifyOnly)]===],2))
-_lootoraReplace(208,string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))]===],2),string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))
+_lootoraReplace(203,string.sub([===[!local function Lc(Zw)if i==_K[313251]then return end]===],2),string.sub([===[!local function Lc(Zw)if i==_K[313251] or c.StrictM1() then return end]===],2))
+_lootoraReplace(204,string.sub([===[!c.FindPortalFruitTool = function()]===],2),string.sub([===[!c.FindPortalFruitTool = function(_identifyOnly)]===],2))
+_lootoraReplace(205,string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))]===],2),string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))
             if _identifyOnly then norm = norm .. " " .. _normStr(tl:GetAttribute("WeaponName")) end]===],2))
-_lootoraReplace(209,string.sub([===[!if lvNum and lvNum < 200 then]===],2),string.sub([===[!if not _identifyOnly and lvNum and lvNum < 200 then]===],2))
-_lootoraReplace(210,string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex)]===],2),string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex,true)]===],2))
-_lootoraReplace(211,string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts)]===],2),string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts,_coolingRock)]===],2))
-_lootoraReplace(212,string.sub([===[!  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2),string.sub([===[!  -- Portal C and V move the player away from the vent. Keep saved skills intact.
+_lootoraReplace(206,string.sub([===[!if lvNum and lvNum < 200 then]===],2),string.sub([===[!if not _identifyOnly and lvNum and lvNum < 200 then]===],2))
+_lootoraReplace(207,string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex)]===],2),string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex,true)]===],2))
+_lootoraReplace(208,string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts)]===],2),string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts,_coolingRock)]===],2))
+_lootoraReplace(209,string.sub([===[!  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2),string.sub([===[!  -- Portal C and V move the player away from the vent. Keep saved skills intact.
   if _coolingRock and c.FindPortalFruitTool(true) then
     for _,map in ipairs({_kMap,_fullMap}) do
       local allowed={}
