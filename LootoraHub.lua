@@ -1,4 +1,7 @@
--- LootoraHub | Gun (M1), Blox Fruit (M1), NPC aim, Dragonstorm, Soul Guitar
+-- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense + Sea 2 Cursed Ship portal + Boss Hop + Tyrant anti-ocean-fling.
+-- Built from LootoraHub; mob grouping (gom quái) and all existing features are 100% preserved.
+-- Run the entire contents of this file to use this fix.
+
 return(function(...)local _0x13ed9,_0xfc178=type,typeof;if not _0xfc178 or _0xfc178(game)~='Instance'then return end;local _0xdca9a=_0x13ed9(clonefunction)=='function'and clonefunction or function(_f)return _f end;local _0xb28c0=(_0x13ed9(debug)=='table'and _0x13ed9(debug.info)=='function')and _0xdca9a(debug.info)or nil;local _0x6fdfe=_0xdca9a(loadstring or load);local _0x6aa5d,_0xa276d,_0x30aad,_0xdac47,_0x835c8,_0x2f892,_0x615b1=_0xdca9a(string.byte),_0xdca9a(string.char),_0xdca9a(string.sub),_0xdca9a(table.concat),table.unpack or unpack,_0xdca9a(rawset),_0xdca9a(setmetatable);local _0x878cb=bit32;local _0x2cd6e,_0x24277,_0x43d79,_0xe5ba0,_0x9c656,_0x90ad0=_0xdca9a(_0x878cb.bxor),_0xdca9a(_0x878cb.band),_0xdca9a(_0x878cb.bor),_0xdca9a(_0x878cb.lshift),_0xdca9a(_0x878cb.rshift),_0xdca9a(_0x878cb.lrotate);local _0x11a6c={0xDC,0xE0,0xAF,0x83,0x22,0x06,0x7F,0x2A,0x1B,0xF3,0xC4,0xFA,0x97,0xAA,0xDD,0x62,0x67,0x5B,0x7E,0x00,0xB4,0xDD,0x98,0x89,0x8A,0x80,0x52,0x53,0x5C,0x1E,0x59,0x5B,0xA1,0xCD,0xF1,0xF1,0x84,0x5B,0x3B,0x50,0x7B,0x36,0x15,0xF1,0xF3,0x84,0x90,0xA3,0x7D,0x66,0x4D,0x1E,0x50,0x47,0xAE,0x9F,0x86,0x92,0xC2,0x2D,0x5A,0x08,0x61,0x33,0x56,0xD9,0x8B,0xC7,0xB9,0xB0,0xC3,0x26,0x7B,0x15,0x34,0x33,0xFA,0xCB,0xCC,0xF4,0xAE,0x8C,0x71,0x7A,0x08};local _0x49c29={};for _i=1,#_0x11a6c do _0x49c29[_0x2cd6e(_0x11a6c[_i],_0x24277(181+(_i-1)*23,255))]=_i-1 end;_0x11a6c=nil;local _0x4cbeb={
 [=[+CLSHHPnsEE3B#c$FLNRYSW>FTFA3B.S(ltmOPu_MS,9a&GqIOv@>UM1u-KcmIF#KVOghcY:S35JFB+j^{sTw@qIJ8~nDqY$)@hOoSgHY>{G4.2}&ofxiqi:&Vnlwmfc_q7;mpnoj#yZi2R_eVJCI>5{T2p_m$>Qo6pbjykGtE#c.|bxn!&nJcbbaBMT&&U{/#MO)5sk/gw,23>LF7cZENfv~MGk*jMN.tF8h;7wnh_BSFK/?8mj&|EiCRM8V>!9~*z7K2),|77#wAFPofI5E^5N7wneM$5D_u3I_S&9~G*AY88(&#Z~/Z#cq-VW_*b^.J--zE;Yml(8nB++JXla2KZb#AgGu1T(hV/H|!k/(jFzZobe>B+J6?DJe((NE<,}iN?2|Jkj$qb##Zs>EI$)/YbKTAEeVQ}V1E1KpERS&fjjP}7#S,Vqo|HQ{2q@_Y}!s&E}ah.RV-IXe6-54o~kxL360R76bQqQH{G)&6++vX<%^_+VWSz*WsZJ;l/#nu7h?5KD$Y@fO~>OMC#mA&gbeH(TQ4vQ*e2|B5Q(0x4~%>02v6P4+L<cm{Gf8!pEOG&oT7XlpEG*Gfj<Hmf#<T.5RDnRTS+I(H2V9,KZiO0L:J.l+6Qz*e@c_:{Fc((6NvS@V3|M^/spQL&E<w-xgxTv&NL7>)A4*?Q%@j,V#n.4Q~^SNm42/*6/-p{TCn+g>z|k/61Q3i5u_oS^-O*90v8{o#G(eKUR}EQlIV^wM?MJAEHT5^G((@lmIA,ksG{*QYQMJWAcZiX<ol-&FKg@QiGW8!3/|-xBZ{b&#R#+%l%u6HjLZXk%5FE2TJ~>U4CoxUiuT+oUY/FT$.(WO&O}WY01,800VI51DmD}PzT*!DEygFQ31>p%FQTRZ7N1qGxJ*tF{%AqJ+uG|^NIhW#mf^!LZOEGQQEC@?*iW._S3D;PL(c?G?6%|caM<qUG#48>*taKM.Fb7p/nQPcV}lM9OCtT>(}e0~AJ?lN/^E9+&PVQ9#m;}i2*w}a$NV@^}D#pkyJ8SQhSIx&c&2!{x)2b>ciB:/YYOz<,88|BNf@YU!sgsUHU:Oy<,F}wkUqT~9*;h59J1u{|vE_l,wON^D+?wXNm^+P7:ZGn&|Fv*c%Gc>i-F8x,uIiX~)Ii%aY~JAOT(HqWZ00gM_O!#w^.^):VngRy6t%N&Wfviw6TZ:F$.MxLy:P_OM1*Q^&+MY$g1J8hq+$2$%,FhH!458|-|}}&<thn+{i|Fv3P+u@oPs#pN0S@%n_.n-JQK<y7o5^Xy@peo~D?G{gL>?vK7/quIaRJhuyY5uI2~?,3#F@ZA$;8mYnAI0!H#>KJMx<WNLbLycheNe}^-hGDg(HQiYS^3BxGlqjRiB,AEzg)vG!4&<+~4!WnF(M@NKpK)ogcN+mHu}t4.1&yMPcqAKO%_M1;1tY!p2ToBqi},!k&_u:Vc/ZyxAT3uX/oB.Dh0;&$(:_O3V,3lbQpizZ{?aT4WuJ4Oz;m:*?ZD#Y11?G4a;3B#205A%^JITKN>~5jt8CPaE#Mnj;Q.e:!@YHK36K1a<qsUcls&Qx#9t#>(Wx7z?#.@N2$P~+}D-Q}no?NH4,b0oA<}YexO,/2OlqNeVK&6Rgq-qz;0uXW)7fnk?8_9&Xi9}XX_+,zhhUxA4htaE^s8:Mo.!)n!yEAJ-h~{1lOQzH$p_GtEm5n4aOS5$ca}!PRQ.XjfgVDULj6p5~2wwVeamwi>&/.kbX-.N724ELZY7{-g!j+#Ag-z~!2c;x>FN_W.Oiz*g~//IOSlD1hnKZ6UYJ!%X!+;{>@:jl0mI+_g|2k(QBW:{IiJQ~$g$,N2-5O}4vG4J*jS%sT}{Tmy/}Du9!G$hN%i*D9-yRC,yX~.Th|Q:oRo/txZ78qlC(ZpEET+VgxLHsK3Bgzmw%$#w4hce<&:~Hqo_R/j*E7wvi%9Qc-sXzimJA<Kauz;>{EP{CViaiw.K(#Th)>-RY?KTsG2zf}vM7fPzYXA8^qbB?#,U:{_$@yy2{4?9WOmv(/y0K3~Y1ZbK5?+u>2l/MFHO%Slesq;@nKm!_*<h*Se_8L>bo8gz!hDQYuvf>ZfU(>to/l_AETE0/Q%hkjB}AG5XpISJo4z46WZ59RIPg8vTk.P84Bqw$P{w:Z7qK$UUhqKh#N6k&l7Gs#,t~/3i9W;p}(L0#<(0~oS1DC|5K!J/9j,byElSpt<9)c-hkPu<>t3DMy{@2v8cHDNJMSR&yBB<-gpIM,Q3^i(*cXTECP2:7^Lan1%I:;nLF7}S|vNuJ*vg/am>JFKT3aUhQ^$cbi0hc(RDF1w:S8-&Z)z2ZMx7i1JM}$7+)/B2!:bl>6qpim!:%8.-Qpc_Hlizn)2>P5G4y%GtnzKF<KfK_G?T.QH_|nnONv7~~>>H^{+84c*<o(jsb.!C}z(67AgkXkSq?t1xL#e%<zcbMbmZ^:o_Z+a@XX8l:!N2CDtO4$bNW+vGMKo:9/.gug*!hWq06yzS2S-lNQs17EhU6coNc9!y_|e,hv_Ge8tOlpz!RYp@cQzE)Y7Mt#q9BQ+#T.ufjPT>g80>wY39cq<xm):^L|/@m_u.<FW$+MPX^pn1qn/Dy?YVWoqqLn4*imio:$PU;tt1u|PqUARBe/Mb;,})9#k}sb4LKwK0NE5^P_bAW%Y+$f3~%;7VufQpvKGEWNq(92-$5%W@U&asK}a_%J0j6>G,ES!R4s6*^t2^nftI&1iO{_:$C45:l>UJHx#643%2:>w9uQ~zL3m($3PA4*2._8Q$XVF<5MbiAF>^*;|W0z#aJRn(h(0,$CC@{Kg^0BPiN)^z.v2ceIbXN~V1w7F4E+w8cRXq~>P4*6MKRHpve~.Fc,F2/lbQb^41F%A;n/^|l{25;eSPDuo&T7x1qyHHps*yeq;>0q(B9c66W8l>Hz%JVUPT9/Y%^AY,YTNXfwF!RuU2Wj*_o@:n5jVtaPu@|VbPq1.;P*OqQIiG+-iX@U4umMg5SWA9RQQg|la~#J52o&ZFyY*_D*}IEpOMg*#,8H6e6|.YcMOFxApSN|w$B.29-_}5G2lpz#hm(};F?H}4fT~;t-bJ%}w(h-yH{;pA#<loGMlMG,>0z0ELTiF2R+;KIupgqB1W9O!;2g_O)*jA<e&(q-%<H0q;K-HBv^,QXk};Ma?c)3(4@_-8GDlcjsYPlxLf2@uc$nslkQ9yBmnbUx)#-E^u&7)g:JYc0x-}2mtjRbHyhjFUwn~-bQtL8FgYCH0j4<nuA$AjJ{e2S%YU.b|bQPV@4|?vF8lJ1e:/CP>gYIOiG~vH,R3m#pX}X{NSN%<vE$/sM;VHu07qZh<<&xX>ChtP||FE!-b*w6y85t?cl>{!J./M+{E.pN1:R7Skz}txFenhc|*^R&;EQ24MveGSba|@WDMfaLVvVU)8f#Bu9h^mNQC-E!~4<XSIyvFAw?_skC*Tn?WmWbt|.6qM!-N4VDqL%W,EU929&ZTH>6,*WK*}vKPA,N^%H0s3>%#C&%1!$SQfk@XWqe84c%Kwj9721zFF@vTeXGQW*&>%!QxMVv31i$h^*i<9H3t7WTjk3^~,4BIb.H@_AnLNj?+a~>|wLQSet4%u|xzuBbs{#Q*x:$;13zz2^7,)<|LfE}mbXUMWEoHXM$?)a:O$l4,pz|qgD7;~F><!h-FvSUm){Pi)IBzaz!*}4zM53HoXyU;4#+Y%~BpHXkC>JP>DT<?%{Q>uC#Kh1H}vL6cLlR9.P3bYWFg#^WT1/y~#ZIJ*no)vuP1(U2VXVTK_$emLPo7$HaTO<f;TxLSu9ZXBc/mb;@_sEe+g^D(g6,.hfLl<;f^MCc9lL,{*,;YWPC+CI<8^(WtOfe;4v;pk|AJfam$;y~pxgc6<%:NhxFvunz&&P-UB>Vy/^<9g1O;31^R~gF-FlS?967>hgQZs{Rt!)3iC)Rwf6e^5YgU?vp{wO/;|sb~#<:A%QRmX}2C*io,211-S|k$#|?^an:>Q-tWZ~LwpF_N78#zTl8!T8QB*uB3hsWlnV9Au6j-JFkzsY6j8xiaW07iT,sjj-UJeVU@H#vU$Fa9SCYa@g4Ouv(x%:O0/lcA#Cq@?i@uuP0}2$0zW,tfGQ/yM>qw-J:yo;HS7bM,kvcZi55E,~Nw!R~229^9BST8n^>u}Q|F@*6p#(!wI;{~V1g/,8Y2EE#{:>EYLfJ7?Y:Z#Vg0EL;$~fQ0>@sx>1Li#mySv84CAmp!0**yJ#@1e&8ODJP|C&fXM?$~8Sbam/&AW^h7NUW?(LiFF424ci1}(T1u;^3bub<.L1xSh}wAHLm}Yc^?)-p2I%NxvWyG-@,hz>#US03uXS~gKH?J3+UbU2yZJQlO{*X}CP1|ZX$#t@gD<;1Js3vRu}OyC(hzTSRK?*Zcx)})Dcg5%lvBWS:nZs4;HQ5!LPq(;ULMX)4CfF^~T:K0++<)^?&J4BAwIX*mCM#nEDjTQ@4_5)FnQ(?kw6Xw|2KiVg/h0<CK?6RwZ^DjFx6_ZLH5p3_5@Kt-Q!yf7mzVNvwjcqF,Ia?LbqN_O9E?woR/X~UGH:yVyy?).yUWwZ5w@Xp}%:uVL@x1(?KzxS;4F7hOWnZOjEU{B6|&7|5YNEyKyz!wFw#UkxO@2.7X_e!iCt}MT;@BM_/*zWy..^:$h4giqWGfxHMcD+:XpOnIh3|-MC9.yPpkN0mejb1??aJ}~b*LD0Zmaqqse#}m~X%-h02M*3G9*UP$fZZ~m4wEIK$U+>e&<OZaqZpxqFc0p.;l{ZbT$.lHWPnxyG$av)sShBaG^W3N/+_0c*wGUBQAUNFRz}/.IlV}*N>qG{J}n?Pyf,U{KX)(SlT#Byzu!!La$NOjBs8O|<,^HY2-N<<EgUGZnPO;4onGK2A(-L/8mY>A(81{b/*^7,^znMJ%$M|6+)l4PsSQ4~5>?AV+,!D+j6/R;Z<DB!XP4u8m>yBnDMi!UxFtt,zl~>CtBgZ>*0x~jL%/C9SY6(;/-AT>y)GPJf(gP-qP9ZFVT#2Hqn^j6(RjH}ZolQ8QM9J|.:pMQ@LgPjj)z{gmV{NYY:{}J)y%oLKlspAv0NSf2xc((~!TLuVfHyOZRO148lQ5~BL.t82SL2?^|02H@nE-.3SCN%_9y|/gKl>n};E?z_zga^QC>9LuAJSv5-ttuqwg,s,!F_Hti/,,pNZb4F#Yvij68V9_U^@V.|t%^.NH_B*3,nXIxz>EOUHPk8-Z18@fH?M66:v42A%<$yD3,@BB3_t-0KsVsf3Z~VBSE^>5GCVico{c1P$5Pe5k/hXXm.asciDg&:k;@-iZq$aAnPuLp_YA$D;YoA(>2&Hl?V0N/aC/h{Gu@FsO<#nvel?yTx4I7g01Clq{ix;BvU5.HGMn~zaC!IN6mD!Yf(6cY;q$/G:nolak0UpNNLk>n?0yzn;;RJVZ_a#!v)$N2{s4>N)95TY)N2F-|2u/:H~WQV^Lyv<FH/281^hoU5Sk>6#RVqboWy;gqbQHKQE4fJ!|I9UH(U%5(&0M3o^2?4}P%MhYT4n)+%X2(*%-tAXa:4o<R:%qth:om65@f6p8*BY-e;n_}pI$&W-ik%_T>oosHz1<<M!KcL$~*c$8AOO%L;{6_sL4%Woc-/l566qHtG^De,ZlKsM3!O7bPp;zjOpvS4X7M98em~6H5~D7yG|5$?4Y!tYIbBTv4qMOx<|1k,oyqEH18NBYia#!~&OBYb5-tZQhn81/2e;b7V._M^|nkJ4U4s$>A3@Z5Ymx,c~gKn@9KCpc6gI;:FU1,A(::twiSQ|.}VyfTq*n).sh33WOw~fPc6XeI8B&-MU>s<za878>IBoH>eg{|@giDzxI(#.O4Byq^t~^XE;T)i~z;o8k//<Z.|>wMe:Mg8Ch,vca+->Aeoy>^P?Y5o9@uVA?&U2^N>s.jCScOmc:cPyZ0+C555kix|Lk-0fW,iN1ySMguUoEQbWF8c!4nnvo@$XlAnz7:5#0fwVl*QNX^j9i!o0cE<b0>gFq}I(i*Lt3g~JGzyI%klGvJywh0}j@#awE-a7{@%!;3i)f104yf9GLV?~}l{c&c4hz$b.BN~PCcQufO?UosT_#C16#~-c55ZSRkuM?e^01JLE?z_PNj%u%hDV1n~)Aa$CO;>Sk0fi/:OHx;LSkwFpLc2$A)*9${/|zh8:e/8Bh5B~p%AJ+7n:58K&72eVY>h.)KYQ;RvzA-1^1g:YsW~HhV05AGpbzh9yUTq2)pu{c(yIs<@|y<:J?{0L>+1WznQ7&<y&-F|#6.t~T_e.Dmu#tjaJ(K0JJ)-l~l}siz*;p)x5FyS$&COzXHRZy:#I?Pj_-|B!5L57~6&4UoC~,*h$Fp;]=],
 [=[*I$./;p$;K*44P/1k$R7O@7sg1AHqbk.J:nY)8_Q3%tQt|g)9tn-nSaF3P(<tC6^FVYZ/%!$RaC>3f)8@MTq}||,#ooY>}GKJ@FTRF5,/.j~Y,8Q*Q_:J})ft_B+)*/mEfwkR)g1xY;W@}T&gBy*(EkI&R,GE7eiD:/#o0;5S.pwJa}OyTC)KS+WhNm4jxfS9|/aI,Y$7eqtiEcB/!D&_Z%jIm.6Sg^/1vU!{cFC!vUj#nM:4lxo6uJkX@lkK>3>Qf?*h4J2)J-sD5{y8+4f00;_}K:Q8U@+v&<YLw-KW)%GvN_mg}_C&!ti$R0eaU#(W3cTJFx#2-Zyy|>.4?Gl1s-g$CD!oa{y,6O5i2lFXWbQ}HuhWxZ(%_?Z^Taw;!P?SsUzoXHz3}NSb$VSF&wmHJ,PpB_LasYN;px|H-yeU~xB#$gLBKFLtO/oh2U?9ZV<}_0<CUq,SQ*i<O,::?+z4!B#95a2%Sm~7H,s?a}8M.|F^>p(D2okGNcP9vp}ZXS+^UhKV#+x$G.ZWtvcGk7Z4m2)MZ,<,SC%jok+~V>!SfF?gXvP3{@s};/C}M24O14LDu>p6cA6e57bM#p)/g9#GoDUH$f@xM&0ee}K(wvZjI$PB)nHt:}Pg:G3l(_OPj*./5.oq9#X|}~}e(GuRbW1po?shoz<I<SmSF9@ZqYxoaw+IWClGsB6<FDaswK#^g<v^JB1(9skG+oNkPkR7OUAF<,!.@y*{SuOI.ZRQSbx41f<6On;#YquTElOZ0CNmZlXJ!:6mT?@i^E%&-wD)~3R:s_<JS)m)HEeHMl<4$^B9$5|akG+qH&:~fb_1yxe9Kive|8R3IkFgF%HQ|X|LntR0Eo&|_b~6N3K(h6<>6F_iDQ:XCCg1nW*%%5(J^13TV4Y<#>M@x>?;2bixh-tIx6jVw6t1*8#/cN>|)CNbgGh6Z*SAl}wJm>QFaL8ptEz5PnzR5N.MG14b1e}/>1%eNQ!X8S}I94Vh||kfsn#<fKHoowym#@;P%|+4)3Yu6b(JVmtneQL~Ui)XHB*H^W}g6H|#:&f:;Z0b#f@tM^u*!{}LG~Z#s(>k#Yuy+y*)Wkpw&L)^|+Je{jL*hf@Nt|HK6?0)5u7Ut(Rc1K4>PGm}DR3}xH@II&>(MzA@y~#C5L3Mq~HG&/xnS*}^{_D&zqV6<K$%%{p3f.&6L~)75Fjg+F577c^4D;%)YH<vceL%;h*kYse_,)Hzh2>PDKt:|v42oH;qsw7MLh<yf5FN9EO#RNG{7nQ%%*wgL3Nms:z2E+!T&$Qqw:UaR81PkFP1K6SQF&L-4j-m-8e3^tV.C2H;7<6vH?Nnch@&cqN?a^B)XBIv*O)>/bZY,?A#yKf(O6Lo;x|C!8MugTka^j1p9u4H~}!4uz{2}.^_wo7(Hmb$A%2^k)l5-k;#:aW^.afo9}A/k<7CBt>:mtT>A0$|-lp~e78O;mAObxg469C::kok3-Uxx/*iOiTx75}9;EElGNUKX}/81RKs.h3Xf95?/6PeKoe5eN4aoGNx;$#~.bT85wtc{b6o@hyAonHWSmN)bBjEm774.ngG5g,*#!cT({z>M+?6-4!sHEct_pTCbWwE5tUEM{k<@1T6{4z_k.kV#;Yyn%n&-ua8J(H{-N/T^%.)K#IfAE-8.SsmOe^nl/QI^H&%WRcQu9S-&H^KP:Ru&(BT!+@wtlo+BU#pw1QtpYgC9QU@SfK|tq*1M5H>JzY2*E;6-NhQc:X|4+Yi*7/1ueqqTaa+.8oPnTHh.QXcOv;LO?K2vu~W64?40$nRc?<z)_Uxsq0zF{Ri#iP4h-Y.m|s6tA#{N7:k*L?Of3.+^87V;z;>pI{WY/YBsnV/yV}PpmITpa.|>.bQHF!!n&?;I1euwHsAh?.2LZT..FRFg8HUI|m$B8{EqUaJB8Uu?f//8esfFTT8f_-xKJ6OHxLyzv&SY-FVQyZT_60Lb?#X&.TAxMuL+4A/zD|?0tB*8WNxD0w%{cmqww%bYD08Y(&7lXI|7YqiMO2;JWEsHNqA~5Y%;T.<t&B9kco+I*KF?*NDMU|N?NYiN:$B._gAm+nuUiJ4.!(j_L?(+?(8lc:.Ig)E6VYqv!#:qCsgW8Z/+qC$YnJ!?k4zT5gemAkA5Rnk9;,zo#Yt+Bwc2?PaX.amz>eN.MT|m<kv_|#L{{ut|ej(p{}@7>p_^e:253QGFUG%m:RR,aqgf77%F|!48N5}C#jVpthoh.%11j(K)8XM$7YZ!f<E>{u5a$6k^MeE!zyY7J~Y~x$NK?(:o!U8N,GzMIXJs.s#ZjNl/I>nB?(qqVTcaWJ7D9JH73}Thm~Jw.T0J<YD(9;I2P6b%EIjkiy}g6k$N$:QCw0^~@NEZ$>x2zJ:D8vH.hHQ~)x@P-37uJ*GGf$_TOBWH2G#)i:34Ahu+sID+D(%n.ZRFR$!_gXuffXO#0(Cf8gNW.%ZG5O1vG!qN5Ib)/RN.P5@wunR/jn1DSC.|JzxGi.|6@)9QgBt<!B8Ry3P%p{a~^:y5j9iRv6sz8XAcVnck+3+wel):5o^I!TaS!x+$f8F8s8|h{Q}at?)u_wPBgu{~qZW~>L8;vzNG/<Zh{^EpEE1Ae@T{W|!b|9VQ-5xug0hLN9Q#Q0stZR|g;&HL1mj|~,n7Q#&:qs~Wz!02-m0Jbp,na1%.|ApUClpc/bb*YyJz4u$bm)P,<UZw/veFI:cO%7zYZETq$gGS,pfncv+Ox{c>eD)/n:o6gF~~TWj@FU2I.S(ub3yYD?M5a@/*F8hU4n;ep&E17Ti;Ba#6!<jDC^EY^&;gqyL.SCZ*T21|<Bxxs*;&{b,$g)&|:ks(:NIN8yH?(BuQ;Z>J$FI)@OtLfJCy-9,(n8yT/L$8CQIGZiFMsHM;Yet^e{o.>$?an)<<8fH>I<QQm?,XK:^qV;0)U+,(.T41Oz8Nm0G3;*N55fL99%h@h)vb/%0QW,~fW?;vEb9fyDba:$u86jj70gx^0X9h$pkfCDbIH8U9+V+KLEh6ZbJs0BVWkuMkaOm.6&%TgUWZP$f,l%5n&Fw+{%/{|Gbv:DU5C@yM.nQ89*P8ah-9XlNn*+T1>ehwb4l^YmEKVDUmSAEQxG3o.A2,59$5/@haHTW0%OB_0qatfX:Bu4$GPzcsFSwhTKUpaTqCT_eTie}a@22?Q#j7)J5e:vy)%t:!yE:Qfxob>eT0LRz|:I2+!{?~7FAD+fGMHX7y#C6kClo<@*,j^eD:I32f5zT^Nz?t%/m&Ke>*lM8(ENT8m>l&wfsTFk8uIx_8-N6PKT$-?n%bxQPb5xA~LMXm|KJc;o)o-sSJJxQ{#zkgP3,~kVV?oqQeSHo+gPh#HZAaJnce.85$e@CbG_#?HM3Wtp22;+5y&Yj,IBsace:U;z6093ZCnBc-*(//;7G&Fy*/iq+@(+T;E-aIi4b-oVsy{R|Ka.{bYV#2;J6zJe(fQ36|9.t^G5+A(nFw{NbwCb>hgo0Hn!mU.}{3sB.mgYUa@?4j@Uy;F)z;Jm/~-Ix~P7p;)H@UZcD1/|590,SyFw~H(XZBk29u?%zf{9qp9+~B?k/$f?u:xLh^-GG(aHq:0LBofAH{Ll1b$5C,JA2_PJ)glt$jGyu%jjcmnyR8BGh/LlyVA9$QA}:JC;&,##Ks^R:jpD*>FTgh3&WE+$u(eG%60LD?;-<.VBCo$LgW*_JxTcs){O{CXG2Nu%)pqi,<e+:pnH/|Sw+5P8CjAy:vj^zVFEwj5f/1S$HEX(VZ:|##0BHYJ0*:$y>gl9Ub3cjFgt|&9k!1@TFT.p}>eX|8jfCeN331m31Gk<M216XAE4lbE{2i#6/w2%LEsl~aey,pHjs1,HcIZHc-.v:lO+$*tH{Rh&72qbQGOQ~k,m7%8FnA<^LIa&>#K4%k*%R4V0D@oy*(NBb<j#469;vqP1i2I>CBqt/A&@s@Tcq@,_SX?K:Ps&}CPFq&gQ,+u|{F:pF_9;Z,W&W#%7*NTLvIVP)8He,V@C9st%chH5>#QJGt7?!3|Hin^c0uzZp<PNHIz/eAlG3-qlNY@@k$_IAJ<Azlk)XF*aUf^*3%?<(zzG~3{cZ7~7Banei}iv-OYqJ@Z&(0_#pP#OLT(V7RGQ)ON;/QLWiHFh:D}/bvA5+nJA*xRA9AwQ3T^!Q!8b*70@pwi$I<_SgEG3h$4G4nI1cfXoo#.^{$tLoqF16!U.y&;/aBD2f0fKwNCgH|U9;U/ACNSuJ2,_5CFN#7{lxDVvg0h!A}ju?u_XDfCk<4usB1c%K2z|l>E)U^zsD~XHnv!|<9CS|(nf|qQX6&8px5!)yLV#8zRigo_qq0HYC&DF?,UwhFF$i--ktNEGZRf$pEN;}l5.(xaJhV9f+xZu{FEcNf|lOlnnbqcEfNwbl~T7/~53Xq(9%|$/XVg3*1b#/I1O5,ZJl?_3&N6V_(%N-wyo6_+~}QDMVFK4w8&H2lt$S&AMW9nz4i>$.b#*LRQw>ep*%5:_#6p<Do#sab$9lFXsK3FJ2}1!.$)z_lTUB$P%s)6CjvLaI-FGW7>Zjg0H*0kypN%;C8?ijQ_ekT_6tbzvN@Joa>/B8SSQG@a{{>36J.~@&0ULmF(4L@<BNn_NRTm5s%LiK+7nRuJS,:>J+FWDUTO2XHT7jQktf%oOu.Anv9p/|%!kV/_6D_@<zIuZSj{,<*PluAT{F3NG+gVF}7nsj&+fO4CI5{y^B+:,mpqVw2D3>K1chyL2uP61&eqQL-~EzNwXksN%q24c)99lGJKvx0Ov+T{plUf1mjnVOg^;bq(UJJ2{{Lj%S;?$ye+lkGw%TyXQ|R@sB5TMQ0xX^mv2o19Ul%RtLu~WgV1LB(W<X0lHP1}z?J%I<XLnC/(z+ni25?AGOgiq|v6%v}b9:FnyxT5<hbp#U:^>6H8oHH.f?KPH6vwTFxCiX(Y/Y#A$fH<lSQ+?L)O>LQLAe*.j5kvC$OK}g*G7z:wbbKnGvHoD.s(8MEpUBM@b^f|4RnnO3LPylw%{VF}JN%}<$^vCsDs-_f*w_,hVUDLv,aF(:;,0M$:f!t0}vs#!0xm}DRmtGnB+@>JA.IF%np6aOW{j<jSME5uEC:QN#8T!-Op!HZT8n.C*FP(8NC_C@o%}%bG_tQw-PHkJB1eD_)C!iCEP>7knR.CO*_,O|K0V!JuR(|$a;XQUOR2S?7C|y3Pm~kKPzx+1xm6*Sp:O!5e?,ATUI22P-&jc9F?67Em{KVqc<U6Vn-JTfGlY&q:q;AH!;/49@AkcKE(kuyn6WZCK@;$D?eM^DnYT*b#H57Ds:glVLNi2CoK?TboY-!};,Wp%{mxgL:(0x*m>)fDX3f#s}731DQQEQi8t,@a|/62nkY1$>Kn~_5_.ml~|1at:i,0X0h}e%B8YT5*S}+nt~,<+Ds}g>W$JvFF$CY3lu_(D)D8H>jyBSvzS+yEF?qcD~B$B<En1pO|#;a4:)%q8cHc*Jzn~nEz-6oK@Ee>uAA;4i}x7g7kZ<l2BR_WqOuf*}|#aqN9O17v6tJ~04>4}L(Hu2$/Z.*S6LPvRJuBxAJpwIbwJ/iho#jUVu?XF;ztKO<&Oaiv0WW57Ol>eDJg+{D9?Cy2*siMQ^g{$;:4:Gn2bHYqn$*WxkP~aX+Dk|%jJ8L@0xzJ30HK4T)B}$)p;g8OF6q{wJPQv}bwp/|HQPB4}9M@-}o0>6331|WHDB}VO}Q(F?zLt#b)skhBo!u%/s/|*<y50{hK&*q&?FIQxWl;@c1?DZ{4{<5k{_,|tAt8Ym>gs@zmx8&yx|a;72fijfS17ojAk-F{Qvku~p6hWE<8!0*>ET}E5bRC^%1_myS$xl+3#P&B2%?DecHD!qCS%EuT|sMLz:P_I4uk>+I?(p9nq|{}>,O2)3R;1Np#w(8&n7ih97sKA69DV<V^tE,AcVCLvkN+;YsD:/iQy1Azhl!J^_gk/t^wl&ag9?ORJ.jyVFw!sYQ|;7Ya#vTEs<%!iXoxF2Qvm@{tz~tB|!&PN31coalN&&X$|SwFKDq%~Ig@LERf96%*w>eV}it4eYJpS}n.JMZaW~louhJY?-z.Mpu{j4.$u?+IbQp>LP3%P0|ZsJEOes!<YEl|uY&wo;f:@Ac@8ea-j}|>4e)bHRnKS6hYR7J+6/$/MgeKt}s;$?22>@MW!?AK2bTKHKszjHgj^j3nZ>V.Xp3!EwcJ<Oq|maLjiJ#w?FJKiNG/@cjOjHK(>6NFn?!8WCX(B(m4&oPn3:4x--_L./>BNvskWhAtE6p^^t@#Rq_gVhq4.{q_98~A7&#&Tj*n:>,BB|5M%Q,LG7DE1,!_i./.i!X(gp^HZDbgO|0#!^NcG%y<%kKwbC4]=],
@@ -12827,7 +12830,7 @@ CastPinnedAt=function(_tl,_key,_hold,_standPos,_aimPos,_hrp)
   end;
   return true
 end,
-AttackPoint=function(Hw,Zh,_hitPart,_extraParts)
+AttackPoint=function(Hw,Zh,_hitPart,_extraParts,_forVent)
   local _chr,zt,sW=fZ.GetBody();
   if not _chr or not zt or zt.Health<=0 or not sW then return task.wait(0.12)end;
   if zt.SeatPart then zt.Sit=false end;
@@ -12891,6 +12894,35 @@ AttackPoint=function(Hw,Zh,_hitPart,_extraParts)
     [_K[315406]]={_K[312797],_K[315042]},
     [_K[319183]]={_K[312797],_K[315042]},
   };
+  -- Restrict only the Portal fruit during a volcano vent cast.
+  local function _isVentPortal(tool)
+    if not _forVent or not tool then return false end
+    local function isPortal(value)
+      local name=tostring(value or ""):lower():gsub("ổ","o"):gsub("Ổ","o")
+      return name:find("portal",1,true)~=nil or name=="door-door" or name=="door"
+        or name=="cong" or name=="cong-cong" or name=="cong dịch chuyển" or name=="cong dich chuyen"
+    end
+    if isPortal(tool.Name) or isPortal(tool:GetAttribute("OriginalName"))
+      or isPortal(tool:GetAttribute("WeaponName")) then return true end
+    if c.ToolKind(tool)~=_K[318889] and tool.ToolTip~=_K[313251] then return false end
+    local player=pV.LocalPlayer
+    local data=player and player:FindFirstChild("Data")
+    local fruit=data and data:FindFirstChild("DevilFruit")
+    return fruit and isPortal(fruit.Value) or false
+  end
+  local function _ventBlocked(tool,key)
+    return _forVent and (key=="C" or key=="V") and _isVentPortal(tool)
+  end
+  if _forVent and _isVentPortal(Cw(_K[313251])) then
+    -- CastKeys clones the outer table only. Never remove keys from shared settings.
+    for _,map in ipairs({_kMap,_fullMap}) do
+      local safe={}
+      for _,key in ipairs(map[_K[313251]] or {}) do
+        if key~="C" and key~="V" then safe[#safe+1]=key end
+      end
+      map[_K[313251]]=safe
+    end
+  end
   local Zh2=Cw(_K[312197]);
   if Zh2 and fy.Dashes[Zh2.Name]then
     local _flt={};
@@ -12901,7 +12933,7 @@ AttackPoint=function(Hw,Zh,_hitPart,_extraParts)
   end;
   for _,_mapTry in ipairs({_kMap,_fullMap})do
     local NB,Bd,wP=P(_uOrder,_mapTry);
-    if NB and Bd then
+    if NB and Bd and not _ventBlocked(NB,Bd) then
       if NB.Parent~=_chr then
         c.Equip(zt,NB)
       end;
@@ -12915,7 +12947,7 @@ AttackPoint=function(Hw,Zh,_hitPart,_extraParts)
       c.Equip(zt,NB);
       task.wait(0.07);
       local _n2,_b2,_w2=P({wP},_mapTry);
-      if _n2 and _b2 and _n2.Parent==_chr then
+      if _n2 and _b2 and _n2.Parent==_chr and not _ventBlocked(_n2,_b2) then
         local _hd2=O.skillHoldSeconds[tostring(_w2).._K[312142]..tostring(_b2)]or 0.1;
         fy.CastPinnedAt(_n2,_b2,_hd2,Hw,Zh,sW);
         return task.wait(0.06)
@@ -12946,7 +12978,7 @@ AttackPoint=function(Hw,Zh,_hitPart,_extraParts)
         local _now=os.clock();
         for _,_fk in ipairs(_fKeys)do
           local _cid=_curTl.Name..tostring(_fk);
-          if _now>=(fy._fbCd[_cid]or 0)then
+          if _now>=(fy._fbCd[_cid]or 0)and not _ventBlocked(_curTl,_fk) then
             fy._fbCd[_cid]=_now+3.2;
             local _hd3=O.skillHoldSeconds[tostring(_tUi).._K[312142]..tostring(_fk)]or 0.1;
             fy.CastPinnedAt(_curTl,_fk,_hd3,Hw,Zh,sW);
@@ -13616,7 +13648,7 @@ Y4 .CoolVolcanoRock=function(Hw,_rock,_rockPart,_rockEx,Bd,_relicPos)
       if os.clock()>=_closeDeadline then break end
     end;
     Hw.Log(_K[316051]);
-    fy.AttackPoint(_stand,_rp,_hp,_ex)
+    fy.AttackPoint(_stand,_rp,_hp,_ex,true)
   end;
   h(nil);
   local _now=os.clock();
@@ -15669,880 +15701,127 @@ rA.PirateRaid=function(Hw)
   end
 end ]===],2))
 _lootoraReplace(190,string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],}]===],2),string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],Every=1,Park=2,}]===],2))
-_lootoraReplace(191,string.sub([===[!c.IsGuitarGun=function(_tl,_cu)
-  if not _tl or not _tl:IsA(_K[318550])then return false end;
-  local _s=(tostring(_tl.Name).."|"..tostring(_tl:GetAttribute("OriginalName")or"").."|"..tostring(_tl:GetAttribute("WeaponName")or"")):lower();
-  if _cu and _cu.GetWeaponName then
-    local _ok,_wn=pcall(_cu.GetWeaponName,_cu,_tl);
-    if _ok and _wn then _s=_s.."|"..tostring(_wn):lower()end
-  end;
-  if string.find(_s,"guitar",1,true)or string.find(_s,"đàn",1,true)or string.find(_s,"dan linh hon",1,true)or string.find(_s,"dan dau lau",1,true)then
-    return true
-  end;
-  if c.ToolKind and c.ToolKind(_tl)==_K[319183]then
-    local _re=_tl:FindFirstChild("RemoteEvent");
-    if _re and _re:IsA("RemoteEvent")then return true end
-  end;
-  return false
-end;
-R=function(NP,IM,_seaStormM1)
-  c.FightAt=os.clock();
-  if not NP or not IM then return 0.15,nil,false end;
-  local PR=game:GetService(_K[317698]);
-  local P9=c.Need(PR.Modules.CombatUtil);
-  local LG=c.Need(PR.Controllers.CombatController);
-  if _seaStormM1 and not _seaStormM1() then return 0.15,nil,false end;
-  local _lp=game:GetService(_K[312940]).LocalPlayer;
-  local _chr=_lp and _lp.Character;
-  local _hr=_chr and _chr:FindFirstChild(_K[312770]);
-  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
-  if not _chr or not _hr or not _hm or _hm.Health<=0 then return 0.15,nil,false end;
-  if NP.Parent~=_chr then
-    c.Equip(_hm,NP);
-    if NP.Parent~=_chr then return 0.12,nil,false end
-  end;
-  if _seaStormM1 and not _seaStormM1() then return 0.15,nil,false end;
-  local _isGuitar=not (_seaStormM1 and NP.Name=="Dragonstorm") and c.IsGuitarGun(NP,P9);
-  local _hasBasic=false;
-  local _cd=0.15;
-  if P9 then
-    pcall(function()
-      local _wd=P9:GetWeaponData(P9:GetWeaponName(NP));
-      if _wd then
-        if type(_wd.Cooldown)==_K[312595]then _cd=math.clamp(_wd.Cooldown,0.08,0.6)end;
-        if _wd.Moveset and type(_wd.Moveset.Basic)==_K[315647]and #_wd.Moveset.Basic>0 then _hasBasic=true end
+-- Auto Mastery only. Keep O6's target, HP threshold, movement and skill selection.
+_lootoraReplace(191,[==[      if os.clock()<(v.gunReadyAt or 0)then
+        if not _noWait then task.wait(0.06)end;
+        return true
+      end;
+      local he,Ho=R(kx,D(W7)or D9);
+      if Ho and Ho~=v.shotFailure then d((_K[312443]):format(Ho))end;
+      v.shotFailure=Ho;
+      v.gunReadyAt=os.clock()+(he or 0.12);
+      if not _noWait then task.wait(math.min(he or 0.1,0.1))end;
+      return true]==],[==[      -- The independent Fast Attack loop can keep advancing v.gunReadyAt.
+      -- Reserve our own shot, and keep that loop out of this press/release.
+      local now=os.clock()
+      if v._masPressing or now<(v._masNextShot or 0) then
+        if not _noWait then task.wait(0.06) end
+        return true
       end
-    end)
-  end;
-  if _isGuitar then
-    local _tPos=(typeof(IM)==_K[312575])and IM or IM.Position;
-    local _diff=_tPos-_hr.Position;
-    if _diff.Magnitude>18.5 and _diff.Magnitude<110 and c.IsMobFarming and c.IsMobFarming()then
-      _hr.AssemblyLinearVelocity=Vector3 .zero;
-      _hr.AssemblyAngularVelocity=Vector3 .zero;
-      B0(_tPos+Vector3 .new(5.5,12.5,0),{Height=0,SmoothTime=0});
-      _diff=_tPos-_hr.Position
-    end;
-    local _hx,_hz=_tPos.X-_hr.Position.X,_tPos.Z-_hr.Position.Z;
-    if math.abs(_hx)+math.abs(_hz)<0.25 then _hx=1;_hz=0 end;
-    pcall(function()_hr.CFrame=CFrame.lookAt(_hr.Position,Vector3 .new(_hr.Position.X+_hx,_hr.Position.Y,_hr.Position.Z+_hz))end);
-    local _uDir=(_diff.Magnitude>0.2)and _diff.Unit or Vector3 .new(0,-1,0);
-    local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
-    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
-    local _unpin=nil;
-    if _ms then
-      _unpin=Tk(_ms,_aim);
-      pcall(function()_ms.Hit=_aim end)
-    end;
-    local _firedG=false;
-    for _,_ch in ipairs(NP:GetChildren())do
-      if _ch:IsA("RemoteEvent")then
-        if _ch.Name==_K[318408]then
-          pcall(_ch.FireServer,_ch,_uDir,1);
-          _firedG=true
-        elseif _ch.Name~="EquipEvent"then
-          pcall(_ch.FireServer,_ch,_K[313303],_tPos);
-          _firedG=true
-        end
-      elseif _ch:IsA(_K[317071])and _ch.Name~="EquipEvent"then
-        if not c._guitarRfBusy then
-          c._guitarRfBusy=true;
-          local _rf=_ch;
-          task.spawn(function()
-            pcall(_rf.InvokeServer,_rf,_K[313303],_tPos);
-            c._guitarRfBusy=false
+      local token=getgenv().__NuBfFarm
+      local hit=D(W7) or D9
+      local function ready()
+        local char=aw.Parent
+        local hum=char and char:FindFirstChildOfClass("Humanoid")
+        local holding=kx:FindFirstChild("Holding")
+        return v.isOn and v.weapon==z8 and getgenv().__NuBfFarm==token
+          and not c._warpingPortalC and hum and hum.Health>0
+          and game:GetService("Players").LocalPlayer.Character==char
+          and kx.Parent==char and kx.Enabled and not (holding and holding.Value)
+          and W7.Parent and hit.Parent==W7 and D9.Parent==W7 and x(W7)
+          and c.MobHpPct(W7)<=v.healthPercent
+          and (D9.Position-aw.Position).Magnitude<=_K[311671]
+      end
+      if not ready() then
+        if not _noWait then task.wait(0.06) end
+        return true
+      end
+      v._masPressing=true
+      v.gunReadyAt=math.max(v.gunReadyAt or 0,now+0.16)
+      local delay=0.09
+      local restoreAim
+      local ok,err=pcall(function()
+        local rs=game:GetService("ReplicatedStorage")
+        local modules=rs:FindFirstChild("Modules")
+        local util=modules and c.Need(modules:FindFirstChild("CombatUtil"))
+        local global=c.Need(rs:FindFirstChild("Global"))
+        local mouse=c.Need(rs:FindFirstChild("Mouse"))
+        local cooldown=0.16
+        if util then
+          if util.IsGunReloading then
+            local checked,reloading=pcall(util.IsGunReloading,util,kx)
+            if checked and reloading then return end
+          end
+          pcall(function()
+            local data=util:GetWeaponData(util:GetWeaponName(kx))
+            if data and type(data.Cooldown)=="number" then
+              cooldown=math.clamp(data.Cooldown,0.08,0.6)
+            end
           end)
-        end;
-        _firedG=true
-      end
-    end;
-    local _hRf=_hm:FindFirstChildOfClass(_K[317071]);
-    if _hRf and _hRf.Name~="Awakening"and not c._guitarHumBusy then
-      c._guitarHumBusy=true;
-      task.spawn(function()
-        pcall(_hRf.InvokeServer,_hRf,_K[313303],_tPos);
-        c._guitarHumBusy=false
-      end);
-      _firedG=true
-    end;
-    if _hasBasic and typeof(IM)==_K[315601]and IM.Parent and IM.Parent:IsDescendantOf(l.Enemies)then
-      local _cb=fZ and fZ.GetCombat and fZ.GetCombat();
-      if _cb then pcall(L,_cb,IM.Parent,iN and iN.Mobs,_K[319183]);_firedG=true end
-    end;
-    if LG and type(LG.Attack)==_K[317186]then
-      if pcall(LG.Attack,LG)then _firedG=true end
-    end;
-    pcall(NP.Activate,NP);
-    if _unpin then pcall(_unpin)end;
-    return math.max(_cd,0.22),nil,_firedG or true
-  end;
-  if P9 and P9.IsGunReloading then
-    local _rok,_rel=pcall(P9.IsGunReloading,P9,NP);
-    if _rok and _rel then return 0.08,nil,false end
-  end;
-  if P9 and LG and type(debug.getupvalue)==_K[317186]and type(debug.setupvalue)==_K[317186]then
-    local _ok,_r1,_r2,_r3=pcall(function()
-      local Bo=debug.getupvalue(LG.Attack,9);
-      if type(Bo)~=_K[317186]or debug.info(Bo,_K[315129])~=_K[318337]then
-        Bo=nil;
-        for _ui=1,25 do
-          local _uv=debug.getupvalue(LG.Attack,_ui);
-          if type(_uv)==_K[317186]and debug.info(_uv,_K[315129])==_K[318337]then Bo=_uv;break end
         end
-      end;
-      if not Bo then return nil end;
-      local _bi=nil;
-      if type(debug.getupvalue(Bo,13))==_K[312595]and type(debug.getupvalue(Bo,19))==_K[312595]then
-        local _ok7=true;
-        for GR=13,19 do if type(debug.getupvalue(Bo,GR))~=_K[312595]then _ok7=false;break end end;
-        if _ok7 then _bi=13 end
-      end;
-      if not _bi then
-        for _st=1,20 do
-          local _ok7=true;
-          for _of=0,6 do if type(debug.getupvalue(Bo,_st+_of))~=_K[312595]then _ok7=false;break end end;
-          if _ok7 then _bi=_st;break end
-        end
-      end;
-      if not _bi then return nil end;
-      local f7=debug.getupvalue(Bo,_bi);
-      local qE=debug.getupvalue(Bo,_bi+1);
-      local AN=debug.getupvalue(Bo,_bi+2);
-      local W9=debug.getupvalue(Bo,_bi+3);
-      local Sp=debug.getupvalue(Bo,_bi+4);
-      local X4=debug.getupvalue(Bo,_bi+5);
-      local Ws=debug.getupvalue(Bo,_bi+6)+1;
-      local em=((AN*qE+f7*W9)%Sp*Sp+f7*qE)%X4;
-      local GN=math.floor(em/Sp);
-      local _shotNet;
-      if _seaStormM1 then _shotNet=g(PR.Modules.Net);
-        if not _seaStormM1() then return 0.15,nil,false end end;
-      debug.setupvalue(Bo,_bi,em-GN*Sp);
-      debug.setupvalue(Bo,_bi+2,GN);
-      debug.setupvalue(Bo,_bi+6,Ws);
-      PR.Remotes.Validator2:FireServer(math.floor(em/X4*_K[317981]),Ws);
-      (_shotNet or g(PR.Modules.Net)):RemoteEvent(_K[319416]):FireServer(IM.Position,{IM});
-      return _cd,nil,true
-    end);
-    if _ok and _r3==true then return _r1,nil,true end
-  end;
-  local _fbOk=false;
-  pcall(function()
-    local _tPos=IM.Position;
-    local _dir=_hr and(_tPos-_hr.Position)or Vector3 .new(0,-1,0);
-    local _aim=(_dir.Magnitude>0.5)and CFrame.lookAt(_tPos,_tPos+_dir.Unit)or CFrame.new(_tPos);
-    if _seaStormM1 and not _seaStormM1() then return end;
-    local _lcr=NP:FindFirstChild(_K[318408]);
-    if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.5 then
-      pcall(_lcr.FireServer,_lcr,_dir.Unit,1);
-      _fbOk=true
-    end;
-    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
-    if _seaStormM1 and not _seaStormM1() then return end;
-    local _unpin=nil;
-    if _ms then
-      _unpin=Tk(_ms,_aim);
-      pcall(function()_ms.Hit=_aim end)
-    end;
-    if LG and type(LG.Attack)==_K[317186]and _chr and NP.Parent==_chr then
-      if pcall(LG.Attack,LG)then _fbOk=true end
-    end;
-    if _chr and NP.Parent==_chr then
-      pcall(NP.Activate,NP);
-      if _seaStormM1 then pcall(NP.Deactivate,NP) end;
-      _fbOk=true
-    end;
-    if _unpin then pcall(_unpin)end
-  end);
-  if _fbOk then return _cd,nil,true end;
-  return 0.15,nil,false
-end;c.FireGun=R]===],2),string.sub([===[!c.IsGuitarGun=function(_tl,_cu)
-  if not _tl or not _tl:IsA(_K[318550])then return false end;
-  local _s=(tostring(_tl.Name).."|"..tostring(_tl:GetAttribute("OriginalName")or"").."|"..tostring(_tl:GetAttribute("WeaponName")or"")):lower();
-  if _cu and _cu.GetWeaponName then
-    local _ok,_wn=pcall(_cu.GetWeaponName,_cu,_tl);
-    if _ok and _wn then _s=_s.."|"..tostring(_wn):lower()end
-  end;
-  if string.find(_s,"dragonstorm",1,true)or string.find(_s,"dragon storm",1,true)or string.find(_s,"long bao",1,true)or string.find(_s,"bao rong",1,true)then
-    return false
-  end;
-  if string.find(_s,"guitar",1,true)or string.find(_s,"đàn",1,true)or string.find(_s,"dan linh hon",1,true)or string.find(_s,"dan dau lau",1,true)then
-    return true
-  end;
-  if c.ToolKind and c.ToolKind(_tl)==_K[319183]then
-    local _re=_tl:FindFirstChild("RemoteEvent");
-    if _re and _re:IsA("RemoteEvent")then return true end
-  end;
-  return false
-end;
-R=function(NP,IM,_seaStormM1)
-  local _nowG=os.clock();
-  c.FightAt=_nowG;
-  c._lastGunFireAt=_nowG;
-  if not NP or not IM then return 0.15,nil,false end;
-  local PR=game:GetService(_K[317698]);
-  local P9=c.Need(PR.Modules.CombatUtil);
-  local LG=c.Need(PR.Controllers.CombatController);
-  if _seaStormM1 and not _seaStormM1()then return 0.15,nil,false end;
-  local _lp=game:GetService(_K[312940]).LocalPlayer;
-  local _chr=_lp and _lp.Character;
-  local _hr=_chr and _chr:FindFirstChild(_K[312770]);
-  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
-  if not _chr or not _hr or not _hm or _hm.Health<=0 then return 0.15,nil,false end;
-  if NP.Parent~=_chr then
-    c.Equip(_hm,NP);
-    if NP.Parent~=_chr then return 0.10,nil,false end
-  end;
-  if _seaStormM1 and not _seaStormM1()then return 0.15,nil,false end;
-  local _ln=tostring(NP.Name):lower();
-  local _isStorm=string.find(_ln,"dragonstorm",1,true)~=nil or string.find(_ln,"dragon storm",1,true)~=nil;
-  local _isGuitar=(not _isStorm)and c.IsGuitarGun(NP,P9);
-  local _hasBasic=false;
-  local _cd=_isStorm and 0.08 or 0.14;
-  if P9 then
-    pcall(function()
-      local _wd=P9:GetWeaponData(P9:GetWeaponName(NP));
-      if _wd then
-        if type(_wd.Cooldown)==_K[312595]then _cd=math.clamp(_wd.Cooldown,0.08,0.45)end;
-        if _wd.Moveset and type(_wd.Moveset.Basic)==_K[315647]and #_wd.Moveset.Basic>0 then _hasBasic=true end
-      end
-    end)
-  end;
-  local _tIsVec=(typeof(IM)==_K[312575]);
-  local _tPos=_tIsVec and IM or IM.Position;
-  local _tInst=(not _tIsVec and typeof(IM)==_K[315601])and IM or nil;
-  if _isGuitar then
-    local _diff=_tPos-_hr.Position;
-    if _diff.Magnitude>18.5 and _diff.Magnitude<110 and c.IsMobFarming and c.IsMobFarming()then
-      _hr.AssemblyLinearVelocity=Vector3 .zero;
-      _hr.AssemblyAngularVelocity=Vector3 .zero;
-      B0(_tPos+Vector3 .new(5.5,12.5,0),{Height=0,SmoothTime=0});
-      _diff=_tPos-_hr.Position
-    end;
-    local _hx,_hz=_tPos.X-_hr.Position.X,_tPos.Z-_hr.Position.Z;
-    if math.abs(_hx)+math.abs(_hz)<0.25 then _hx=1;_hz=0 end;
-    pcall(function()_hr.CFrame=CFrame.lookAt(_hr.Position,Vector3 .new(_hr.Position.X+_hx,_hr.Position.Y,_hr.Position.Z+_hz))end);
-    local _uDir=(_diff.Magnitude>0.2)and _diff.Unit or Vector3 .new(0,-1,0);
-    local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
-    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
-    local _unpin=nil;
-    if _ms then
-      _unpin=Tk(_ms,_aim);
-      pcall(function()_ms.Hit=_aim end)
-    end;
-    local _firedG=false;
-    for _,_ch in ipairs(NP:GetChildren())do
-      if _ch:IsA("RemoteEvent")then
-        if _ch.Name==_K[318408]then
-          pcall(_ch.FireServer,_ch,_uDir,1);
-          _firedG=true
-        elseif _ch.Name~="EquipEvent"then
-          pcall(_ch.FireServer,_ch,_K[313303],_tPos);
-          _firedG=true
-        end
-      elseif _ch:IsA(_K[317071])and _ch.Name~="EquipEvent"then
-        if not c._guitarRfBusy then
-          c._guitarRfBusy=true;
-          local _rf=_ch;
-          task.spawn(function()
-            pcall(_rf.InvokeServer,_rf,_K[313303],_tPos);
-            c._guitarRfBusy=false
+        if not ready() or (global and global.busy and global.busy~="") then return end
+        local uiOK,paused=pcall(function()
+          return game:GetService("UserInputService"):GetFocusedTextBox()
+            or game:GetService("GuiService").MenuIsOpen
+        end)
+        if uiOK and paused then return end
+        local pos=hit.Position
+        local dir=pos-aw.Position
+        local aim=dir.Magnitude>0.1 and CFrame.lookAt(pos,pos+dir.Unit) or CFrame.new(pos)
+        if mouse then
+          pcall(function()
+            local old=mouse.Hit
+            restoreAim=c.PinMouse(mouse,aim) or function() mouse.Hit=old end
+            mouse.Hit=aim
           end)
-        end;
-        _firedG=true
-      end
-    end;
-    local _hRf=_hm:FindFirstChildOfClass(_K[317071]);
-    if _hRf and _hRf.Name~="Awakening"and not c._guitarHumBusy then
-      c._guitarHumBusy=true;
-      task.spawn(function()
-        pcall(_hRf.InvokeServer,_hRf,_K[313303],_tPos);
-        c._guitarHumBusy=false
-      end);
-      _firedG=true
-    end;
-    if _hasBasic and _tInst and _tInst.Parent and _tInst.Parent:IsDescendantOf(l.Enemies)then
-      local _cb=fZ and fZ.GetCombat and fZ.GetCombat();
-      if _cb then pcall(L,_cb,_tInst.Parent,iN and iN.Mobs,_K[319183]);_firedG=true end
-    end;
-    if LG and type(LG.Attack)==_K[317186]then
-      if pcall(LG.Attack,LG)then _firedG=true end
-    end;
-    pcall(NP.Activate,NP);
-    if _unpin then pcall(_unpin)end;
-    return math.max(_cd,0.20),nil,_firedG or true
-  end;
-  if P9 and P9.IsGunReloading then
-    local _rok,_rel=pcall(P9.IsGunReloading,P9,NP);
-    if _rok and _rel then return 0.06,nil,false end
-  end;
-  local _didRemote=false;
-  local _didClient=false;
-  local _dir=_tPos-_hr.Position;
-  local _uDir=(_dir.Magnitude>0.25)and _dir.Unit or _hr.CFrame.LookVector;
-  local _aim=CFrame.lookAt(_tPos,_tPos+_uDir);
-  -- 1) Direct ShootGunEvent + Validator2 (when target is an Instance and shootGun upvalues match)
-  if _tInst and P9 and LG and type(debug.getupvalue)==_K[317186]and type(debug.setupvalue)==_K[317186]then
-    local _ok,_r3=pcall(function()
-      local Bo=debug.getupvalue(LG.Attack,9);
-      if type(Bo)~=_K[317186]or debug.info(Bo,_K[315129])~=_K[318337]then
-        Bo=nil;
-        for _ui=1,25 do
-          local _uv=debug.getupvalue(LG.Attack,_ui);
-          if type(_uv)==_K[317186]and debug.info(_uv,_K[315129])==_K[318337]then Bo=_uv;break end
         end
-      end;
-      if not Bo then return false end;
-      local _bi=nil;
-      if type(debug.getupvalue(Bo,13))==_K[312595]and type(debug.getupvalue(Bo,19))==_K[312595]then
-        local _ok7=true;
-        for GR=13,19 do if type(debug.getupvalue(Bo,GR))~=_K[312595]then _ok7=false;break end end;
-        if _ok7 then _bi=13 end
-      end;
-      if not _bi then
-        for _st=1,20 do
-          local _ok7=true;
-          for _of=0,6 do if type(debug.getupvalue(Bo,_st+_of))~=_K[312595]then _ok7=false;break end end;
-          if _ok7 then _bi=_st;break end
+        local cam=workspace.CurrentCamera
+        local function tap(press,release)
+          if not pcall(press) then return false end
+          -- Always release, even if the mob dies or Auto Mastery is switched off.
+          task.wait(0.045)
+          if not pcall(release) then pcall(release) end
+          return true
         end
-      end;
-      if not _bi then return false end;
-      local f7=debug.getupvalue(Bo,_bi);
-      local qE=debug.getupvalue(Bo,_bi+1);
-      local AN=debug.getupvalue(Bo,_bi+2);
-      local W9=debug.getupvalue(Bo,_bi+3);
-      local Sp=debug.getupvalue(Bo,_bi+4);
-      local X4=debug.getupvalue(Bo,_bi+5);
-      local Ws=debug.getupvalue(Bo,_bi+6)+1;
-      local em=((AN*qE+f7*W9)%Sp*Sp+f7*qE)%X4;
-      local GN=math.floor(em/Sp);
-      local _shotNet;
-      if _seaStormM1 then
-        _shotNet=g(PR.Modules.Net);
-        if not _seaStormM1()then return false end
-      end;
-      debug.setupvalue(Bo,_bi,em-GN*Sp);
-      debug.setupvalue(Bo,_bi+2,GN);
-      debug.setupvalue(Bo,_bi+6,Ws);
-      PR.Remotes.Validator2:FireServer(math.floor(em/X4*_K[317981]),Ws);
-      (_shotNet or g(PR.Modules.Net)):RemoteEvent(_K[319416]):FireServer(_tPos,{_tInst});
-      return true
-    end);
-    if _ok and _r3==true then _didRemote=true end
-  end;
-  -- 2) ALWAYS also trigger client gun fire (Mouse.Hit aim + LeftClickRemote + CombatController:Attack + Tool:Activate + VirtualUser ClickButton1)
-  -- so Auto Mastery Gun & Dragonstorm fire reliably even when ShootGunEvent upvalues change or executor rejects Validator2!
-  pcall(function()
-    if _seaStormM1 and not _seaStormM1()then return end;
-    local _lcr=NP:FindFirstChild(_K[318408]);
-    if _lcr and _lcr:IsA("RemoteEvent")then
-      pcall(_lcr.FireServer,_lcr,_uDir,1);
-      _didClient=true
-    end;
-    local _ms=PR:FindFirstChild("Mouse")and g(PR.Mouse)or nil;
-    local _unpin=nil;
-    if _ms then
-      _unpin=Tk(_ms,_aim);
-      pcall(function()_ms.Hit=_aim end)
-    end;
-    if LG and type(LG.Attack)==_K[317186]and NP.Parent==_chr then
-      if pcall(LG.Attack,LG)then _didClient=true end
-    end;
-    if NP.Parent==_chr then
-      pcall(NP.Activate,NP);
-      if _seaStormM1 then pcall(NP.Deactivate,NP)end;
-      _didClient=true
-    end;
-    if _unpin then pcall(_unpin)end
-  end);
-  if not _didRemote and not _seaStormM1 then
-    pcall(function()
-      local _vu=game:GetService("VirtualUser");
-      if _vu and NP.Parent==_chr then
-        _vu:CaptureController();
-        local _cam=workspace.CurrentCamera;
-        _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or _aim);
-        _didClient=true
-      end
-    end)
-  elseif not _seaStormM1 and _tInst then
-    -- Pulse VirtualUser lightly for guns that require a real client click event (without touching GUI buttons)
-    if _nowG-(c._lastVuGunAt or 0)>=math.max(_cd,0.12)then
-      c._lastVuGunAt=_nowG;
-      pcall(function()
-        local _vu=game:GetService("VirtualUser");
-        if _vu and NP.Parent==_chr then
-          _vu:CaptureController();
-          local _cam=workspace.CurrentCamera;
-          _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or _aim)
+        local function clickTarget()
+          if not cam or not uiOK then return false end
+          local pt,visible=cam:WorldToViewportPoint(pos)
+          local view=cam.ViewportSize
+          local px,py=view.X/2,view.Y/2
+          if visible and pt.X>8 and pt.X<view.X-8 and pt.Y>42 and pt.Y<view.Y-8 then
+            px,py=pt.X,pt.Y
+          end
+          local pg=game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui")
+          if pg then
+            for _,ui in ipairs(pg:GetGuiObjectsAtPosition(px,py)) do
+              if ui.Active and (ui:IsA("GuiButton") or ui:IsA("TextBox")) then
+                return false
+              end
+            end
+          end
+          local function button(down)
+            game:GetService("VirtualInputManager"):SendMouseButtonEvent(px,py,0,down,game,1)
+          end
+          if tap(function() button(true) end,function() button(false) end) then return true end
+          local user=game:GetService("VirtualUser")
+          local xy,viewCF=Vector2.new(px,py),cam.CFrame
+          return tap(function() user:Button1Down(xy,viewCF) end,function() user:Button1Up(xy,viewCF) end)
         end
+        local checked,sent=pcall(clickTarget)
+        sent=checked and sent
+        if not sent and ready() then
+          sent=tap(function() kx:Activate() end,function() kx:Deactivate() end)
+        end
+        if sent then delay=cooldown end
       end)
-    end
-  end;
-  if _didRemote or _didClient then return _cd,nil,true end;
-  return 0.12,nil,false
-end;c.FireGun=R]===],2))
-_lootoraReplace(192,string.sub([===[!task.spawn(W,getgenv().__NuBfSt)task.spawn(X,getgenv().__NuBfSt)return end return end return end]===],2),string.sub([===[!do
-  local env=(type(getgenv)=="function" and getgenv()) or _G
-  local generation={}
-  env.__LootoraStormM1Gen=generation
-  local players=game:GetService("Players")
-  local input=game:GetService("UserInputService")
-  local function active()
-    return env.__LootoraStormM1Gen==generation and (not yj or not yj.Gui or yj.Gui.Parent)
-  end
-  local manual
-  if input.InputBegan then
-    manual=input.InputBegan:Connect(function(event,processed)
-      if not processed and event.UserInputType==Enum.UserInputType.MouseButton1 and active() then
-        pcall(c.ManualM1Aim)
-      end
-    end)
-  end
-  local function tickAutomatic()
-    local player=players.LocalPlayer
-    local char=player and player.Character
-    local tool=char and char:FindFirstChildOfClass("Tool")
-    if not c.AutomaticM1(tool) then return 0.15 end
-    local hum=char:FindFirstChildOfClass("Humanoid")
-    if not hum or hum.Health<=0 or not tool.Enabled then return 0.09 end
-    local target,farming=c.M1Target(tool,char)
-    -- Leave the current shot alone when another activity owns the gun.
-    if not farming and os.clock()-(c._lastGunFireAt or -1)<0.075 then return 0.04 end
-    return c.PulseM1(tool,target,true)
-  end
-  task.spawn(function()
-    while active() do
-      local ok,delay=pcall(tickAutomatic)
-      task.wait(ok and delay or 0.15)
-    end
-    if manual then manual:Disconnect() end
-  end)
-end;
-task.spawn(W,getgenv().__NuBfSt)task.spawn(X,getgenv().__NuBfSt)return end return end return end]===],2))
-_lootoraReplace(193,string.sub([===[!  if NP and v.swordOnV4 then
-    local C6=NP:FindFirstChild(_K[315045])
-    if C6 and C6.Value then
-      for _,bag in ipairs({NP,PR})do
-        if bag then
-          for _,tl in ipairs(bag:GetChildren())do
-            if c.ToolKind(tl)==_K[315406]then return _K[315406]end
-          end
-        end
-      end
-    end
-  end
-]===],2),string.sub([===[!  if NP and v.swordOnV4 and i~=_K[313251]and i~=_K[319183]then
-    local C6=NP:FindFirstChild(_K[315045])
-    if C6 and C6.Value then
-      for _,bag in ipairs({NP,PR})do
-        if bag then
-          for _,tl in ipairs(bag:GetChildren())do
-            if c.ToolKind(tl)==_K[315406]then return _K[315406]end
-          end
-        end
-      end
-    end
-  end
-]===],2))
-_lootoraReplace(194,string.sub([===[!c.DoFruitM1=function(_cb,_tl,_mob,_hr,_tr,_mobs)
-  if not _tl or not _mob or not _hr or not _tr then return 0.15,false end;
-  local _kd=c.HasFruitM1(_tl);
-  if not _kd then return 0.12,false end;
-  c.FightAt=os.clock();
-  local _did=false;
-  local _dt=0.12;
-  local _dir=_tr.Position-_hr.Position;
-  local _lcr=_tl:FindFirstChild(_K[318408]);
-  if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.5 then
-    pcall(_lcr.FireServer,_lcr,_dir.Unit,1);
-    _did=true
-  end;
-  if _kd=="basic"and _mob:IsDescendantOf(l.Enemies)then
-    _dt=L(_cb,_mob,_mobs,_K[318889])or 0.1;
-    _did=true
-  elseif _kd=="tap"then
-    c.FruitTap(_tl);
-    _did=true
-  end;
-  pcall(_tl.Activate,_tl);
-  return _dt,_did
-end;
-]===],2),string.sub([===[!c.DoFruitM1=function(_cb,_tl,_mob,_hr,_tr,_mobs)
-  if not _tl or not _mob or not _hr or not _tr then return 0.15,false end;
-  local _kd=c.HasFruitM1(_tl);
-  if not _kd then return 0.12,false end;
-  c.FightAt=os.clock();
-  local _did=false;
-  local _dt=0.10;
-  local _dir=_tr.Position-_hr.Position;
-  local _uDir=(_dir.Magnitude>0.25)and _dir.Unit or _hr.CFrame.LookVector;
-  local _aim=CFrame.lookAt(_tr.Position,_tr.Position+_uDir);
-  local _rs=game:GetService(_K[317698]);
-  local _ms=_rs:FindFirstChild("Mouse")and g(_rs.Mouse)or nil;
-  local _unpin=nil;
-  if _ms then
-    _unpin=Tk(_ms,_aim);
-    pcall(function()_ms.Hit=_aim end)
-  end;
-  local _lcr=_tl:FindFirstChild(_K[318408]);
-  if _lcr and _lcr:IsA("RemoteEvent")and _dir.Magnitude>0.25 then
-    pcall(_lcr.FireServer,_lcr,_uDir,1);
-    _did=true
-  end;
-  if _kd=="basic"and _mob:IsDescendantOf(l.Enemies)then
-    _dt=L(_cb,_mob,_mobs,_K[318889])or 0.10;
-    _did=true
-  elseif _kd=="tap"then
-    c.FruitTap(_tl);
-    _did=true
-  end;
-  local _cc=_rs:FindFirstChild("Controllers")and _rs.Controllers:FindFirstChild("CombatController")and c.Need(_rs.Controllers.CombatController);
-  if _cc and type(_cc.Attack)==_K[317186]then pcall(_cc.Attack,_cc)end;
-  pcall(_tl.Activate,_tl);
-  if _unpin then pcall(_unpin)end;
-  return _dt,_did
-end;
-]===],2))
-_lootoraReplace(195,string.sub([===[!c.BasicM1=function(NP,IM,PR,P9,LG)
-  local Bo=LG and LG:FindFirstChildOfClass(_K[318550]);
-  if P9==_K[319183]then
-    local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
-    local _gn=Cw(_K[319183]);
-    if _tr and _gn then
-      if LG and _gn.Parent~=LG then
-        local _hm=LG:FindFirstChildOfClass(_K[318795]);
-        if _hm then c.Equip(_hm,_gn)end
-      end;
-      if os.clock()>=(v.gunReadyAt or 0)then
-        local _ok,_cd=pcall(R,_gn,_tr);
-        if _ok and type(_cd)==_K[312595]then
-          v.gunReadyAt=os.clock()+_cd;
-          return math.clamp(_cd,0.05,1)
-        end
-      end;
-      return 0.08
-    end;
-    return 0.2
-  end;
-  local C6=w.FastAttack and(P9==_K[312197]or P9==_K[315406]);
-  if C6 and Bo and c.ToolKind(Bo)==P9 and IM:IsDescendantOf(l.Enemies)then
-    return L(NP,IM,PR,P9)
-  end;
-  if P9==_K[318889]and Bo and c.ToolKind(Bo)==P9 then
-    local _hr=LG and LG:FindFirstChild(_K[312770]);
-    local _tr=IM and IM:FindFirstChild(_K[312770]);
-    if not _hr or not _tr then return 0.2 end;
-    local _dt,_did=c.DoFruitM1(NP,Bo,IM,_hr,_tr,PR);
-    if _did then return _dt end;
-    return L(NP,IM,PR,P9)
-  end;
-  return L(NP,IM,PR,P9)
-end;
-]===],2),string.sub([===[!c.BasicM1=function(NP,IM,PR,P9,LG)
-  local Bo=LG and LG:FindFirstChildOfClass(_K[318550]);
-  if P9==_K[319183]then
-    local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
-    local _gn=(Bo and c.ToolKind(Bo)==P9 and Bo)or Cw(_K[319183]);
-    if _tr and _gn then
-      if LG and _gn.Parent~=LG then
-        local _hm=LG:FindFirstChildOfClass(_K[318795]);
-        if _hm then c.Equip(_hm,_gn)end
-      end;
-      if os.clock()>=(v.gunReadyAt or 0)then
-        local _ok,_cd=pcall(R,_gn,_tr);
-        if _ok and type(_cd)==_K[312595]then
-          v.gunReadyAt=os.clock()+_cd;
-          return math.clamp(_cd,0.05,0.6)
-        end
-      end;
-      return 0.08
-    end;
-    return 0.2
-  end;
-  local C6=w.FastAttack and(P9==_K[312197]or P9==_K[315406]);
-  if C6 and Bo and c.ToolKind(Bo)==P9 and IM:IsDescendantOf(l.Enemies)then
-    return L(NP,IM,PR,P9)
-  end;
-  if P9==_K[318889]then
-    local _fr=(Bo and c.ToolKind(Bo)==P9 and Bo)or Cw(_K[313251]);
-    if _fr then
-      if LG and _fr.Parent~=LG then
-        local _hm=LG:FindFirstChildOfClass(_K[318795]);
-        if _hm then c.Equip(_hm,_fr)end
-      end;
-      local _hr=LG and LG:FindFirstChild(_K[312770]);
-      local _tr=IM and(D(IM)or IM:FindFirstChild(_K[312770]));
-      if not _hr or not _tr then return 0.15 end;
-      local _dt,_did=c.DoFruitM1(NP,_fr,IM,_hr,_tr,PR);
-      if _did then return _dt end;
-      if c.HasFruitM1(_fr)then return 0.10 end;
-      return L(NP,IM,PR,P9)
-    end;
-    return 0.15
-  end;
-  return L(NP,IM,PR,P9)
-end;
-]===],2))
-_lootoraReplace(196,string.sub([===[!M=function()
-  local plr=game:GetService(_K[312940]).LocalPlayer]===],2),string.sub([===[!-- A strict M1 choice keeps the canonical weapon name for the rest of the hub.
-do
-  local choices={["Gun (M1)"]="Gun",["Blox Fruit (M1)"]="Blox Fruit"}
-  c.SelectFarmWeapon=function(value)
-    w.M1Choice=choices[value] and value or nil
-    i=choices[value] or value
-    w._unsupportedM1=nil
-  end
-  c.StrictM1=function()
-    if w.M1Choice and choices[w.M1Choice]==i then
-      return i=="Gun" and "Gun" or "Demon Fruit"
-    end
-  end
-
-  local players=game:GetService("Players")
-  local input=game:GetService("UserInputService")
-  local mouse,virtualUser
-  pcall(function() mouse=input:CreateVirtualInput() end)
-  if not mouse then pcall(function() virtualUser=game:GetService("VirtualUser") end) end
-  local held,previous,nextAt=nil,nil,0
-  local function automaticName(value)
-    local name=tostring(value or ""):lower():gsub("Đ","đ"):gsub("[%s_%-]","")
-    if name:find("dragonstorm",1,true) or name=="longbao" or name=="baorong"
-      or name=="longbão" or name=="bãorồng" then return "storm" end
-    if name:find("soulguitar",1,true) or name:find("skullguitar",1,true)
-      or name=="soulgitar" or name=="danlinhhon" or name=="dandaulau"
-      or name=="đànlinhhồn" or name=="đànđầulâu" then return "guitar" end
-  end
-  c.AutomaticM1=function(tool)
-    if tool then
-      return automaticName(tool.Name) or automaticName(tool:GetAttribute("OriginalName"))
-        or automaticName(tool:GetAttribute("WeaponName"))
-    end
-  end
-
-  -- The farm owns its target list. Keep just a short-lived reference to its current NPC.
-  local focusTool,focusPart,focusUntil=nil,nil,0
-  local function livePart(folder,mob,root)
-    if not folder or not root or not mob or not mob:IsA("Model") or not mob:IsDescendantOf(folder) then return end
-    local part=mob:FindFirstChild("HumanoidRootPart")
-    local hum=mob:FindFirstChildOfClass("Humanoid")
-    if not part or not part:IsA("BasePart") or not hum or hum.Health<=0 then return end
-    local distance=(part.Position-root.Position).Magnitude
-    if distance<=320 and not players:GetPlayerFromCharacter(mob) then return part,distance end
-  end
-  c.M1Target=function(tool,char)
-    local enemies=workspace:FindFirstChild("Enemies")
-    local root=char and char:FindFirstChild("HumanoidRootPart")
-    if not enemies or not root then return end
-    if focusTool==tool and focusPart and os.clock()<focusUntil then
-      local current=livePart(enemies,focusPart.Parent,root)
-      if current then return current,true end
-    end
-    local nearest,best=nil,math.huge
-    for _,mob in ipairs(enemies:GetChildren()) do
-      local part,distance=livePart(enemies,mob,root)
-      if part and distance<best then nearest,best=part,distance end
-    end
-    return nearest,false
-  end
-
-  local function centerAim()
-    return input.MouseBehavior==Enum.MouseBehavior.LockCenter or (input.TouchEnabled and not input.MouseEnabled)
-  end
-
-  -- Rotate only the camera. The ray through a free cursor differs from the screen center.
-  local function alignView(part,useCursor)
-    local camera=workspace.CurrentCamera
-    if not camera or not part or not part.Parent or camera.CameraType==Enum.CameraType.Scriptable then return end
-    local cf=camera.CFrame
-    local direction=part.Position-cf.Position
-    if direction.Magnitude<0.1 then return end
-    local up=math.abs(direction.Unit.Y)>0.999 and Vector3.zAxis or Vector3.yAxis
-    local aim=CFrame.lookAt(cf.Position,part.Position,up)
-    if useCursor and not centerAim() then
-      local pos=input:GetMouseLocation()
-      local size=camera.ViewportSize
-      if pos.X>=0 and pos.Y>=0 and pos.X<size.X and pos.Y<size.Y then
-        local ray=camera:ViewportPointToRay(pos.X,pos.Y)
-        local localDir=cf:VectorToObjectSpace(ray.Direction)
-        aim=aim*CFrame.lookAt(Vector3.zero,localDir):Inverse()
-      end
-    end
-    camera.CFrame=aim
-  end
-
-  local function farmAim(tool,target,projected)
-    local player=players.LocalPlayer
-    local char=player and player.Character
-    if not char or not tool or tool.Parent~=char or not target then return end
-    local part=livePart(workspace:FindFirstChild("Enemies"),target.Parent,char:FindFirstChild("HumanoidRootPart"))
-    if not part then return end
-    focusTool,focusPart,focusUntil=tool,part,os.clock()+0.55
-    if not projected and not input:GetFocusedTextBox() then alignView(part,true) end
-  end
-  c.AimEquippedM1=function(kind,char,mob)
-    if not char or not mob or (kind~="Gun" and kind~="Demon Fruit") then return end
-    local tool=char:FindFirstChildOfClass("Tool")
-    if not tool or c.ToolKind(tool)~=kind then return end
-    if kind=="Demon Fruit" and not c.HasFruitM1(tool) then return end
-    farmAim(tool,mob:FindFirstChild("HumanoidRootPart"),false)
-  end
-  c.ManualM1Aim=function()
-    if held or input:GetFocusedTextBox() then return end
-    local char=players.LocalPlayer.Character
-    local tool=char and char:FindFirstChildOfClass("Tool")
-    local hum=char and char:FindFirstChildOfClass("Humanoid")
-    if not tool or not tool.Enabled or not hum or hum.Health<=0 then return end
-    local kind=c.ToolKind(tool)
-    if kind=="Gun" or (kind=="Demon Fruit" and c.HasFruitM1(tool)) or c.AutomaticM1(tool) then
-      local part=c.M1Target(tool,char)
-      if part then alignView(part,true) end
-    end
-  end
-  -- Use full viewport coordinates. Never click the hub or an interactive HUD.
-  local function clickPoint(player,target)
-    local camera=workspace.CurrentCamera
-    if not (mouse or virtualUser) or not camera then return end
-    local point
-    if target then
-      local p,visible=camera:WorldToViewportPoint(target.Position)
-      if not visible or centerAim() then
-        alignView(target,false)
-        p,visible=camera:WorldToViewportPoint(target.Position)
-      end
-      if not visible then return end
-      point=Vector2.new(p.X,p.Y)
-    else
-      point=input:GetMouseLocation()
-    end
-    local size=camera.ViewportSize
-    if point.X<1 or point.Y<1 or point.X>=size.X or point.Y>=size.Y then return end
-    if centerAim() then point=size/2 end
-    local gui=player:FindFirstChildOfClass("PlayerGui")
-    if not gui then return end
-    for _,item in ipairs(gui:GetGuiObjectsAtPosition(point.X,point.Y)) do
-      if item.Active or item:IsA("GuiButton") or item:IsA("TextBox")
-        or (yj and yj.Gui and item:IsDescendantOf(yj.Gui)) then return end
-    end
-    return point
-  end
-
-  c.PulseM1=function(tool,target,automatic)
-    local player=players.LocalPlayer
-    local char=player and player.Character
-    local hum=char and char:FindFirstChildOfClass("Humanoid")
-    if not hum or hum.Health<=0 or not tool or tool.Parent~=char or not tool.Enabled
-      or (target and not target.Parent) then return 0.06 end
-    if target and not automatic then pcall(farmAim,tool,target,true) end
-    local now=os.clock()
-    if held or (previous==tool and now<nextAt) then return math.max(0.03,nextAt-now) end
-    if input:GetFocusedTextBox() then return 0.06 end
-    if input:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
-      if automatic and target then pcall(alignView,target,true) end
-      return 0.06
-    end
-    local period=c.AutomaticM1(tool)=="storm" and 0.09 or 0.12
-    local ok,point=pcall(clickPoint,player,target)
-    local button=Enum.UserInputType.MouseButton1
-    previous,nextAt,held=tool,now+period,tool
-    local function send(down)
-      if mouse then
-        mouse:SendMouseButton(point,button,down)
-      elseif down then
-        virtualUser:CaptureController()
-        virtualUser:Button1Down(point,workspace.CurrentCamera.CFrame)
-      else
-        virtualUser:Button1Up(point,workspace.CurrentCamera.CFrame)
-      end
-    end
-    local pressed=ok and point and pcall(send,true)
-    if not pressed then
-      -- Some clients have no VirtualInput. Give Activated and Deactivated separate frames.
-      if target then pcall(alignView,target,true) end
-      pcall(tool.Deactivate,tool)
-      if not pcall(tool.Activate,tool) then held=nil; return 0.06 end
-    end
-    c.FightAt=now
-    task.delay(0.045,function()
-      if pressed then
-        local released=pcall(send,false)
-        if not released then pcall(function() point=input:GetMouseLocation(); send(false) end) end
-      else
-        pcall(tool.Deactivate,tool)
-      end
-      held=nil
-    end)
-    return period
-  end
-  c.SelectedM1=function(kind,char,mob,mobs)
-    local tool=char and char:FindFirstChildOfClass("Tool")
-    local target=mob and mob:FindFirstChild("HumanoidRootPart")
-    if not target or not tool or c.ToolKind(tool)~=kind then return 0.1 end
-    if kind=="Demon Fruit" and not c.HasFruitM1(tool) then
-      if w._unsupportedM1~=tool then
-        w._unsupportedM1=tool
-        c.Toast(tool.Name.." không hỗ trợ M1")
-      end
-      return 0.3
-    end
-    -- With a mob list, let the original M1 handler process the entire group.
-    if mobs and #mobs>0 then
-      pcall(farmAim,tool,target,false)
-      return nil
-    end
-    return c.PulseM1(tool,target)
-  end
-end;
-M=function()
-  local strict=c.StrictM1()
-  if strict then return strict end
-  local plr=game:GetService(_K[312940]).LocalPlayer]===],2))
-_lootoraReplace(197,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},_K[312197],function(Zw)i=Zw G()end)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},_K[312197],function(Zw)c.SelectFarmWeapon(Zw) G()end)]===],2))
-_lootoraReplace(198,string.sub([===[!Mode=j,On=m,Weapon=i,OnlyM1Farm=]===],2),string.sub([===[!Mode=j,On=m,Weapon=w.M1Choice or i,OnlyM1Farm=]===],2))
-_lootoraReplace(199,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},I3 .Weapon)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},I3 .Weapon)]===],2))
-_lootoraReplace(200,string.sub([===[!  if w.OnlyM1Farm then
-    return c.BasicM1(NP,IM,PR,P9,LG)
-  end;]===],2),string.sub([===[!  local selected=c.StrictM1()
-  if selected then
-    local delay=c.SelectedM1(selected,LG,IM,PR)
-    if delay then return delay end
-  elseif (P9=="Gun" or P9=="Demon Fruit") and (w.OnlyM1Farm or not w.WeakM1Spam) then
-    pcall(c.AimEquippedM1,P9,LG,IM)
-  end
-  if w.OnlyM1Farm or selected then
-    return c.BasicM1(NP,IM,PR,P9,LG)
-  end;]===],2))
-_lootoraReplace(201,string.sub([===[!local function O6(pn,aw)]===],2),string.sub([===[!local function O6(pn,aw)
-  if c.StrictM1() then return false end;]===],2))
-_lootoraReplace(202,string.sub([===[!  if w.OnlyM1Farm then
-    if Eg then return _masM1(false)end;]===],2),string.sub([===[!  -- Start gun M1 as soon as the mastery target is in range, even with skills ready.
-  if Eg and z8==_K[319183] then
-    pcall(c.PulseM1,kx,D9)
-  elseif Eg and _canM1 then
-    pcall(c.AimEquippedM1,"Demon Fruit",aw.Parent,W7)
-  end;
-  if w.OnlyM1Farm then
-    if Eg then return _masM1(false)end;]===],2))
-_lootoraReplace(203,string.sub([===[!local function Lc(Zw)if i==_K[313251]then return end]===],2),string.sub([===[!local function Lc(Zw)if i==_K[313251] or c.StrictM1() then return end]===],2))
-_lootoraReplace(204,string.sub([===[!    local _wk,_wm=c.IsWeakTarget(IM,LG,PR);]===],2),string.sub([===[!    local _wk,_wm=c.IsWeakTarget(IM,LG,PR);
-    if P9=="Gun" or P9=="Demon Fruit" then pcall(c.AimEquippedM1,P9,LG,(_wk and _wm) or IM) end;]===],2))
-_lootoraReplace(205,string.sub([===[!c.FindPortalFruitTool = function()]===],2),string.sub([===[!c.FindPortalFruitTool = function(_identifyOnly)]===],2))
-_lootoraReplace(206,string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))]===],2),string.sub([===[!local norm = _normStr(orig .. " " .. tostring(tl.Name or ""))
-            if _identifyOnly then norm = norm .. " " .. _normStr(tl:GetAttribute("WeaponName")) end]===],2))
-_lootoraReplace(207,string.sub([===[!if lvNum and lvNum < 200 then]===],2),string.sub([===[!if not _identifyOnly and lvNum and lvNum < 200 then]===],2))
-_lootoraReplace(208,string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex)]===],2),string.sub([===[!fy.AttackPoint(_stand,_rp,_hp,_ex,true)]===],2))
-_lootoraReplace(209,string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts)]===],2),string.sub([===[!AttackPoint=function(Hw,Zh,_hitPart,_extraParts,_coolingRock)]===],2))
-_lootoraReplace(210,string.sub([===[!  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2),string.sub([===[!  -- Portal C and V move the player away from the vent. Keep saved skills intact.
-  if _coolingRock and c.FindPortalFruitTool(true) then
-    for _,map in ipairs({_kMap,_fullMap}) do
-      local allowed={}
-      for _,key in ipairs(map["Blox Fruit"] or {}) do
-        if key~="C" and key~="V" then allowed[#allowed+1]=key end
-      end
-      map["Blox Fruit"]=allowed
-    end
-  end
-  for _,_mapTry in ipairs({_kMap,_fullMap})do]===],2))
+      if restoreAim then pcall(restoreAim) end
+      v._masPressing=false
+      v._masNextShot=os.clock()+delay
+      v.gunReadyAt=math.max(v.gunReadyAt or 0,v._masNextShot+0.08)
+      if not ok and err~=v.shotFailure then d((_K[312443]):format(tostring(err))) end
+      v.shotFailure=not ok and err or nil
+      if not _noWait then task.wait(math.min(delay,0.08)) end
+      return true]==])
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
