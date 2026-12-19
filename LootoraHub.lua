@@ -15599,6 +15599,79 @@ _lootoraReplace(186,string.sub([===[!  c.PortalFruitWarp = function(nv, WY, qC, 
       end]===],2))
 _lootoraReplace(187,string.sub([===[!if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then TF(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))))task.wait(0.2)return true end if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then bM(_K[317765])B0(Vector3 .new(-16269.4,24,1371.7),{Height=0})task.wait(0.2)return true end h(nil)bM(_K[317449])local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796])if er then pcall(er.InvokeServer,er,_K[317950])end task.wait(3)return true end end if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))task.wait(0.2)return true end end end ]===],2),string.sub([===[!if nv.Y<-_K[318280]then if WY.Position.Y>-_K[318280]then if F(Vector3 .new(-16269.4,24,1371.7),WY.Position)>_K[317923]then TF(Vector3 .new(-16269.4,24,1371.7),WY,bM,(_K[315978]):format(e(Vector3 .new(-16269.4,24,1371.7))))return true end if(Vector3 .new(-16269.4,24,1371.7)-WY.Position).Magnitude>8 then bM(_K[317765])B0(Vector3 .new(-16269.4,24,1371.7),{Height=0})task.wait(0.12)return true end h(nil)bM(_K[317449])local er=game:GetService(_K[317698]).Modules.Net:FindFirstChild(_K[318796])if er then pcall(er.InvokeServer,er,_K[317950])end task.wait(3)return true end end if F(nv,WY.Position)>_K[317923]then if WY.Position.Y<_K[319403]then if nv.Y<_K[319403]then TF(nv,WY,bM,(_K[313214]):format(gK,e(nv)))return true end end end ]===],2))
 _lootoraReplace(188,string.sub([===[!C8 .Lock=function(vK)f3:UnbindFromRenderStep(_K[318685])if vK then f3:BindToRenderStep(_K[318685],Enum.RenderPriority.Camera.Value+1,function()local Bg=C8 .Root()if Bg then local j5=workspace.CurrentCamera j5 .CFrame=CFrame.lookAt(j5 .CFrame.Position,Bg.Position)return end end)return end end ]===],2),string.sub([===[!C8 .Lock=function(vK)if c then c._pvpCamLock=(vK==true)end f3:UnbindFromRenderStep(_K[318685])if vK then f3:BindToRenderStep(_K[318685],Enum.RenderPriority.Camera.Value+1,function()local Bg=C8 .Root()if Bg then local j5=workspace.CurrentCamera j5 .CFrame=CFrame.lookAt(j5 .CFrame.Position,Bg.Position)return end end)return end end ]===],2))
+_lootoraReplace(189,string.sub([===[!rA.IsRaidMob=function(Hw)if Hw:IsA(_K[317797])then if Hw.Name==_K[311296]then return end if Hw.Name==_K[318811]then return end if string.find(Hw.Name,_K[319208])then return end if string.find(Hw.Name,_K[315882])then return end if string.find(Hw.Name,_K[316947])then return end if Hw:FindFirstChild(_K[317778])then local Zh,rw,wd=x(Hw)return Zh and(wd.Position-cp.Spots.PirateRaid).Magnitude<_K[312347]end return end end rA.RaidMob=function()if os.clock()<(rA.RaidQuietUntil or 0)then return end for Hw,Zh in{l.Enemies,game:GetService(_K[317698])}do for rw,wd in Zh:GetChildren()do if rA.IsRaidMob(wd)then return wd end end end end rA.PirateRaid=function(Hw)local Zh=rA.RaidMob()if Zh then if Zh:IsDescendantOf(l.Enemies)then Hw.Log(_K[316504]..Zh.Name)return fZ.Attack(Hw,Zh)end end local rw,wd,QV=x(game:GetService(_K[312940]).LocalPlayer.Character)if rw then if(QV.Position-cp.Spots.PirateRaid).Magnitude<_K[312137]then rA.RaidQuietUntil=os.clock()+_K[311538]Hw.Log(_K[319388])return fZ.Wait(Hw,1)end end return rA.Camp(Hw,nil,cp.Spots.PirateRaid,_K[317387],_K[312481],30)end ]===],2),string.sub([===[!rA.IsRaidMob=function(Hw)
+  if not Hw or not Hw:IsA(_K[317797])then return false end;
+  local _nm=Hw.Name;
+  if _nm==_K[311296]or _nm==_K[318811]or _nm=="Beautiful Pirate"or _nm=="Training Dummy"then return false end;
+  if string.find(_nm,_K[319208],1,true)or string.find(_nm,_K[315882],1,true)or string.find(_nm,_K[316947],1,true)then
+    return false
+  end;
+  local Zh,_,wd=x(Hw);
+  if not Zh or not wd then return false end;
+  return(wd.Position-cp.Spots.PirateRaid).Magnitude<1350
+end;
+rA.RaidMob=function()
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _hrp=_chr and _chr:FindFirstChild("HumanoidRootPart");
+  local _myPos=_hrp and _hrp.Position or cp.Spots.PirateRaid;
+  local _best,_bestD=nil,math.huge;
+  for _,wd in ipairs(l.Enemies:GetChildren())do
+    if rA.IsRaidMob(wd)then
+      local _,_,_mp=x(wd);
+      local _d=_mp and(_mp.Position-_myPos).Magnitude or 0;
+      if _d<_bestD then _bestD=_d;_best=wd end
+    end
+  end;
+  if _best then
+    rA.RaidQuietUntil=0;
+    return _best
+  end;
+  if os.clock()<(rA.RaidQuietUntil or 0)then return nil end;
+  local _rs=game:GetService(_K[317698]);
+  for _,wd in ipairs(_rs:GetChildren())do
+    if rA.IsRaidMob(wd)then
+      return wd
+    end
+  end;
+  return nil
+end;
+rA.PirateRaid=function(Hw)
+  local _emptyAt=nil;
+  while fZ.IsActive(Hw)do
+    local Zh=rA.RaidMob();
+    if Zh then
+      _emptyAt=nil;
+      if Zh:IsDescendantOf(l.Enemies)then
+        rA.RaidQuietUntil=0;
+        Hw.Log(_K[316504]..Zh.Name);
+        fZ.Attack(Hw,Zh)
+      else
+        local _,_,_mp=x(Zh);
+        local _tp=(_mp and _mp.Position)or cp.Spots.PirateRaid;
+        if c.StreamAround then pcall(c.StreamAround,_tp)end;
+        Hw.Log(_K[316504]..Zh.Name);
+        fZ.MoveTo(Hw,_tp+Vector3 .new(0,22,0),_K[317387],55);
+        fZ.Wait(Hw,0.18)
+      end
+    else
+      local rw,_,QV=x(game:GetService(_K[312940]).LocalPlayer.Character);
+      if rw and QV and(QV.Position-cp.Spots.PirateRaid).Magnitude<450 then
+        _emptyAt=_emptyAt or os.clock();
+        if(os.clock()-_emptyAt)>=3.5 then
+          rA.RaidQuietUntil=os.clock()+3;
+          Hw.Log(_K[319388]);
+          return nil
+        end;
+        fZ.Wait(Hw,0.25)
+      else
+        return rA.Camp(Hw,nil,cp.Spots.PirateRaid,_K[317387],_K[312481],30)
+      end
+    end;
+    task.wait(0.08)
+  end
+end ]===],2))
+_lootoraReplace(190,string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],}]===],2),string.sub([===[!local ES={In=_K[316870],Name=_K[317881],Vietnamese=_K[316718],Desc=_K[311527],Sea=_K[317083],Run=rA.PirateRaid,Up=_K[312266],Every=1,Park=2,}]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
