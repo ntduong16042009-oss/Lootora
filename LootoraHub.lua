@@ -1,7 +1,4 @@
--- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense + Sea 2 Cursed Ship portal + Boss Hop + Tyrant anti-ocean-fling.
--- Built from LootoraHub; mob grouping (gom quái) and all existing features are 100% preserved.
--- Run the entire contents of this file to use this fix.
-
+-- LootoraHub | Gun (M1), Blox Fruit (M1), Auto Mastery Gun, Dragonstorm
 return(function(...)local _0x13ed9,_0xfc178=type,typeof;if not _0xfc178 or _0xfc178(game)~='Instance'then return end;local _0xdca9a=_0x13ed9(clonefunction)=='function'and clonefunction or function(_f)return _f end;local _0xb28c0=(_0x13ed9(debug)=='table'and _0x13ed9(debug.info)=='function')and _0xdca9a(debug.info)or nil;local _0x6fdfe=_0xdca9a(loadstring or load);local _0x6aa5d,_0xa276d,_0x30aad,_0xdac47,_0x835c8,_0x2f892,_0x615b1=_0xdca9a(string.byte),_0xdca9a(string.char),_0xdca9a(string.sub),_0xdca9a(table.concat),table.unpack or unpack,_0xdca9a(rawset),_0xdca9a(setmetatable);local _0x878cb=bit32;local _0x2cd6e,_0x24277,_0x43d79,_0xe5ba0,_0x9c656,_0x90ad0=_0xdca9a(_0x878cb.bxor),_0xdca9a(_0x878cb.band),_0xdca9a(_0x878cb.bor),_0xdca9a(_0x878cb.lshift),_0xdca9a(_0x878cb.rshift),_0xdca9a(_0x878cb.lrotate);local _0x11a6c={0xDC,0xE0,0xAF,0x83,0x22,0x06,0x7F,0x2A,0x1B,0xF3,0xC4,0xFA,0x97,0xAA,0xDD,0x62,0x67,0x5B,0x7E,0x00,0xB4,0xDD,0x98,0x89,0x8A,0x80,0x52,0x53,0x5C,0x1E,0x59,0x5B,0xA1,0xCD,0xF1,0xF1,0x84,0x5B,0x3B,0x50,0x7B,0x36,0x15,0xF1,0xF3,0x84,0x90,0xA3,0x7D,0x66,0x4D,0x1E,0x50,0x47,0xAE,0x9F,0x86,0x92,0xC2,0x2D,0x5A,0x08,0x61,0x33,0x56,0xD9,0x8B,0xC7,0xB9,0xB0,0xC3,0x26,0x7B,0x15,0x34,0x33,0xFA,0xCB,0xCC,0xF4,0xAE,0x8C,0x71,0x7A,0x08};local _0x49c29={};for _i=1,#_0x11a6c do _0x49c29[_0x2cd6e(_0x11a6c[_i],_0x24277(181+(_i-1)*23,255))]=_i-1 end;_0x11a6c=nil;local _0x4cbeb={
 [=[+CLSHHPnsEE3B#c$FLNRYSW>FTFA3B.S(ltmOPu_MS,9a&GqIOv@>UM1u-KcmIF#KVOghcY:S35JFB+j^{sTw@qIJ8~nDqY$)@hOoSgHY>{G4.2}&ofxiqi:&Vnlwmfc_q7;mpnoj#yZi2R_eVJCI>5{T2p_m$>Qo6pbjykGtE#c.|bxn!&nJcbbaBMT&&U{/#MO)5sk/gw,23>LF7cZENfv~MGk*jMN.tF8h;7wnh_BSFK/?8mj&|EiCRM8V>!9~*z7K2),|77#wAFPofI5E^5N7wneM$5D_u3I_S&9~G*AY88(&#Z~/Z#cq-VW_*b^.J--zE;Yml(8nB++JXla2KZb#AgGu1T(hV/H|!k/(jFzZobe>B+J6?DJe((NE<,}iN?2|Jkj$qb##Zs>EI$)/YbKTAEeVQ}V1E1KpERS&fjjP}7#S,Vqo|HQ{2q@_Y}!s&E}ah.RV-IXe6-54o~kxL360R76bQqQH{G)&6++vX<%^_+VWSz*WsZJ;l/#nu7h?5KD$Y@fO~>OMC#mA&gbeH(TQ4vQ*e2|B5Q(0x4~%>02v6P4+L<cm{Gf8!pEOG&oT7XlpEG*Gfj<Hmf#<T.5RDnRTS+I(H2V9,KZiO0L:J.l+6Qz*e@c_:{Fc((6NvS@V3|M^/spQL&E<w-xgxTv&NL7>)A4*?Q%@j,V#n.4Q~^SNm42/*6/-p{TCn+g>z|k/61Q3i5u_oS^-O*90v8{o#G(eKUR}EQlIV^wM?MJAEHT5^G((@lmIA,ksG{*QYQMJWAcZiX<ol-&FKg@QiGW8!3/|-xBZ{b&#R#+%l%u6HjLZXk%5FE2TJ~>U4CoxUiuT+oUY/FT$.(WO&O}WY01,800VI51DmD}PzT*!DEygFQ31>p%FQTRZ7N1qGxJ*tF{%AqJ+uG|^NIhW#mf^!LZOEGQQEC@?*iW._S3D;PL(c?G?6%|caM<qUG#48>*taKM.Fb7p/nQPcV}lM9OCtT>(}e0~AJ?lN/^E9+&PVQ9#m;}i2*w}a$NV@^}D#pkyJ8SQhSIx&c&2!{x)2b>ciB:/YYOz<,88|BNf@YU!sgsUHU:Oy<,F}wkUqT~9*;h59J1u{|vE_l,wON^D+?wXNm^+P7:ZGn&|Fv*c%Gc>i-F8x,uIiX~)Ii%aY~JAOT(HqWZ00gM_O!#w^.^):VngRy6t%N&Wfviw6TZ:F$.MxLy:P_OM1*Q^&+MY$g1J8hq+$2$%,FhH!458|-|}}&<thn+{i|Fv3P+u@oPs#pN0S@%n_.n-JQK<y7o5^Xy@peo~D?G{gL>?vK7/quIaRJhuyY5uI2~?,3#F@ZA$;8mYnAI0!H#>KJMx<WNLbLycheNe}^-hGDg(HQiYS^3BxGlqjRiB,AEzg)vG!4&<+~4!WnF(M@NKpK)ogcN+mHu}t4.1&yMPcqAKO%_M1;1tY!p2ToBqi},!k&_u:Vc/ZyxAT3uX/oB.Dh0;&$(:_O3V,3lbQpizZ{?aT4WuJ4Oz;m:*?ZD#Y11?G4a;3B#205A%^JITKN>~5jt8CPaE#Mnj;Q.e:!@YHK36K1a<qsUcls&Qx#9t#>(Wx7z?#.@N2$P~+}D-Q}no?NH4,b0oA<}YexO,/2OlqNeVK&6Rgq-qz;0uXW)7fnk?8_9&Xi9}XX_+,zhhUxA4htaE^s8:Mo.!)n!yEAJ-h~{1lOQzH$p_GtEm5n4aOS5$ca}!PRQ.XjfgVDULj6p5~2wwVeamwi>&/.kbX-.N724ELZY7{-g!j+#Ag-z~!2c;x>FN_W.Oiz*g~//IOSlD1hnKZ6UYJ!%X!+;{>@:jl0mI+_g|2k(QBW:{IiJQ~$g$,N2-5O}4vG4J*jS%sT}{Tmy/}Du9!G$hN%i*D9-yRC,yX~.Th|Q:oRo/txZ78qlC(ZpEET+VgxLHsK3Bgzmw%$#w4hce<&:~Hqo_R/j*E7wvi%9Qc-sXzimJA<Kauz;>{EP{CViaiw.K(#Th)>-RY?KTsG2zf}vM7fPzYXA8^qbB?#,U:{_$@yy2{4?9WOmv(/y0K3~Y1ZbK5?+u>2l/MFHO%Slesq;@nKm!_*<h*Se_8L>bo8gz!hDQYuvf>ZfU(>to/l_AETE0/Q%hkjB}AG5XpISJo4z46WZ59RIPg8vTk.P84Bqw$P{w:Z7qK$UUhqKh#N6k&l7Gs#,t~/3i9W;p}(L0#<(0~oS1DC|5K!J/9j,byElSpt<9)c-hkPu<>t3DMy{@2v8cHDNJMSR&yBB<-gpIM,Q3^i(*cXTECP2:7^Lan1%I:;nLF7}S|vNuJ*vg/am>JFKT3aUhQ^$cbi0hc(RDF1w:S8-&Z)z2ZMx7i1JM}$7+)/B2!:bl>6qpim!:%8.-Qpc_Hlizn)2>P5G4y%GtnzKF<KfK_G?T.QH_|nnONv7~~>>H^{+84c*<o(jsb.!C}z(67AgkXkSq?t1xL#e%<zcbMbmZ^:o_Z+a@XX8l:!N2CDtO4$bNW+vGMKo:9/.gug*!hWq06yzS2S-lNQs17EhU6coNc9!y_|e,hv_Ge8tOlpz!RYp@cQzE)Y7Mt#q9BQ+#T.ufjPT>g80>wY39cq<xm):^L|/@m_u.<FW$+MPX^pn1qn/Dy?YVWoqqLn4*imio:$PU;tt1u|PqUARBe/Mb;,})9#k}sb4LKwK0NE5^P_bAW%Y+$f3~%;7VufQpvKGEWNq(92-$5%W@U&asK}a_%J0j6>G,ES!R4s6*^t2^nftI&1iO{_:$C45:l>UJHx#643%2:>w9uQ~zL3m($3PA4*2._8Q$XVF<5MbiAF>^*;|W0z#aJRn(h(0,$CC@{Kg^0BPiN)^z.v2ceIbXN~V1w7F4E+w8cRXq~>P4*6MKRHpve~.Fc,F2/lbQb^41F%A;n/^|l{25;eSPDuo&T7x1qyHHps*yeq;>0q(B9c66W8l>Hz%JVUPT9/Y%^AY,YTNXfwF!RuU2Wj*_o@:n5jVtaPu@|VbPq1.;P*OqQIiG+-iX@U4umMg5SWA9RQQg|la~#J52o&ZFyY*_D*}IEpOMg*#,8H6e6|.YcMOFxApSN|w$B.29-_}5G2lpz#hm(};F?H}4fT~;t-bJ%}w(h-yH{;pA#<loGMlMG,>0z0ELTiF2R+;KIupgqB1W9O!;2g_O)*jA<e&(q-%<H0q;K-HBv^,QXk};Ma?c)3(4@_-8GDlcjsYPlxLf2@uc$nslkQ9yBmnbUx)#-E^u&7)g:JYc0x-}2mtjRbHyhjFUwn~-bQtL8FgYCH0j4<nuA$AjJ{e2S%YU.b|bQPV@4|?vF8lJ1e:/CP>gYIOiG~vH,R3m#pX}X{NSN%<vE$/sM;VHu07qZh<<&xX>ChtP||FE!-b*w6y85t?cl>{!J./M+{E.pN1:R7Skz}txFenhc|*^R&;EQ24MveGSba|@WDMfaLVvVU)8f#Bu9h^mNQC-E!~4<XSIyvFAw?_skC*Tn?WmWbt|.6qM!-N4VDqL%W,EU929&ZTH>6,*WK*}vKPA,N^%H0s3>%#C&%1!$SQfk@XWqe84c%Kwj9721zFF@vTeXGQW*&>%!QxMVv31i$h^*i<9H3t7WTjk3^~,4BIb.H@_AnLNj?+a~>|wLQSet4%u|xzuBbs{#Q*x:$;13zz2^7,)<|LfE}mbXUMWEoHXM$?)a:O$l4,pz|qgD7;~F><!h-FvSUm){Pi)IBzaz!*}4zM53HoXyU;4#+Y%~BpHXkC>JP>DT<?%{Q>uC#Kh1H}vL6cLlR9.P3bYWFg#^WT1/y~#ZIJ*no)vuP1(U2VXVTK_$emLPo7$HaTO<f;TxLSu9ZXBc/mb;@_sEe+g^D(g6,.hfLl<;f^MCc9lL,{*,;YWPC+CI<8^(WtOfe;4v;pk|AJfam$;y~pxgc6<%:NhxFvunz&&P-UB>Vy/^<9g1O;31^R~gF-FlS?967>hgQZs{Rt!)3iC)Rwf6e^5YgU?vp{wO/;|sb~#<:A%QRmX}2C*io,211-S|k$#|?^an:>Q-tWZ~LwpF_N78#zTl8!T8QB*uB3hsWlnV9Au6j-JFkzsY6j8xiaW07iT,sjj-UJeVU@H#vU$Fa9SCYa@g4Ouv(x%:O0/lcA#Cq@?i@uuP0}2$0zW,tfGQ/yM>qw-J:yo;HS7bM,kvcZi55E,~Nw!R~229^9BST8n^>u}Q|F@*6p#(!wI;{~V1g/,8Y2EE#{:>EYLfJ7?Y:Z#Vg0EL;$~fQ0>@sx>1Li#mySv84CAmp!0**yJ#@1e&8ODJP|C&fXM?$~8Sbam/&AW^h7NUW?(LiFF424ci1}(T1u;^3bub<.L1xSh}wAHLm}Yc^?)-p2I%NxvWyG-@,hz>#US03uXS~gKH?J3+UbU2yZJQlO{*X}CP1|ZX$#t@gD<;1Js3vRu}OyC(hzTSRK?*Zcx)})Dcg5%lvBWS:nZs4;HQ5!LPq(;ULMX)4CfF^~T:K0++<)^?&J4BAwIX*mCM#nEDjTQ@4_5)FnQ(?kw6Xw|2KiVg/h0<CK?6RwZ^DjFx6_ZLH5p3_5@Kt-Q!yf7mzVNvwjcqF,Ia?LbqN_O9E?woR/X~UGH:yVyy?).yUWwZ5w@Xp}%:uVL@x1(?KzxS;4F7hOWnZOjEU{B6|&7|5YNEyKyz!wFw#UkxO@2.7X_e!iCt}MT;@BM_/*zWy..^:$h4giqWGfxHMcD+:XpOnIh3|-MC9.yPpkN0mejb1??aJ}~b*LD0Zmaqqse#}m~X%-h02M*3G9*UP$fZZ~m4wEIK$U+>e&<OZaqZpxqFc0p.;l{ZbT$.lHWPnxyG$av)sShBaG^W3N/+_0c*wGUBQAUNFRz}/.IlV}*N>qG{J}n?Pyf,U{KX)(SlT#Byzu!!La$NOjBs8O|<,^HY2-N<<EgUGZnPO;4onGK2A(-L/8mY>A(81{b/*^7,^znMJ%$M|6+)l4PsSQ4~5>?AV+,!D+j6/R;Z<DB!XP4u8m>yBnDMi!UxFtt,zl~>CtBgZ>*0x~jL%/C9SY6(;/-AT>y)GPJf(gP-qP9ZFVT#2Hqn^j6(RjH}ZolQ8QM9J|.:pMQ@LgPjj)z{gmV{NYY:{}J)y%oLKlspAv0NSf2xc((~!TLuVfHyOZRO148lQ5~BL.t82SL2?^|02H@nE-.3SCN%_9y|/gKl>n};E?z_zga^QC>9LuAJSv5-ttuqwg,s,!F_Hti/,,pNZb4F#Yvij68V9_U^@V.|t%^.NH_B*3,nXIxz>EOUHPk8-Z18@fH?M66:v42A%<$yD3,@BB3_t-0KsVsf3Z~VBSE^>5GCVico{c1P$5Pe5k/hXXm.asciDg&:k;@-iZq$aAnPuLp_YA$D;YoA(>2&Hl?V0N/aC/h{Gu@FsO<#nvel?yTx4I7g01Clq{ix;BvU5.HGMn~zaC!IN6mD!Yf(6cY;q$/G:nolak0UpNNLk>n?0yzn;;RJVZ_a#!v)$N2{s4>N)95TY)N2F-|2u/:H~WQV^Lyv<FH/281^hoU5Sk>6#RVqboWy;gqbQHKQE4fJ!|I9UH(U%5(&0M3o^2?4}P%MhYT4n)+%X2(*%-tAXa:4o<R:%qth:om65@f6p8*BY-e;n_}pI$&W-ik%_T>oosHz1<<M!KcL$~*c$8AOO%L;{6_sL4%Woc-/l566qHtG^De,ZlKsM3!O7bPp;zjOpvS4X7M98em~6H5~D7yG|5$?4Y!tYIbBTv4qMOx<|1k,oyqEH18NBYia#!~&OBYb5-tZQhn81/2e;b7V._M^|nkJ4U4s$>A3@Z5Ymx,c~gKn@9KCpc6gI;:FU1,A(::twiSQ|.}VyfTq*n).sh33WOw~fPc6XeI8B&-MU>s<za878>IBoH>eg{|@giDzxI(#.O4Byq^t~^XE;T)i~z;o8k//<Z.|>wMe:Mg8Ch,vca+->Aeoy>^P?Y5o9@uVA?&U2^N>s.jCScOmc:cPyZ0+C555kix|Lk-0fW,iN1ySMguUoEQbWF8c!4nnvo@$XlAnz7:5#0fwVl*QNX^j9i!o0cE<b0>gFq}I(i*Lt3g~JGzyI%klGvJywh0}j@#awE-a7{@%!;3i)f104yf9GLV?~}l{c&c4hz$b.BN~PCcQufO?UosT_#C16#~-c55ZSRkuM?e^01JLE?z_PNj%u%hDV1n~)Aa$CO;>Sk0fi/:OHx;LSkwFpLc2$A)*9${/|zh8:e/8Bh5B~p%AJ+7n:58K&72eVY>h.)KYQ;RvzA-1^1g:YsW~HhV05AGpbzh9yUTq2)pu{c(yIs<@|y<:J?{0L>+1WznQ7&<y&-F|#6.t~T_e.Dmu#tjaJ(K0JJ)-l~l}siz*;p)x5FyS$&COzXHRZy:#I?Pj_-|B!5L57~6&4UoC~,*h$Fp;]=],
 [=[*I$./;p$;K*44P/1k$R7O@7sg1AHqbk.J:nY)8_Q3%tQt|g)9tn-nSaF3P(<tC6^FVYZ/%!$RaC>3f)8@MTq}||,#ooY>}GKJ@FTRF5,/.j~Y,8Q*Q_:J})ft_B+)*/mEfwkR)g1xY;W@}T&gBy*(EkI&R,GE7eiD:/#o0;5S.pwJa}OyTC)KS+WhNm4jxfS9|/aI,Y$7eqtiEcB/!D&_Z%jIm.6Sg^/1vU!{cFC!vUj#nM:4lxo6uJkX@lkK>3>Qf?*h4J2)J-sD5{y8+4f00;_}K:Q8U@+v&<YLw-KW)%GvN_mg}_C&!ti$R0eaU#(W3cTJFx#2-Zyy|>.4?Gl1s-g$CD!oa{y,6O5i2lFXWbQ}HuhWxZ(%_?Z^Taw;!P?SsUzoXHz3}NSb$VSF&wmHJ,PpB_LasYN;px|H-yeU~xB#$gLBKFLtO/oh2U?9ZV<}_0<CUq,SQ*i<O,::?+z4!B#95a2%Sm~7H,s?a}8M.|F^>p(D2okGNcP9vp}ZXS+^UhKV#+x$G.ZWtvcGk7Z4m2)MZ,<,SC%jok+~V>!SfF?gXvP3{@s};/C}M24O14LDu>p6cA6e57bM#p)/g9#GoDUH$f@xM&0ee}K(wvZjI$PB)nHt:}Pg:G3l(_OPj*./5.oq9#X|}~}e(GuRbW1po?shoz<I<SmSF9@ZqYxoaw+IWClGsB6<FDaswK#^g<v^JB1(9skG+oNkPkR7OUAF<,!.@y*{SuOI.ZRQSbx41f<6On;#YquTElOZ0CNmZlXJ!:6mT?@i^E%&-wD)~3R:s_<JS)m)HEeHMl<4$^B9$5|akG+qH&:~fb_1yxe9Kive|8R3IkFgF%HQ|X|LntR0Eo&|_b~6N3K(h6<>6F_iDQ:XCCg1nW*%%5(J^13TV4Y<#>M@x>?;2bixh-tIx6jVw6t1*8#/cN>|)CNbgGh6Z*SAl}wJm>QFaL8ptEz5PnzR5N.MG14b1e}/>1%eNQ!X8S}I94Vh||kfsn#<fKHoowym#@;P%|+4)3Yu6b(JVmtneQL~Ui)XHB*H^W}g6H|#:&f:;Z0b#f@tM^u*!{}LG~Z#s(>k#Yuy+y*)Wkpw&L)^|+Je{jL*hf@Nt|HK6?0)5u7Ut(Rc1K4>PGm}DR3}xH@II&>(MzA@y~#C5L3Mq~HG&/xnS*}^{_D&zqV6<K$%%{p3f.&6L~)75Fjg+F577c^4D;%)YH<vceL%;h*kYse_,)Hzh2>PDKt:|v42oH;qsw7MLh<yf5FN9EO#RNG{7nQ%%*wgL3Nms:z2E+!T&$Qqw:UaR81PkFP1K6SQF&L-4j-m-8e3^tV.C2H;7<6vH?Nnch@&cqN?a^B)XBIv*O)>/bZY,?A#yKf(O6Lo;x|C!8MugTka^j1p9u4H~}!4uz{2}.^_wo7(Hmb$A%2^k)l5-k;#:aW^.afo9}A/k<7CBt>:mtT>A0$|-lp~e78O;mAObxg469C::kok3-Uxx/*iOiTx75}9;EElGNUKX}/81RKs.h3Xf95?/6PeKoe5eN4aoGNx;$#~.bT85wtc{b6o@hyAonHWSmN)bBjEm774.ngG5g,*#!cT({z>M+?6-4!sHEct_pTCbWwE5tUEM{k<@1T6{4z_k.kV#;Yyn%n&-ua8J(H{-N/T^%.)K#IfAE-8.SsmOe^nl/QI^H&%WRcQu9S-&H^KP:Ru&(BT!+@wtlo+BU#pw1QtpYgC9QU@SfK|tq*1M5H>JzY2*E;6-NhQc:X|4+Yi*7/1ueqqTaa+.8oPnTHh.QXcOv;LO?K2vu~W64?40$nRc?<z)_Uxsq0zF{Ri#iP4h-Y.m|s6tA#{N7:k*L?Of3.+^87V;z;>pI{WY/YBsnV/yV}PpmITpa.|>.bQHF!!n&?;I1euwHsAh?.2LZT..FRFg8HUI|m$B8{EqUaJB8Uu?f//8esfFTT8f_-xKJ6OHxLyzv&SY-FVQyZT_60Lb?#X&.TAxMuL+4A/zD|?0tB*8WNxD0w%{cmqww%bYD08Y(&7lXI|7YqiMO2;JWEsHNqA~5Y%;T.<t&B9kco+I*KF?*NDMU|N?NYiN:$B._gAm+nuUiJ4.!(j_L?(+?(8lc:.Ig)E6VYqv!#:qCsgW8Z/+qC$YnJ!?k4zT5gemAkA5Rnk9;,zo#Yt+Bwc2?PaX.amz>eN.MT|m<kv_|#L{{ut|ej(p{}@7>p_^e:253QGFUG%m:RR,aqgf77%F|!48N5}C#jVpthoh.%11j(K)8XM$7YZ!f<E>{u5a$6k^MeE!zyY7J~Y~x$NK?(:o!U8N,GzMIXJs.s#ZjNl/I>nB?(qqVTcaWJ7D9JH73}Thm~Jw.T0J<YD(9;I2P6b%EIjkiy}g6k$N$:QCw0^~@NEZ$>x2zJ:D8vH.hHQ~)x@P-37uJ*GGf$_TOBWH2G#)i:34Ahu+sID+D(%n.ZRFR$!_gXuffXO#0(Cf8gNW.%ZG5O1vG!qN5Ib)/RN.P5@wunR/jn1DSC.|JzxGi.|6@)9QgBt<!B8Ry3P%p{a~^:y5j9iRv6sz8XAcVnck+3+wel):5o^I!TaS!x+$f8F8s8|h{Q}at?)u_wPBgu{~qZW~>L8;vzNG/<Zh{^EpEE1Ae@T{W|!b|9VQ-5xug0hLN9Q#Q0stZR|g;&HL1mj|~,n7Q#&:qs~Wz!02-m0Jbp,na1%.|ApUClpc/bb*YyJz4u$bm)P,<UZw/veFI:cO%7zYZETq$gGS,pfncv+Ox{c>eD)/n:o6gF~~TWj@FU2I.S(ub3yYD?M5a@/*F8hU4n;ep&E17Ti;Ba#6!<jDC^EY^&;gqyL.SCZ*T21|<Bxxs*;&{b,$g)&|:ks(:NIN8yH?(BuQ;Z>J$FI)@OtLfJCy-9,(n8yT/L$8CQIGZiFMsHM;Yet^e{o.>$?an)<<8fH>I<QQm?,XK:^qV;0)U+,(.T41Oz8Nm0G3;*N55fL99%h@h)vb/%0QW,~fW?;vEb9fyDba:$u86jj70gx^0X9h$pkfCDbIH8U9+V+KLEh6ZbJs0BVWkuMkaOm.6&%TgUWZP$f,l%5n&Fw+{%/{|Gbv:DU5C@yM.nQ89*P8ah-9XlNn*+T1>ehwb4l^YmEKVDUmSAEQxG3o.A2,59$5/@haHTW0%OB_0qatfX:Bu4$GPzcsFSwhTKUpaTqCT_eTie}a@22?Q#j7)J5e:vy)%t:!yE:Qfxob>eT0LRz|:I2+!{?~7FAD+fGMHX7y#C6kClo<@*,j^eD:I32f5zT^Nz?t%/m&Ke>*lM8(ENT8m>l&wfsTFk8uIx_8-N6PKT$-?n%bxQPb5xA~LMXm|KJc;o)o-sSJJxQ{#zkgP3,~kVV?oqQeSHo+gPh#HZAaJnce.85$e@CbG_#?HM3Wtp22;+5y&Yj,IBsace:U;z6093ZCnBc-*(//;7G&Fy*/iq+@(+T;E-aIi4b-oVsy{R|Ka.{bYV#2;J6zJe(fQ36|9.t^G5+A(nFw{NbwCb>hgo0Hn!mU.}{3sB.mgYUa@?4j@Uy;F)z;Jm/~-Ix~P7p;)H@UZcD1/|590,SyFw~H(XZBk29u?%zf{9qp9+~B?k/$f?u:xLh^-GG(aHq:0LBofAH{Ll1b$5C,JA2_PJ)glt$jGyu%jjcmnyR8BGh/LlyVA9$QA}:JC;&,##Ks^R:jpD*>FTgh3&WE+$u(eG%60LD?;-<.VBCo$LgW*_JxTcs){O{CXG2Nu%)pqi,<e+:pnH/|Sw+5P8CjAy:vj^zVFEwj5f/1S$HEX(VZ:|##0BHYJ0*:$y>gl9Ub3cjFgt|&9k!1@TFT.p}>eX|8jfCeN331m31Gk<M216XAE4lbE{2i#6/w2%LEsl~aey,pHjs1,HcIZHc-.v:lO+$*tH{Rh&72qbQGOQ~k,m7%8FnA<^LIa&>#K4%k*%R4V0D@oy*(NBb<j#469;vqP1i2I>CBqt/A&@s@Tcq@,_SX?K:Ps&}CPFq&gQ,+u|{F:pF_9;Z,W&W#%7*NTLvIVP)8He,V@C9st%chH5>#QJGt7?!3|Hin^c0uzZp<PNHIz/eAlG3-qlNY@@k$_IAJ<Azlk)XF*aUf^*3%?<(zzG~3{cZ7~7Banei}iv-OYqJ@Z&(0_#pP#OLT(V7RGQ)ON;/QLWiHFh:D}/bvA5+nJA*xRA9AwQ3T^!Q!8b*70@pwi$I<_SgEG3h$4G4nI1cfXoo#.^{$tLoqF16!U.y&;/aBD2f0fKwNCgH|U9;U/ACNSuJ2,_5CFN#7{lxDVvg0h!A}ju?u_XDfCk<4usB1c%K2z|l>E)U^zsD~XHnv!|<9CS|(nf|qQX6&8px5!)yLV#8zRigo_qq0HYC&DF?,UwhFF$i--ktNEGZRf$pEN;}l5.(xaJhV9f+xZu{FEcNf|lOlnnbqcEfNwbl~T7/~53Xq(9%|$/XVg3*1b#/I1O5,ZJl?_3&N6V_(%N-wyo6_+~}QDMVFK4w8&H2lt$S&AMW9nz4i>$.b#*LRQw>ep*%5:_#6p<Do#sab$9lFXsK3FJ2}1!.$)z_lTUB$P%s)6CjvLaI-FGW7>Zjg0H*0kypN%;C8?ijQ_ekT_6tbzvN@Joa>/B8SSQG@a{{>36J.~@&0ULmF(4L@<BNn_NRTm5s%LiK+7nRuJS,:>J+FWDUTO2XHT7jQktf%oOu.Anv9p/|%!kV/_6D_@<zIuZSj{,<*PluAT{F3NG+gVF}7nsj&+fO4CI5{y^B+:,mpqVw2D3>K1chyL2uP61&eqQL-~EzNwXksN%q24c)99lGJKvx0Ov+T{plUf1mjnVOg^;bq(UJJ2{{Lj%S;?$ye+lkGw%TyXQ|R@sB5TMQ0xX^mv2o19Ul%RtLu~WgV1LB(W<X0lHP1}z?J%I<XLnC/(z+ni25?AGOgiq|v6%v}b9:FnyxT5<hbp#U:^>6H8oHH.f?KPH6vwTFxCiX(Y/Y#A$fH<lSQ+?L)O>LQLAe*.j5kvC$OK}g*G7z:wbbKnGvHoD.s(8MEpUBM@b^f|4RnnO3LPylw%{VF}JN%}<$^vCsDs-_f*w_,hVUDLv,aF(:;,0M$:f!t0}vs#!0xm}DRmtGnB+@>JA.IF%np6aOW{j<jSME5uEC:QN#8T!-Op!HZT8n.C*FP(8NC_C@o%}%bG_tQw-PHkJB1eD_)C!iCEP>7knR.CO*_,O|K0V!JuR(|$a;XQUOR2S?7C|y3Pm~kKPzx+1xm6*Sp:O!5e?,ATUI22P-&jc9F?67Em{KVqc<U6Vn-JTfGlY&q:q;AH!;/49@AkcKE(kuyn6WZCK@;$D?eM^DnYT*b#H57Ds:glVLNi2CoK?TboY-!};,Wp%{mxgL:(0x*m>)fDX3f#s}731DQQEQi8t,@a|/62nkY1$>Kn~_5_.ml~|1at:i,0X0h}e%B8YT5*S}+nt~,<+Ds}g>W$JvFF$CY3lu_(D)D8H>jyBSvzS+yEF?qcD~B$B<En1pO|#;a4:)%q8cHc*Jzn~nEz-6oK@Ee>uAA;4i}x7g7kZ<l2BR_WqOuf*}|#aqN9O17v6tJ~04>4}L(Hu2$/Z.*S6LPvRJuBxAJpwIbwJ/iho#jUVu?XF;ztKO<&Oaiv0WW57Ol>eDJg+{D9?Cy2*siMQ^g{$;:4:Gn2bHYqn$*WxkP~aX+Dk|%jJ8L@0xzJ30HK4T)B}$)p;g8OF6q{wJPQv}bwp/|HQPB4}9M@-}o0>6331|WHDB}VO}Q(F?zLt#b)skhBo!u%/s/|*<y50{hK&*q&?FIQxWl;@c1?DZ{4{<5k{_,|tAt8Ym>gs@zmx8&yx|a;72fijfS17ojAk-F{Qvku~p6hWE<8!0*>ET}E5bRC^%1_myS$xl+3#P&B2%?DecHD!qCS%EuT|sMLz:P_I4uk>+I?(p9nq|{}>,O2)3R;1Np#w(8&n7ih97sKA69DV<V^tE,AcVCLvkN+;YsD:/iQy1Azhl!J^_gk/t^wl&ag9?ORJ.jyVFw!sYQ|;7Ya#vTEs<%!iXoxF2Qvm@{tz~tB|!&PN31coalN&&X$|SwFKDq%~Ig@LERf96%*w>eV}it4eYJpS}n.JMZaW~louhJY?-z.Mpu{j4.$u?+IbQp>LP3%P0|ZsJEOes!<YEl|uY&wo;f:@Ac@8ea-j}|>4e)bHRnKS6hYR7J+6/$/MgeKt}s;$?22>@MW!?AK2bTKHKszjHgj^j3nZ>V.Xp3!EwcJ<Oq|maLjiJ#w?FJKiNG/@cjOjHK(>6NFn?!8WCX(B(m4&oPn3:4x--_L./>BNvskWhAtE6p^^t@#Rq_gVhq4.{q_98~A7&#&Tj*n:>,BB|5M%Q,LG7DE1,!_i./.i!X(gp^HZDbgO|0#!^NcG%y<%kKwbC4]=],
@@ -16086,77 +16083,35 @@ R=function(NP,IM,_seaStormM1)
   return 0.12,nil,false
 end;c.FireGun=R]===],2))
 _lootoraReplace(192,string.sub([===[!task.spawn(W,getgenv().__NuBfSt)task.spawn(X,getgenv().__NuBfSt)return end return end return end]===],2),string.sub([===[!do
-  local _gv=(type(getgenv)=="function"and getgenv())or _G;
-  local _gen={};
-  _gv.__LootoraStormM1Gen=_gen;
-  task.spawn(function()
-    local _pl=game:GetService(_K[312940]);
-    local _rs=game:GetService(_K[317698]);
-    while _gv.__LootoraStormM1Gen==_gen do
-      if yj and yj.Gui and not yj.Gui.Parent then break end;
-      local _lp=_pl.LocalPlayer;
-      local _chr=_lp and _lp.Character;
-      local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
-      local _hr=_chr and _chr:FindFirstChild(_K[312770]);
-      local _tl=_chr and _chr:FindFirstChildOfClass(_K[318550]);
-      local _isStorm=false;
-      if _tl then
-        local _ln=tostring(_tl.Name):lower();
-        _isStorm=(string.find(_ln,"dragonstorm",1,true)~=nil or string.find(_ln,"dragon storm",1,true)~=nil)
-      end;
-      if _isStorm and _hm and _hm.Health>0 and _hr then
-        local _now=os.clock();
-        if(_now-(c._lastGunFireAt or 0))>=0.075 then
-          local _target=nil;
-          local _bestD=320;
-          local _en=workspace:FindFirstChild("Enemies");
-          if _en then
-            for _,_m in ipairs(_en:GetChildren())do
-              local _mh=_m:FindFirstChildOfClass(_K[318795]);
-              local _mp=_m:FindFirstChild(_K[312770]);
-              if _mh and _mh.Health>0 and _mp then
-                local _d=(_mp.Position-_hr.Position).Magnitude;
-                if _d<_bestD then _bestD=_d;_target=_mp end
-              end
-            end
-          end;
-          if not _target then
-            local _cam=workspace.CurrentCamera;
-            local _look=(_cam and _cam.CFrame.LookVector)or _hr.CFrame.LookVector;
-            _target=_hr.Position+_look*120
-          end;
-          local _cd=select(1,pcall(c.FireGun,_tl,_target));
-          local _vuOk=true;
-          if not _cd then _vuOk=false end;
-          -- Also trigger direct client M1 pulse so Dragonstorm continuously shoots even without any target
-          pcall(function()
-            if _tl.Parent==_chr then
-              local _lcr=_tl:FindFirstChild(_K[318408]);
-              if _lcr and _lcr:IsA("RemoteEvent")then
-                local _tP=(typeof(_target)==_K[312575])and _target or _target.Position;
-                local _dV=_tP-_hr.Position;
-                if _dV.Magnitude>0.2 then _lcr:FireServer(_dV.Unit,1)end
-              end;
-              local _cc=c.Need and _rs:FindFirstChild("Controllers")and _rs.Controllers:FindFirstChild("CombatController")and c.Need(_rs.Controllers.CombatController);
-              if _cc and type(_cc.Attack)==_K[317186]then pcall(_cc.Attack,_cc)end;
-              pcall(_tl.Activate,_tl)
-            end
-          end);
-          if _vuOk then
-            pcall(function()
-              local _vu=game:GetService("VirtualUser");
-              if _vu and _tl.Parent==_chr then
-                _vu:CaptureController();
-                local _cam=workspace.CurrentCamera;
-                _vu:ClickButton1(Vector2.zero,(_cam and _cam.CFrame)or CFrame.identity)
-              end
-            end)
-          end
-        end;
-        task.wait(0.08)
-      else
-        task.wait(0.20)
+  local env=(type(getgenv)=="function" and getgenv()) or _G
+  local generation={}
+  env.__LootoraStormM1Gen=generation
+  local players=game:GetService("Players")
+  local function tickStorm()
+    local player=players.LocalPlayer
+    local char=player and player.Character
+    local tool=char and char:FindFirstChildOfClass("Tool")
+    if not c.IsStormTool(tool) then return 0.15 end
+    if os.clock()-(c._lastGunFireAt or -1)<0.075 then return 0.04 end
+    local root=char:FindFirstChild("HumanoidRootPart")
+    local enemies=workspace:FindFirstChild("Enemies")
+    local target,best=nil,320
+    if root and enemies then
+      for _,mob in ipairs(enemies:GetChildren()) do
+        local hum=mob:FindFirstChildOfClass("Humanoid")
+        local part=mob:FindFirstChild("HumanoidRootPart")
+        if hum and hum.Health>0 and part then
+          local distance=(part.Position-root.Position).Magnitude
+          if distance<best then target,best=part,distance end
+        end
       end
+    end
+    return c.PulseM1(tool,target)
+  end
+  task.spawn(function()
+    while env.__LootoraStormM1Gen==generation and (not yj or not yj.Gui or yj.Gui.Parent) do
+      local ok,delay=pcall(tickStorm)
+      task.wait(ok and delay or 0.15)
     end
   end)
 end;
@@ -16325,6 +16280,158 @@ end;
   return L(NP,IM,PR,P9)
 end;
 ]===],2))
+_lootoraReplace(196,string.sub([===[!M=function()
+  local plr=game:GetService(_K[312940]).LocalPlayer]===],2),string.sub([===[!-- A strict M1 choice keeps the canonical weapon name for the rest of the hub.
+do
+  local choices={["Gun (M1)"]="Gun",["Blox Fruit (M1)"]="Blox Fruit"}
+  c.SelectFarmWeapon=function(value)
+    w.M1Choice=choices[value] and value or nil
+    i=choices[value] or value
+    w._unsupportedM1=nil
+  end
+  c.StrictM1=function()
+    if w.M1Choice and choices[w.M1Choice]==i then
+      return i=="Gun" and "Gun" or "Demon Fruit"
+    end
+  end
+
+  local players=game:GetService("Players")
+  local input=game:GetService("UserInputService")
+  local mouse,virtualUser
+  pcall(function() mouse=input:CreateVirtualInput() end)
+  if not mouse then pcall(function() virtualUser=game:GetService("VirtualUser") end) end
+  local held,previous,nextAt=nil,nil,0
+  local function stormName(name)
+    name=tostring(name or ""):lower():gsub("[%s_%-]","")
+    return name:find("dragonstorm",1,true)~=nil or name=="longbao" or name=="baorong"
+  end
+  c.IsStormTool=function(tool)
+    return tool and (stormName(tool.Name) or stormName(tool:GetAttribute("OriginalName"))
+      or stormName(tool:GetAttribute("WeaponName")))
+  end
+
+  -- Use full viewport coordinates. Never click the hub or an interactive HUD.
+  local function clickPoint(player,target)
+    local camera=workspace.CurrentCamera
+    if not (mouse or virtualUser) or not camera then return end
+    local point
+    if target then
+      local p,visible=camera:WorldToViewportPoint(target.Position)
+      if not visible then return end
+      point=Vector2.new(p.X,p.Y)
+    else
+      point=input:GetMouseLocation()
+    end
+    local size=camera.ViewportSize
+    if point.X<1 or point.Y<1 or point.X>=size.X or point.Y>=size.Y then return end
+    if input.MouseBehavior==Enum.MouseBehavior.LockCenter then point=size/2 end
+    local gui=player:FindFirstChildOfClass("PlayerGui")
+    if not gui then return end
+    for _,item in ipairs(gui:GetGuiObjectsAtPosition(point.X,point.Y)) do
+      if item.Active or item:IsA("GuiButton") or item:IsA("TextBox")
+        or (yj and yj.Gui and item:IsDescendantOf(yj.Gui)) then return end
+    end
+    return point
+  end
+
+  c.PulseM1=function(tool,target)
+    local player=players.LocalPlayer
+    local char=player and player.Character
+    local hum=char and char:FindFirstChildOfClass("Humanoid")
+    if not hum or hum.Health<=0 or not tool or tool.Parent~=char or not tool.Enabled
+      or (target and not target.Parent) then return 0.06 end
+    local now=os.clock()
+    if held or (previous==tool and now<nextAt) then return math.max(0.03,nextAt-now) end
+    if input:GetFocusedTextBox() or input:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return 0.06 end
+    local period=c.IsStormTool(tool) and 0.09 or 0.12
+    local ok,point=pcall(clickPoint,player,target)
+    local button=Enum.UserInputType.MouseButton1
+    previous,nextAt,held=tool,now+period,tool
+    local function send(down)
+      if mouse then
+        mouse:SendMouseButton(point,button,down)
+      elseif down then
+        virtualUser:CaptureController()
+        virtualUser:Button1Down(point,workspace.CurrentCamera.CFrame)
+      else
+        virtualUser:Button1Up(point,workspace.CurrentCamera.CFrame)
+      end
+    end
+    local pressed=ok and point and pcall(send,true)
+    if not pressed then
+      -- Some clients have no VirtualInput. Give Activated and Deactivated separate frames.
+      pcall(tool.Deactivate,tool)
+      if not pcall(tool.Activate,tool) then held=nil; return 0.06 end
+    end
+    c.FightAt=now
+    task.delay(0.045,function()
+      if pressed then
+        local released=pcall(send,false)
+        if not released then pcall(function() point=input:GetMouseLocation(); send(false) end) end
+      else
+        pcall(tool.Deactivate,tool)
+      end
+      held=nil
+    end)
+    return period
+  end
+  c.SelectedM1=function(kind,char,mob)
+    local tool=char and char:FindFirstChildOfClass("Tool")
+    local target=mob and mob:FindFirstChild("HumanoidRootPart")
+    if not target or not tool or c.ToolKind(tool)~=kind then return 0.1 end
+    if kind=="Demon Fruit" and not c.HasFruitM1(tool) then
+      if w._unsupportedM1~=tool then
+        w._unsupportedM1=tool
+        c.Toast(tool.Name.." không hỗ trợ M1")
+      end
+      return 0.3
+    end
+    return c.PulseM1(tool,target)
+  end
+end;
+M=function()
+  local strict=c.StrictM1()
+  if strict then return strict end
+  local plr=game:GetService(_K[312940]).LocalPlayer]===],2))
+_lootoraReplace(197,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},_K[312197],function(Zw)i=Zw G()end)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},_K[312197],function(Zw)c.SelectFarmWeapon(Zw) G()end)]===],2))
+_lootoraReplace(198,string.sub([===[!Mode=j,On=m,Weapon=i,OnlyM1Farm=]===],2),string.sub([===[!Mode=j,On=m,Weapon=w.M1Choice or i,OnlyM1Farm=]===],2))
+_lootoraReplace(199,string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183]},I3 .Weapon)]===],2),string.sub([===[!{_K[312197],_K[315406],_K[313251],_K[319183],"Gun (M1)","Blox Fruit (M1)"},I3 .Weapon)]===],2))
+_lootoraReplace(200,string.sub([===[!if c.ForceNoHold and not _inRaid and c.NoHoldTool(Zw)then return true end]===],2),string.sub([===[!if c.ForceNoHold and not _inRaid and Zw~=c.StrictM1() and c.NoHoldTool(Zw)then return true end]===],2))
+_lootoraReplace(201,string.sub([===[!N=function(NP,IM,PR)
+  local P9,LG=M(),game:GetService(_K[312940]).LocalPlayer.Character;]===],2),string.sub([===[!N=function(NP,IM,PR)
+  local P9,LG=M(),game:GetService(_K[312940]).LocalPlayer.Character;
+  if c.StrictM1() then return c.SelectedM1(P9,LG,IM) end;]===],2))
+_lootoraReplace(202,string.sub([===[!local function O6(pn,aw)]===],2),string.sub([===[!local function O6(pn,aw)
+  if c.StrictM1() then return false end;]===],2))
+_lootoraReplace(203,string.sub([===[!      if os.clock()<(v.gunReadyAt or 0)then
+        if not _noWait then task.wait(0.06)end;
+        return true
+      end;
+      local he,Ho=R(kx,D(W7)or D9);
+      if Ho and Ho~=v.shotFailure then d((_K[312443]):format(Ho))end;
+      v.shotFailure=Ho;
+      v.gunReadyAt=os.clock()+(he or 0.12);
+      if not _noWait then task.wait(math.min(he or 0.1,0.1))end;
+]===],2),string.sub([===[!      local delay=c.PulseM1(kx,D9);
+      if not _noWait then task.wait(delay)end;
+]===],2))
+_lootoraReplace(204,string.sub([===[!  if w.OnlyM1Farm then
+    if Eg then return _masM1(false)end;]===],2),string.sub([===[!  -- Start gun M1 as soon as the mastery target is in range, even with skills ready.
+  if Eg and z8==_K[319183] and not w.OnlyM1Farm and not w.WeakM1Spam then
+    c.PulseM1(kx,D9)
+  end;
+  if w.OnlyM1Farm then
+    if Eg then return _masM1(false)end;]===],2))
+_lootoraReplace(205,string.sub([===[!local function Lc(Zw)if i==_K[313251]then return end]===],2),string.sub([===[!local function Lc(Zw)if i==_K[313251] or c.StrictM1() then return end]===],2))
+_lootoraReplace(206,string.sub([===[!local Bg,j5=qQ.Mobs(iN,_K[311538])if v.isOn and Bg]===],2),string.sub([===[!local Bg,j5=qQ.Mobs(iN,_K[311538])
+if c.IsMobFarming and c.IsMobFarming() then
+  if c.StrictM1() then return end
+  if v.isOn and v.weapon=="Gun" and vK=="Gun" and Bg and c.MobHpPct(Bg)<=(v.healthPercent or 40) then
+    c.PulseM1(Wq,Bg:FindFirstChild("HumanoidRootPart"))
+    return
+  end
+end
+if v.isOn and Bg]===],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
