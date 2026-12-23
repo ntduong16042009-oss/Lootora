@@ -16648,6 +16648,430 @@ Bg.Button(vK.Ui.Dealer,_K[316845],_K[319117],function()
     fZ.Notify(_K[316845],_K[317291])
   end
 end)]====],2))
+-- Auto Dungeon and Kitsune shrine only. Keep the shared combat and grouping code intact.
+_lootoraReplace(196,string.sub([====[!MobScore=function(j5,TL,ku)if j5 .Name==_K[318871]then return end local g_,Cw,eZ=x(j5)if g_ then local Oq=eZ local xY=TL:PointToObjectSpace(Oq.Position)local vj=ku.X/2 if math.abs(xY.X)>vj then return end local o0=ku.Y/2 if math.abs(xY.Y)>o0 then return end local Um=ku.Z/2 if math.abs(xY.Z)>Um then return end local pE,Pr,bP=fZ.GetBody()local s_ if bP then s_=(bP.Position-Oq.Position).Magnitude or 0 else s_=0 end if j5 .Name==_K[317812]then s_-=_K[311502]end return s_ end end,DungeonMob=function(j5)if j5 then local TL,ku=j5:GetBoundingBox()local g_,Cw,eZ=workspace.Enemies:GetChildren()local Oq=math.huge local xY=nil for vj,o0 in g_,Cw,eZ do local Um=TL local pE=ku local Pr=Oq local bP=xY local s_=Um local U9=pE local hY=Bg.MobScore(o0,s_,U9)if hY then local PM=bP local Ar=Pr TL=s_ ku=U9 local jm=PM local bk=hY local vU=Ar if bk<vU then Oq=bk xY=o0 else local rW=jm Oq=vU xY=rW end else local PM=Pr local Ar=bP TL=s_ ku=U9 Oq=PM xY=Ar end end return xY end end,Dungeon=function(j5)Bg.WatchCards()Bg.PickCard()local TL=I3 .LocalPlayer:GetAttribute(_K[315811])if TL then local ku=f3:FindFirstChild(_K[311817])local g_=ku and ku:FindFirstChild(TL,true)local Cw=g_ and g_.Parent and g_.Parent.Parent local eZ=iN.Map(_K[316300])local Oq,xY,vj if g_ then local o0=Cw local Um=eZ Oq=o0 local pE=Um xY=g_:GetAttribute(_K[313213])vj=pE else local o0=eZ Oq=Cw xY=g_ vj=o0 end Oq=Oq and Oq:GetAttribute(_K[312094])if vj then if xY then if Oq then if xY==Oq then local pE=Bg.DungeonMob(vj:FindFirstChild(tostring(Oq)))if pE then fZ.Attack(j5,pE)else fZ.Wait(j5,1)end return end local o0=vj:FindFirstChild(tostring(xY))local Um=o0 and o0:FindFirstChild(_K[319264])Um=Um and Um:FindFirstChild(_K[317491])if Um then fZ.MoveTo(j5,Um.Position+Vector3 .new(0,5,0),_K[315522],6)end fZ.Wait(j5,2)return end end end fZ.Wait(j5,1)return end return Bg.JoinDungeon(j5)end,]====],2),string.sub([====[!Dungeon=function(job)
+  Bg.WatchCards()
+  Bg.PickCard()
+  if not fZ.IsActive(job) then return end
+  local player=I3.LocalPlayer
+  local guid=player:GetAttribute("ExplorerGUID")
+  if not guid then
+    if job.DungeonMove then h(nil) job.DungeonMove=nil end
+    if job.LastFloorAt and os.clock()-job.LastFloorAt<3 then
+      fZ.Wait(job,0.25)
+      return
+    end
+    return Bg.JoinDungeon(job)
+  end
+  job.LastFloorAt=os.clock()
+  local objects=f3:FindFirstChild("DungeonReplicationObjects")
+  local explorer=objects and objects:FindFirstChild(tostring(guid),true)
+  local run=explorer and explorer.Parent and explorer.Parent.Parent
+  local id=explorer and explorer:GetAttribute("FloorId")
+  local level=run and run:GetAttribute("CurrentExploredLevel")
+  local map=iN.Map("Dungeon")
+  local floor=map and id and map:FindFirstChild(tostring(id))
+  local _,_,root=fZ.GetBody()
+  local function stop()
+    if job.DungeonMove then h(nil) job.DungeonMove=nil end
+  end
+  if not floor or not level or not root or not floor:IsA("Model") then
+    stop()
+    fZ.Wait(job,0.25)
+    return
+  end
+  local function current()
+    return fZ.IsActive(job) and player:GetAttribute("ExplorerGUID")==guid and explorer.Parent
+      and explorer:GetAttribute("FloorId")==id and run:GetAttribute("CurrentExploredLevel")==level
+      and floor.Parent==map and map==iN.Map("Dungeon") and root.Parent
+  end
+  -- Stay on this floor. Never use sea portals or a long blocking MoveTo here.
+  local function approach(goal,range)
+    if (root.Position-goal).Magnitude<=range then stop() return true end
+    if current() then
+      job.DungeonMove=true
+      local delta=goal-root.Position
+      if delta.Magnitude>75 then goal=root.Position+delta.Unit*75 end
+      h(goal,{Speed=tonumber(w.TweenSpeed) or 200,Height=0,SmoothTime=0})
+    else
+      stop()
+    end
+    return false
+  end
+  local box,size=floor:GetBoundingBox()
+  local half=size*0.5
+  local function inside(pos)
+    local p=box:PointToObjectSpace(pos)
+    return math.abs(p.X)<=half.X and math.abs(p.Z)<=half.Z
+      and p.Y>=-half.Y-2 and p.Y<=half.Y+16
+  end
+  local currentId,latestId=tonumber(id) or tostring(id),tonumber(level) or tostring(level)
+  if currentId~=latestId then
+    local exit=floor:FindFirstChild("ExitTeleporter")
+    local pad=exit and exit:FindFirstChild("Root")
+    if type(currentId)=="number" and type(latestId)=="number" and latestId>currentId
+      and pad and pad:IsA("BasePart") and inside(pad.Position) then
+      job.Log("Next Floor")
+      approach(pad.Position+Vector3.new(0,5,0),6)
+    else
+      stop()
+    end
+    return
+  end
+  local enemies=workspace:FindFirstChild("Enemies")
+  if not enemies then stop() return end
+  local params=RaycastParams.new()
+  params.FilterType=Enum.RaycastFilterType.Include
+  params.FilterDescendantsInstances={floor}
+  local function supported(pos)
+    return workspace:Raycast(pos+Vector3.new(0,5,0),Vector3.new(0,-100,0),params)~=nil
+  end
+  local target,part,score=nil,nil,math.huge
+  for _,mob in ipairs(enemies:GetChildren()) do
+    if mob.Name~="Blank Buddy" then
+      local alive,_,rp=x(mob)
+      if alive and rp and inside(rp.Position) then
+        local pos=rp.Position
+        local distance=(pos-root.Position).Magnitude
+        local prop=mob.Name=="PropHitboxPlaceholder"
+        local rank=distance+(prop and 100000 or 0)
+        if rank<score and ((not prop and distance<=85) or supported(pos)) then
+          target,part,score=mob,rp,rank
+        end
+      end
+    end
+  end
+  if not target then
+    stop()
+    fZ.Wait(job,0.2)
+    return
+  end
+  local start=part.Position
+  if not approach(start+Vector3.new(0,8,0),70) then return end
+  -- Keep the original attack and mob grouping. Drop stale targets before retargeting.
+  fZ.Attack(job,target,nil,function()
+    if not current() or target.Parent~=enemies or part.Parent~=target then return true end
+    local pos=part.Position
+    return not inside(pos) or (pos-start).Magnitude>85 or (pos-root.Position).Magnitude>89
+  end)
+end,
+]====],2))
+_lootoraReplace(197,string.sub([====[!Y4 .ShrineReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and not _kp then return nil end;
+  if Zh and Zh==Y4 .DoneKitsune then return nil end;
+  if Y4 .BlueMoonState(Zh)then return nil end;
+  if Zh and Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh then return nil end;
+  if Zh and Y4 .ShrineOnlyIsland==Zh and(Y4 .ShrineOnlyTries or 0)>=8 then return nil end;
+  if Zh then
+    local _inact=Zh:FindFirstChild(_K[317753]);
+    local _act=Zh:FindFirstChild("ShrineActive");
+    if not _inact and _act then return nil end;
+    if not Y4 .IsFullMoonSailWindow()and not _inact then return nil end
+  elseif not Y4 .IsFullMoonSailWindow()then
+    return nil
+  end;
+  return 98
+end;
+Y4 .ShrineOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and _kp then
+    oR.Leave();
+    if c.StreamAround then pcall(c.StreamAround,_kp,0.2)end;
+    fZ.MoveTo(Hw,_kp+Vector3 .new(0,18,0),_K[315692],35);
+    Zh=l.Map:FindFirstChild(_K[316034])
+  end;
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  if Y4 .ShrineOnlyIsland~=Zh then
+    Y4 .ShrineOnlyIsland=Zh;
+    Y4 .ShrineOnlyTries=0
+  end;
+  oR.Leave();
+  if Y4 .BlueMoonState(Zh)then
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,0.5)
+  end;
+  local _piv=Y4 .KitsunePos(Zh);
+  if not _piv then return fZ.Wait(Hw,0.2)end;
+  local zt=Zh:FindFirstChild(_K[317753]);
+  local _sp=Y4 .ShrinePos(Zh)or(zt and Y4 .PivotPos(zt))or _piv;
+  local _stand=_sp+Vector3 .new(0,3,0);
+  if Y4 .IsFullMoonSailWindow()and not Y4 .IsFullMoonWindow()then
+    Hw.Log("Wait Full Moon Night");
+    fZ.MoveTo(Hw,_stand+Vector3 .new(0,12,0),_K[315238],20);
+    return fZ.Wait(Hw,0.6)
+  end;
+  if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+    h(nil);
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp then
+      _hrp.AssemblyLinearVelocity=Vector3 .zero;
+      _hrp.CFrame=CFrame.new(_stand)
+    end;
+    local Bd=oR.Net(_K[317268]);
+    if Bd then
+      Hw.Log(_K[315519]);
+      pcall(Bd.FireServer,Bd)
+    end;
+    Y4 .ShrineOnlyTries=(Y4 .ShrineOnlyTries or 0)+1;
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,2.5)
+  end;
+  return fZ.Wait(Hw,0.2)
+end;
+]====],2),string.sub([====[!-- Only used by Auto Kitsune Full and Auto Shrine.
+Y4 .ShrineNight=function()
+  local t=tonumber(bJ.ClockTime)
+  return Y4 .IsFullMoonWindow() or (t and (t>=17.5 or t<5))
+end;
+Y4 .ShrineState=function(island)
+  -- An unrelated HUD timer or a Blaze Ember is not proof of activation.
+  if island and not (Y4 .CurrentIsland==island and Y4 .HadBlueMoon)
+    and not bJ:GetAttribute("IsBlueMoon") and not l:FindFirstChild("AttachedAzureEmber")
+    and not island:FindFirstChild("ShrineActive",true)
+    and (island:FindFirstChild("ShrineInactive",true)
+      or (Y4 .CurrentIsland==island and os.clock()-(Y4 .FirstSeenAt or 0)<12)) then
+    return false,nil
+  end
+  local active,seconds=Y4 .BlueMoonState(island)
+  if not active and island and not Y4 .HadBlueMoon and not island:FindFirstChild("ShrineActive")
+    and island:FindFirstChild("ShrineActive",true) then return true,seconds end
+  return active,seconds
+end;
+Y4 .ActivateShrine=function(job,island,pivot)
+  local function valid()
+    return fZ.IsActive(job) and island.Parent==l.Map and Y4 .CurrentIsland==island
+      and not island:FindFirstChild("ShrineActive",true)
+      and not bJ:GetAttribute("IsBlueMoon") and not l:FindFirstChild("AttachedAzureEmber")
+  end
+  if not valid() then return fZ.Wait(job,0.3) end
+  local shrine=island:FindFirstChild("ShrineInactive",true)
+  local point,prompt,part
+  if not shrine then
+    local neon=island:FindFirstChild("NeonShrinePart",true)
+    if neon and neon:IsA("BasePart") then shrine=neon end
+  end
+  if shrine then
+    local neon,statue,touch
+    for _,obj in ipairs(shrine:GetDescendants()) do
+      if obj:IsA("ProximityPrompt") and obj.Enabled then
+        prompt=prompt or obj
+      elseif obj:IsA("BasePart") then
+        local name=obj.Name:lower()
+        if name:find("neonshrinepart",1,true) then neon=neon or obj end
+        if name:find("statue",1,true) then statue=statue or obj end
+        if obj:FindFirstChildOfClass("TouchTransmitter") then touch=touch or obj end
+      end
+    end
+    if prompt then
+      local parent=prompt.Parent
+      if parent:IsA("Attachment") then point=parent.WorldPosition
+      elseif parent:IsA("BasePart") or parent:IsA("Model") then point=Y4 .PivotPos(parent) end
+    end
+    part=touch or neon or statue or (shrine:IsA("BasePart") and shrine)
+    point=point or (part and part.Position)
+    if not point and shrine:IsA("Model") then point=Y4 .PivotPos(shrine) end
+    if not point then
+      local base=shrine:FindFirstChildWhichIsA("BasePart",true)
+      point=base and base.Position
+    end
+  end
+  if not point or (math.abs(point.X)<25 and math.abs(point.Z)<25) then
+    point=pivot
+    shrine=nil
+  end
+  if not point then return fZ.Wait(job,0.3) end
+  if not shrine or not Y4 .ShrineNight() then
+    if c.StreamAround then pcall(c.StreamAround,point,0.2) end
+    if valid() then
+      job.Log(shrine and "Wait Full Moon Night" or "Loading Kitsune Shrine")
+      fZ.MoveTo(job,point+Vector3.new(0,12,0),"Kitsune Shrine",20)
+    end
+    return fZ.Wait(job,0.6)
+  end
+  local dest=point+Vector3.new(0,2,0)
+  if not fZ.MoveTo(job,dest,"Kitsune Shrine",4) then return fZ.Wait(job,0.25) end
+  local function near()
+    local _,hum,root=fZ.GetBody()
+    return valid() and Y4 .ShrineNight() and shrine:IsDescendantOf(island)
+      and hum and hum.Health>0 and root and (root.Position-point).Magnitude<=6 and root
+  end
+  local root=near()
+  if not root then return fZ.Wait(job,0.3) end
+  h(nil)
+  root.AssemblyLinearVelocity=Vector3.zero
+  root.AssemblyAngularVelocity=Vector3.zero
+  root.CFrame=CFrame.new(dest)
+  if not fZ.Wait(job,0.12) or not near() then return end
+  job.Log(_K[315519])
+  if prompt and prompt.Parent and prompt.Enabled then
+    if fireproximityprompt then
+      pcall(fireproximityprompt,prompt)
+    else
+      pcall(function()
+        prompt:InputHoldBegin()
+        fZ.Wait(job,prompt.HoldDuration+0.05)
+        prompt:InputHoldEnd()
+      end)
+    end
+  elseif part and part.Parent and part.CanTouch then
+    pcall(oR.Touch,part)
+  end
+  if not fZ.Wait(job,0.1) or not near() then return end
+  local ok,event=pcall(oR.Net,_K[317268])
+  if ok and event and near() then
+    pcall(function() event:FireServer() end)
+  end
+  -- Wait for replication, then let the job retry while this shrine is still inactive.
+  for i=1,10 do
+    if not fZ.Wait(job,0.25) or not valid() or not shrine:IsDescendantOf(island) then break end
+  end
+  if fZ.IsActive(job) then pcall(Y4 .RefreshKitsuneUi,false) end
+end;
+Y4 .ShrineReady=function()
+  if fZ.IsOn("Auto Kitsune Full")then return nil end;
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and not _kp then return nil end;
+  if Zh and Zh==Y4 .DoneKitsune then return nil end;
+  if Y4 .ShrineState(Zh)then return nil end;
+  if Zh and Y4 .HadBlueMoon and Y4 .CurrentIsland==Zh then return nil end;
+  if Zh then
+    local _inact=Zh:FindFirstChild(_K[317753],true);
+    local _act=Zh:FindFirstChild("ShrineActive",true);
+    if _act then return nil end;
+    if not Y4 .IsFullMoonSailWindow()and not _inact then return nil end
+  elseif not Y4 .IsFullMoonSailWindow()then
+    return nil
+  end;
+  return 98
+end;
+Y4 .ShrineOnly=function(Hw)
+  local Zh=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(Zh);
+  if not Zh and _kp then
+    oR.Leave();
+    if c.StreamAround then pcall(c.StreamAround,_kp,0.2)end;
+    fZ.MoveTo(Hw,_kp+Vector3 .new(0,18,0),_K[315692],35);
+    Zh=l.Map:FindFirstChild(_K[316034])
+  end;
+  if not Zh then return fZ.Wait(Hw,0.3)end;
+  Y4 .SyncIslandState(Zh);
+  oR.Leave();
+  if Y4 .ShrineState(Zh)then
+    pcall(Y4 .RefreshKitsuneUi,false);
+    return fZ.Wait(Hw,0.5)
+  end;
+  return Y4 .ActivateShrine(Hw,Zh,Y4 .KitsunePos(Zh))
+end;
+]====],2))
+_lootoraReplace(198,string.sub([====[!Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl and _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .BlueMoonState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(_isl);
+  if _isl or _kp then
+    if _isl and _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .BlueMoonState(_isl);
+    if _bm then return _K[312266]end;
+    if _isl and _isl:FindFirstChild("ShrineActive")then return _K[312266]end;
+    if Y4 .IsFullMoonSailWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+]====],2),string.sub([====[!Y4 .KitsuneLock=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  if _isl and _isl==Y4 .DoneKitsune then return false end;
+  local _bm=Y4 .ShrineState(_isl);
+  return _bm==true
+end;
+Y4 .KitsuneReady=function()
+  local _isl=l.Map:FindFirstChild(_K[316034]);
+  local _kp=Y4 .KitsunePos(_isl);
+  if _isl or _kp then
+    if _isl and _isl==Y4 .DoneKitsune then return nil end;
+    local _bm=Y4 .ShrineState(_isl);
+    if _bm then return _K[312266]end;
+    if _isl and _isl:FindFirstChild("ShrineActive")then return _K[312266]end;
+    if _isl and Y4 .ShrineNight() and _isl:FindFirstChild("ShrineInactive",true) then return _K[312266]end;
+    if Y4 .IsFullMoonSailWindow()then return _K[312266]end;
+    return nil
+  end;
+  if q then return nil end;
+  if not Y4 .IsFullMoonSailWindow()then return nil end;
+  return 20
+end;
+]====],2))
+_lootoraReplace(199,string.sub([====[!    local rw,_remSec=Y4 .BlueMoonState(Zh);
+    local QV=Y4 .Ember(_piv,4000);
+    local zt=Zh:FindFirstChild(_K[317753]);
+]====],2),string.sub([====[!    local rw,_remSec=Y4 .ShrineState(Zh);
+    local QV=Y4 .Ember(_piv,4000);
+]====],2))
+_lootoraReplace(200,string.sub([====[!    if not Y4 .IsFullMoonSailWindow()and not Zh:FindFirstChild("ShrineActive")and not l:FindFirstChild("AttachedAzureEmber")and not QV then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    if not Y4 .IsFullMoonWindow()and not Zh:FindFirstChild("ShrineActive")then
+      local _spw=Y4 .ShrinePos(Zh)or _piv;
+      Hw.Log("Wait Full Moon Night");
+      fZ.MoveTo(Hw,_spw+Vector3 .new(0,15,0),_K[315238],22);
+      return fZ.Wait(Hw,0.6)
+    end;
+    if zt and(Y4 .TouchTries or 0)<6 then
+      local _sp=Y4 .ShrinePos(Zh)or Y4 .PivotPos(zt)or _piv;
+      local _stand=_sp+Vector3 .new(0,3,0);
+      if fZ.MoveTo(Hw,_stand,_K[315238],10)then
+        h(nil);
+        local _,_,_hrp=fZ.GetBody();
+        if _hrp then
+          _hrp.AssemblyLinearVelocity=Vector3 .zero;
+          _hrp.CFrame=CFrame.new(_stand)
+        end;
+        local Bd=oR.Net(_K[317268]);
+        if Bd then
+          Hw.Log(_K[315519]);
+          pcall(Bd.FireServer,Bd)
+        end;
+        Y4 .TouchTries=(Y4 .TouchTries or 0)+1;
+        pcall(Y4 .RefreshKitsuneUi,false);
+        return fZ.Wait(Hw,3.5)
+      end;
+      return
+    end;
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_piv).Magnitude>95 and(Y4 .TouchTries or 0)<6 then
+      fZ.MoveTo(Hw,_piv+Vector3 .new(0,25,0),_K[315692],45);
+      return
+    end;
+    Y4 .NearIslandSince=Y4 .NearIslandSince or os.clock();
+    if(Y4 .TouchTries or 0)>=6 or(os.clock()-Y4 .NearIslandSince)>=8 then
+      Y4 .DoneKitsune=Zh;
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return fZ.Wait(Hw,0.5)
+  end;
+]====],2),string.sub([====[!    if not Y4 .IsFullMoonSailWindow() and not Y4 .ShrineNight()
+      and not Zh:FindFirstChild("ShrineActive",true) and not l:FindFirstChild("AttachedAzureEmber") and not QV then
+      Y4 .LeaveKitsune(Hw,Zh);
+      return _K[315836]
+    end;
+    return Y4 .ActivateShrine(Hw,Zh,_piv)
+  end;
+]====],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
