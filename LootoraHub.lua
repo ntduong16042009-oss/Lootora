@@ -15822,6 +15822,832 @@ _lootoraReplace(191,[==[      if os.clock()<(v.gunReadyAt or 0)then
       v.shotFailure=not ok and err or nil
       if not _noWait then task.wait(math.min(delay,0.08)) end
       return true]==])
+_lootoraReplace(192,string.sub([====[!c.IsGroundFruit=function(Zw)
+  return c.LooksLikeDevilFruit(Zw)and J(Zw)~=nil
+end;
+c.ScanGroundFruits=function()
+  local _out,_seen={},{};
+  local function _try(_o)
+    if typeof(_o)~="Instance"then return end;
+    local _rt=c.GetFruitRoot(_o);
+    if not _rt or _seen[_rt]then return end;
+    if not c.LooksLikeDevilFruit(_rt)then return end;
+    local _pt=J(_rt);
+    if _pt then
+      _seen[_rt]=true;
+      _out[#_out+1]=_rt
+    end
+  end;
+  local _cs=game:GetService(_K[312247]);
+  for _,_o in ipairs(_cs:GetTagged(_K[317502]))do _try(_o)end;
+  for _,_o in ipairs(l:GetChildren())do
+    if _o:IsA(_K[318550])or _o:IsA(_K[317797])then
+      _try(_o)
+    elseif(_o:IsA("Folder")or _o.Name=="Fruits"or _o.Name=="FruitSpawns"or string.find(_o.Name,"Fruit",1,true))and _o.Name~="AppleSpawner"and _o.Name~="BananaSpawner"and _o.Name~="PineappleSpawner"then
+      for _,_ch in ipairs(_o:GetChildren())do _try(_ch)end
+    end
+  end;
+  local _wo=l:FindFirstChild(_K[319036]);
+  if _wo then
+    for _,_o in ipairs(_wo:GetChildren())do
+      if _o:IsA(_K[318550])or _o:IsA(_K[317797])then _try(_o)end
+    end
+  end;
+  return _out
+end;
+c.PickupGroundFruit=function(_fruit,_part,_hrp)
+  if not _fruit or not _fruit.Parent then return false end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+  if _fruit.Parent==_chr or(_bp and _fruit.Parent==_bp)then return true end;
+  _hrp=_hrp or(_chr and _chr:FindFirstChild(_K[312770]));
+  _part=(_part and _part.Parent and _part)or J(_fruit);
+  if not _hrp or not _hrp.Parent or not _part then return false end;
+  local _tParts,_tSeen={},{};
+  local function _addTp(_p)
+    if _p and _p:IsA(_K[312265])and not _tSeen[_p]then
+      _tSeen[_p]=true;
+      _tParts[#_tParts+1]=_p
+    end
+  end;
+  _addTp(_part);
+  for _,_d in ipairs(_fruit:GetDescendants())do
+    if _d:IsA(_K[312265])and(_d.Name==_K[319256]or _d.Name=="Fruit"or _d:FindFirstChildOfClass("TouchTransmitter"))then
+      _addTp(_d)
+    end
+  end;
+  local _touchers={_hrp};
+  if _chr then
+    for _,_tn in ipairs({"LowerTorso","UpperTorso","Torso","RightHand","Right Arm"})do
+      local _tb=_chr:FindFirstChild(_tn);
+      if _tb and _tb:IsA(_K[312265])then
+        pcall(function()_tb.CanTouch=true end);
+        _touchers[#_touchers+1]=_tb
+      end
+    end
+  end;
+  pcall(function()_hrp.CanTouch=true end);
+  local _fPos=_part.Position;
+  if(_hrp.Position-_fPos).Magnitude<=26 then
+    pcall(h,nil);
+    if c._restoreTorsoCollide and _chr then pcall(c._restoreTorsoCollide,_chr)end;
+    _hrp.AssemblyLinearVelocity=Vector3 .zero;
+    _hrp.AssemblyAngularVelocity=Vector3 .zero;
+    _hrp.CFrame=CFrame.new(_fPos+Vector3 .new(0,1.1,0));
+    task.wait(0.03);
+    if _hrp.Parent and _part.Parent then
+      _hrp.CFrame=CFrame.new(_part.Position)
+    end
+  end;
+  if type(firetouchinterest)=="function"then
+    for _,_tp in ipairs(_tParts)do
+      if _tp.Parent then
+        for _,_tc in ipairs(_touchers)do
+          if _tc.Parent then
+            pcall(firetouchinterest,_tc,_tp,0);
+            pcall(firetouchinterest,_tc,_tp,1)
+          end
+        end
+      end
+    end;
+    task.wait(0.04);
+    for _,_tp in ipairs(_tParts)do
+      if _tp.Parent and _hrp.Parent then
+        pcall(firetouchinterest,_hrp,_tp,0);
+        task.wait(0.02);
+        pcall(firetouchinterest,_hrp,_tp,1)
+      end
+    end
+  end;
+  local _pr=_fruit:FindFirstChildWhichIsA("ProximityPrompt",true);
+  if _pr and _pr.Enabled and type(fireproximityprompt)=="function"then
+    pcall(fireproximityprompt,_pr)
+  end;
+  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+  if _fruit:IsA(_K[318550])and _hm and(_hrp.Position-_fPos).Magnitude<=16 and _fruit.Parent==l then
+    pcall(_hm.EquipTool,_hm,_fruit)
+  end;
+  task.wait(0.05);
+  return _fruit.Parent==_chr or(_bp~=nil and _fruit.Parent==_bp)
+end;
+local ps,o1,YD,KY,EE do local function Zw(NP,_obj)
+  local _hasValidPick=false;
+  for _,PR in Iu do
+    if type(PR)=="string"and PR~=""and PR~=_K[318264]then
+      _hasValidPick=true;
+      if NP==PR.._K[317618]or NP==PR then return true end
+    end
+  end;
+  if not _hasValidPick then return true end;
+  if _obj and c.FruitName then
+    local _fn=c.FruitName(_obj);
+    if _fn==_K[317641]then return true end;
+    for _,PR in Iu do
+      if _fn==PR or _fn==PR.._K[317618]then return true end
+    end
+  end;
+  if NP=="Fruit"or NP=="Fruit "then return true end;
+  return false
+end K=function()local NP=game:GetService(_K[312940]).LocalPlayer local IM=NP.Character local PR={NP:FindFirstChildOfClass(_K[317478]),IM}local P9={}for LG,Bo in PR do local C6,dv,H3,vd,GR if Bo then C6=Bo:GetChildren()else C6={}end for d4,f7 in C6 do if f7:IsA(_K[318550])then if f7:FindFirstChild(_K[317126],true)then table.insert(P9,f7)end end end end return P9 end ]====],2),string.sub([====[!c.FormatFruitLabel=function(_obj)
+  if typeof(_obj)=="Instance"then
+    if c.FruitName then
+      local _fn=c.FruitName(_obj);
+      if type(_fn)=="string"and _fn~=""and _fn~=_K[317641]then
+        return string.match(_fn,"Fruit%s*$")and _fn or(_fn.._K[317618])
+      end
+    end;
+    local _raw=string.gsub(string.gsub(tostring(_obj.Name or""),"^%s+",""),"%s+$","");
+    if _raw~=""then return _raw end
+  end;
+  return _K[317502]
+end;
+c.GetFruitWorldPos=function(Zw)
+  local _pt=J(Zw);
+  if _pt then return _pt.Position,_pt end;
+  if typeof(Zw)=="Instance"and Zw:IsA(_K[317797])and not c._nonDevilFruits[Zw.Name]and not c.IsExcludedFruitAncestry(Zw)and c.LooksLikeDevilFruit(Zw)then
+    local _okPv,_pv=pcall(Zw.GetPivot,Zw);
+    if _okPv and typeof(_pv)=="CFrame"and _pv.Position.Y>-450 and(math.abs(_pv.Position.X)>2 or math.abs(_pv.Position.Z)>2)then
+      return _pv.Position,nil
+    end
+  end;
+  return nil,nil
+end;
+c.IsGroundFruit=function(Zw)
+  return c.LooksLikeDevilFruit(Zw)and c.GetFruitWorldPos(Zw)~=nil
+end;
+c.ScanGroundFruits=function()
+  local _out,_seen={},{};
+  local function _try(_o)
+    if typeof(_o)~="Instance"then return end;
+    local _rt=c.GetFruitRoot(_o);
+    if not _rt or _seen[_rt]then return end;
+    if not c.LooksLikeDevilFruit(_rt)then return end;
+    local _pos=c.GetFruitWorldPos(_rt);
+    if _pos then
+      _seen[_rt]=true;
+      _out[#_out+1]=_rt
+    end
+  end;
+  local _cs=game:GetService(_K[312247]);
+  for _,_o in ipairs(_cs:GetTagged(_K[317502]))do _try(_o)end;
+  for _,_o in ipairs(l:GetChildren())do
+    if _o:IsA(_K[318550])or _o:IsA(_K[317797])then
+      _try(_o)
+    elseif(_o:IsA("Folder")or _o.Name=="Fruits"or _o.Name=="FruitSpawns"or string.find(_o.Name,"Fruit",1,true))and _o.Name~="AppleSpawner"and _o.Name~="BananaSpawner"and _o.Name~="PineappleSpawner"then
+      for _,_ch in ipairs(_o:GetChildren())do _try(_ch)end
+    end
+  end;
+  local _wo=l:FindFirstChild(_K[319036]);
+  if _wo then
+    for _,_o in ipairs(_wo:GetChildren())do
+      if _o:IsA(_K[318550])or _o:IsA(_K[317797])then _try(_o)end
+    end
+  end;
+  return _out
+end;
+c.IsPhysicalFruitTool=function(_tl)
+  if typeof(_tl)~="Instance"or not _tl:IsA(_K[318550])then return false end;
+  if c._nonDevilFruits[_tl.Name]then return false end;
+  if _tl:FindFirstChild(_K[317126],true)then return true end;
+  local _wt=_tl:GetAttribute("WeaponType");
+  if _wt=="Demon Fruit"or _wt=="Blox Fruit"or _wt=="Blox Fruits"or _tl.ToolTip=="Blox Fruit"then
+    return false
+  end;
+  if _tl:FindFirstChild("Level")or _tl:FindFirstChild("EquipEvent")then
+    return false
+  end;
+  if c.ToolKind and c.ToolKind(_tl)=="PhysicalFruit"then return true end;
+  if _tl:GetAttribute(_K[311679])~=nil or _tl:GetAttribute(_K[311579])~=nil then
+    return true
+  end;
+  local _nm=tostring(_tl.Name or"");
+  if string.match(_nm,_K[316923])~=nil or string.match(_nm,"^Trái ")~=nil then
+    return true
+  end;
+  return false
+end;
+c.SnapshotHeldFruits=function()
+  local _map={};
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  if not _lp then return _map end;
+  for _,_bag in ipairs({_lp.Character,_lp:FindFirstChildOfClass(_K[317478])})do
+    if _bag then
+      for _,_tl in ipairs(_bag:GetChildren())do
+        if c.IsPhysicalFruitTool(_tl)then _map[_tl]=true end
+      end
+    end
+  end;
+  return _map
+end;
+c.TotalStoredFruits=function()
+  local _tot=0;
+  pcall(function()
+    local _rs=game:GetService(_K[317698]);
+    if not c._physFruitIds then
+      local _m={};
+      for _,_bo in pairs(g(_rs.Economy.ItemId.RawSource))do
+        if type(_bo)==_K[315647]and type(_bo.Id)==_K[315647]and(_bo.Id.Type==_K[311755]or _bo.Id.Type=="PhysicalMoveset")then
+          _m[_bo.Id.ItemId]=true
+        end
+      end;
+      c._physFruitIds=_m
+    end;
+    local _irs=g(_rs.ItemReplicationService);
+    local _items=_irs:GetItems(g(_rs.ItemReplicationService.KEYS).QUANTITY)or{};
+    for _,_it in pairs(_items)do
+      if type(_it)==_K[315647]and c._physFruitIds[_it.ItemId]and type(_it.Value)==_K[312595]and _it.Value>0 then
+        _tot=_tot+_it.Value
+      end
+    end
+  end);
+  return _tot
+end;
+c.FindNewHeldFruit=function(_beforeMap,_targetObj)
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  if not _lp then return nil end;
+  local _chr=_lp.Character;
+  local _bp=_lp:FindFirstChildOfClass(_K[317478]);
+  if typeof(_targetObj)=="Instance"and _targetObj:IsA(_K[318550])and(_targetObj.Parent==_chr or(_bp~=nil and _targetObj.Parent==_bp))then
+    return _targetObj
+  end;
+  for _,_bag in ipairs({_chr,_bp})do
+    if _bag then
+      for _,_tl in ipairs(_bag:GetChildren())do
+        if(not _beforeMap or not _beforeMap[_tl])and c.IsPhysicalFruitTool(_tl)then
+          return _tl
+        end
+      end
+    end
+  end;
+  return nil
+end;
+c.GetFruitTouchParts=function(_fruit,_hintPart)
+  local _tParts,_tSeen={},{};
+  local function _addTp(_p)
+    if _p and typeof(_p)=="Instance"and _p:IsA(_K[312265])and _p.Parent and not _tSeen[_p]then
+      _tSeen[_p]=true;
+      _tParts[#_tParts+1]=_p
+    end
+  end;
+  if typeof(_fruit)=="Instance"then
+    for _,_d in ipairs(_fruit:GetDescendants())do
+      if _d:IsA(_K[312265])and(_d:FindFirstChildOfClass("TouchTransmitter")or _d:FindFirstChild(_K[311833]))then
+        _addTp(_d)
+      end
+    end;
+    _addTp(_fruit:FindFirstChild(_K[319256]));
+    _addTp(_fruit:FindFirstChild(_K[319256],true));
+    _addTp(_fruit:FindFirstChild("Fruit",true))
+  end;
+  _addTp(_hintPart);
+  if typeof(_fruit)=="Instance"then _addTp(J(_fruit))end;
+  return _tParts
+end;
+c.GetCharTouchers=function(_chr,_hrp)
+  local _touchers={};
+  if _hrp and _hrp.Parent then
+    pcall(function()_hrp.CanTouch=true end);
+    _touchers[1]=_hrp
+  end;
+  if _chr then
+    for _,_tn in ipairs({"RightHand","Right Arm","LowerTorso","UpperTorso","Torso","LeftHand","Left Arm"})do
+      local _tb=_chr:FindFirstChild(_tn);
+      if _tb and _tb:IsA(_K[312265])then
+        pcall(function()_tb.CanTouch=true end);
+        _touchers[#_touchers+1]=_tb
+      end
+    end
+  end;
+  return _touchers
+end;
+c.FireFruitTouch=function(_touchers,_tParts,_holdSec)
+  if #_touchers==0 or #_tParts==0 then return end;
+  for _,_tp in ipairs(_tParts)do
+    if _tp.Parent then pcall(function()_tp.CanTouch=true end)end
+  end;
+  if type(firetouchinterest)~="function"then
+    task.wait(_holdSec or 0.045);
+    return
+  end;
+  local _main=_touchers[1];
+  for _,_tp in ipairs(_tParts)do
+    if _tp.Parent then
+      for _,_tc in ipairs(_touchers)do
+        if _tc.Parent then pcall(firetouchinterest,_tc,_tp,0)end
+      end;
+      if _main and _main.Parent then pcall(firetouchinterest,_tp,_main,0)end
+    end
+  end;
+  task.wait(_holdSec or 0.045);
+  for _,_tp in ipairs(_tParts)do
+    if _tp.Parent then
+      for _,_tc in ipairs(_touchers)do
+        if _tc.Parent then pcall(firetouchinterest,_tc,_tp,1)end
+      end;
+      if _main and _main.Parent then pcall(firetouchinterest,_tp,_main,1)end
+    end
+  end
+end;
+c.FinalizePickedFruit=function(_newTl,_equipOnChar,_fallbackLabel)
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+  if _newTl and _newTl.Parent then
+    local _tHyd=os.clock()+0.35;
+    while os.clock()<_tHyd and _newTl.Parent do
+      if _newTl:FindFirstChild(_K[317126],true)or _newTl:GetAttribute(_K[311679])~=nil or _newTl:FindFirstChild(_K[319256])then
+        break
+      end;
+      task.wait(0.03)
+    end
+  end;
+  if fZ and fZ.Inventory then fZ.Inventory.At=0 end;
+  local _disp=(_newTl and c.FormatFruitLabel(_newTl))or tostring(_fallbackLabel or _K[317502]);
+  if _newTl and _newTl.Parent and getgenv and getgenv().__NuBfStore~=nil and c.StoreFruit then
+    local _okS,_didStore=pcall(c.StoreFruit,_newTl,{});
+    if fZ and fZ.Inventory then fZ.Inventory.At=0 end;
+    task.wait(0.08);
+    _chr=_lp and _lp.Character;
+    _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+    if(_okS and _didStore==true)or(not _newTl.Parent or(_newTl.Parent~=_chr and _newTl.Parent~=_bp))then
+      return "stored",_disp
+    end
+  end;
+  _chr=_lp and _lp.Character;
+  _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+  if _equipOnChar and _newTl and _bp and _newTl.Parent==_bp then
+    local _busyFarm=(m==true)or(cp~=nil)or(q==true)or(z and z.isOn==true)or(A and A.isOn==true)or(fZ and fZ.Stack and(fZ.Stack.Current~=nil or fZ.Stack.Owed==true));
+    if not _busyFarm then
+      local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+      if _hm and _hm.Health>0 then
+        c.HeldAt=os.clock()+3;
+        pcall(_hm.EquipTool,_hm,_newTl);
+        for _=1,6 do
+          if _newTl.Parent==_chr then break end;
+          task.wait(0.03)
+        end
+      end
+    end
+  end;
+  return "held",_disp
+end;
+c.PickupGroundFruit=function(_fruit,_part,_hrp,_maxWait)
+  if not _fruit or not _fruit.Parent then return false,nil end;
+  local _lp=game:GetService(_K[312940]).LocalPlayer;
+  local _chr=_lp and _lp.Character;
+  local _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+  if _fruit:IsA(_K[318550])and(_fruit.Parent==_chr or(_bp and _fruit.Parent==_bp))then
+    return true,_fruit
+  end;
+  _hrp=_hrp or(_chr and _chr:FindFirstChild(_K[312770]));
+  if not _hrp or not _hrp.Parent then return false,nil end;
+  local _beforeMap=c.SnapshotHeldFruits();
+  local _stored0=c.TotalStoredFruits();
+  local _fPos,_livePart=c.GetFruitWorldPos(_fruit);
+  if _part and _part.Parent and _part:IsDescendantOf(l)then
+    _livePart=_part;
+    _fPos=_part.Position
+  end;
+  if not _fPos then return false,nil end;
+  local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+  if _hm and _hm.SeatPart and not c.Sailing then
+    pcall(function()
+      local _sw=_hm.SeatPart:FindFirstChild("SeatWeld");
+      if _sw then _sw:Destroy()end;
+      _hm.Sit=false
+    end);
+    task.wait(0.05)
+  end;
+  local _offsets={
+    Vector3 .new(0,0.35,0),
+    Vector3 .new(0,1.15,0),
+    Vector3 .zero,
+    Vector3 .new(0.42,0.45,0),
+    Vector3 .new(-0.42,0.45,0),
+    Vector3 .new(0,0.65,0.42),
+  };
+  local _deadline=os.clock()+(_maxWait or 0.85);
+  local _stepIdx=0;
+  local _didMoveHrp=false;
+  while os.clock()<_deadline do
+    local _gotTl=c.FindNewHeldFruit(_beforeMap,_fruit);
+    if _gotTl or c.TotalStoredFruits()>_stored0 then
+      if _didMoveHrp and _hrp and _hrp.Parent then
+        _hrp.AssemblyLinearVelocity=Vector3 .zero;
+        _hrp.AssemblyAngularVelocity=Vector3 .zero
+      end;
+      return true,_gotTl
+    end;
+    _chr=_lp and _lp.Character;
+    _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+    _hrp=_chr and _chr:FindFirstChild(_K[312770]);
+    _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+    if not _hrp or not _hrp.Parent or not _hm or _hm.Health<=0 then
+      return false,nil
+    end;
+    if _fruit:IsA(_K[318550])and(_fruit.Parent==_chr or(_bp and _fruit.Parent==_bp))then
+      if _didMoveHrp then _hrp.AssemblyLinearVelocity=Vector3 .zero end;
+      return true,_fruit
+    end;
+    _fPos,_livePart=c.GetFruitWorldPos(_fruit);
+    if not _fruit.Parent or not _fruit:IsDescendantOf(l)or not _fPos then
+      local _tSync=os.clock()+0.32;
+      while os.clock()<_tSync do
+        local _syncTl=c.FindNewHeldFruit(_beforeMap,_fruit);
+        if _syncTl or c.TotalStoredFruits()>_stored0 then
+          if _didMoveHrp and _hrp and _hrp.Parent then _hrp.AssemblyLinearVelocity=Vector3 .zero end;
+          return true,_syncTl
+        end;
+        task.wait(0.035)
+      end;
+      if _didMoveHrp and _hrp and _hrp.Parent then _hrp.AssemblyLinearVelocity=Vector3 .zero end;
+      return false,nil
+    end;
+    _stepIdx=(_stepIdx%#_offsets)+1;
+    local _ofs=_offsets[_stepIdx];
+    local _anchorPos=(_livePart and _livePart.Position)or _fPos;
+    if(_hrp.Position-_anchorPos).Magnitude<=42 then
+      _didMoveHrp=true;
+      pcall(h,nil);
+      if c._restoreTorsoCollide and _chr then pcall(c._restoreTorsoCollide,_chr)end;
+      _hrp.AssemblyAngularVelocity=Vector3 .zero;
+      _hrp.AssemblyLinearVelocity=Vector3 .new(0,-2.2,0);
+      _hrp.CFrame=CFrame.new(_anchorPos+_ofs)
+    end;
+    local _tParts=c.GetFruitTouchParts(_fruit,_livePart);
+    if #_tParts>0 then
+      c.FireFruitTouch(c.GetCharTouchers(_chr,_hrp),_tParts,0.045)
+    else
+      task.wait(0.045)
+    end;
+    local _pr=_fruit:FindFirstChildWhichIsA("ProximityPrompt",true);
+    if _pr and _pr.Enabled and type(fireproximityprompt)=="function"then
+      pcall(fireproximityprompt,_pr)
+    end;
+    task.wait(0.03)
+  end;
+  if _didMoveHrp and _hrp and _hrp.Parent then
+    _hrp.AssemblyLinearVelocity=Vector3 .zero;
+    _hrp.AssemblyAngularVelocity=Vector3 .zero
+  end;
+  local _finalTl=c.FindNewHeldFruit(_beforeMap,_fruit);
+  return(_finalTl~=nil or c.TotalStoredFruits()>_stored0),_finalTl
+end;
+local ps,o1,YD,KY,EE do local function Zw(NP,_obj)
+  local _hasValidPick=false;
+  for _,PR in Iu do
+    if type(PR)=="string"and PR~=""and PR~=_K[318264]then
+      _hasValidPick=true;
+      if NP==PR.._K[317618]or NP==PR then return true end
+    end
+  end;
+  if not _hasValidPick then return true end;
+  if _obj and c.FruitName then
+    local _fn=c.FruitName(_obj);
+    if _fn==_K[317641]then return true end;
+    for _,PR in Iu do
+      if _fn==PR or _fn==PR.._K[317618]then return true end
+    end
+  end;
+  if NP=="Fruit"or NP=="Fruit "then return true end;
+  return false
+end K=function()local NP=game:GetService(_K[312940]).LocalPlayer local IM=NP and NP.Character local PR={NP and NP:FindFirstChildOfClass(_K[317478]),IM}local P9={}for _,Bo in ipairs(PR)do if Bo then for _,f7 in ipairs(Bo:GetChildren())do if c.IsPhysicalFruitTool(f7)then table.insert(P9,f7)end end end end return P9 end ]====],2))
+_lootoraReplace(193,string.sub([====[!c.StoreFruit=function(NP,IM)if getgenv and os.clock()<(getgenv().__LootoraHoldChipFruitUntil or 0)then return end;local PR=NP:GetAttribute(_K[311679])if IM[NP]then return end if type(PR)==_K[318857]then local P9=fQ(PR)if P9>0 then local d4=P9 IM[NP]=true local f7=d local qE=(_K[315085]):format(NP.Name,d4)f7(qE)return end local LG,Bo=c.Invoke(_K[312792],PR,NP)local C6,dv,H3 if LG then C6=LG dv=Bo if dv==true then H3=_K[317452]elseif typeof(dv)==_K[312595]then H3=(_K[312498]):format(dv)else H3=(_K[319261]):format(tostring(dv))end else C6=LG dv=Bo H3=(_K[312838]):format(dv)end local vd=d local GR=(_K[318936]):format(NP.Name,H3)vd(GR)if C6 then if dv~=true then IM[NP]=true end else IM[NP]=true end return end end ]====],2),string.sub([====[!c.ResolveFruitStorageKey=function(NP)
+  if typeof(NP)~="Instance"then return nil end;
+  local PR=NP:GetAttribute(_K[311679]);
+  if type(PR)~=_K[318857]or PR==""then
+    local _tEnd=os.clock()+0.22;
+    while os.clock()<_tEnd and NP.Parent do
+      PR=NP:GetAttribute(_K[311679]);
+      if type(PR)==_K[318857]and PR~=""then break end;
+      task.wait(0.03)
+    end
+  end;
+  if type(PR)==_K[318857]and PR~=""then return PR end;
+  pcall(fQ,"Rocket-Rocket");
+  local _base=NP:GetAttribute(_K[311579]);
+  if type(_base)~=_K[318857]or _base==""then
+    _base=string.match(tostring(NP.Name or""),"^(.-)%s*Fruit%s*$")or tostring(NP.Name or"")
+  end;
+  if _base~=""then
+    local _redup=_base.."-".._base;
+    if FP and FP[_redup]then return _redup end;
+    if FP and FP[_base]then return _base end;
+    if string.find(_base,"-",1,true)then return _base end;
+    return _redup
+  end;
+  return nil
+end;
+c.StoreFruit=function(NP,IM)
+  if getgenv and os.clock()<(getgenv().__LootoraHoldChipFruitUntil or 0)then return false end;
+  if not NP or not NP.Parent or(IM and IM[NP])then return false end;
+  local PR=c.ResolveFruitStorageKey(NP);
+  if type(PR)==_K[318857]and PR~=""then
+    local LG,Bo=c.Invoke(_K[312792],PR,NP);
+    local H3;
+    if LG then
+      if Bo==true then
+        H3=_K[317452];
+        if fZ and fZ.Inventory then fZ.Inventory.At=0 end
+      elseif typeof(Bo)==_K[312595]then
+        H3=(_K[312498]):format(Bo)
+      else
+        H3=(_K[319261]):format(tostring(Bo))
+      end
+    else
+      H3=(_K[312838]):format(Bo)
+    end;
+    d((_K[318936]):format(NP.Name,H3));
+    if LG and Bo==true then
+      return true
+    end;
+    if IM then IM[NP]=true end
+  end;
+  return false
+end;]====],2))
+_lootoraReplace(194,string.sub([====[!local P9=IM.Position local _fruits=c.ScanGroundFruits and c.ScanGroundFruits()or game:GetService(_K[312247]):GetTagged(_K[317502])local LG=c.Nearest(_fruits,P9,nil,function(H3)local vd=J(H3)if vd and Zw(H3 .Name,H3)then return vd.Position end return nil end)if LG then local H3=J(LG)if H3 then if An~=LG then An=LG local _fn=(c.FruitName and c.FruitName(LG)~=_K[317641]and(c.FruitName(LG).._K[317618]))or LG.Name local d4=(_K[315357]):format(_fn,e(H3 .Position),rw(H3 .Position)or _K[315092])d(d4)end local _dist=(H3 .Position-IM.Position).Magnitude if c.StreamAround and _dist<1800 then pcall(c.StreamAround,H3 .Position)end local _hasBd=c.FindPortal and c.FindPortal(H3 .Position,IM.Position)~=nil if(_dist>320 or _hasBd)and j5(H3 .Position,IM,NP,PR,LG.Name)then return end if _dist<=22 then PR("Pick "..tostring(LG.Name))c.PickupGroundFruit(LG,H3,IM)return end local vd=(_K[317536]):format(LG.Name)PR(vd)B0(H3 .Position,{Height=0})task.wait(0.08)return end end ]====],2),string.sub([====[!local P9=IM.Position local _fruits=c.ScanGroundFruits and c.ScanGroundFruits()or game:GetService(_K[312247]):GetTagged(_K[317502])local LG=c.Nearest(_fruits,P9,nil,function(H3)local _fPos=c.GetFruitWorldPos and c.GetFruitWorldPos(H3)or(J(H3)and J(H3).Position)if _fPos and Zw(H3 .Name,H3)then return _fPos end return nil end)if LG then local _fPos,H3=c.GetFruitWorldPos(LG)if _fPos then local _fn=c.FormatFruitLabel(LG)if An~=LG then An=LG local d4=(_K[315357]):format(_fn,e(_fPos),rw(_fPos)or _K[315092])d(d4)end local _dist=(_fPos-IM.Position).Magnitude if c.StreamAround and _dist<1800 then pcall(c.StreamAround,_fPos);_fPos,H3=c.GetFruitWorldPos(LG)end if not _fPos then return end _dist=(_fPos-IM.Position).Magnitude local _hasBd=c.FindPortal and c.FindPortal(_fPos,IM.Position)~=nil if(_dist>320 or _hasBd)and j5(_fPos,IM,NP,PR,_fn)then return end if _dist<=22 then PR("Pick ".._fn)c.PickupGroundFruit(LG,H3,IM,0.9)return end local vd=(_K[317536]):format(_fn)PR(vd)B0(_fPos,{Height=0})task.wait(0.08)return end end ]====],2))
+_lootoraReplace(195,string.sub([====[!Bg.GroundFruit=function()local _,_,ku=fZ.GetBody()if not ku then return nil,nil end local _list=(c.ScanGroundFruits and c.ScanGroundFruits())or workspace:GetChildren()local xY=math.huge local _bestPart,_bestObj=nil,nil for _,Um in ipairs(_list)do local Pr=c.IsGroundFruit and c.IsGroundFruit(Um)and J(Um)or nil if Pr then local PM=(Pr.Position-ku.Position).Magnitude if PM<xY then xY=PM;_bestPart=Pr;_bestObj=Um end end end return _bestPart,_bestObj end Bg.CollectFruit=function(j5)local TL,ku=Bg.GroundFruit()if TL and ku then local _lbl=(c.FruitName and c.FruitName(ku)~="Unknown"and(c.FruitName(ku).." Fruit"))or ku.Name if c.StreamAround and(TL.Position-select(3,fZ.GetBody()).Position).Magnitude<1800 then pcall(c.StreamAround,TL.Position)end if fZ.MoveTo(j5,TL.Position,_lbl,12)then local _picked=false for _try=1,8 do if not fZ.IsActive(j5)then break end local g_,_,eZ=fZ.GetBody()local _bp=I3 .LocalPlayer:FindFirstChildOfClass(_K[317478])if ku.Parent==g_ or(_bp and ku.Parent==_bp)then _picked=true;break end local _liveP=J(ku)if not _liveP then break end if eZ and c.PickupGroundFruit and c.PickupGroundFruit(ku,_liveP,eZ)then _picked=true;break end task.wait(0.1)end local g_=fZ.GetBody()local _bp=I3 .LocalPlayer:FindFirstChildOfClass(_K[317478])if _picked or ku.Parent==g_ or(_bp and ku.Parent==_bp)then j5 .Log(_K[317242].._lbl)local _heldTool=(ku:IsA(_K[318550])and ku)or nil if not _heldTool then local _allK=K and K()or{} _heldTool=_allK[#_allK]end if _heldTool then pcall(c.StoreFruit,_heldTool,{})end return end return j5 .Log(_K[316785].._lbl)end return j5 .Log(_K[317474].._lbl)end return j5 .Log(_K[317291])end Bg.Auto(vK.Ui.Dealer,_K[315374],_K[317974],nil,Bg.CollectFruit,function()if Bg.GroundFruit()then return _K[315771]end return nil end)Bg.BringFruit=function()local j5,_,ku=fZ.GetBody()if not ku then return 0 end local _bp=I3 .LocalPlayer:FindFirstChildOfClass(_K[317478])local _before=#(K and K()or{})local Cw=0 local _list=(c.ScanGroundFruits and c.ScanGroundFruits())or{}local _savedCF=ku.CFrame for _,o0 in ipairs(_list)do local Um=J(o0)if Um then if type(firetouchinterest)=="function"then for _,_d in ipairs(o0:GetDescendants())do if _d:IsA(_K[312265])and(_d.Name==_K[319256]or _d:FindFirstChildOfClass("TouchTransmitter"))then pcall(firetouchinterest,ku,_d,0);pcall(firetouchinterest,ku,_d,1)end end if Um:FindFirstChildOfClass("TouchTransmitter")then pcall(firetouchinterest,ku,Um,0);task.wait();pcall(firetouchinterest,ku,Um,1)end end task.wait(0.05)local _got=(o0.Parent==j5)or(_bp and o0.Parent==_bp)if not _got and J(o0)and(Um.Position-ku.Position).Magnitude<=320 and c.PickupGroundFruit then _got=c.PickupGroundFruit(o0,Um,ku)end if _got then Cw+=1 end end end local _after=#(K and K()or{})if _after>_before and _after-_before>Cw then Cw=_after-_before end if ku.Parent and(ku.Position-_savedCF.Position).Magnitude<=340 and(ku.Position-_savedCF.Position).Magnitude>4 then ku.AssemblyLinearVelocity=Vector3 .zero;ku.CFrame=_savedCF end return Cw end Bg.Button(vK.Ui.Dealer,_K[316845],_K[319117],function()local j5=Bg.BringFruit()local TL=fZ.Notify local ku,g_ if j5>0 then local Cw=j5 ku=TL g_=_K[317242]..Cw else ku=TL g_=_K[317291]end ku(_K[316845],g_)end)]====],2),string.sub([====[!Bg.GroundFruit=function()
+  local _,_,ku=fZ.GetBody();
+  if not ku then return nil,nil,nil end;
+  local _list=(c.ScanGroundFruits and c.ScanGroundFruits())or workspace:GetChildren();
+  local xY=math.huge;
+  local _bestPart,_bestObj,_bestPos=nil,nil,nil;
+  for _,Um in ipairs(_list)do
+    if c.IsGroundFruit and c.IsGroundFruit(Um)then
+      local _pos,_pt=c.GetFruitWorldPos(Um);
+      if _pos then
+        local PM=(_pos-ku.Position).Magnitude;
+        if PM<xY then
+          xY=PM;
+          _bestPart=_pt;
+          _bestObj=Um;
+          _bestPos=_pos
+        end
+      end
+    end
+  end;
+  return _bestPart,_bestObj,_bestPos
+end;
+Bg.CollectFruit=function(j5)
+  local TL,ku,_tPos=Bg.GroundFruit();
+  if ku and _tPos then
+    local _lbl=c.FormatFruitLabel(ku);
+    local _beforeMap=c.SnapshotHeldFruits();
+    local _stored0=c.TotalStoredFruits();
+    local _,_,_hrp0=fZ.GetBody();
+    if c.StreamAround and _hrp0 and(_tPos-_hrp0.Position).Magnitude<1800 then
+      pcall(c.StreamAround,_tPos);
+      local _p2,_pt2=c.GetFruitWorldPos(ku);
+      if _p2 then _tPos=_p2;TL=_pt2 end
+    end;
+    if fZ.MoveTo(j5,_tPos,_lbl,11)then
+      local _pickedTool=c.FindNewHeldFruit(_beforeMap,ku);
+      local _picked=(_pickedTool~=nil)or(c.TotalStoredFruits()>_stored0);
+      if not _picked then
+        for _try=1,6 do
+          if not fZ.IsActive(j5)then break end;
+          _pickedTool=c.FindNewHeldFruit(_beforeMap,ku);
+          if _pickedTool or c.TotalStoredFruits()>_stored0 then
+            _picked=true;
+            break
+          end;
+          local _livePos,_liveP=c.GetFruitWorldPos(ku);
+          if not _livePos then
+            task.wait(0.18);
+            _pickedTool=c.FindNewHeldFruit(_beforeMap,ku);
+            if _pickedTool or c.TotalStoredFruits()>_stored0 then _picked=true end;
+            break
+          end;
+          local _,_,eZ=fZ.GetBody();
+          if eZ and(_livePos-eZ.Position).Magnitude>16 then
+            fZ.MoveTo(j5,_livePos,_lbl,8);
+            _,_,eZ=fZ.GetBody()
+          end;
+          if eZ then
+            local _okP,_tlP=c.PickupGroundFruit(ku,_liveP,eZ,0.9);
+            if _okP then
+              _picked=true;
+              _pickedTool=_tlP or c.FindNewHeldFruit(_beforeMap,ku);
+              break
+            end
+          end;
+          task.wait(0.08)
+        end
+      end;
+      if _picked then
+        local _mode,_dName=c.FinalizePickedFruit(_pickedTool,false,_lbl);
+        if _mode~="stored"and _pickedTool and _pickedTool.Parent then
+          pcall(c.StoreFruit,_pickedTool,{});
+          if fZ and fZ.Inventory then fZ.Inventory.At=0 end
+        end;
+        j5.Log(_K[317242].._dName);
+        return
+      end;
+      return j5.Log(_K[316785].._lbl)
+    end;
+    return j5.Log(_K[317474].._lbl)
+  end;
+  return j5.Log(_K[317291])
+end;
+Bg.Auto(vK.Ui.Dealer,_K[315374],_K[317974],nil,Bg.CollectFruit,function()
+  local _,_obj=Bg.GroundFruit();
+  if _obj then return _K[315771]end;
+  return nil
+end);
+Bg.BringFruit=function(_fromBtn)
+  if Bg._bringingJob and fZ and fZ.Jobs and fZ.Jobs[_K[316845]]==Bg._bringingJob and fZ.IsActive(Bg._bringingJob)then
+    if _fromBtn then fZ.Notify(_K[316845],"Flying to fruit on map...")end;
+    return 0,true
+  end;
+  local j5,_,ku=fZ.GetBody();
+  if not ku then return 0,false end;
+  local _list=(c.ScanGroundFruits and c.ScanGroundFruits())or{};
+  if #_list==0 then return 0,false end;
+  table.sort(_list,function(_a,_b)
+    local _pa=c.GetFruitWorldPos(_a);
+    local _pb=c.GetFruitWorldPos(_b);
+    local _da=_pa and(_pa-ku.Position).Magnitude or math.huge;
+    local _db=_pb and(_pb-ku.Position).Magnitude or math.huge;
+    return _da<_db
+  end);
+  local _savedCF=ku.CFrame;
+  local _pickedCount=0;
+  local _pickedLabels={};
+  local _remaining={};
+  local _lastHeldTool=nil;
+  for _,o0 in ipairs(_list)do
+    j5,_,ku=fZ.GetBody();
+    if not ku then break end;
+    local _bMap=c.SnapshotHeldFruits();
+    local _s0=c.TotalStoredFruits();
+    local _pos,_pt=c.GetFruitWorldPos(o0);
+    if _pos then
+      local _dist=(_pos-ku.Position).Magnitude;
+      if _dist<1800 and c.StreamAround then
+        pcall(c.StreamAround,_pos);
+        _pos,_pt=c.GetFruitWorldPos(o0)
+      end;
+      local _got,_newTl=false,nil;
+      if _pos and(_pos-ku.Position).Magnitude<=42 then
+        _got,_newTl=c.PickupGroundFruit(o0,_pt,ku,1.0)
+      elseif _pt then
+        local _tParts=c.GetFruitTouchParts(o0,_pt);
+        if #_tParts>0 then
+          c.FireFruitTouch(c.GetCharTouchers(j5,ku),_tParts,0.05);
+          local _tPoll=os.clock()+0.22;
+          while os.clock()<_tPoll do
+            _newTl=c.FindNewHeldFruit(_bMap,o0);
+            if _newTl or c.TotalStoredFruits()>_s0 then
+              _got=true;
+              break
+            end;
+            task.wait(0.035)
+          end
+        end
+      end;
+      if _got then
+        _pickedCount=_pickedCount+1;
+        local _rawLbl=c.FormatFruitLabel(o0);
+        local _mode,_dName=c.FinalizePickedFruit(_newTl,true,_rawLbl);
+        _pickedLabels[#_pickedLabels+1]=(_mode=="stored")and(_dName.." [Stored]")or _dName;
+        if _mode=="held"and _newTl then _lastHeldTool=_newTl end
+      elseif c.IsGroundFruit(o0)then
+        _remaining[#_remaining+1]=o0
+      end
+    end
+  end;
+  if #_remaining==0 then
+    task.wait(0.05);
+    local _,_,_ku2=fZ.GetBody();
+    if _ku2 and(_ku2.Position-_savedCF.Position).Magnitude<=40 and(_ku2.Position-_savedCF.Position).Magnitude>3 then
+      _ku2.AssemblyLinearVelocity=Vector3 .zero;
+      _ku2.CFrame=_savedCF
+    end;
+    if _lastHeldTool then c.FinalizePickedFruit(_lastHeldTool,true,_lastHeldTool.Name)end;
+    if _fromBtn then
+      if _pickedCount>0 then
+        fZ.Notify(_K[316845],_K[317242].._pickedCount.." ("..table.concat(_pickedLabels,", ")..")")
+      else
+        fZ.Notify(_K[316845],_K[317291])
+      end
+    end;
+    return _pickedCount,false
+  end;
+  local _firstObj=_remaining[1];
+  local _firstLbl=c.FormatFruitLabel(_firstObj);
+  if _fromBtn then
+    fZ.Notify(_K[316845],"Fly -> ".._firstLbl..(#_remaining>1 and(" (+"..(#_remaining-1)..")")or""))
+  end;
+  local _skipped={};
+  Bg._bringingJob=fZ.StartJob(_K[316845],function(_job)
+    for _pass=1,12 do
+      if not fZ.IsActive(_job)then break end;
+      local _,_,_curHrp=fZ.GetBody();
+      if not _curHrp then break end;
+      local _curList=(c.ScanGroundFruits and c.ScanGroundFruits())or{};
+      local _target,_tPos,_tPart,_tDist=nil,nil,nil,math.huge;
+      for _,_cand in ipairs(_curList)do
+        if not _skipped[_cand]and c.IsGroundFruit(_cand)then
+          local _cp,_cpt=c.GetFruitWorldPos(_cand);
+          if _cp then
+            local _cd=(_cp-_curHrp.Position).Magnitude;
+            if _cd<_tDist then
+              _tDist=_cd;
+              _target=_cand;
+              _tPos=_cp;
+              _tPart=_cpt
+            end
+          end
+        end
+      end;
+      if not _target or not _tPos then break end;
+      local _lbl=c.FormatFruitLabel(_target);
+      local _bMap=c.SnapshotHeldFruits();
+      local _s0=c.TotalStoredFruits();
+      _job.Log("Fly To ".._lbl);
+      if c.StreamAround and _tDist<1800 then
+        pcall(c.StreamAround,_tPos);
+        local _np,_npt=c.GetFruitWorldPos(_target);
+        if _np then _tPos=_np;_tPart=_npt end
+      end;
+      fZ.MoveTo(_job,_tPos,_lbl,11);
+      if not fZ.IsActive(_job)then break end;
+      local _gotTl=c.FindNewHeldFruit(_bMap,_target);
+      local _got=(_gotTl~=nil)or(c.TotalStoredFruits()>_s0);
+      if not _got then
+        for _try=1,4 do
+          if not fZ.IsActive(_job)then break end;
+          _gotTl=c.FindNewHeldFruit(_bMap,_target);
+          if _gotTl or c.TotalStoredFruits()>_s0 then _got=true;break end;
+          local _lp2,_lpt2=c.GetFruitWorldPos(_target);
+          if not _lp2 then
+            task.wait(0.2);
+            _gotTl=c.FindNewHeldFruit(_bMap,_target);
+            if _gotTl or c.TotalStoredFruits()>_s0 then _got=true end;
+            break
+          end;
+          local _,_,_hNow=fZ.GetBody();
+          if _hNow and c.StreamAround and(_lp2-_hNow.Position).Magnitude<1200 then
+            pcall(c.StreamAround,_lp2);
+            _lp2,_lpt2=c.GetFruitWorldPos(_target)
+          end;
+          if _lp2 and _hNow and(_lp2-_hNow.Position).Magnitude>15 then
+            fZ.MoveTo(_job,_lp2,_lbl,8);
+            _,_,_hNow=fZ.GetBody()
+          end;
+          if _hNow and _lp2 then
+            pcall(h,nil);
+            local _okP,_tlP=c.PickupGroundFruit(_target,_lpt2,_hNow,1.0);
+            if _okP then
+              _got=true;
+              _gotTl=_tlP or c.FindNewHeldFruit(_bMap,_target);
+              break
+            end
+          end;
+          task.wait(0.06)
+        end
+      end;
+      if _got then
+        _pickedCount=_pickedCount+1;
+        local _mode,_dName=c.FinalizePickedFruit(_gotTl,false,_lbl);
+        _pickedLabels[#_pickedLabels+1]=(_mode=="stored")and(_dName.." [Stored]")or _dName;
+        if _mode=="held"and _gotTl then _lastHeldTool=_gotTl end
+      else
+        _skipped[_target]=true
+      end
+    end;
+    pcall(h,nil);
+    Bg._bringingJob=nil
+  end,function()
+    Bg._bringingJob=nil;
+    task.wait(0.06);
+    if _lastHeldTool and _lastHeldTool.Parent then
+      local _lp=game:GetService(_K[312940]).LocalPlayer;
+      local _chr=_lp and _lp.Character;
+      local _bp=_lp and _lp:FindFirstChildOfClass(_K[317478]);
+      if _bp and _lastHeldTool.Parent==_bp and(not getgenv or getgenv().__NuBfFarm==nil)then
+        local _hm=_chr and _chr:FindFirstChildOfClass(_K[318795]);
+        if _hm and _hm.Health>0 then
+          c.HeldAt=os.clock()+3;
+          pcall(_hm.EquipTool,_hm,_lastHeldTool)
+        end
+      end
+    end;
+    if _pickedCount>0 then
+      fZ.Notify(_K[316845],_K[317242].._pickedCount.." ("..table.concat(_pickedLabels,", ")..")")
+    else
+      fZ.Notify(_K[316845],_K[316785].._firstLbl)
+    end
+  end);
+  return _pickedCount,true
+end;
+Bg.Button(vK.Ui.Dealer,_K[316845],_K[319117],function()
+  local _cnt,_async=Bg.BringFruit(true);
+  if not _async and _cnt<=0 then
+    fZ.Notify(_K[316845],_K[317291])
+  end
+end)]====],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
