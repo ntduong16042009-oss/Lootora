@@ -13495,77 +13495,95 @@ Y4 .RockHitPart=function(zt)
   end;
   return _main,_extras
 end;
-Y4 .IsRockActive=function(zt)
-  if not zt or not zt.Parent then return false end;
-  for _,_an in ipairs({"Active","IsActive","Erupting","Open"})do
-    local _av=zt:GetAttribute(_an);
-    if type(_av)=="boolean"then return _av end
-  end;
-  local sW=oR.Path(zt,_K[313281],_K[315554],_K[314938]);
-  if sW and sW.Enabled then return true end;
-  local _vfxRoot=zt:FindFirstChild(_K[313281],true);
-  local _sawVfxObj=false;
-  if _vfxRoot then
-    for _,_d in ipairs(_vfxRoot:GetDescendants())do
-      if _d:IsA(_K[313097])or _d:IsA(_K[315827])or _d:IsA("Light")or _d:IsA(_K[316783])or _d:IsA(_K[316961])then
-        _sawVfxObj=true;
-        if _d.Enabled then return true end
-      end
-    end
-  end;
-  for _,_d in ipairs(zt:GetDescendants())do
-    if(_d:IsA(_K[313097])or _d:IsA("Light")or _d:IsA(_K[316783])or _d:IsA("Highlight"))and(_d.Name==_K[314938]or string.find(string.lower(_d.Name),"lava",1,true)or string.find(string.lower(_d.Name),"glow",1,true)or string.find(string.lower(_d.Name),"erupt",1,true))then
-      _sawVfxObj=true;
-      if _d.Enabled then return true end
-    end
-  end;
-  local _vr=(zt:IsA(_K[312265])and zt)or zt:FindFirstChild("volcanorock",true);
-  if _vr and _vr:IsA(_K[312265])then
-    for _,_an in ipairs({"Active","IsActive","Erupting","Open"})do
-      local _av=_vr:GetAttribute(_an);
-      if type(_av)=="boolean"then return _av end
-    end;
-    if _vr.Material==Enum.Material.Neon or _vr.Material==Enum.Material.CrackedLava then
-      if not _sawVfxObj or _vr.Transparency<0.85 then return true end
-    end;
-    if not _sawVfxObj then
-      local _c=_vr.Color;
-      local _r,_g,_b=math.floor(_c.R*255+0.5),math.floor(_c.G*255+0.5),math.floor(_c.B*255+0.5);
-      if _r>=165 and _r>(_b+65)and _g<=185 and _b<=95 then
-        return true
-      end
-    end
-  end;
-  return false
-end;
-Y4 .ActiveRock=function(Hw,wd,_allowBackoff)
-  local _rf=Y4 .VolcanoRocksFolder(Hw,wd);
-  if not _rf then return nil,nil,nil end;
-  local _,_,_hrp=fZ.GetBody();
-  local _ref=_hrp and _hrp.Position or nil;
-  local _now=os.clock();
-  local _cdMap=Y4 .RockCooldown or{};
-  local _best,_bestPart,_bestEx,_bestD=nil,nil,nil,math.huge;
-  local _fb,_fbPart,_fbEx,_fbD=nil,nil,nil,math.huge;
-  for _,zt in ipairs(_rf:GetChildren())do
-    if Y4 .IsRockActive(zt)then
-      local _rp,_ex=Y4 .RockHitPart(zt);
-      local _pos=(_rp and _rp.Position)or Y4 .PivotPos(zt);
-      if _pos and _pos.Y>-50 and(math.abs(_pos.X)>25 or math.abs(_pos.Z)>25)then
-        local _d=_ref and(_pos-_ref).Magnitude or 0;
-        if(_cdMap[zt]or 0)<=_now then
-          if _d<_bestD then
-            _bestD=_d;_best=zt;_bestPart=_rp;_bestEx=_ex
-          end
-        elseif _allowBackoff and _d<_fbD then
-          _fbD=_d;_fb=zt;_fbPart=_rp;_fbEx=_ex
+Y4.IsRockActive = function(rock)
+  if not rock or not rock.Parent then
+    return false
+  end
+  local part = (rock:IsA("BasePart") and rock)
+    or rock:FindFirstChild("volcanorock", true)
+    or rock:FindFirstChild("VolcanoRock", true)
+  local function flag(obj)
+    if obj then
+      for _, name in ipairs({ "Active", "IsActive", "Erupting", "Open" }) do
+        local value = obj:GetAttribute(name)
+        if type(value) == "boolean" then
+          return value
         end
       end
     end
-  end;
-  if _best then return _best,_bestPart,_bestEx end;
-  return _fb,_fbPart,_fbEx
-end;
+  end
+  local state = flag(rock)
+  local partState = flag(part)
+  if state == false or partState == false then
+    return false
+  end
+  -- A disabled vent glow overrides lingering smoke, lights and lava materials.
+  local layer = rock:FindFirstChild("VFXLayer", true)
+  local glow = layer and oR.Path(layer, "At0", "Glow")
+  local function effect(obj)
+    return obj:IsA("ParticleEmitter") or obj:IsA("Light") or obj:IsA("Beam")
+      or obj:IsA("Fire") or obj:IsA("Highlight") or obj:IsA("Smoke")
+      or obj:IsA("Trail") or obj:IsA("Sparkles")
+  end
+  if glow and effect(glow) then
+    return glow.Enabled == true
+  end
+  if state or partState then
+    return true
+  end
+  local hasSignal = false
+  for _, obj in ipairs(rock:GetDescendants()) do
+    if effect(obj) then
+      local name = obj.Name:lower()
+      if name:find("glow", 1, true) or name:find("erupt", 1, true) or name:find("lava", 1, true) then
+        hasSignal = true
+        if obj.Enabled then
+          return true
+        end
+      end
+    end
+  end
+  -- Older islands may only change the colour of the exposed rock.
+  if not hasSignal and part and part:IsA("BasePart") and part.Transparency < 0.85 then
+    local colour = part.Color
+    if colour.R >= 165 / 255 and colour.G <= 85 / 255 and colour.B <= 85 / 255 then
+      return true, true
+    end
+  end
+  return false
+end
+Y4.ActiveRock = function(core, island)
+  local folder = Y4.VolcanoRocksFolder(core, island)
+  if not folder then
+    return nil
+  end
+  local _, _, root = fZ.GetBody()
+  local now = os.clock()
+  local cooldown = Y4.RockCooldown
+  local best, hit, extra, priority, distance = nil, nil, nil, math.huge, math.huge
+  for _, rock in ipairs(folder:GetChildren()) do
+    local active, colourOnly = Y4.IsRockActive(rock)
+    if not active then
+      -- A genuine off -> on transition is a new eruption, even on the same rock.
+      cooldown[rock] = nil
+      Y4.RockAttempts[rock] = nil
+    elseif (cooldown[rock] or 0) <= now then
+      local tries = Y4.RockAttempts[rock] or 0
+      local rank = (colourOnly and 2 or 0) + (tries > 0 and 1 or 0)
+      if rank <= priority and not (colourOnly and tries >= 2) then
+        local part, others = Y4.RockHitPart(rock)
+        local pos = part and part.Position
+        if pos and pos.Y > -50 and (math.abs(pos.X) > 25 or math.abs(pos.Z) > 25) then
+          local d = root and (pos - root.Position).Magnitude or 0
+          if rank < priority or d < distance then
+            best, hit, extra, priority, distance = rock, part, others, rank, d
+          end
+        end
+      end
+    end
+  end
+  return best, hit, extra
+end
 Y4 .EnsureBuso=function()
   local _chr=pV.LocalPlayer and pV.LocalPlayer.Character;
   if not _chr or _chr:FindFirstChild(_K[312122])then return end;
@@ -13613,53 +13631,70 @@ Y4 .PrehistoricEnemy=function(Bd,_relicPos)
   end;
   return nil,math.huge
 end;
-Y4 .CoolVolcanoRock=function(Hw,_rock,_rockPart,_rockEx,Bd,_relicPos)
-  if not _rock then return end;
-  if iN and iN.Release then pcall(iN.Release)end;
-  c.ForceNoHold=false;
-  Y4 .EnsureBuso();
-  local _tStart=os.clock();
-  local _tTotal=_tStart+8.5;
-  local _closeDeadline=nil;
-  while fZ.IsActive(Hw)and os.clock()<_tTotal do
-    if not Y4 .IsRockActive(_rock)then
-      Y4 .RockCooldown=Y4 .RockCooldown or{};
-      Y4 .RockCooldown[_rock]=nil;
+Y4.CoolVolcanoRock = function(Hw, _rock, _rockPart, _rockEx, Bd, _relicPos)
+  if not _rock then
+    return
+  end
+  if iN and iN.Release then
+    pcall(iN.Release)
+  end
+  c.ForceNoHold = false
+  Y4.EnsureBuso()
+  local _tStart = os.clock()
+  local _tTotal = _tStart + 6
+  local _closeDeadline = nil
+  local _nextCheck = _tStart + 0.45
+  while fZ.IsActive(Hw) and os.clock() < _tTotal do
+    if not _rock:IsDescendantOf(Y4.LavaIsland) or not Y4.IsRockActive(_rock) then
       break
-    end;
-    if _relicPos and(os.clock()-_tStart)>=1.6 then
-      local _urgM,_urgD=Y4 .PrehistoricEnemy(Bd or _relicPos,_relicPos);
-      if _urgM and _urgD<=40 then
+    end
+    if _relicPos and os.clock() >= _nextCheck then
+      _nextCheck = os.clock() + 0.25
+      local enemy, dist = Y4.PrehistoricEnemy(Bd or _relicPos, _relicPos)
+      if enemy and enemy:IsDescendantOf(l) and dist <= 45 then
         break
       end
-    end;
-    local _hp,_ex=Y4 .RockHitPart(_rock);
-    _hp=(_rockPart and _rockPart.Parent and _rockPart)or _hp;
-    _ex=_ex or _rockEx;
-    local _rp=(_hp and _hp.Position)or Y4 .PivotPos(_rock);
-    if not _rp then break end;
-    local _center=Bd or _relicPos or _rp;
-    local _out=Vector3 .new(_rp.X-_center.X,0,_rp.Z-_center.Z);
-    local _outU=(_out.Magnitude>1.5)and _out.Unit or Vector3 .new(1,0,0);
-    local _stand=_rp+_outU*7.2+Vector3 .new(0,2.2,0);
-    local _,_,_hrp=fZ.GetBody();
-    if _hrp and((_hrp.Position-_stand).Magnitude<=11.5 or(_hrp.Position-_rp).Magnitude<=12.0)then
-      _closeDeadline=_closeDeadline or(os.clock()+4.8);
-      if os.clock()>=_closeDeadline then break end
-    end;
-    Hw.Log(_K[316051]);
-    fy.AttackPoint(_stand,_rp,_hp,_ex,true)
-  end;
-  h(nil);
-  local _now=os.clock();
-  Y4 .BusyAt=_now;
-  Y4 .LastActiveSignalAt=_now;
-  if Y4 .IsRockActive(_rock)then
-    Y4 .RockCooldown=Y4 .RockCooldown or{};
-    Y4 .RockCooldown[_rock]=_now+2.2
-  end;
-  pcall(B,M())
-end;
+    end
+    local _hp, _ex = Y4.RockHitPart(_rock)
+    _hp = (_rockPart and _rockPart.Parent and _rockPart) or _hp
+    _ex = _ex or _rockEx
+    local _rp = (_hp and _hp.Position) or Y4.PivotPos(_rock)
+    if not _rp then
+      break
+    end
+    local _center = Bd or _relicPos or _rp
+    local _out = Vector3.new(_rp.X - _center.X, 0, _rp.Z - _center.Z)
+    local _outU = (_out.Magnitude > 1.5) and _out.Unit or Vector3.new(1, 0, 0)
+    local _stand = _rp + _outU * 7.2 + Vector3.new(0, 2.2, 0)
+    local _, _, _hrp = fZ.GetBody()
+    if _hrp and ((_hrp.Position - _stand).Magnitude <= 11.5 or (_hrp.Position - _rp).Magnitude <= 12.0) then
+      _closeDeadline = _closeDeadline or (os.clock() + 2.2)
+      if os.clock() >= _closeDeadline then
+        break
+      end
+    end
+    Hw.Log("Cool Volcano Rock")
+    fy.AttackPoint(_stand, _rp, _hp, _ex, true)
+  end
+  h(nil)
+  local _now = os.clock()
+  Y4.BusyAt = _now
+  Y4.LastActiveSignalAt = _now
+  if not fZ.IsActive(Hw) then
+    return
+  end
+  if Y4.IsRockActive(_rock) then
+    local tries = (Y4.RockAttempts[_rock] or 0) + 1
+    Y4.RockAttempts[_rock] = tries
+    Y4.RockCooldown[_rock] = _now + math.min(3 * tries, 9)
+  else
+    Y4.RockAttempts[_rock] = nil
+    Y4.RockCooldown[_rock] = nil
+  end
+  -- Give the attack loop time to reach a golem before another vent interrupts it.
+  Y4.DefendUntil = _now + 3.5
+  pcall(B, M())
+end
 Y4 .DragonEgg=function(Hw)
   if not Hw then return nil end;
   local _skip=Y4 .SkippedEggs or{};
@@ -13811,7 +13846,9 @@ Y4 .Prehistoric=function(Hw)
     Y4 .SkippedEggs={};
     Y4 .BoneTries={};
     Y4 .SkippedBones={};
-    Y4 .RockCooldown={};
+    Y4.RockCooldown = {}
+    Y4.RockAttempts = {}
+    Y4.DefendUntil = 0
     for _,_ft in ipairs(wd:GetDescendants())do Y4 .Unlava(_ft)end;
     table.insert(yj.Connections,wd.DescendantAdded:Connect(Y4 .Unlava))
   end;
@@ -13823,7 +13860,10 @@ Y4 .Prehistoric=function(Hw)
   local _egg=NB and Y4 .DragonEgg(NB);
   local _bone,_bonePart=Y4 .NextDinoBone(Bd);
   local _enemy,_enemyRelDist=Y4 .PrehistoricEnemy(Bd,_relicPos);
-  local _rock,_rockPart,_rockEx=Y4 .ActiveRock(NB,wd,_enemy==nil);
+  if _enemy and not _enemy:IsDescendantOf(l) then
+    _enemy, _enemyRelDist = nil, math.huge
+  end
+  local _rock, _rockPart, _rockEx = Y4.ActiveRock(NB, wd)
   local _actObj=NB and NB:FindFirstChild(_K[316265]);
   local _actPr=_actObj and(_actObj:IsA(_K[317823])and _actObj or _actObj:FindFirstChildWhichIsA(_K[317823],true));
   local _canActivate=_actPr~=nil and _actPr.Enabled==true and(Y4 .ActTries or 0)<8;
@@ -13889,12 +13929,8 @@ Y4 .Prehistoric=function(Hw)
       return
     end
   end;
-  local _urgentRelicGolem=(_enemy~=nil and _enemyRelDist<=45);
-  if _rock and not _urgentRelicGolem then
-    Y4 .CoolVolcanoRock(Hw,_rock,_rockPart,_rockEx,Bd,_relicPos);
-    return
-  end;
-  if _enemy then
+  local _urgentRelicGolem = _enemy and (_enemyRelDist <= 45 or _now < Y4.DefendUntil)
+  if _enemy and (not _rock or _urgentRelicGolem) then
     Y4 .EnsureBuso();
     local _erp=_enemy:FindFirstChild(_K[312770]);
     Y4 ._curGolemFocus=(_erp and _erp.Position)or _relicPos;
@@ -13906,15 +13942,18 @@ Y4 .Prehistoric=function(Hw)
       _chkAt=_t;
       Y4 .BusyAt=_t;
       Y4 .LastActiveSignalAt=_t;
-      local _curRp=_enemy and _enemy.Parent and _enemy:FindFirstChild(_K[312770]);
-      if _curRp then
-        Y4 ._curGolemFocus=_curRp.Position;
-        if(_curRp.Position-_relicPos).Magnitude<=45 then
-          return false
-        end
-      end;
-      if NB and Y4 .DragonEgg(NB)~=nil then _preempt=true;return true end;
-      local _rk=Y4 .ActiveRock(NB,wd,false);
+      local _curRp = _enemy.Parent and _enemy:FindFirstChild("HumanoidRootPart")
+      if not _curRp or not _enemy:IsDescendantOf(l) or not wd.Parent then
+        return true
+      end
+      if NB and Y4.DragonEgg(NB) ~= nil then
+        return true
+      end
+      Y4._curGolemFocus = _curRp.Position
+      if _t < Y4.DefendUntil or (_curRp.Position - _relicPos).Magnitude <= 45 then
+        return false
+      end
+      local _rk = Y4.ActiveRock(NB, wd)
       if _rk then _preempt=true;return true end;
       return false
     end);
