@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1798800140 | Strict Melee Auto-Equip + Bone/Kata V4 Train Combat Fix + Direct No-ACK 3-Acc V3
+-- Lootora Kaitun V4 | Build: 1798800115 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri/Ghoul Combat + ColorGear Trial5 FastHop & Flight Fix
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1798800140 | Strict Melee Auto-Equip + Bone/Kata V4 Train Combat Fix + Direct No-ACK 3-Acc V3
+-- Lootora Kaitun V4 | Build: 1798800115 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri/Ghoul Combat + ColorGear Trial5 FastHop & Flight Fix
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -101,14 +101,7 @@ end
  RG.TweenSpeed=math.clamp(tonumber(RG.TweenSpeed)or (200),(50),(200))RG.FPS=tonumber(RG.FPS)or (60)if RG.Team~=("Pirates")and RG.Team~=("Marines")then
  RG.Team=("Marines")
 end
- RG.AutoStopFullGear=(RG.AutoStopFullGear~=false)RG.UpgradeColorGear=(RG.UpgradeColorGear==true)RG.FastTP=(RG.FastTP~=false)RG.Help=type(RG.Help)==("table")and RG.Help or{Account={(""),("")},Reset=true}RG.Help.Reset=(RG.Help.Reset~=false)RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))
- local taRaw=string.lower((tostring(RG.trainingAreas or ("Bone")):gsub(("^%s+"),("")):gsub(("%s+$"),(""))))
- if taRaw==("cake")or taRaw==("kata")or taRaw==("katakuri")or string.find(taRaw,("kata"),(1),true)or string.find(taRaw,("cake"),(1),true)or string.find(taRaw,("dough"),(1),true)then
-  RG.trainingAreas=("Kata")
- else
-  RG.trainingAreas=("Bone")
- end
- return RG 
+ RG.AutoStopFullGear=(RG.AutoStopFullGear~=false)RG.UpgradeColorGear=(RG.UpgradeColorGear==true)RG.FastTP=(RG.FastTP~=false)RG.Help=type(RG.Help)==("table")and RG.Help or{Account={(""),("")},Reset=true}RG.Help.Reset=(RG.Help.Reset~=false)local taLow=string.lower(tostring(RG.trainingAreas or ("Bone")))RG.trainingAreas=(string.find(taLow,("cake"),(1),true)or string.find(taLow,("kata"),(1),true)or string.find(taLow,("dough"),(1),true))and ("Katakuri")or ("Bone")RG.Main.Tier=math.clamp(tonumber(RG.Main.Tier)or (6),(1),(6))RG.Main.Gear=tostring(RG.Main.Gear or ("A-B-A"))return RG 
 end
 local 
 function RJ()if type(isfolder)==("function")and type(makefolder)==("function")then
@@ -210,13 +203,14 @@ end
 )
 local v3=(0)pJ=
 function()
-local ry=os.clock()if ry-v3<(18)then
+local ry=os.clock()if ry-v3<(3.2)then
  return 
 end
  v3=ry if type(sethiddenproperty)==("function")then
- pcall(sethiddenproperty,th,("SimulationRadius"),(3000))
+ pcall(sethiddenproperty,th,("SimulationRadius"),math.huge)
+ pcall(sethiddenproperty,th,("MaxSimulationRadius"),math.huge)
 elseif type(setsimulationradius)==("function")then
- pcall(setsimulationradius,(3000),(3000))
+ pcall(setsimulationradius,(10000000),(10000000))
 end
 end
 end
@@ -359,6 +353,14 @@ end
 local 
 function al(Z2)return string.lower((tostring(Z2 or ("")):gsub(("^%s+"),("")):gsub(("%s+$"),(""))))
 end
+local foldVi do
+ local viMap={["\195\160"]="a",["\195\161"]="a",["\225\186\163"]="a",["\195\163"]="a",["\225\186\161"]="a",["\196\131"]="a",["\225\186\177"]="a",["\225\186\175"]="a",["\225\186\179"]="a",["\225\186\181"]="a",["\225\186\183"]="a",["\195\162"]="a",["\225\186\167"]="a",["\225\186\165"]="a",["\225\186\169"]="a",["\225\186\171"]="a",["\225\186\173"]="a",["\195\128"]="a",["\195\129"]="a",["\225\186\162"]="a",["\195\131"]="a",["\225\186\160"]="a",["\196\130"]="a",["\225\186\176"]="a",["\225\186\174"]="a",["\225\186\178"]="a",["\225\186\180"]="a",["\225\186\182"]="a",["\195\130"]="a",["\225\186\166"]="a",["\225\186\164"]="a",["\225\186\168"]="a",["\225\186\170"]="a",["\225\186\172"]="a",["\195\168"]="e",["\195\169"]="e",["\225\186\187"]="e",["\225\186\189"]="e",["\225\186\185"]="e",["\195\170"]="e",["\225\187\129"]="e",["\225\186\191"]="e",["\225\187\131"]="e",["\225\187\133"]="e",["\225\187\135"]="e",["\195\136"]="e",["\195\137"]="e",["\225\186\186"]="e",["\225\186\188"]="e",["\225\186\184"]="e",["\195\138"]="e",["\225\187\128"]="e",["\225\186\190"]="e",["\225\187\130"]="e",["\225\187\132"]="e",["\225\187\134"]="e",["\195\172"]="i",["\195\173"]="i",["\225\187\137"]="i",["\196\169"]="i",["\225\187\139"]="i",["\195\140"]="i",["\195\141"]="i",["\225\187\136"]="i",["\196\168"]="i",["\225\187\138"]="i",["\195\178"]="o",["\195\179"]="o",["\225\187\143"]="o",["\195\181"]="o",["\225\187\141"]="o",["\195\180"]="o",["\225\187\147"]="o",["\225\187\145"]="o",["\225\187\149"]="o",["\225\187\151"]="o",["\225\187\153"]="o",["\198\161"]="o",["\225\187\157"]="o",["\225\187\155"]="o",["\225\187\159"]="o",["\225\187\161"]="o",["\225\187\163"]="o",["\195\146"]="o",["\195\147"]="o",["\225\187\142"]="o",["\195\149"]="o",["\225\187\140"]="o",["\195\148"]="o",["\225\187\146"]="o",["\225\187\144"]="o",["\225\187\148"]="o",["\225\187\150"]="o",["\225\187\152"]="o",["\198\160"]="o",["\225\187\156"]="o",["\225\187\154"]="o",["\225\187\158"]="o",["\225\187\160"]="o",["\225\187\162"]="o",["\195\185"]="u",["\195\186"]="u",["\225\187\167"]="u",["\197\169"]="u",["\225\187\165"]="u",["\198\176"]="u",["\225\187\171"]="u",["\225\187\169"]="u",["\225\187\173"]="u",["\225\187\175"]="u",["\225\187\177"]="u",["\195\153"]="u",["\195\154"]="u",["\225\187\166"]="u",["\197\168"]="u",["\225\187\164"]="u",["\198\175"]="u",["\225\187\170"]="u",["\225\187\168"]="u",["\225\187\172"]="u",["\225\187\174"]="u",["\225\187\176"]="u",["\225\187\179"]="y",["\195\189"]="y",["\225\187\183"]="y",["\225\187\185"]="y",["\225\187\181"]="y",["\225\187\178"]="y",["\195\157"]="y",["\225\187\182"]="y",["\225\187\184"]="y",["\225\187\180"]="y",["\196\145"]="d",["\196\144"]="d"}
+ foldVi=function(s)
+  s=string.lower(tostring(s or ("")))
+  return (s:gsub("([\194-\244][\128-\191]*)",function(c)return viMap[c]or c end))
+ end
+end
+
 local 
 function kE(xs)
 local kF={}if type(xs)==("table")then
@@ -957,8 +959,12 @@ F2(wt,("Up s\225\186\181n Gear \196\145\225\187\149i m\195\160u (Trial 5)"),("Al
 function(vColor)
  l3 .UpgradeColorGear=(vColor==true)
  JS(false)
- if vColor and type(kS._WakeMainFromUi)==("function")then
-  pcall(kS._WakeMainFromUi,true)
+ if vColor then
+  if type(kS._WakeMainFromUi)==("function")then
+   pcall(kS._WakeMainFromUi,true)
+  end
+ elseif kS.UpgradeCode==(5)and type(m1)==("function")then
+  pcall(m1)
  end
 end
 )
@@ -966,8 +972,10 @@ F2(wt,("TP nhanh (C\225\187\149ng d\225\187\139ch chuy\225\187\131n / C Portal)"
 function(vTp)l3 .FastTP=(vTp==true)JS(false)
 end
 )
-Yl(wt,("B\195\163i Train V4"),("V4 Training Area"),{("Bone"),("Kata")},(string.lower(tostring(l3 .trainingAreas or ("Bone")))==("kata")or string.lower(tostring(l3 .trainingAreas or ("Bone")))==("cake"))and ("Kata")or ("Bone"),("Ch\225\187\141n b\195\163i Train V4"),("Select V4 training area"),
-function(areaChoice)l3 .trainingAreas=(areaChoice==("Kata"))and ("Kata")or ("Bone")JS(false)
+local trAreaDd=Yl(wt,("Khu v\225\187\177c Train V4"),("V4 Training Area"),{("Bone"),("Katakuri")},(string.find(string.lower(tostring(l3 .trainingAreas or ("Bone"))),("kata"),(1),true)or string.find(string.lower(tostring(l3 .trainingAreas or ("Bone"))),("cake"),(1),true))and ("Katakuri")or ("Bone"),("Ch\225\187\141n b\195\163i Train"),("Select area"),
+function(selArea)
+ l3 .trainingAreas=(selArea==("Katakuri"))and ("Katakuri")or ("Bone")
+ JS(false)
 end
 )
 local HL=Yl(wt,("Ng\195\180n ng\225\187\175"),("Language"),{("Ti\225\186\191ng Vi\225\187\135t"),("English")},le()and ("Ti\225\186\191ng Vi\225\187\135t")or ("English"),("Ch\225\187\141n ng\195\180n ng\225\187\175"),("Select language"),
@@ -1058,7 +1066,7 @@ end
  if PH and uz[PH]then
 local js=uz[PH]vB.Text=le()and js.Vi or js.En 
 end
- Hb.RefreshPlaceholder()HL.RefreshPlaceholder()YK.Text=VL(("Tr\225\186\161ng th\195\161i : "),("Status : "))..kS.Status 
+ Hb.RefreshPlaceholder()HL.RefreshPlaceholder()if trAreaDd then trAreaDd.RefreshPlaceholder()end YK.Text=VL(("Tr\225\186\161ng th\195\161i : "),("Status : "))..kS.Status 
 end
  Le=
 function(aS)aS=tostring(aS or (""))if kS.Status~=aS then
@@ -1318,22 +1326,42 @@ local
 function fM(tM)
 local yY=pO()[tM]return(yY and tonumber(yY.Count))or (0)
 end
+local ebAliases={
+ [("Awakening")]={("awakening"),("thuc tinh")},
+ [("Flower 1")]={("flower 1"),("hoa 1"),("hoa xanh")},
+ [("Flower 2")]={("flower 2"),("hoa 2"),("hoa do")},
+ [("Flower 3")]={("flower 3"),("hoa 3"),("hoa vang")},
+}
 local 
 function Eb(tx,Sp)
+local txFold=foldVi(tx)
+local alList=ebAliases[tx]
 local Wh={th.Character,th:FindFirstChildOfClass(("Backpack"))}for yu,UA in ipairs(Wh)do
  if UA then
  for wz,U_ in ipairs(UA:GetChildren())do
  if U_:IsA(("Tool"))then
+ local oAttr=U_:GetAttribute(("OriginalName"))
+ local oSv=U_:FindFirstChild(("OriginalName"))
+ local oName=(type(oAttr)==("string")and oAttr~=(""))and oAttr or((oSv and oSv:IsA(("ValueBase"))and tostring(oSv.Value or (""))~=(""))and tostring(oSv.Value)or (""))
  if Sp then
- if U_:FindFirstChild(("EatRemote"),true)==nil then
-local DT=U_:GetAttribute(("WeaponType"))
-local mJ=U_.ToolTip if DT==tx or mJ==tx or(tx==("Blox Fruit")and DT==("Demon Fruit"))then
- return U_ 
-end
-end
-elseif U_.Name==tx then
- return U_ 
-end
+  if U_:FindFirstChild(("EatRemote"),true)==nil then
+   local DT=tostring(U_:GetAttribute(("WeaponType"))or (""))
+   local mJ=foldVi(U_.ToolTip)
+   if DT==tx or U_.ToolTip==tx or(tx==("Blox Fruit")and(DT==("Demon Fruit")or string.find(mJ,("trai"),(1),true)~=nil))then
+    return U_ 
+   end
+  end
+ else
+  if U_.Name==tx or oName==tx or foldVi(U_.Name)==txFold or(oName~="" and foldVi(oName)==txFold)then
+   return U_
+  end
+  if alList then
+   local fNm=foldVi(U_.Name)
+   for _,a in ipairs(alList)do
+    if fNm==a then return U_ end
+   end
+  end
+ end
 end
 end
 end
@@ -1348,20 +1376,23 @@ end
  if S9 .Parent==Cq then
  return true 
 end
- local st=Cq:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
- local bs=Cq:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
- if yP.Sit then yP.Sit=false end
+local st=Cq:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
+local bs=Cq:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
+if yP.Sit then yP.Sit=false end
+pcall(function()
+ local hs=yP:GetState()
+ if hs==Enum.HumanoidStateType.Ragdoll or hs==Enum.HumanoidStateType.FallingDown then
+  yP:ChangeState(Enum.HumanoidStateType.GettingUp)
+ end
+end)
  pcall(yP.EquipTool,yP,S9)if S9 .Parent~=Cq then
- local W6=os.clock()while S9 .Parent~=Cq and(os.clock()-W6)<0.14 do
-  task.wait(0.03)
- end
- end
+local W6=os.clock()while S9 .Parent~=Cq and(os.clock()-W6)<0.12 do
+ task.wait(0.03)
+end
+end
  if S9 .Parent~=Cq and S9 .Parent~=nil then
-  pcall(function()S9 .Parent=Cq end)
-  if S9 .Parent~=Cq then
-   pcall(yP.EquipTool,yP,S9)
-  end
- end
+ pcall(function()S9 .Parent=Cq end)
+end
  return S9 .Parent==Cq 
 end
 local 
@@ -1483,65 +1514,101 @@ local Sj=dD[LY]if not Sj then
 end
  m1()kU()Te(Sj)return true 
 end
- YR(ii.Stepped:Connect(
-function(w1,Mx)
-local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
- return 
-end
-local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
- return 
-end
- OP(nK,true)for YG=(1),#gH do
-local C2=gH[YG]if C2 and C2 .Parent and C2 .CanCollide then
- C2 .CanCollide=false 
-end
-end
- if A2 .Sit then
- A2 .Sit=false 
-end
- if A2 .PlatformStand then
- A2 .PlatformStand=false 
-end
-local wk=nK.Position
- if Y3 and not JH then
-  local dxT,dyT,dzT=wk.X-(28750),wk.Y-(14900),wk.Z
-  if(dxT*dxT+dyT*dyT+dzT*dzT)<(1200*1200)then
-   local uxT,uyT,uzT=Y3 .X-(28750),Y3 .Y-(14900),Y3 .Z
-   if(uxT*uxT+uyT*uyT+uzT*uzT)>(2500*2500)then
-    Y3=nil kj=nil OP(nK,false)return 
+ local lastSteppedMoveAt=(0)
+ local function freeCharLocks(ch,hu,hrp)
+  if hrp and hrp.Anchored then
+   pcall(function()hrp.Anchored=false end)
+  end
+  if ch then
+   local st=ch:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
+   local bs=ch:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
+  end
+  if hu then
+   if hu.Sit then
+    if hu.SeatPart then
+     local sw=hu.SeatPart:FindFirstChild(("SeatWeld"))
+     if sw then pcall(sw.Destroy,sw)end
+    end
+    hu.Sit=false
+   end
+   if hu.PlatformStand then
+    hu.PlatformStand=false
    end
   end
  end
- nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
-local LL=M6-wk 
-local Ix=LL.Magnitude 
-local _R=math.clamp(jj,(50),(200))*math.clamp(Mx,0.005,0.1)
-local w_ if Ix<=math.max(_R,1.5)then
- w_=M6 
-else
-local cc=Vector3 .new(M6 .X-wk.X,(0),M6 .Z-wk.Z)
-local EV=cc.Magnitude if EV>(320)and math.abs(M6 .Y-wk.Y)<(450)and M6 .Y<(230)and wk.Y<(230)then
-local td=Vector3 .new(M6 .X,math.max(M6 .Y,(188)),M6 .Z)
-local hY=td-wk 
-local Ak=hY.Magnitude w_=(Ak>0.01)and(wk+(hY/Ak)*_R)or wk 
-else
- w_=wk+LL.Unit*_R 
-end
-end
- if kj and(kj-w_).Magnitude>1.5 then
- nK.CFrame=CFrame.lookAt(w_,kj)
-else
- nK.CFrame=CFrame.new(w_)
-end
+ local function advanceMotionFrame(dt)
+  local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
+   return 
+  end
+  local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
+   return 
+  end
+  OP(nK,true)
+  for YG=(1),#gH do
+   local C2=gH[YG]if C2 and C2 .Parent and C2 .CanCollide then
+    C2 .CanCollide=false 
+   end
+  end
+  if JH then
+   freeCharLocks(Xt,A2,nK)
+  else
+   if nK.Anchored then pcall(function()nK.Anchored=false end)end
+   if A2 .Sit then A2 .Sit=false end
+   if A2 .PlatformStand then A2 .PlatformStand=false end
+  end
+  local wk=nK.Position
+  if Y3 and not JH then
+   local dxT,dyT,dzT=wk.X-(28750),wk.Y-(14900),wk.Z
+   if(dxT*dxT+dyT*dyT+dzT*dzT)<(1200*1200)then
+    local uxT,uyT,uzT=Y3 .X-(28750),Y3 .Y-(14900),Y3 .Z
+    if(uxT*uxT+uyT*uyT+uzT*uzT)>(2500*2500)then
+     Y3=nil kj=nil OP(nK,false)return 
+    end
+   end
+  end
+  nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
+  local LL=M6-wk 
+  local Ix=LL.Magnitude 
+  local safeDt=(type(dt)==("number")and dt>(0))and math.clamp(dt,0.005,0.1)or(1/60)
+  local _R=math.clamp(tonumber(jj)or (200),(50),(200))*safeDt
+  local w_ if Ix<=math.max(_R,1.5)then
+   w_=M6 
+  else
+   local cc=Vector3 .new(M6 .X-wk.X,(0),M6 .Z-wk.Z)
+   local EV=cc.Magnitude
+   if EV>(320)and M6 .Y<(3500)and wk.Y<(3500)and math.abs(M6 .Y-wk.Y)<(900)then
+    local cruiseY=math.max(M6 .Y,math.min(math.max(wk.Y,(260)),(420)))
+    local td=Vector3 .new(M6 .X,cruiseY,M6 .Z)
+    local hY=td-wk 
+    local Ak=hY.Magnitude w_=(Ak>0.01)and(wk+(hY/Ak)*_R)or wk 
+   else
+    w_=wk+LL.Unit*_R 
+   end
+  end
+  if kj and(kj-w_).Magnitude>1.5 then
+   nK.CFrame=CFrame.lookAt(w_,kj)
+  else
+   nK.CFrame=CFrame.new(w_)
+  end
+ end
+ YR(ii.Stepped:Connect(
+function(w1,Mx)
+ lastSteppedMoveAt=os.clock()
+ advanceMotionFrame(Mx)
 end
 ))YR(ii.Heartbeat:Connect(
-function()
-local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
- return 
-end
-local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
- return 
-end
+function(dtHb)
+ if(os.clock()-lastSteppedMoveAt)>0.045 then
+  advanceMotionFrame(dtHb)
+  return
+ end
+ local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
+  return 
+ end
+ local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
+  return 
+ end
+ if nK.Anchored then pcall(function()nK.Anchored=false end)end
  nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
  if(nK.Position-M6).Magnitude<=2.4 then
   if kj and(kj-M6).Magnitude>1.5 then
@@ -1574,6 +1641,7 @@ end
 local Bo,GZ,yI=xK()if not yI then
  m1()return false 
 end
+ freeCharLocks(Bo,GZ,yI)
  if(yI.Position-ko).Magnitude<=lc then
  m1()return true 
 end
@@ -1585,11 +1653,15 @@ end
   Bo,GZ,yI=xK()if not yI then
    m1()return false 
   end
+  freeCharLocks(Bo,GZ,yI)
   if(yI.Position-ko).Magnitude<=lc then
    m1()yI.AssemblyLinearVelocity=Vector3 .zero return true 
   end
  end
- JH=ko 
+ JH=ko Y3=nil OP(yI,true)
+local bestDist=(yI.Position-ko).Magnitude
+local lastProgAt=os.clock()
+local nudgedAt=(0)
 local ti=os.clock()+(140)while fg()and l3 .Enabled and not k3()and os.clock()<ti do
  if f1 and f1()then
  m1()return false 
@@ -1597,9 +1669,29 @@ end
 local ow,F0,h5=xK()if not h5 then
  m1()return false 
 end
- if(h5 .Position-ko).Magnitude<=lc then
+ -- Always re-assert JH=ko every tick so background callbacks can NEVER silently clear flight!
+ JH=ko Y3=nil OP(h5,true)
+ freeCharLocks(ow,F0,h5)
+ local curDist=(h5 .Position-ko).Magnitude
+ if curDist<=lc then
  m1()h5 .AssemblyLinearVelocity=Vector3 .zero return true 
 end
+ if curDist<(bestDist-3.5)then
+  bestDist=curDist
+  lastProgAt=os.clock()
+ else
+  local stalledFor=os.clock()-lastProgAt
+  if stalledFor>=1.6 and(os.clock()-nudgedAt)>=1.2 then
+   nudgedAt=os.clock()
+   CN(ow)
+   OP(h5,false)OP(h5,true)
+   local liftY=(h5 .Position.Y<(3500))and 28.0 or 6.0
+   pcall(function()h5 .CFrame=CFrame.new(h5 .Position+Vector3 .new((0),liftY,(0)))end)
+  end
+  if stalledFor>=6.0 then
+   m1()return false
+  end
+ end
  task.wait(0.06)
 end
  m1()return false 
@@ -1648,7 +1740,7 @@ local yo,B2,wA=xK()return wA~=nil and(wA.Position-MM).Magnitude<=MS
 end
 end
 local b2,Hc,HU,L4,O7,nS,Ih,sw do
-local Db={Combo=(0),CombatUtil=nil,CombatController=nil,LegacyCF=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt=(0),LastCtrlAtkAt=(0),LastVuAtkAt=(0),}
+local Db={Combo=(0),CombatUtil=nil,CombatController=nil,GlobalMod=nil,MouseMod=nil,MouseMods={},HitSender=nil,RegisterAttack=nil,RegisterHit=nil,LastGcScanAt=(0),LastSenderProbeAt=(0),LastSwingAt=(0),LastCtrlAtkAt=(0),LastVuClickAt=(0),TrackMob=nil,TrackHp=(0),TrackSince=(0),}
 local 
 function zY(kR)if type(kR)~=("table")then
  return 
@@ -1700,50 +1792,117 @@ function ON()
 local LQ=zs:FindFirstChild(("Modules"))if LQ and not Db.CombatUtil then
  Db.CombatUtil=MT(LQ:FindFirstChild(("CombatUtil")))
 end
- if not(type(Db.GlobalMod)==("table")and type(Db.GlobalMod.casFunc)==("function"))then
+ if not Db.CombatController then
+  local ctrls=zs:FindFirstChild(("Controllers"))
+  local ccMod=ctrls and ctrls:FindFirstChild(("CombatController"))
+  if ccMod then
+   for _,cc in ipairs(fl(ccMod))do
+    if type(cc)==("table")and(type(cc.Attack)==("function")or type(cc.attack)==("function"))then
+     Db.CombatController=cc break
+    end
+   end
+  end
+ end
+ if not(type(Db.GlobalMod)==("table")and(type(Db.GlobalMod.casFunc)==("function")or type(Db.GlobalMod.SendHitsToServer)==("function")))then
 local Js=zs:FindFirstChild(("Global"))for kL,QU in ipairs(fl(Js))do
  if not Db.GlobalMod then
  Db.GlobalMod=QU 
 end
- if type(QU.casFunc)==("function")then
- Db.GlobalMod=QU break 
+ if type(QU.SendHitsToServer)==("function")then
+  Db.HitSender=QU.SendHitsToServer
+ end
+ if type(QU.casFunc)==("function")or type(QU.SendHitsToServer)==("function")then
+ Db.GlobalMod=QU if type(QU.casFunc)==("function")then break end
 end
 end
 end
+ if type(Db.GlobalMod)==("table")and type(Db.GlobalMod.SendHitsToServer)==("function")then
+  Db.HitSender=Db.GlobalMod.SendHitsToServer
+ end
  if#Db.MouseMods==(0)then
 local Lx=zs:FindFirstChild(("Mouse"))for oj,iH in ipairs(fl(Lx))do
  zY(iH)
 end
 end
-local J6=not(type(Db.GlobalMod)==("table")and type(Db.GlobalMod.casFunc)==("function"))
-local needCtrl=(Db.CombatController==nil)
-local En=(#Db.MouseMods<(2))if(J6 or En or needCtrl)and type(getgc)==("function")and(os.clock()-Db.LastGcScanAt)>=3.0 then
- Db.LastGcScanAt=os.clock()pcall(
-function()for ca,Lh in ipairs(getgc(true))do
- if type(Lh)==("table")then
-  if J6 and type(rawget(Lh,("casFunc")))==("function")then
-   Db.GlobalMod=Lh J6=false 
-  end
-  if typeof(rawget(Lh,("Hit")))==("CFrame")and(rawget(Lh,("UnitRay"))~=nil or type(getmetatable(Lh))==("table"))then
-   zY(Lh)
-  end
-  if needCtrl and type(rawget(Lh,("Attack")))==("function")and(rawget(Lh,("attacking"))~=nil or rawget(Lh,("combo"))~=nil or rawget(Lh,("canAttack"))~=nil or rawget(Lh,("Equipped"))~=nil or rawget(Lh,("currentWeaponModel"))~=nil)then
-   Db.CombatController=Lh needCtrl=false
-  end
-  if Db.LegacyCF==nil then
-   local ac=rawget(Lh,("activeController"))
-   if type(ac)==("table")and type(ac.attack)==("function")then
-    Db.LegacyCF=Lh
+ -- Never latch HitSender=false! Re-probe every 2.5s across _G, getrenv, PlayerScripts LocalScripts, and getgc
+ local needSender=(type(Db.HitSender)~=("function"))
+ if needSender and(os.clock()-Db.LastSenderProbeAt)>=2.2 then
+  Db.LastSenderProbeAt=os.clock()
+  pcall(function()
+   if type(_G)==("table")and type(_G.SendHitsToServer)==("function")then
+    Db.HitSender=_G.SendHitsToServer return
    end
-  end
+   if type(shared)==("table")and type(shared.SendHitsToServer)==("function")then
+    Db.HitSender=shared.SendHitsToServer return
+   end
+   if type(getrenv)==("function")then
+    local okR,renv=pcall(getrenv)
+    if okR and type(renv)==("table")then
+     if type(renv._G)==("table")and type(renv._G.SendHitsToServer)==("function")then
+      Db.HitSender=renv._G.SendHitsToServer return
+     end
+     if type(renv.shared)==("table")and type(renv.shared.SendHitsToServer)==("function")then
+      Db.HitSender=renv.shared.SendHitsToServer return
+     end
+    end
+   end
+   local b7=getsenv or getmenv
+   local ps=th:FindFirstChildOfClass(("PlayerScripts"))
+   if type(b7)==("function")and ps then
+    for _,scr in ipairs(ps:GetDescendants())do
+     if scr:IsA(("LocalScript"))then
+      local okS,env=pcall(b7,scr)
+      if okS and type(env)==("table")then
+       if type(rawget(env,("SendHitsToServer")))==("function")then
+        Db.HitSender=rawget(env,("SendHitsToServer"))return
+       end
+       local eg=rawget(env,("_G"))
+       if type(eg)==("table")and type(eg.SendHitsToServer)==("function")then
+        Db.HitSender=eg.SendHitsToServer return
+       end
+      end
+     end
+    end
+   end
+  end)
  end
-end
-end
-)
-end
+ local J6=not(type(Db.GlobalMod)==("table")and type(Db.GlobalMod.casFunc)==("function"))
+ local En=(#Db.MouseMods<(2))
+ needSender=(type(Db.HitSender)~=("function"))
+ local needCtrl=(Db.CombatController==nil)
+ if(J6 or En or needSender or needCtrl)and type(getgc)==("function")and(os.clock()-Db.LastGcScanAt)>=3.8 then
+  Db.LastGcScanAt=os.clock()
+  pcall(function()
+   local dInfo=(type(debug)==("table")and type(debug.info)==("function"))and debug.info or nil
+   for _,Lh in ipairs(getgc(true))do
+    local tp=type(Lh)
+    if tp==("table")then
+     if needSender and type(rawget(Lh,("SendHitsToServer")))==("function")then
+      Db.HitSender=rawget(Lh,("SendHitsToServer"))needSender=false
+     end
+     if J6 and type(rawget(Lh,("casFunc")))==("function")then
+      Db.GlobalMod=Lh J6=false 
+     end
+     if needCtrl and(type(rawget(Lh,("Attack")))==("function")or type(rawget(Lh,("attack")))==("function"))and(rawget(Lh,("Combo"))~=nil or rawget(Lh,("IsAttacking"))~=nil or rawget(Lh,("CurrentWeapon"))~=nil or rawget(Lh,("attacking"))~=nil)then
+      Db.CombatController=Lh needCtrl=false
+     end
+     if En and typeof(rawget(Lh,("Hit")))==("CFrame")and(rawget(Lh,("UnitRay"))~=nil or type(getmetatable(Lh))==("table"))then
+      zY(Lh)
+     end
+    elseif needSender and tp==("function")and dInfo then
+     local okN,fnName=pcall(dInfo,Lh,("n"))
+     if okN and fnName==("SendHitsToServer")then
+      Db.HitSender=Lh needSender=false
+     end
+    end
+   end
+  end)
+ end
 local iE=LQ and LQ:FindFirstChild(("Net"))if not iE then
  return 
 end
+ if Db.RegisterAttack and not Db.RegisterAttack.Parent then Db.RegisterAttack=nil end
+ if Db.RegisterHit and not Db.RegisterHit.Parent then Db.RegisterHit=nil end
 local u5=MT(iE)if u5 and type(u5 .RemoteEvent)==("function")then
  if not Db.RegisterAttack then
 local gG,Ew=pcall(
@@ -1762,23 +1921,8 @@ end
 end
 end
 end
- Db.RegisterAttack=Db.RegisterAttack or iE:FindFirstChild(("RE/RegisterAttack"))Db.RegisterHit=Db.RegisterHit or iE:FindFirstChild(("RE/RegisterHit"))
- if type(Db.HitSender)~=("function")then
-  pcall(function()
-   if Db.GlobalMod and type(Db.GlobalMod.SendHitsToServer)==("function")then
-    Db.HitSender=Db.GlobalMod.SendHitsToServer return
-   end
-   if type(getrenv)==("function")then
-    local okR,renv=pcall(getrenv)
-    if okR and type(renv)==("table")and type(renv._G)==("table")and type(renv._G.SendHitsToServer)==("function")then
-     Db.HitSender=renv._G.SendHitsToServer return
-    end
-   end
-   if type(_G)==("table")and type(_G.SendHitsToServer)==("function")then
-    Db.HitSender=_G.SendHitsToServer return
-   end
-  end)
- end
+ Db.RegisterAttack=Db.RegisterAttack or iE:FindFirstChild(("RE/RegisterAttack"))
+ Db.RegisterHit=Db.RegisterHit or iE:FindFirstChild(("RE/RegisterHit"))
 end
 local 
 function y0(D7)if not D7 then
@@ -1786,97 +1930,115 @@ function y0(D7)if not D7 then
 end
  return D7:FindFirstChild(("HumanoidRootPart"))or D7:FindFirstChild(("Head"))or D7:FindFirstChild(("UpperTorso"))or D7:FindFirstChildWhichIsA(("BasePart"))
 end
-local eC={[("Last Resort")]=true,[("Agility")]=true,[("Water Body")]=true,[("Heavenly Blood")]=true,[("Energy Core")]=true,[("Heightened Senses")]=true,[("Awakening")]=true,[("Th879c T87_nh")]=true,[("Hallow Essence")]=true,[("Fire Essence")]=true,[("God's Chalice")]=true,[("Sweet Chalice")]=true,[("Fist of Darkness")]=true,[("Flower 1")]=true,[("Flower 2")]=true,[("Flower 3")]=true,[("Microchip")]=true,[("Relic")]=true,[("Library Key")]=true,[("Hidden Key")]=true,[("Water Key")]=true,[("Core Brain")]=true,[("Holy Torch")]=true,[("Torch")]=true,[("Cup")]=true,}
-local knownMelees={[("combat")]=true,[("black leg")]=true,[("dark step")]=true,[("electro")]=true,[("electric")]=true,[("water kung fu")]=true,[("fishman karate")]=true,[("dragon breath")]=true,[("superhuman")]=true,[("death step")]=true,[("sharkman karate")]=true,[("electric claw")]=true,[("dragon talon")]=true,[("godhuman")]=true,[("sanguine art")]=true,[("divine art")]=true,}
+local eC={
+ [("last resort")]=true,[("phuong ke cuoi cung")]=true,[("no luc cuoi cung")]=true,[("chieu cuoi")]=true,
+ [("agility")]=true,[("nhanh nhen")]=true,[("linh hoat")]=true,
+ [("water body")]=true,[("co the nuoc")]=true,[("thuy the")]=true,[("minh nuoc")]=true,
+ [("heavenly blood")]=true,[("dong mau thien than")]=true,[("mau thien than")]=true,[("huyet thanh")]=true,
+ [("energy core")]=true,[("loi nang luong")]=true,[("hat nhan nang luong")]=true,
+ [("heightened senses")]=true,[("giac quan nhay ben")]=true,[("cam giac nhay ben")]=true,[("tang cuong giac quan")]=true,
+ [("primordial reign")]=true,[("trieu dai nguyen thuy")]=true,
+ [("awakening")]=true,[("thuc tinh")]=true,
+ [("flower 1")]=true,[("flower 2")]=true,[("flower 3")]=true,[("hoa 1")]=true,[("hoa 2")]=true,[("hoa 3")]=true,
+ [("god's chalice")]=true,[("sweet chalice")]=true,[("chen thanh")]=true,[("chen ngot")]=true,
+ [("fist of darkness")]=true,[("nam dam bong toi")]=true,[("hallow essence")]=true,[("fire essence")]=true,
+ [("hidden key")]=true,[("library key")]=true,[("water key")]=true,[("microchip")]=true,[("core brain")]=true,
+}
+local knownMeleeSet={
+ [("combat")]=true,[("black leg")]=true,[("dark step")]=true,[("electro")]=true,[("electric")]=true,
+ [("water kung fu")]=true,[("dragon breath")]=true,[("superhuman")]=true,[("death step")]=true,
+ [("sharkman karate")]=true,[("electric claw")]=true,[("dragon talon")]=true,[("godhuman")]=true,[("sanguine art")]=true,
+ [("than quyen")]=true,[("huyet thuat")]=true,[("vuot rong")]=true,[("mong vuot dien")]=true,
+ [("karate nguoi ca")]=true,[("cuoc tu than")]=true,[("sieu pham")]=true,[("hoi tho rong")]=true,[("kung fu nuoc")]=true,
+}
+local function getToolOrigName(nE)
+ if not nE then return ("")end
+ local attr=nE:GetAttribute(("OriginalName"))
+ if type(attr)==("string")and attr~=("")then return attr end
+ local sv=nE:FindFirstChild(("OriginalName"))
+ if sv and sv:IsA(("ValueBase"))and tostring(sv.Value or (""))~=("")then return tostring(sv.Value)end
+ return tostring(nE.Name or (""))
+end
 local 
 function Cm(nE)if not nE or not nE:IsA(("Tool"))then
  return nil 
 end
- if eC[nE.Name]or nE:FindFirstChild(("EatRemote"),true)~=nil or string.match(nE.Name,("%sFruit$"))then
+ local rawNm=foldVi(nE.Name)
+ local origNm=getToolOrigName(nE)
+ local lowOrig=foldVi(origNm)
+ if eC[rawNm]or eC[lowOrig]or nE:FindFirstChild(("EatRemote"),true)~=nil then
  return nil 
 end
-local V_=tostring(nE:GetAttribute(("WeaponType"))or (""))
-local M3=tostring(nE.ToolTip or (""))
-local dQ=string.lower(M3)
-local nmLow=string.lower(tostring(nE.Name or ("")))
-if V_==("")and M3==("")and nE:FindFirstChild(("RemoteFunction"))and not nE:FindFirstChild(("EquipEvent"))and not nE:FindFirstChild(("LeftClickRemote"))then
- return nil
-end
-if V_==("Melee")or V_==("Fighting Style")or M3==("Melee")or dQ==("melee")or knownMelees[nmLow]or string.find(dQ,("c86{n chi8691n"),(1),true)or string.find(M3,("C86{n Chi8691n"),(1),true)or string.find(M3,("C86zN CHI8690N"),(1),true)then
- return ("Melee")
-elseif V_==("Sword")or M3==("Sword")or dQ==("sword")or string.find(dQ,("ki8691m"),(1),true)or string.find(M3,("Ki8691m"),(1),true)or string.find(M3,("KI8690M"),(1),true)then
- return ("Sword")
-elseif V_==("Demon Fruit")or V_==("Blox Fruit")or M3==("Blox Fruit")or string.find(dQ,("blox fruit"),(1),true)or string.find(dQ,("tr95qi"),(1),true)or string.find(M3,("Tr95qi"),(1),true)or string.find(M3,("TR95
-9I"),(1),true)then
- return ("Fruit")
-elseif V_==("Gun")or M3==("Gun")or dQ==("gun")or string.find(dQ,("s9586ng"),(1),true)or string.find(M3,("S9586ng"),(1),true)or string.find(M3,("S95lNG"),(1),true)then
- return ("Gun")
-end
- ON()if Db.CombatUtil then
- local wKey=nE.Name
- if type(Db.CombatUtil.GetWeaponName)==("function")then
-  local okN,resN=pcall(Db.CombatUtil.GetWeaponName,Db.CombatUtil,nE)
-  if okN and type(resN)==("string")and resN~=("")then
-   wKey=resN
-  end
+ if string.find(rawNm,("thuc tinh"),(1),true)or string.find(rawNm,("giac quan"),(1),true)or string.find(rawNm,("chalice"),(1),true)or string.find(lowOrig,("chalice"),(1),true)or string.find(rawNm,("essence"),(1),true)or string.find(lowOrig,("essence"),(1),true)then
+  return nil
  end
- if knownMelees[string.lower(wKey)]then
+ if knownMeleeSet[rawNm]or knownMeleeSet[lowOrig]then
   return ("Melee")
  end
- if type(Db.CombatUtil.GetWeaponData)==("function")then
-  local rJ,XR=pcall(Db.CombatUtil.GetWeaponData,Db.CombatUtil,wKey)
-  if not(rJ and type(XR)==("table"))and wKey~=nE.Name then
-   rJ,XR=pcall(Db.CombatUtil.GetWeaponData,Db.CombatUtil,nE.Name)
-  end
-  local E0=rJ and type(XR)==("table")and tostring(XR.WeaponType or (""))or ("")
-  if E0==("Melee")or E0==("Fighting Style")then
-   return ("Melee")
-  elseif E0==("Sword")or E0==("Gun")then
-   return E0 
-  elseif E0==("Demon Fruit")or E0==("Blox Fruit")then
-   return ("Fruit")
+local V_=foldVi(nE:GetAttribute(("WeaponType")))
+local M3=tostring(nE.ToolTip or (""))
+local dQ=foldVi(M3)
+ if V_==("melee")or dQ==("melee")or string.find(dQ,("can chien"),(1),true)then
+ return ("Melee")
+elseif V_==("sword")or dQ==("sword")or string.find(dQ,("kiem"),(1),true)then
+ return ("Sword")
+elseif V_==("demon fruit")or V_==("blox fruit")or dQ==("blox fruit")or string.find(dQ,("trai"),(1),true)or string.find(dQ,("blox fruit"),(1),true)then
+ return ("Fruit")
+elseif V_==("gun")or dQ==("gun")or string.find(dQ,("sung"),(1),true)then
+ return ("Gun")
+end
+ ON()if Db.CombatUtil and type(Db.CombatUtil.GetWeaponData)==("function")then
+ for _,probeName in ipairs({origNm,nE.Name})do
+  if type(probeName)==("string")and probeName~=("")then
+   local rJ,XR=pcall(Db.CombatUtil.GetWeaponData,Db.CombatUtil,probeName)
+   local E0=rJ and type(XR)==("table")and tostring(XR.WeaponType or (""))or ("")
+   if E0==("Melee")or E0==("Sword")or E0==("Gun")then
+    return E0 
+   elseif E0==("Demon Fruit")or E0==("Blox Fruit")then
+    return ("Fruit")
+   end
   end
  end
 end
- if nE:FindFirstChild(("EquipEvent"))or nE:FindFirstChild(("LeftClickRemote"))or Zc(th,("PlayerGui"),("Main"),("Skills"),nE.Name)then
+ if nE:FindFirstChild(("LeftClickRemote"))then
+  if string.find(lowOrig,("-"),(1),true)then return ("Fruit")end
+  return ("Other")
+ end
+ -- Strict structural guard: ONLY tools with actual combat weapon children (EquipEvent / MousePos)
+ -- qualify as "Other" fallback; Race V3 tools (like Ghoul's Heightened Senses / Giác Quan Nhạy Bén)
+ -- have neither and MUST return nil so they are NEVER equipped as a weapon!
+ if not string.match(origNm,("%sFruit$"))and not string.match(nE.Name,("%sFruit$"))and(nE:FindFirstChild(("EquipEvent"))~=nil or nE:FindFirstChild(("MousePos"))~=nil)then
   return ("Other")
  end
  return nil 
 end
  b2=
-function(preferMelee)
-local nw={}for Uv,qh in ipairs({th.Character,th:FindFirstChildOfClass(("Backpack"))})do
- if qh then
- for xb,e9 in ipairs(qh:GetChildren())do
-local TK=Cm(e9)if TK and not nw[TK]then
- nw[TK]=e9 
-end
-end
-end
-end
- if preferMelee~=false and nw[("Melee")]then
-  return nw[("Melee")]
- end
+function()
 local Jb=Zc(th,("Data"),("Stats"))
 local rg=(Jb and Zc(Jb,("Melee"),("Level"))and tonumber(Jb.Melee.Level.Value))or (0)
 local g7=(Jb and Zc(Jb,("Sword"),("Level"))and tonumber(Jb.Sword.Level.Value))or (0)
+local bf=(Jb and Zc(Jb,("Demon Fruit"),("Level"))and tonumber(Jb[("Demon Fruit")].Level.Value))or (0)
 local _a=(g7>rg)and ("Sword")or ("Melee")
 local vQ=(_a==("Sword"))and ("Melee")or ("Sword")
- return nw[("Melee")]or nw[_a]or nw[vQ]or nw[("Sword")]or nw[("Fruit")]or nw[("Other")]
-end
- kS._EquipMelee=function()
-  local ch=xK()
-  if not ch then return nil end
-  local cur=ch:FindFirstChildOfClass(("Tool"))
-  if cur and Cm(cur)==("Melee")then
-   return cur
-  end
-  local ml=b2(true)
-  if ml and GE(ml)then
-   return ml
-  end
-  return ch:FindFirstChildOfClass(("Tool"))
+local nw={}
+local m1Fruit=nil
+for Uv,qh in ipairs({th.Character,th:FindFirstChildOfClass(("Backpack"))})do
+ if qh then
+ for xb,e9 in ipairs(qh:GetChildren())do
+local TK=Cm(e9)if TK then
+ if not nw[TK]then nw[TK]=e9 end
+ if TK==("Fruit")and e9:FindFirstChild(("LeftClickRemote"))and not m1Fruit then
+  m1Fruit=e9
  end
+end
+end
+end
+end
+ if bf>rg and bf>g7 and m1Fruit then
+  return m1Fruit
+ end
+ return nw[_a]or nw[vQ]or nw[("Melee")]or nw[("Sword")]or m1Fruit or nw[("Other")]or nw[("Fruit")]
+end
 local k2=(0)Hc=
 function()
 local OA,uj=xK()if OA and uj and uj.Health>(0)and not OA:FindFirstChild(("HasBuso"))then
@@ -1914,7 +2076,6 @@ local function clearCharBusy(ch,hu)
  if hu and hu.Sit then hu.Sit=false end
 end
 clearCharBusy(Pi,JZ)
-kS._AwakenPauseUntil=math.max(tonumber(kS._AwakenPauseUntil)or (0),os.clock()+0.22)
 local OH=zs:FindFirstChild(("Remotes"))or zs:WaitForChild(("Remotes"),(2))
 local fC=OH and OH:FindFirstChild(("CommE"))if fC then
  pcall(fC.FireServer,fC,("ActivateAbility"))
@@ -2002,6 +2163,14 @@ end
 end
  O7=
 function(Ja,DE,dk)
+ if kS._AwakenPauseUntil and os.clock()<kS._AwakenPauseUntil then
+  return
+ end
+ local nowAtk=os.clock()
+ if(nowAtk-Db.LastSwingAt)<0.055 then
+  return
+ end
+ Db.LastSwingAt=nowAtk
  pJ()Hc()
 local eF,Rb,myHrp=xK()if not eF or not Rb or not myHrp then
  return 
@@ -2009,152 +2178,117 @@ end
 local st=eF:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
 local bs=eF:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
 if Rb.Sit then Rb.Sit=false end
+pcall(function()
+ local hs=Rb:GetState()
+ if hs==Enum.HumanoidStateType.Ragdoll or hs==Enum.HumanoidStateType.FallingDown then
+  Rb:ChangeState(Enum.HumanoidStateType.GettingUp)
+ end
+end)
 local Aa=eF:FindFirstChildOfClass(("Tool"))
 local u1=Aa and Cm(Aa)or nil 
 local jt=nil if dk and Aa and(u1==("Melee")or u1==("Sword"))then
  jt=Aa 
 else
- if Aa and u1==("Melee")then
-  jt=Aa
- else
-  local tE=b2(true)
-  if tE and GE(tE)then
-   jt=tE
-  else
-   Aa=eF:FindFirstChildOfClass(("Tool"))
-   jt=(Aa and Cm(Aa)~=nil)and Aa or tE
-  end
- end
+if Aa and u1==nil then
+ pcall(Rb.UnequipTools,Rb)
 end
- if not jt then
-  return
- end
- if kS._AwakenPauseUntil and os.clock()<kS._AwakenPauseUntil then
-  return
- end
+local tE=b2()if not tE or not GE(tE)then
+ return 
+end
+ Aa=eF:FindFirstChildOfClass(("Tool"))jt=(Aa and Cm(Aa)~=nil)and Aa or tE 
+end
  ON()
 local tm=y0(Ja)if not tm then
  return 
 end
-local aimCF=CFrame.new(tm.Position)
-Im.CF=aimCF Im.Part=tm
-for _,mMod in ipairs(Db.MouseMods)do
- if type(mMod)==("table")then
-  pcall(function()mMod.Hit=aimCF mMod.Target=tm end)
- end
+local r3=0.42 Db.Combo=(Db.Combo%(4))+(1)if jt and Db.CombatUtil then
+ pcall(
+function()
+local Mb=Db.CombatUtil 
+local Ex=Mb:GetWeaponName(jt)
+local GT=Mb:GetWeaponData(Ex)
+local Cr=math.clamp(#(GT.Moveset.Basic),(1),(4))Db.Combo=((Db.Combo-(1))%Cr)+(1)
+local WP=Mb:GetMovesetAnimCache(Rb)or{}
+local zy=WP[Mb:GetPureWeaponName(Ex)..("-basic")..tostring(Db.Combo)]if zy and zy.Length>(0)then
+local D_=tonumber(zy:GetAttribute(("SpeedMult")))or (1)r3=zy.Length/((D_>(0))and D_ or (1))
 end
-Db.Combo=(Db.Combo%(3))+(1)
-local _f={}
-local seenT={[Ja]=true}
-table.insert(_f,{Ja,tm})
-for _,yR in ipairs(DE or{})do
- if yR and not seenT[yR]then
+end
+)
+end
+ local _f={}
+ local addedMob={[Ja]=true}
+ local function addCleaveMob(yR)
+  if not yR or addedMob[yR]or C3:GetPlayerFromCharacter(yR)then return end
   local rE,_,tf=rq(yR)
-  if rE and tf and(tf.Position-tm.Position).Magnitude<(65)then
+  if rE and tf and((tf.Position-tm.Position).Magnitude<(58)or(tf.Position-myHrp.Position).Magnitude<(58))then
    local Dr=y0(yR)
    if Dr then
-    seenT[yR]=true
+    addedMob[yR]=true
     table.insert(_f,{yR,Dr})
    end
   end
  end
-end
-if not C3:GetPlayerFromCharacter(Ja)then
- local enFolder=workspace:FindFirstChild(("Enemies"))
- if enFolder then
-  for _,em in ipairs(enFolder:GetChildren())do
-   if not seenT[em]and not C3:GetPlayerFromCharacter(em)then
-    local okE,_,eHrp=rq(em)
-    if okE and eHrp and(eHrp.Position-tm.Position).Magnitude<(60)then
-     local ePart=y0(em)
-     if ePart then
-      seenT[em]=true
-      table.insert(_f,{em,ePart})
-     end
+ for _,yR in ipairs(DE or{})do addCleaveMob(yR)end
+ local enemFolder=workspace:FindFirstChild(("Enemies"))
+ if enemFolder then
+  for _,yR in ipairs(enemFolder:GetChildren())do addCleaveMob(yR)end
+ end
+ if Db.RegisterAttack then
+  pcall(Db.RegisterAttack.FireServer,Db.RegisterAttack,r3,Db.Combo)
+  pcall(Db.RegisterAttack.FireServer,Db.RegisterAttack,(0))
+ end
+ local sentHit=false
+ if Db.GlobalMod and type(Db.GlobalMod.SendHitsToServer)==("function")then
+  if pcall(Db.GlobalMod.SendHitsToServer,tm,_f)then
+   sentHit=true
+  end
+ end
+ if(not sentHit)and type(Db.HitSender)==("function")then
+  if pcall(Db.HitSender,tm,_f)then
+   sentHit=true
+  end
+ end
+ if Db.RegisterHit then
+  pcall(Db.RegisterHit.FireServer,Db.RegisterHit,tm,_f)
+ end
+ if Db.CombatController and(nowAtk-Db.LastCtrlAtkAt)>=0.13 then
+  Db.LastCtrlAtkAt=nowAtk
+  local atkFn=Db.CombatController.Attack or Db.CombatController.attack
+  if type(atkFn)==("function")then
+   pcall(atkFn,Db.CombatController)
+  end
+ end
+ if jt then
+  local lcr=jt:FindFirstChild(("LeftClickRemote"))
+  if lcr and lcr:IsA(("RemoteEvent"))then
+   local dir=(tm.Position-myHrp.Position)
+   local uDir=(dir.Magnitude>0.05)and dir.Unit or Vector3 .new((0),-(1),(0))
+   pcall(lcr.FireServer,lcr,uDir,Db.Combo)
+   sentHit=true
+  end
+  pcall(jt.Activate,jt)
+ end
+ -- Track target HP: if native hit sender hasn't dropped HP within 0.85s, pulse VirtualUser M1 click too!
+ local tAlive,tHum=rq(Ja)
+ if tAlive and tHum then
+  if Db.TrackMob~=Ja then
+   Db.TrackMob=Ja Db.TrackHp=tHum.Health Db.TrackSince=nowAtk
+  elseif tHum.Health<Db.TrackHp then
+   Db.TrackHp=tHum.Health Db.TrackSince=nowAtk
+  end
+  if((not sentHit)or(nowAtk-Db.TrackSince)>=0.85)and(nowAtk-Db.LastVuClickAt)>=0.16 then
+   Db.LastVuClickAt=nowAtk
+   pcall(function()
+    local vu=game:GetService(("VirtualUser"))
+    local cam=workspace.CurrentCamera
+    if vu then
+     vu:CaptureController()
+     vu:ClickButton1(Vector2 .zero,(cam and cam.CFrame)or CFrame.identity)
     end
-   end
+   end)
   end
  end
 end
-if Db.RegisterAttack then
- pcall(Db.RegisterAttack.FireServer,Db.RegisterAttack,(0))
-end
-local sentViaHook=false
-if Db.GlobalMod and type(Db.GlobalMod.SendHitsToServer)==("function")then
- sentViaHook=pcall(Db.GlobalMod.SendHitsToServer,tm,_f)
-end
-if not sentViaHook and type(Db.HitSender)==("function")then
- sentViaHook=pcall(Db.HitSender,tm,_f)
-end
-if Db.RegisterHit then
- pcall(Db.RegisterHit.FireServer,Db.RegisterHit,tm,_f)
-end
-local nowAtk=os.clock()
-if Db.CombatController and(nowAtk-Db.LastCtrlAtkAt)>=0.085 then
- Db.LastCtrlAtkAt=nowAtk
- pcall(function()
-  if rawget(Db.CombatController,("attacking"))==true then
-   Db.CombatController.attacking=false
-  end
-  if rawget(Db.CombatController,("canAttack"))==false then
-   Db.CombatController.canAttack=true
-  end
-  Db.CombatController:Attack()
- end)
-elseif Db.LegacyCF and(nowAtk-Db.LastCtrlAtkAt)>=0.085 then
- Db.LastCtrlAtkAt=nowAtk
- pcall(function()
-  local ac=Db.LegacyCF.activeController
-  if type(ac)==("table")and type(ac.attack)==("function")then
-   ac.timeToNextAttack=(0)
-   ac.attacking=false
-   ac.blocking=false
-   ac:attack()
-  end
- end)
-end
-local lcr=jt:FindFirstChild(("LeftClickRemote"))
-if lcr and lcr:IsA(("RemoteEvent"))then
- local dir=(tm.Position-myHrp.Position)
- local unitDir=(dir.Magnitude>0.5)and dir.Unit or myHrp.CFrame.LookVector
- pcall(lcr.FireServer,lcr,unitDir,(1))
-end
-pcall(jt.Activate,jt)
-if(nowAtk-Db.LastVuAtkAt)>=0.11 then
- Db.LastVuAtkAt=nowAtk
- pcall(function()
-  local vu=game:GetService(("VirtualUser"))
-  if vu then
-   vu:CaptureController()
-   local cam=workspace.CurrentCamera
-   vu:ClickButton1(Vector2 .zero,(cam and cam.CFrame)or CFrame.identity)
-  end
- end)
-end
-end
- kS._QuickMeleeSkill=function(targetModel,targetPart)
-  local ch,_,hrp=xK()
-  if not ch or not hrp then return false end
-  local tl=kS._EquipMelee and kS._EquipMelee()or ch:FindFirstChildOfClass(("Tool"))
-  if not tl or tl.Parent~=ch or Cm(tl)~=("Melee")then return false end
-  local tp=targetPart or y0(targetModel)
-  if not tp then return false end
-  local nowS=os.clock()
-  for _,kName in ipairs({("X"),("Z")})do
-   local skKey=tl.Name..(":")..kName
-   if nowS>=(ZF[skKey]or (0))then
-    local stS,scS=oZ(tl,kName)
-    if stS==("READY")or((stS==("UNKNOWN")or stS==("UNEQUIPPED"))and nowS>=(Z4[skKey]or (0)))then
-     return af(tl,kName,tp.Position,tp,0.09,nil)
-    elseif stS==("COOLDOWN")then
-     sQ(skKey,scS,nowS)
-    elseif stS==("UNLEARNED_NOW")then
-     ZF[skKey]=nowS+3.0
-    end
-   end
-  end
-  return false
- end
 local gT=(0)
 local e4={}
 local BX={}
@@ -3126,50 +3260,76 @@ end
 end
  return true 
 end
- kS._MatchMob=function(iu,rawName)
-  if not iu then return true end
-  if type(rawName)~=("string")or rawName==("")then return false end
-  if iu[rawName]then return true end
-  local clean=(rawName:gsub(("%s*%[[^%]]*%]%s*"),("")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))
-  if iu[clean]then return true end
-  if(clean==("Possessed Mummy")and iu[("Posessed Mummy")])or(clean==("Posessed Mummy")and iu[("Possessed Mummy")])then
-   return true
+ do
+ local bringState={ActiveUntil=(0),Anchor=nil,Filter=nil,Radius=(310),ZonePos=nil,ZoneRadius=(650),Primary=nil}
+ local bossNoBring={[("Cake Prince")]=true,[("Dough King")]=true,[("rip_indra True Form")]=true,[("Soul Reaper")]=true}
+ local function stepBringNow()
+  if not fg()or not l3 .Enabled or os.clock()>bringState.ActiveUntil or not bringState.Anchor then
+   return{}
   end
-  return false
+  pJ()
+  local mV=workspace:FindFirstChild(("Enemies"))
+  if not mV then return{}end
+  local n9=bringState.Anchor
+  local wl=bringState.Filter
+  local Kl=bringState.Radius
+  local P9=bringState.ZonePos
+  local si=bringState.ZoneRadius
+  local prim=bringState.Primary
+  local checkOwner=(type(isnetworkowner)==("function"))and isnetworkowner or nil
+  local jO={}
+  for _,Ca in ipairs(mV:GetChildren())do
+   if(not wl or wl[Ca.Name])and not bossNoBring[Ca.Name]and not C3:GetPlayerFromCharacter(Ca)then
+    local b0,TT,d1=rq(Ca)
+    if b0 and d1 and d1 .Position.Y>-(250)and(d1 .Position-n9).Magnitude<Kl then
+     if not P9 or(d1 .Position-P9).Magnitude<si then
+      pcall(function()
+       TT.WalkSpeed=(0)
+       TT.JumpPower=(0)
+       if TT:FindFirstChild(("Animator"))then
+        -- keep humanoid stable without flinging
+       end
+       d1 .AssemblyLinearVelocity=Vector3 .zero
+       d1 .AssemblyAngularVelocity=Vector3 .zero
+       if Ca~=prim then
+        local owned=true
+        if checkOwner then
+         local okO,resO=pcall(checkOwner,d1)
+         if okO and resO==false and(d1 .Position-n9).Magnitude>(95)then
+          owned=false
+         end
+        end
+        if owned then
+         d1 .CanCollide=false
+         if(d1 .Position-n9).Magnitude>(3.2)then
+          d1 .CFrame=CFrame.new(n9)
+         end
+        end
+       end
+      end)
+      table.insert(jO,Ca)
+     end
+    end
+   end
+  end
+  return jO
  end
- sw=
-function(n9,wl,qR,P9,si,primaryMob)
- pJ()
-local mV=workspace:FindFirstChild(("Enemies"))if not mV then
- return{}
-end
-local Kl=tonumber(qR)or (320)
-local jO={}for pS,Ca in ipairs(mV:GetChildren())do
- if kS._MatchMob(wl,Ca.Name)and not C3:GetPlayerFromCharacter(Ca)then
-local b0,TT,d1=rq(Ca)if b0 and d1 and d1 .Position.Y>-(250)and(d1 .Position-n9).Magnitude<Kl then
- if not P9 or(d1 .Position-P9).Magnitude<(si or (650))then
- pcall(
-function()
- d1 .AssemblyLinearVelocity=Vector3 .zero d1 .AssemblyAngularVelocity=Vector3 .zero 
- TT.WalkSpeed=(0)TT.JumpPower=(0)
- d1 .CanCollide=false
- if Ca==primaryMob then
-  if d1 .Position.Y<(n9 .Y-3.5)then
-   d1 .CFrame=CFrame.new(n9)
+ YR(ii.Stepped:Connect(function()
+  if os.clock()<=bringState.ActiveUntil then
+   stepBringNow()
   end
- else
-  if(d1 .Position-n9).Magnitude>(4.2)or d1 .Position.Y<(n9 .Y-3.5)then
-   d1 .CFrame=CFrame.new(n9)
-  end
+ end))
+ sw=function(n9,wl,qR,P9,si,primaryMob)
+  bringState.Anchor=n9
+  bringState.Filter=wl
+  bringState.Radius=tonumber(qR)or (310)
+  bringState.ZonePos=P9
+  bringState.ZoneRadius=tonumber(si)or (650)
+  bringState.Primary=primaryMob
+  bringState.ActiveUntil=os.clock()+0.32
+  return stepBringNow()
  end
-end
-)table.insert(jO,Ca)
-end
-end
-end
-end
- return jO 
-end
+ end
  kS._PortalSkill={
   FindTool=function()
    local df=string.lower(tostring(tb(("DevilFruit"))or ("")))
@@ -3177,8 +3337,9 @@ end
     if bag then
      for _,tl in ipairs(bag:GetChildren())do
       if tl:IsA(("Tool"))and tl:FindFirstChild(("EatRemote"),true)==nil then
-       local nm=string.lower(tostring(tl.Name or ("")))
-       if nm==("portal-portal")or nm==("portal")or string.find(nm,("portal"),(1),true)or(Cm(tl)==("Fruit")and string.find(df,("portal"),(1),true))then
+       local nm=foldVi(tl.Name)
+       local onm=foldVi(getToolOrigName(tl))
+       if nm==("portal-portal")or nm==("portal")or onm==("portal-portal")or nm==("cong-cong")or string.find(nm,("portal"),(1),true)or string.find(onm,("portal"),(1),true)or(Cm(tl)==("Fruit")and string.find(df,("portal"),(1),true))then
         local lvObj=tl:FindFirstChild(("Level"))or tl:FindFirstChild(("Mastery"))
         local lv=lvObj and lvObj:IsA(("ValueBase"))and tonumber(lvObj.Value)or nil
         if lv and lv<(200)then
@@ -5166,8 +5327,6 @@ do
             return
         end
         state.LeftTempleAt = nil
-        -- If still alive inside Temple with RaidTimer active, do NOT permanently close state.Closed:
-        -- the character may have been near the border edge and snapped back into the PvP dome.
         if state.EnteredAt and not recent(state.TrialAt, 210) then
             state.ExitAt = state.ExitAt or os.clock()
             if os.clock() - state.ExitAt >= 3.0 then closeRound(state) end
@@ -5200,12 +5359,10 @@ do
         local dy = position.Y - center.Y
         local dz = position.Z - center.Z
         local horizSq = dx * dx + dz * dz
-        -- Exclude the elevated Ancient Clock room (horiz ~189, dy ~+63)
         if horizSq > 168 * 168 and dy > 45 then
             return false
         end
         if border and border:IsA("BasePart") then
-            -- Project rotated BasePart (e.g. 90-deg Z-rotated Roblox Cylinder) into true world-space half-extents
             local cf = border.CFrame
             local hs = border.Size * 0.5
             local rx, uy, lz = cf.RightVector, cf.UpVector, cf.LookVector
@@ -5231,9 +5388,6 @@ do
             leftArena(state, false, inTemple, timer)
             return false
         end
-        -- A timer outside the temple is not enough: it can belong to a raid.
-        -- Keep a known trial alive through streaming gaps, or use the scoped
-        -- activation this character actually sent immediately before entry.
         if not inTrial and timer and not inTemple then
             local fired = kS.TrialSyncFiredJobId == game.JobId
                 and kS.TrialSyncFiredCharacter == th.Character
@@ -5254,7 +5408,6 @@ do
         local wasInTrial = state.InTrial == true
         state.InTrial = false
         if wasInTrial and inTemple then
-            -- Immediately stop any leftover Trial hover lock (Y3) upon teleporting back to Temple of Time!
             if type(m1) == "function" then m1() end
             state.ReturnedTempleAt = state.ReturnedTempleAt or os.clock()
         end
@@ -5280,7 +5433,6 @@ do
         local fight = recent(state.FightAt, 65)
         local participated = state.SeenTrial and recent(state.TrialAt, 210)
         local closed = border and border:IsA("BasePart") and border.Transparency < 0.98
-        -- Fallback for a Helper trapped inside the closed PvP dome with RaidTimer active alongside Main
         if not participated and MB == "HELP" and closed and timer and type(aC) == "function" then
             local mainPlr = aC()
             local mAlive, _, mRoot = rq(mainPlr and mainPlr.Character)
@@ -5306,7 +5458,6 @@ do
         local state = round()
         if state.Closed then return false end
         local participated = state.SeenTrial and recent(state.TrialAt, 210)
-        -- Supports a script started just before FIGHT in the actual arena.
         local localFight = fight and state.LastTimer and recent(state.LastInsideAt, 4)
         if not participated and not localFight then return false end
         if state.EnteredAt and not fight then return false end
@@ -5363,7 +5514,7 @@ local
 function D0()if not rS.Visible then
  return 
 end
-local Kq=(rS.Text:gsub(("<[/%a][^>]*>"),("")):gsub(("&lt;"),("<")):gsub(("&gt;"),(">")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))if Kq==("")or JK[rS]==Kq then
+local Kq=(rS.Text:gsub(("<[^>]*>"),("")):gsub(("&lt;"),("<")):gsub(("&gt;"),(">")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))if Kq==("")or JK[rS]==Kq then
  return 
 end
  JK[rS]=Kq 
@@ -5374,10 +5525,11 @@ local kc=Rt~=nil and(Rt.Position-Pe).Magnitude<(1200)if(ly and ly>=(1)and ly<=(1
  kS.CountAt=os.clock()return 
 end
 local GK=string.lower(Kq)
- if GK==("fight!")or GK==("<fight!>")or Kq==("CHI\225\186\190N \196\144\225\186\164U!")or string.find(GK,("chi\225\186\191n \196\145\225\186\165u"),(1),true)or string.find(GK,("chi\225\186\190n \196\144\225\186\164u"),(1),true)then
+local GF=foldVi(Kq)
+ if GF==("fight!")or GF==("<fight!>")or string.find(GF,("chien dau"),(1),true)then
  if PvpPhase.Record(true) then m1() end return 
 end
- if string.find(GK,("completed your trial"),(1),true)or string.find(GK,("all trials have been completed"),(1),true)or string.find(GK,("trial complete"),(1),true)or string.find(GK,("ho\195\160n th\195\160nh th\225\187\173 th\195\161ch"),(1),true)or string.find(GK,("ho\195\160n th\195\160nh t\225\186\165t c\225\186\163"),(1),true)or string.find(GK,("ho\195\160n t\225\186\165t th\225\187\173 th\195\161ch"),(1),true)or string.find(GK,("v\198\176\225\187\163t qua th\225\187\173 th\195\161ch"),(1),true)then
+ if string.find(GF,("completed your trial"),(1),true)or string.find(GF,("all trials have been completed"),(1),true)or string.find(GF,("trial complete"),(1),true)or string.find(GF,("hoan thanh thu thach"),(1),true)or string.find(GF,("hoan thanh tat ca"),(1),true)or string.find(GF,("hoan tat thu thach"),(1),true)or string.find(GF,("vuot qua thu thach"),(1),true)then
  if PvpPhase.Record(false) then m1() end
 elseif string.find(GK,("failed a trial"),(1),true)or string.find(GK,("th\225\186\165t b\225\186\161i th\225\187\173 th\195\161ch"),(1),true)then
  PvpPhase.Clear()kS.CountAt=(0)kS.FailAt=os.clock()m1()
@@ -5432,16 +5584,30 @@ end
  um[PP]=true Qy(PY,um)
 end
 end
+local v3FoldedNames={
+ [("last resort")]=true,[("phuong ke cuoi cung")]=true,[("no luc cuoi cung")]=true,
+ [("agility")]=true,[("nhanh nhen")]=true,[("linh hoat")]=true,
+ [("water body")]=true,[("co the nuoc")]=true,[("thuy the")]=true,
+ [("heavenly blood")]=true,[("dong mau thien than")]=true,[("mau thien than")]=true,
+ [("energy core")]=true,[("loi nang luong")]=true,[("hat nhan nang luong")]=true,
+ [("heightened senses")]=true,[("giac quan nhay ben")]=true,[("cam giac nhay ben")]=true,[("tang cuong giac quan")]=true,
+}
 local 
 function T5()
 local ym={th.Character,th:FindFirstChildOfClass(("Backpack")),th:FindFirstChild(("StarterGear")),}for g5,Z3 in ipairs(ym)do
  if Z3 then
- for AT,BO in ipairs(pq)do
-local eU=Z3:FindFirstChild(BO)if eU and eU:IsA(("Tool"))then
- return true 
-end
-end
-end
+  for _,tl in ipairs(Z3:GetChildren())do
+   if tl:IsA(("Tool"))then
+    if table.find(pq,tl.Name)or v3FoldedNames[foldVi(tl.Name)]then
+     return true
+    end
+    local oa=tl:GetAttribute(("OriginalName"))
+    if type(oa)==("string")and(table.find(pq,oa)or v3FoldedNames[foldVi(oa)])then
+     return true
+    end
+   end
+  end
+ end
 end
  return false 
 end
@@ -5604,7 +5770,7 @@ local rr=Zc(workspace,("_WorldOrigin"),("Locations"))if rr then
  end
 end
 local mp=workspace:FindFirstChild(("Map"))if mp and(pos-Pe).Magnitude>=(1450)then
- for _,tName in ipairs({("CyborgTrial"),("SkyTrial"),("MinkTrial")})do
+ for _,tName in ipairs({("CyborgTrial"),("SkyTrial"),("MinkTrial"),("GhoulTrial"),("HumanTrial")})do
   local tm=mp:FindFirstChild(tName)if tm then
    local okP,pv=pcall(tm.GetPivot,tm)if okP and typeof(pv)==("CFrame")and(pv.Position-pos).Magnitude<(1650)then
     return true 
@@ -5842,7 +6008,7 @@ do
      if ent.AltPos then
       d=math.min(d,(targetPos-ent.AltPos).Magnitude)
      end
-     if(d+(1350))<curDist and(curPos-ent.Pos).Magnitude>(380)and d<bestDist then
+     if(d+(850))<curDist and(curPos-ent.Pos).Magnitude>(380)and d<bestDist then
       best,bestDist=ent,d
      end
     end
@@ -5879,26 +6045,30 @@ do
   end
   return best,bestDist,tool
  end
+ local cPortalFailStreak=(0)
  local function findWarpUiButton(pg,preVis,zone)
   local bestBtn,bestScore,warpRoot=nil,-(1),nil
   local skillsFolder=Zc(pg,("Main"),("Skills"))
   local topHud=Zc(pg,("Main"),("TopHUDList"))
+  local zoneIdFold=foldVi(zone.Id)
+  local zoneViFold=foldVi(zone.LabelVi)
   for _,root in ipairs(pg:GetChildren())do
    if not ignoredGuiRoots[root.Name]and(not root:IsA(("LayerCollector"))or root.Enabled)then
     for _,obj in ipairs(root:GetDescendants())do
      if obj:IsA(("GuiObject"))and(not skillsFolder or not obj:IsDescendantOf(skillsFolder))and(not topHud or not obj:IsDescendantOf(topHud))and isGuiActuallyVisible(obj)then
-      local blob=""
-      local nm=string.lower(tostring(obj.Name or ("")))
+      local nm=foldVi(obj.Name)
+      local blob=nm
       if obj:IsA(("TextButton"))or obj:IsA(("TextLabel"))then
-       blob=nm..(" | ")..string.lower(tostring(obj.Text or ("")))
-      else
-       blob=nm
+       blob=nm..(" | ")..foldVi(obj.Text)
       end
-      local matchedKey=false
-      for _,kw in ipairs(zone.Keys)do
-       if string.find(blob,kw,(1),true)then
-        matchedKey=true
-        break
+      local matchedKey=(zoneIdFold~="" and string.find(blob,zoneIdFold,(1),true)~=nil)or(zoneViFold~="" and string.find(blob,zoneViFold,(1),true)~=nil)
+      if not matchedKey then
+       for _,kw in ipairs(zone.Keys)do
+        local kwFold=foldVi(kw)
+        if kwFold~="" and string.find(blob,kwFold,(1),true)then
+         matchedKey=true
+         break
+        end
        end
       end
       if matchedKey then
@@ -5909,7 +6079,7 @@ do
         btn=obj:FindFirstChildWhichIsA(("GuiButton"),true)
         if not btn then
          local anc=obj.Parent
-         for _=(1),(3)do
+         for _=(1),(4)do
           if not anc or anc==pg then
            break
           end
@@ -5926,7 +6096,7 @@ do
         local anc=btn.Parent
         local ancRoot=nil
         while anc and anc~=pg do
-         local an=string.lower(tostring(anc.Name or ("")))
+         local an=foldVi(anc.Name)
          if not preVis[anc]then
           score=score+(4)
           ancRoot=ancRoot or anc
@@ -5937,7 +6107,7 @@ do
          end
          anc=anc.Parent
         end
-        if nm==string.lower(zone.Id)then
+        if nm==zoneIdFold or nm==zoneViFold then
          score=score+(5)
         end
         if score>bestScore then
@@ -5953,22 +6123,63 @@ do
   end
   return bestBtn,warpRoot
  end
- local function findConfirmOrCloseButtons(container)
+ local function findConfirmOrCloseButtons(container,excludeBtn)
   if not container or not container.Parent then
    return nil,nil
   end
   local confirmBtn,closeBtn=nil,nil
   for _,obj in ipairs(container:GetDescendants())do
-   if obj:IsA(("GuiButton"))and isGuiActuallyVisible(obj)then
-    local s=string.lower(tostring(obj.Name or ("")))..(" ")..(obj:IsA(("TextButton"))and string.lower(tostring(obj.Text or ("")))or (""))
-    if not confirmBtn and(string.find(s,("teleport"),(1),true)or string.find(s,("warp"),(1),true)or string.find(s,("confirm"),(1),true)or string.find(s,("travel"),(1),true)or string.find(s,("d\225\187\139ch chuy\225\187\131n"),(1),true)or string.find(s,("x\195\161c nh\225\186\173n"),(1),true))then
+   if obj~=excludeBtn and obj:IsA(("GuiButton"))and isGuiActuallyVisible(obj)then
+    local nm=foldVi(obj.Name)
+    local tx=obj:IsA(("TextButton"))and foldVi(obj.Text)or ("")
+    local s=nm..(" ")..tx
+    local isPin=(string.find(nm,("pin"),(1),true)~=nil or string.find(nm,("island"),(1),true)~=nil or string.find(nm,("zone"),(1),true)~=nil)
+    if not confirmBtn and not isPin and(string.find(tx,("teleport"),(1),true)or string.find(tx,("warp"),(1),true)or string.find(s,("confirm"),(1),true)or string.find(tx,("travel"),(1),true)or string.find(tx,("dich chuyen"),(1),true)or string.find(s,("xac nhan"),(1),true)or nm==("teleport")or nm==("teleportbutton"))then
      confirmBtn=obj
-    elseif not closeBtn and(s==("x ")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("\196\145\195\179ng"),(1),true)or string.find(s,("hu\225\187\183"),(1),true))then
+    elseif not closeBtn and(nm==("x")or tx==("x")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("dong"),(1),true)or string.find(s,("huy"),(1),true))then
      closeBtn=obj
     end
    end
   end
   return confirmBtn,closeBtn
+ end
+ local function cleanupPortalWarpState(ps,pg,preVis,warpContainer,clearHover)
+  if ps and warpContainer then
+   local _,cBtn=findConfirmOrCloseButtons(warpContainer)
+   if cBtn then pcall(ps.ClickButton,cBtn)end
+  end
+  if ps and pg and preVis then
+   for _,root in ipairs(pg:GetChildren())do
+    if not ignoredGuiRoots[root.Name]and(not root:IsA(("LayerCollector"))or root.Enabled)then
+     for _,g in ipairs(root:GetDescendants())do
+      if g:IsA(("GuiButton"))and not preVis[g]and isGuiActuallyVisible(g)then
+       local nm=foldVi(g.Name)
+       local tx=g:IsA(("TextButton"))and foldVi(g.Text)or ("")
+       local s=nm..(" ")..tx
+       if nm==("x")or tx==("x")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("dong"),(1),true)or string.find(s,("huy"),(1),true)then
+        pcall(ps.ClickButton,g)
+        break
+       end
+      end
+     end
+    end
+   end
+  end
+  local chNow,huNow,hrpNow=xK()
+  if huNow then
+   pcall(huNow.UnequipTools,huNow)
+   if huNow.Sit then huNow.Sit=false end
+   if huNow.PlatformStand then huNow.PlatformStand=false end
+  end
+  if chNow then
+   nR(chNow)
+  end
+  if hrpNow and hrpNow.Anchored then
+   pcall(function()hrpNow.Anchored=false end)
+  end
+  if clearHover and type(kS._PauseMotionForTp)==("function")then
+   kS._PauseMotionForTp(false)
+  end
  end
  local function tryCPortalZone(zone,tool,abortFn)
   local ps=kS._PortalSkill
@@ -5989,6 +6200,7 @@ do
    kS._HoldHoverAt(startPos)
   end
   if not GE(tool)then
+   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   end
   local eqDeadline=os.clock()+0.28
@@ -6001,9 +6213,11 @@ do
   local cState,cScale=ps.CheckC(tool)
   if cState==("UNLEARNED_NOW")then
    nextCPortalAt=os.clock()+60.0
+   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   elseif cState==("COOLDOWN")and(tonumber(cScale)or (0))>0.03 then
    nextCPortalAt=os.clock()+math.clamp((tonumber(cScale)or 0.5)*16.0,3.5,18.0)
+   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   end
   local preVis={}
@@ -6027,6 +6241,7 @@ do
   end
   Le(VL(("C Portal (World Warp) -> ")..zone.LabelVi..("..."),("C Portal (World Warp) -> ")..zone.Id..("...")))
   if not ps.CastC(tool)then
+   cleanupPortalWarpState(ps,pg,preVis,nil,true)
    return false
   end
   local targetBtn,warpContainer=nil,nil
@@ -6046,11 +6261,9 @@ do
    task.wait(0.06)
   end
   if not targetBtn then
-   nextCPortalAt=os.clock()+6.0
-   local _,hu2=xK()
-   if hu2 then
-    pcall(hu2 .UnequipTools,hu2)
-   end
+   cPortalFailStreak=cPortalFailStreak+(1)
+   nextCPortalAt=os.clock()+((cPortalFailStreak>=(2))and 180.0 or 25.0)
+   cleanupPortalWarpState(ps,pg,preVis,warpContainer,true)
    return false
   end
   if type(kS._PauseMotionForTp)==("function")then
@@ -6070,25 +6283,22 @@ do
     break
    end
    if(hNow.Position-startPos).Magnitude>(220)or(hNow.Position-zone.Pos).Magnitude<(480)then
-    local _,cBtnDone=findConfirmOrCloseButtons(warpContainer)
-    if cBtnDone then
-     pcall(ps.ClickButton,cBtnDone)
-    end
-    local _,huDone=xK()
-    if huDone then
-     pcall(huDone.UnequipTools,huDone)
-    end
+    cleanupPortalWarpState(ps,pg,preVis,warpContainer,false)
     task.wait(0.12)
     local _,_,hSettled=xK()
-    if hSettled and type(kS._HoldHoverAt)==("function")then
-     kS._HoldHoverAt(hSettled.Position)
+    if hSettled then
+     if hSettled.Anchored then pcall(function()hSettled.Anchored=false end)end
+     if type(kS._HoldHoverAt)==("function")then
+      kS._HoldHoverAt(hSettled.Position)
+     end
     end
+    cPortalFailStreak=(0)
     nextCPortalAt=os.clock()+13.5
     return true
    end
    if(not clickedConfirm)and(os.clock()-castAt)>=0.24 then
     clickedConfirm=true
-    local cfmBtn=findConfirmOrCloseButtons(warpContainer)
+    local cfmBtn=findConfirmOrCloseButtons(warpContainer,targetBtn)
     if cfmBtn and cfmBtn~=targetBtn then
      ps.ClickButton(cfmBtn)
     elseif isGuiActuallyVisible(targetBtn)then
@@ -6121,33 +6331,32 @@ do
      pcall(firetouchinterest,hNow,riftPart,(1))
     end
     pcall(function()
+     if hNow.Anchored then hNow.Anchored=false end
      hNow.CFrame=CFrame.new(riftPart.Position)
     end)
    elseif(os.clock()-castAt)>=0.42 then
     stepIdx=(stepIdx%(4))+(1)
     local fwdDist=stepIdx*3.2
     pcall(function()
+     if hNow.Anchored then hNow.Anchored=false end
      hNow.CFrame=CFrame.new(startPos+startLook*fwdDist,startPos+startLook*(fwdDist+(5)))
     end)
    end
    task.wait(0.06)
   end
-  local _,closeBtn=findConfirmOrCloseButtons(warpContainer)
-  if closeBtn then
-   ps.ClickButton(closeBtn)
-  end
-  local _,huEnd,hrpEnd=xK()
-  if huEnd then
-   pcall(huEnd.UnequipTools,huEnd)
-  end
+  local _,_,hrpEnd=xK()
   if hrpEnd and(hrpEnd.Position-startPos).Magnitude>(220)then
+   cleanupPortalWarpState(ps,pg,preVis,warpContainer,false)
    if type(kS._HoldHoverAt)==("function")then
     kS._HoldHoverAt(hrpEnd.Position)
    end
+   cPortalFailStreak=(0)
    nextCPortalAt=os.clock()+13.5
    return true
   end
-  nextCPortalAt=os.clock()+8.0
+  cPortalFailStreak=cPortalFailStreak+(1)
+  nextCPortalAt=os.clock()+((cPortalFailStreak>=(2))and 180.0 or 25.0)
+  cleanupPortalWarpState(ps,pg,preVis,warpContainer,true)
   return false
  end
  kS._TryTempleEntrance=function()
@@ -6192,9 +6401,6 @@ do
    return false
   end
   local curPos=hrp.Position
-  if(curPos.Y>(2500)and curPos.Y<(6500))or(targetPos.Y>(2500)and targetPos.Y<(6500))then
-   return false
-  end
   local curDist=(targetPos-curPos).Magnitude
   if curDist<(1550)and not(inTempleNow and not targetInTemple)then
    return false
@@ -6204,6 +6410,15 @@ do
   pcall(function()
    local sea=_g()
    local bestEnt,entDist=pickBestEntrance(sea,curPos,targetPos,targetInTemple)
+   -- Prefer instant server requestEntrance portals first whenever Portal [C] previously failed or entrance is already close!
+   if bestEnt and(cPortalFailStreak>(0)or entDist<=(3800))then
+    if tryEntranceEntry(bestEnt)then
+     didWarp=true
+     local _,_,hNext=xK()
+     if hNext then curPos=hNext.Position end
+     bestEnt=nil
+    end
+   end
    local bestCP,cpDist,portalTool=pickBestCPortal(sea,curPos,targetPos)
    if bestCP and portalTool and((not bestEnt)or(cpDist+(1600)<entDist))then
     if inTempleNow and not targetInTemple then
@@ -6299,24 +6514,38 @@ end
    qy(false)return true 
   end
  end
-local mv=Zc(workspace,("NPCs"),("Mysterious Force"))
+if type(th.RequestStreamAroundAsync)==("function")then
+ pcall(th.RequestStreamAroundAsync,th,jy,1.5)
+end
+local mv=Zc(workspace,("NPCs"),("Mysterious Force"))or Zc(zs,("NPCs"),("Mysterious Force"))
 local Za=(mv and mv:GetPivot().Position)or jy 
 local Xo,vV,uK=xK()if not uK then
  return false 
 end
  if uK.Position.Y<=Za.Y-(300)then
-local L0=Vector3 .new(Za.X,(0),Za.Z)
-local va=Vector3 .new(uK.Position.X,(0),uK.Position.Z)-L0 
-local hR=(va.Magnitude>(1))and va.Unit or(dK-L0).Unit 
-local bd=L0+hR*(dK-L0).Magnitude if(Vector3 .new(uK.Position.X,(0),uK.Position.Z)-bd).Magnitude>(60)then
- if not OQ(bd+Vector3 .new((0),(60),(0)),VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),(60))then
- return false 
-end
-end
- if not OQ(Vector3 .new(bd.X,Za.Y+(50),bd.Z),VL(("Bay l\195\170n \196\145\225\187\137nh \196\144\225\186\161i Th\225\187\165..."),("Climbing Great Tree...")),(35))then
- return false 
-end
-end
+  -- First FastTravel directly toward Za so Hydra / Great Tree C-Portal is picked cleanly!
+  if l3 .FastTP~=false and(uK.Position-Za).Magnitude>(1800)and type(kS._FastTravel)==("function")then
+   pcall(kS._FastTravel,Za,VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),nil)
+   if Tj()then qy(false)return true end
+   Xo,vV,uK=xK()
+   if not uK then return false end
+  end
+  if uK.Position.Y<=Za.Y-(300)then
+   local L0=Vector3 .new(Za.X,(0),Za.Z)
+   local va=Vector3 .new(uK.Position.X,(0),uK.Position.Z)-L0 
+   local hR=(va.Magnitude>(1))and va.Unit or(dK-L0).Unit 
+   local bd=L0+hR*(740)
+   if(Vector3 .new(uK.Position.X,(0),uK.Position.Z)-bd).Magnitude>(85)then
+    local approachY=math.clamp(math.max(uK.Position.Y,(360)),(360),Za.Y+(50))
+    if not OQ(Vector3 .new(bd.X,approachY,bd.Z),VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),(65))then
+     return false 
+    end
+   end
+   if not OQ(Vector3 .new(bd.X,Za.Y+(55),bd.Z),VL(("Bay l\195\170n \196\145\225\187\137nh \196\144\225\186\161i Th\225\187\165..."),("Climbing Great Tree...")),(40))then
+    return false 
+   end
+  end
+ end
  if not OQ(Za,VL(("V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysterious Force)..."),("Entering Temple of Time...")),(7))then
  return false 
 end
@@ -7329,15 +7558,126 @@ local nu=false
 local lw=(0)
 local u3=("")
 local v4ProgPath=S1 ..("/v4_prog_")..tostring(th.Name)..(".json")
+local STAIR_FOOT_POS=Vector3 .new(28981.5,14888.4,-120.2)
+local ANCIENT_CLOCK_FALLBACK=Vector3 .new(29551.0,15069.0,-85.0)
+local function findAncientClock()
+ CG()
+ local tMap=Zc(workspace,("Map"),("Temple of Time"))
+ local leverModel=tMap and tMap:FindFirstChild(("Lever"))
+ local bestPos,bestPrompt,bestClick=nil,nil,nil
+ local function partPos(inst)
+  if not inst then return nil end
+  if inst:IsA(("BasePart"))then return inst.Position end
+  if inst:IsA(("Model"))then
+   local okP,pv=pcall(inst.GetPivot,inst)
+   if okP and typeof(pv)==("CFrame")then return pv.Position end
+  end
+  local p=inst.Parent
+  while p and p~=workspace do
+   if p:IsA(("BasePart"))then return p.Position end
+   if p:IsA(("Model"))then
+    local okP,pv=pcall(p.GetPivot,p)
+    if okP and typeof(pv)==("CFrame")then return pv.Position end
+   end
+   p=p.Parent
+  end
+  return nil
+ end
+ if tMap then
+  for _,d in ipairs(tMap:GetDescendants())do
+   if(not leverModel or not d:IsDescendantOf(leverModel))then
+    if d:IsA(("ProximityPrompt"))then
+     local pp=partPos(d)
+     if pp and(pp.X>(29050)or pp.Y>(14965))then
+      bestPos,bestPrompt=pp,d break
+     end
+    elseif d:IsA(("ClickDetector"))and not bestClick then
+     local cp=partPos(d)
+     if cp and(cp.X>(29050)or cp.Y>(14965))then
+      bestPos,bestClick=cp,d
+     end
+    end
+   end
+  end
+  if not bestPos then
+   for _,d in ipairs(tMap:GetDescendants())do
+    if(d:IsA(("BasePart"))or d:IsA(("Model")))and(not leverModel or not d:IsDescendantOf(leverModel))then
+     local nm=string.lower((tostring(d.Name or ("")):gsub(("%s+"),(""))))
+     if string.find(nm,("templeclock"),(1),true)or string.find(nm,("ancientclock"),(1),true)or nm==("clock")then
+      local cp=partPos(d)
+      if cp then
+       bestPos=cp
+       bestPrompt=d:FindFirstChildWhichIsA(("ProximityPrompt"),true)
+       bestClick=d:FindFirstChildWhichIsA(("ClickDetector"),true)
+       break
+      end
+     end
+    end
+   end
+  end
+ end
+ if not bestPos then
+  local npcs=workspace:FindFirstChild(("NPCs"))
+  if npcs then
+   for _,n in ipairs(npcs:GetChildren())do
+    local nm=string.lower((tostring(n.Name or ("")):gsub(("%s+"),(""))))
+    if string.find(nm,("templeclock"),(1),true)or string.find(nm,("ancientclock"),(1),true)then
+     bestPos=partPos(n)break
+    end
+   end
+  end
+ end
+ return bestPos or ANCIENT_CLOCK_FALLBACK,bestPrompt,bestClick
+end
+local function interactAncientClock()
+ if _g()~=("Sea3")then return false end
+ if not Tj()then
+  if not yp()then return false end
+ end
+ if type(th.RequestStreamAroundAsync)==("function")then
+  pcall(th.RequestStreamAroundAsync,th,ANCIENT_CLOCK_FALLBACK,1.5)
+ end
+ local clkPos,clkPrompt,clkClick=findAncientClock()
+ local _,_,hrp=xK()
+ if hrp and(hrp.Position-clkPos).Magnitude>(280)and(hrp.Position-STAIR_FOOT_POS).Magnitude>(90)then
+  OQ(STAIR_FOOT_POS,VL(("\196\144ang l\195\170n c\225\186\167u thang \196\144\225\187\147ng H\225\187\147 C\225\187\149..."),("Climbing stairs to Ancient Clock...")),(22))
+  if type(th.RequestStreamAroundAsync)==("function")then
+   pcall(th.RequestStreamAroundAsync,th,ANCIENT_CLOCK_FALLBACK,1.5)
+  end
+  clkPos,clkPrompt,clkClick=findAncientClock()
+ end
+ if not OQ(clkPos,VL(("\196\144ang t\225\187\155i \196\144\225\187\147ng H\225\187\147 C\225\187\149 g\225\186\175n Gear..."),("Moving to Ancient Clock to socket Gear...")),(7))then
+  return false
+ end
+ clkPos,clkPrompt,clkClick=findAncientClock()
+ if clkPrompt and type(fireproximityprompt)==("function")then
+  pcall(fireproximityprompt,clkPrompt,(1))
+ end
+ if clkClick and type(fireclickdetector)==("function")then
+  pcall(fireclickdetector,clkClick)
+ end
+ task.wait(0.28)
+ return true
+end
+kS._VisitAncientClock=interactAncientClock
 local function trySpendClockPoint(qi)
  local bi=Wl(qi)
  local tried={}
  local candidates={}
- if bi then
+ local rLv=tonumber(type(qi)==("table")and qi.RaceLevel)or (0)
+ local rDet=type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails or{}
+ local cntA=tonumber(rDet.A)or (0)
+ local cntB=tonumber(rDet.B)or (0)
+ local totalAB=cntA+cntB
+ if rLv<(2)then
+  table.insert(candidates,("Gear1"))
+ end
+ if bi and not table.find(candidates,bi)then
   table.insert(candidates,bi)
  end
- for _,sl in ipairs({("Gear4"),("Gear3"),("Gear2"),("Gear1")})do
-  if sl~=bi then
+ local slotOrder=(rLv>=(2)and totalAB>=(3))and{("Gear2"),("Gear3"),("Gear4"),("Gear1")}or{("Gear4"),("Gear3"),("Gear2"),("Gear1")}
+ for _,sl in ipairs(slotOrder)do
+  if not table.find(candidates,sl)then
    table.insert(candidates,sl)
   end
  end
@@ -7348,11 +7688,22 @@ local function trySpendClockPoint(qi)
   end
   local pref=bT[slot]or ("Omega")
   local alt=(pref==("Alpha"))and ("Omega")or ("Alpha")
-  for _,choice in ipairs({pref,alt})do
-   local key=slot..(":")..choice
+  -- On Trial 5 (totalAB == 3), one color is already maxed at 2/2, so try the missing color FIRST!
+  local choices
+  if slot==("Gear1")then
+   choices={pref,alt,("A"),("B")}
+  elseif totalAB>=(3)and cntA>=(2)and cntB<(2)then
+   choices={("Omega"),("Alpha"),("B"),("A")}
+  elseif totalAB>=(3)and cntB>=(2)and cntA<(2)then
+   choices={("Alpha"),("Omega"),("A"),("B")}
+  else
+   choices={pref,alt,("A"),("B")}
+  end
+  for _,choice in ipairs(choices)do
+   local key=slot..(":")..tostring(choice)
    if not tried[key]then
     tried[key]=true
-    Le(VL(("\196\144ang g\225\186\175n Gear "),("Spending Gear "))..slot..(" (")..choice..(")..."))
+    Le(VL(("\196\144ang g\225\186\175n Gear "),("Spending Gear "))..slot..(" (")..tostring(choice)..(")..."))
     Te(("TempleClock"),("SpendPoint"),slot,choice)
     local nextQi=Te(("TempleClock"),("Check"))
     if type(nextQi)==("table")then
@@ -7361,6 +7712,17 @@ local function trySpendClockPoint(qi)
       spentSlot,spentKind=slot,choice
       break
      end
+    end
+   end
+  end
+  if(type(qi)==("table")and qi.HadPoint)and slot==("Gear1")then
+   Te(("TempleClock"),("SpendPoint"),("Gear1"))
+   local nextQi=Te(("TempleClock"),("Check"))
+   if type(nextQi)==("table")then
+    qi=nextQi
+    if not qi.HadPoint then
+     spentSlot,spentKind=("Gear1"),pref
+     break
     end
    end
   end
@@ -7426,7 +7788,7 @@ end
  rM(true)
 end
 local jC=tostring(tb(("Race"))or (""))if jC~=("")and u3~=("")and jC~=u3 then
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false kS.HasColorGear=false kS.ClockCheckedInSession=false 
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false kS.HasColorGear=false kS.ClockCheckedInSession=false kS.ClockRemoteValid=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) 
 end
  if jC~=("")then
  u3=jC 
@@ -7461,30 +7823,49 @@ local j7=type(qi.RaceDetails)==("table")and qi.RaceDetails or{}
 local VF=tonumber(qi.RaceLevel)or (0)if Fn(qi)then
  rM(true)
 end
- if Ud and qi.HadPoint and type(qi.RaceDetails)==("table")then
-  qi,BZ,xX=trySpendClockPoint(qi)
-  if type(qi)==("table")and qi.HadPoint and Tj()and not kS.TrialSyncWaiting and not(kS.CountAt and(os.clock()-kS.CountAt<(16)))and not JU()and not PvpPhase.Waiting()then
-   local tMap=Zc(workspace,("Map"),("Temple of Time"))
-   local clkObj=tMap and(tMap:FindFirstChild(("TempleClock"),true)or tMap:FindFirstChild(("AncientClock"),true))
-   local clkPos=(clkObj and(clkObj:IsA(("BasePart"))and clkObj.Position or clkObj:GetPivot().Position))or Vector3 .new(28552.0,14953.0,-38.0)
-   if OQ(clkPos,VL(("\196\144ang t\225\187\155i \196\144\225\187\147ng H\225\187\147 C\225\187\149 g\225\186\175n Gear..."),("Moving to Ancient Clock to socket Gear...")),(9))then
-    qi,BZ,xX=trySpendClockPoint(qi)
-   end
-  end
-  -- If Trial 5 unlocked the spare opposite-color gear (A+B >= 4), restore the user's configured A-B-A active colors!
-  local afterDetails=type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails or nil
-  local afterAB=afterDetails and((tonumber(afterDetails.A)or (0))+(tonumber(afterDetails.B)or (0)))or (0)
-  if BZ and afterAB>=(4)and not(type(qi)==("table")and qi.HadPoint)then
-   for _,slot in ipairs({("Gear2"),("Gear3"),("Gear4")})do
-    if bT[slot]then
-     Te(("TempleClock"),("SpendPoint"),slot,bT[slot])
+  if Ud and qi.HadPoint and type(qi.RaceDetails)==("table")then
+   qi,BZ,xX=trySpendClockPoint(qi)
+   if type(qi)==("table")and qi.HadPoint and not kS.TrialSyncWaiting and not(kS.CountAt and(os.clock()-kS.CountAt<(16)))and not JU()and not PvpPhase.Waiting()and not zQ()and not(DJ()and not Tj())then
+    if interactAncientClock()then
+     qi=Te(("TempleClock"),("Check"))or qi
+     qi,BZ,xX=trySpendClockPoint(qi)
+     if type(qi)==("table")and qi.HadPoint then
+      interactAncientClock()
+      qi=Te(("TempleClock"),("Check"))or qi
+      qi,BZ,xX=trySpendClockPoint(qi)
+     end
     end
+    if type(qi)==("table")and qi.HadPoint then
+     kS.ClockSpendFailCount=(tonumber(kS.ClockSpendFailCount)or (0))+(1)
+    else
+     kS.ClockSpendFailCount=(0)
+    end
+   elseif not(type(qi)==("table")and qi.HadPoint)then
+    kS.ClockSpendFailCount=(0)
    end
-   qi=Te(("TempleClock"),("Check"))or qi
+   -- If Trial 5 unlocked the spare opposite-color gear (A+B >= 4), restore the user's configured A-B-A active colors!
+   local afterDetails=type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails or nil
+   local afterAB=afterDetails and((tonumber(afterDetails.A)or (0))+(tonumber(afterDetails.B)or (0)))or (0)
+   if BZ and afterAB>=(4)and not(type(qi)==("table")and qi.HadPoint)then
+    for _,slot in ipairs({("Gear2"),("Gear3"),("Gear4")})do
+     if bT[slot]then
+      Te(("TempleClock"),("SpendPoint"),slot,bT[slot])
+     end
+    end
+    qi=Te(("TempleClock"),("Check"))or qi
+   end
   end
- end
- kS.ClockCheckedInSession=true
- kS.HasUnspentClockPoint=(type(qi)==("table")and qi.HadPoint==true)or false 
+  local clockValid=Fn(qi)
+  if clockValid then
+   kS.ClockRemoteValid=true
+   kS.ClockCheckedInSession=true
+  elseif Tj()then
+   kS.ClockCheckedInSession=true
+  end
+  kS.HasUnspentClockPoint=(type(qi)==("table")and qi.HadPoint==true)or false
+  if not kS.HasUnspentClockPoint then
+   kS.ClockSpendFailCount=(0)
+  end
  j7=(type(qi)==("table")and type(qi.RaceDetails)==("table")and qi.RaceDetails)or j7 VF=(type(qi)==("table")and tonumber(qi.RaceLevel))or VF kS.RaceLevel=VF 
 local totalAB=(tonumber(j7 .A)or (0))+(tonumber(j7 .B)or (0))
 local y_=(VF>=(2))and (1)or (0)kS.GearCount=math.min(y_+totalAB,(4))
@@ -7704,26 +8085,35 @@ end
 end
 local ZB={{Name=("Diamond"),Pos=Vector3 .new(-1576.71,198.59,13.72)},{Name=("Jeremy"),Pos=Vector3 .new(2006.92,448.95,853.98)},{Name=("Orbitus"),Pos=Vector3 .new(-2172.73,103.32,-4015.02)},}
 local l0={}
+local ghostMobSkip=setmetatable({},{__mode=("k")})
+local patrolIdx=(0)
+local lastPatrolStepAt=(0)
 local 
 function Mh(iu,Xy)
 local oy=workspace:FindFirstChild(("Enemies"))if not oy then
  return nil 
 end
+local nowM=os.clock()
 local Td,kK=nil,math.huge 
+local fallbackMob,fallbackDist=nil,math.huge
 local YA,cM,rK=xK()
 local xE=Xy or(rK and rK.Position)or nil for ff,QN in ipairs(oy:GetChildren())do
- if kS._MatchMob(iu,QN.Name)and not C3:GetPlayerFromCharacter(QN)then
+ if iu[QN.Name]and not C3:GetPlayerFromCharacter(QN)then
 local eg,cY,SH=rq(QN)if eg and SH and SH.Position.Y>-(250)then
  if not xE then
  return QN 
 end
-local vX=(SH.Position-xE).Magnitude if vX<kK then
+local vX=(SH.Position-xE).Magnitude
+local skipUntil=ghostMobSkip[QN]
+if skipUntil and nowM<skipUntil then
+ if vX<fallbackDist then fallbackDist=vX fallbackMob=QN end
+elseif vX<kK then
  kK=vX Td=QN 
 end
 end
 end
 end
- return Td 
+ return Td or fallbackMob 
 end
 local 
 function LT(uw)
@@ -7731,7 +8121,7 @@ local BD=Mh(uw)if BD then
  return BD 
 end
  for FI,AI in ipairs(zs:GetChildren())do
- if kS._MatchMob(uw,AI.Name)and rq(AI)then
+ if uw[AI.Name]and rq(AI)then
  return AI 
 end
 end
@@ -7742,99 +8132,110 @@ function uy(G9)
 local zU=Zc(workspace,("_WorldOrigin"),("EnemySpawns"))if not zU then
  return nil 
 end
-local sj,JG,rP=xK()
-local xu,RE=nil,math.huge for cm,R3 in ipairs(zU:GetChildren())do
- if kS._MatchMob(G9,R3 .Name)then
+local spawns={}
+for cm,R3 in ipairs(zU:GetChildren())do
+local w4=(R3 .Name:gsub(("%s*%[Lv%.?%s*%d+%]%s*"),("")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))if G9[R3 .Name]or G9[w4]then
 local i6=R3:IsA(("BasePart"))and R3 .Position or R3:GetPivot().Position 
-local ju=rP and(i6-rP.Position).Magnitude or (0)if ju<RE then
- RE=ju xu=i6 
+table.insert(spawns,i6)
 end
 end
+if#spawns==(0)then return nil end
+if(os.clock()-lastPatrolStepAt)>=1.6 then
+ lastPatrolStepAt=os.clock()
+ patrolIdx=(patrolIdx%#spawns)+(1)
 end
- return xu 
+if patrolIdx<(1)or patrolIdx>#spawns then patrolIdx=(1)end
+return spawns[patrolIdx]
+end
+local function hasKataHazardNear(pos)
+ local wo=workspace:FindFirstChild(("_WorldOrigin"))
+ if not wo then return false end
+ for _,ch in ipairs(wo:GetChildren())do
+  local nm=ch.Name
+  if nm==("Ring")or nm==("MochiSwirl")or string.find(nm,("Mochi"),(1),true)then
+   local hp=ch:IsA(("BasePart"))and ch.Position or(ch:IsA(("Model"))and ch:GetPivot().Position)or nil
+   if hp and(hp-pos).Magnitude<(55)then
+    return true
+   end
+  end
+ end
+ return false
 end
 local 
 function eM(wo,zA,Z6,UD)
- if type(kS._EquipMelee)==("function")then
-  kS._EquipMelee()
- end
 local cX={}for i7,a3 in ipairs(wo)do
  cX[a3]=true 
 end
 local tU=Mh(cX)if not tU then
 local uG=nil for rD,kk in ipairs(zs:GetChildren())do
- if kS._MatchMob(cX,kk.Name)then
+ if cX[kk.Name]then
 local M2,hX,nY=rq(kk)if M2 and nY and nY.Position.Y>-(100)then
  uG=nY.Position break 
 end
 end
 end
-local zP=uG or uy(cX)or zA if zP then
- local waitSpot=Vector3 .new(zP.X,math.max(zP.Y,(4))+(14),zP.Z)
- Qa(waitSpot,Z6,(18),nil,UD,false)
- if type(kS._EquipMelee)==("function")then
-  kS._EquipMelee()
+local zP=uy(cX)or uG or zA if zP then
+ if type(th.RequestStreamAroundAsync)==("function")then
+  pcall(th.RequestStreamAroundAsync,th,zP,1.5)
  end
- local streamWait=os.clock()+0.95
- while fg()and l3 .Enabled and not k3()and os.clock()<streamWait do
-  if UD and UD()then break end
-  tU=Mh(cX)
-  if tU then break end
-  task.wait(0.08)
- end
+ local waitSpot=Vector3 .new(zP.X,math.max(zP.Y,(8))+(18),zP.Z)
+ Qa(waitSpot,Z6,(22),nil,UD,false)
 end
- tU=tU or Mh(cX)if not tU then
+ tU=Mh(cX)if not tU then
  return false 
 end
 end
-local Ec,ci,jo=rq(tU)if not Ec or not jo then
+local Ec,ci,jo=rq(tU)if not Ec or not ci or not jo then
  return false 
 end
-local initMobY=jo.Position.Y
-local floorMin=(initMobY>-(55))and math.min(initMobY-(12),(3))or-(85)
-local baseMobY=math.max(initMobY,floorMin)
-local CM=Vector3 .new(jo.Position.X,baseMobY+(11.5),jo.Position.Z+(3.0))
-local lookInit=Vector3 .new(jo.Position.X,baseMobY+(11.5),jo.Position.Z)
-local RL,wT,cT=xK()if cT and(cT.Position-CM).Magnitude>(32)then
- local useNoTp=(CM.Y>(2500)and CM.Y<(6500))
- if not Qa(CM,Z6,(12),lookInit,UD,useNoTp)and not Mh(cX)then
+local isKataBoss=(tU.Name==("Cake Prince")or tU.Name==("Dough King"))
+local hoverOffset=isKataBoss and 14.5 or 13.0
+-- Lock cluster anchor without upward baseMobY ratcheting so player NEVER drifts out of M1 range!
+local anchorPos=jo.Position
+local CM=Vector3 .new(anchorPos.X,anchorPos.Y+hoverOffset,anchorPos.Z)
+local RL,wT,cT=xK()if cT and(cT.Position-CM).Magnitude>(48)then
+ if not Qa(CM,Z6,(18),nil,UD,false)then
  return false 
 end
 else
- Qa(CM,Z6,(12),lookInit,UD,true)
+ Qa(CM,Z6,(18),nil,UD,true)
 end
-if type(kS._EquipMelee)==("function")then
- kS._EquipMelee()
-end
-local isBossTarget=(cX[("Dough King")]==true or cX[("Cake Prince")]==true or cX[("Jeremy")]==true or cX[("Diamond")]==true or cX[("Orbitus")]==true or(ci.MaxHealth and ci.MaxHealth>=(250000)))
-local lastHp=ci.Health
-local lastHpDropAt=os.clock()
-local lastSkillAt=(0)
-local LZ=os.clock()while fg()and l3 .Enabled and not k3()and(os.clock()-LZ)<6.5 do
+local LZ=os.clock()
+local lastDmgAt=os.clock()
+local bestHp=ci.Health
+while fg()and l3 .Enabled and not k3()and(os.clock()-LZ)<6.0 do
  if UD and UD()then
  break 
 end
-local DZ,ZC,op=rq(tU)if not DZ or not op or op.Position.Y<=-(160)or not tU:IsDescendantOf(workspace)then
+local DZ,ZC,op=rq(tU)if not DZ or not ZC or not op or op.Position.Y<=-(180)or not tU:IsDescendantOf(workspace)then
  break 
 end
- if op.Position.Y<(initMobY-(95))and op.Position.Y<-(40)then
-  break
- end
 local BR,ul,CT=xK()if not BR or not CT then
  break 
 end
- if type(kS._EquipMelee)==("function")then
-  kS._EquipMelee()
+ if ZC.Health<bestHp then
+  bestHp=ZC.Health
+  lastDmgAt=os.clock()
+ elseif(os.clock()-lastDmgAt)>=2.6 and(CT.Position-op.Position).Magnitude<(32)then
+  -- Zero-damage desynced ghost mob: skip for 10s and stream fresh mobs!
+  ghostMobSkip[tU]=os.clock()+10.0
+  break
  end
-local safeMobY=math.max(op.Position.Y,floorMin)
-baseMobY=safeMobY
-local hoverPos=Vector3 .new(op.Position.X,safeMobY+(11.5),op.Position.Z+(3.0))
-local lookPos=Vector3 .new(op.Position.X,safeMobY+(11.5),op.Position.Z)
-local bringPos=Vector3 .new(op.Position.X,safeMobY+(1.8),op.Position.Z)
- if(CT.Position-hoverPos).Magnitude>(30)then
-  Qa(hoverPos,Z6,(10),lookPos,UD,false)
+ if not isKataBoss and(Vector3 .new(op.Position.X,(0),op.Position.Z)-Vector3 .new(anchorPos.X,(0),anchorPos.Z)).Magnitude>(38)then
+  anchorPos=op.Position
+ elseif isKataBoss then
+  anchorPos=op.Position
+ end
+ local targetY=op.Position.Y+hoverOffset
+ if isKataBoss and hasKataHazardNear(op.Position)then
+  targetY=op.Position.Y+36.0
+ end
+ local hoverPos=Vector3 .new(op.Position.X,targetY,op.Position.Z)
+ local bringPos=Vector3 .new(anchorPos.X,op.Position.Y,anchorPos.Z)
+ if(CT.Position-hoverPos).Magnitude>(65)then
+  Qa(hoverPos,Z6,(18),nil,UD,false)
  else
-  Qa(hoverPos,Z6,(12),lookPos,UD,true)
+  Qa(hoverPos,Z6,(18),nil,UD,true)
   CT.AssemblyLinearVelocity=Vector3 .zero CT.AssemblyAngularVelocity=Vector3 .zero 
   if kS.Phase==("TRAINING")then
    local rEn=BR:FindFirstChild(("RaceEnergy"))
@@ -7843,20 +8244,10 @@ local bringPos=Vector3 .new(op.Position.X,safeMobY+(1.8),op.Position.Z)
     L4()
    end
   end
-  local zv=sw(bringPos,cX,(320),nil,nil,tU)
+  local zv=isKataBoss and{}or sw(bringPos,cX,(295),nil,nil,tU)
   O7(tU,zv)
-  if ZC.Health<lastHp then
-   lastHp=ZC.Health
-   lastHpDropAt=os.clock()
-  elseif(isBossTarget or(os.clock()-lastHpDropAt)>1.8)and(os.clock()-lastSkillAt)>1.4 and type(kS._QuickMeleeSkill)==("function")then
-   lastSkillAt=os.clock()
-   kS._QuickMeleeSkill(tU,op)
-  end
  end
- task.wait(0.08)
-end
-local _,_,endHrp=xK()if endHrp then
- Qa(Vector3 .new(endHrp.Position.X,math.max(endHrp.Position.Y,baseMobY+(11.5)),endHrp.Position.Z),nil,(14),nil,nil,true)
+ task.wait(0.07)
 end
  return true 
 end
@@ -8147,19 +8538,23 @@ end
  tr(PN)
 local o1=Zc(workspace,("_WorldOrigin"),("Locations"))
 local c9=os.clock()if Q4[I8]then
- if type(kS._EquipMelee)==("function")then
-  kS._EquipMelee()
- end
  L4()
 local QQ=(I8==("Human"))and ("Trial of Strength")or ("Trial of Carnage")
 local ES=o1 and o1:FindFirstChild(QQ)
-local g9=(ES and ES:IsA(("BasePart"))and ES.Position)or Q4[I8]
+local trialMap=Zc(workspace,("Map"),(I8==("Human"))and ("HumanTrial")or ("GhoulTrial"))
+local mapPos=nil
+if trialMap then
+ local okP,pv=pcall(trialMap.GetPivot,trialMap)
+ if okP and typeof(pv)==("CFrame")then mapPos=pv.Position end
+end
+local g9=(ES and ES:IsA(("BasePart"))and ES.Position)or mapPos or Q4[I8]
 local il=II.Health/math.max(II.MaxHealth,(1))if il<0.38 then
  FA=math.max(FA,c9+3.0)
 end
  if c9<FA and il<0.72 then
 local TG=c9*2.4 
-local bY=g9+Vector3 .new(math.cos(TG)*(24),(92),math.sin(TG)*(24))Qa(bY,VL(("Trial ")..I8 ..(": \196\144ang l\198\161 l\225\187\173ng h\225\187\147i m\195\161u an to\195\160n (")..math.floor(il*(100))..("% HP)..."),("Trial: Safe air regen...")),(12),nil,
+local bY=Vector3 .new(Yq.Position.X+math.cos(TG)*(20),math.max(Yq.Position.Y+(55),g9 .Y+(35)),Yq.Position.Z+math.sin(TG)*(20))
+Qa(bY,VL(("Trial ")..I8 ..(": \196\144ang l\198\161 l\225\187\173ng h\225\187\147i m\195\161u an to\195\160n (")..math.floor(il*(100))..("% HP)..."),("Trial: Safe air regen...")),(12),nil,
 function()return not N8()
 end
 )return 
@@ -8167,22 +8562,24 @@ end
 local dg=workspace:FindFirstChild(("Enemies"))
 local Cj=nil 
 local aO=nil 
-local NX=(1400)if dg then
+local NX=(1800)if dg then
  for uQ,Cl in ipairs(dg:GetChildren())do
-local _V,Vr,pf=rq(Cl)if _V and Vr and pf and pf.Position.Y>-(250)then
-local xD=(pf.Position-g9).Magnitude 
-local Zm=(pf.Position-Yq.Position).Magnitude 
-local ZY=math.min(xD,Zm)if ZY<(1400)then
-local TU=hc[Cl]if TU and c9<TU then
- if not aO then
- aO=Cl 
-end
-elseif ZY<NX then
- NX=ZY Cj=Cl 
-end
-end
-end
-end
+  if not C3:GetPlayerFromCharacter(Cl)then
+   local _V,Vr,pf=rq(Cl)if _V and Vr and Vr.MaxHealth>(5)and pf and pf.Position.Y>-(250)then
+    local xD=(pf.Position-g9).Magnitude 
+    local Zm=(pf.Position-Yq.Position).Magnitude 
+    local ZY=math.min(xD,Zm)
+    if mapPos then ZY=math.min(ZY,(pf.Position-mapPos).Magnitude)end
+    if ZY<(1800)then
+     local TU=hc[Cl]if TU and c9<TU then
+      if not aO then aO=Cl end
+     elseif ZY<NX then
+      NX=ZY Cj=Cl 
+     end
+    end
+   end
+  end
+ end
 end
  Cj=Cj or aO if Cj then
 local lx,Sk,WK=rq(Cj)
@@ -8191,32 +8588,34 @@ local BE,tK,BV=xK()if lx and Sk and WK and BV then
  Zk=Cj Br=Sk.Health z3=c9 
 elseif Sk.Health<Br then
  Br=Sk.Health z3=c9 
-elseif(c9-z3)>3.4 and(BV.Position-WK.Position).Magnitude<(65)then
- hc[Cj]=c9+12.0 Zk=nil 
+elseif(c9-z3)>2.6 and(BV.Position-WK.Position).Magnitude<(36)then
+ hc[Cj]=c9+10.0 Zk=nil 
 end
-local IU=c9*2.6 
-local safeTrialY=math.max(WK.Position.Y+(11.5),g9 .Y+(6))
-local oH=Vector3 .new(WK.Position.X+math.cos(IU)*(3.5),safeTrialY,WK.Position.Z+math.sin(IU)*(3.5))
-local trialLook=Vector3 .new(WK.Position.X,safeTrialY,WK.Position.Z)
-if(BV.Position-oH).Magnitude>(30)then
- Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang \195\161p s\195\161t di\225\187\135t qu\195\161i / Boss..."),("Trial: Engaging mobs...")),(12),trialLook,
+local IU=c9*2.4 
+-- Anchor strictly +13.0 studs above the live mob WK.Position.Y (NEVER g9.Y+8, because Trial of Carnage's Location part floats 50-90 studs above the floor!)
+local safeTrialY=math.max(WK.Position.Y+(13.0),-(150))
+local oH=Vector3 .new(WK.Position.X+math.cos(IU)*(2.8),safeTrialY,WK.Position.Z+math.sin(IU)*(2.8))if(BV.Position-oH).Magnitude>(26)then
+ Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang \195\161p s\195\161t di\225\187\135t qu\195\161i / Boss..."),("Trial: Engaging mobs...")),(14),nil,
 function()return not N8()
 end
-,false)
+)
 else
- Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang di\225\187\135t qu\195\161i an to\195\160n tr\195\170n kh\195\180ng..."),("Trial: Clearing mobs safely...")),(14),trialLook,function()return not N8()end,true)
+ Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang di\225\187\135t qu\195\161i an to\195\160n tr\195\170n kh\195\180ng..."),("Trial: Clearing mobs safely...")),(18),nil,function()return not N8()end)
  if N8()then
-  if type(kS._EquipMelee)==("function")then kS._EquipMelee()end
-  local trialBringPos=Vector3 .new(WK.Position.X,math.max(WK.Position.Y,g9 .Y-(2))+(1.8),WK.Position.Z)local yf=sw(trialBringPos,nil,(360),g9,(950),Cj)O7(Cj,yf)
-  if(Sk.MaxHealth>=(180000)or(c9-z3)>1.4)and type(kS._QuickMeleeSkill)==("function")then
-   kS._QuickMeleeSkill(Cj,WK)
-  end
+  local trialBringPos=WK.Position
+  local yf=sw(trialBringPos,nil,(340),WK.Position,(900),Cj)
+  O7(Cj,yf)
  end
  if not N8()then m1()end
 end
 end
 else
-local k9=g9+Vector3 .new((0),(40),(0))Qa(k9,VL(("Trial ")..I8 ..(": Treo tr\195\170n kh\195\180ng \196\145\225\187\163i \196\145\225\187\163t qu\195\161i ti\225\186\191p theo..."),("Trial: Hovering for next wave...")),(16),nil,
+ local waitOrigin=mapPos or g9
+ if type(th.RequestStreamAroundAsync)==("function")then
+  pcall(th.RequestStreamAroundAsync,th,waitOrigin,1.2)
+ end
+ local k9=Vector3 .new(waitOrigin.X,math.min(waitOrigin.Y+(18),Yq.Position.Y+(25)),waitOrigin.Z)
+ Qa(k9,VL(("Trial ")..I8 ..(": Treo tr\195\170n kh\195\180ng \196\145\225\187\163i \196\145\225\187\163t qu\195\161i ti\225\186\191p theo..."),("Trial: Hovering for next wave...")),(16),nil,
 function()return not N8()
 end
 )
@@ -8358,12 +8757,15 @@ do
   return true
  end
  kS.IsV4TargetCompleted=function()
-  if not kS.StatusSynced or kS.HasUnspentClockPoint then
+  if not kS.StatusSynced then
    return false
   end
   local cfgTier=math.clamp(tonumber(l3 .Main and l3 .Main.Tier)or (6),(1),(6))
   local trainAndMainGearsDone=(kS.UpgradeCode==(5)and(tonumber(kS.GearCount)or (0))>=(4))or(cfgTier<(6)and(tonumber(kS.CurrentTier)or (0))>=cfgTier)
   if not trainAndMainGearsDone then
+   return false
+  end
+  if kS.HasUnspentClockPoint and(tonumber(kS.ClockSpendFailCount)or (0))<(2)then
    return false
   end
   if l3 .UpgradeColorGear==true then
@@ -8394,20 +8796,23 @@ do
     end
     Qy(sF,dm)
    end
-   local wasAutoStopped=(kS.AutoStoppedByFullGear==true)or(type(l3 ._AutoStoppedMain)==("table")and l3 ._AutoStoppedMain.Active==true)
-   if fromColorToggle and wasAutoStopped and not l3 .Enabled then
+   kS.ClockSpendFailCount=(0)
+   kS.CompletedStopMsg=nil
+   if fromColorToggle then
     kS.AutoStoppedByFullGear=false
     kS.AutoStoppedAtRace=nil
     l3 ._AutoStoppedMain=nil
-    kS.CompletedStopMsg=nil
-    l3 .Enabled=true
-    if ec and ec.EnableKaitunToggle then
-     ec.EnableKaitunToggle.Set(true,false)
+    if not l3 .Enabled then
+     l3 .Enabled=true
+     if ec and ec.EnableKaitunToggle then
+      ec.EnableKaitunToggle.Set(true,false)
+     end
     end
     Qy(aE,l3)
     JS(false)
    end
    if l3 .Enabled then
+    Qp=(0)
     V5(("RACE_SWITCHED"),false,{allMainsDone=false,switchedToRace=curRace})
    end
   end
@@ -8470,47 +8875,12 @@ local ov do
 local rY=Vector3 .new(-(9515),(172),(5785))
 local Tr=Vector3 .new(-(2077),(70),-(12320))
 local X4=Vector3 .new(-5075.509,314.515,-3150.022)
-local rk={
- bone={
-  Label=("Bone"),
-  Center=rY,
-  Patrols={Vector3 .new(-9545,8,6035),Vector3 .new(-9505,142,5535),Vector3 .new(-9565,8,6055),Vector3 .new(-9485,142,5515)},
-  AllMobs={("Posessed Mummy"),("Possessed Mummy"),("Demonic Soul"),("Living Zombie"),("Reborn Skeleton")},
-  QuestSet={HauntedQuest1=true,HauntedQuest2=true},
-  Quests={
-   {Quest=("HauntedQuest2"),Index=(2),Mob=("Posessed Mummy"),Aliases={("Posessed Mummy"),("Possessed Mummy"),("Posessed Mummies"),("Possessed Mummies"),("X95qc 98}87mp"),("x95qc 98~87mp"),("Xac Uop")},LevelReq=(2050),Giver=("Haunted Castle Quest Giver 2"),Fallback=Vector3 .new(-9516.9,172.1,6078.5),SpawnPos=Vector3 .new(-9565,8,6055)},
-   {Quest=("HauntedQuest2"),Index=(1),Mob=("Demonic Soul"),Aliases={("Demonic Soul"),("Demonic Souls"),("Linh H87gn"),("linh h87gn"),("Linh Hon")},LevelReq=(2025),Giver=("Haunted Castle Quest Giver 2"),Fallback=Vector3 .new(-9516.9,172.1,6078.5),SpawnPos=Vector3 .new(-9525,8,6015)},
-   {Quest=("HauntedQuest1"),Index=(2),Mob=("Living Zombie"),Aliases={("Living Zombie"),("Living Zombies"),("Th95ry Ma"),("th95ry ma"),("Thay Ma"),("Zombie")},LevelReq=(2000),Giver=("Haunted Castle Quest Giver 1"),Fallback=Vector3 .new(-9479.2,141.2,5566.1),SpawnPos=Vector3 .new(-9520,142,5545)},
-   {Quest=("HauntedQuest1"),Index=(1),Mob=("Reborn Skeleton"),Aliases={("Reborn Skeleton"),("Reborn Skeletons"),("B87k X98~98qng"),("b87k x98~98qng"),("Bo Xuong"),("Skeleton")},LevelReq=(1975),Giver=("Haunted Castle Quest Giver 1"),Fallback=Vector3 .new(-9479.2,141.2,5566.1),SpawnPos=Vector3 .new(-9485,142,5515)},
-  },
- },
- cake={
-  Label=("Kata"),
-  Center=Tr,
-  Patrols={Vector3 .new(-2155,70,-12835),Vector3 .new(-1885,38,-12910),Vector3 .new(-1585,38,-12345),Vector3 .new(-2335,38,-12115)},
-  AllMobs={("Head Baker"),("Baking Staff"),("Cake Guard"),("Cookie Crafter")},
-  QuestSet={CakeQuest1=true,CakeQuest2=true},
-  Quests={
-   {Quest=("CakeQuest2"),Index=(2),Mob=("Head Baker"),Aliases={("Head Baker"),("Head Bakers"),("B8691p Tr98~879ng"),("b8691p tr98~879ng"),("Bep Truong")},LevelReq=(2275),Giver=("Cake Quest Giver 2"),Fallback=Vector3 .new(-1927.9,37.8,-12842.5),SpawnPos=Vector3 .new(-2155,70,-12835)},
-   {Quest=("CakeQuest2"),Index=(1),Mob=("Baking Staff"),Aliases={("Baking Staff"),("Baking Staffs"),("Nh95rn Vi95xn"),("nh95rn vi95xn"),("L95pm B95qnh"),("l95pm b95qnh"),("Nhan Vien")},LevelReq=(2250),Giver=("Cake Quest Giver 2"),Fallback=Vector3 .new(-1927.9,37.8,-12842.5),SpawnPos=Vector3 .new(-1885,38,-12910)},
-   {Quest=("CakeQuest1"),Index=(2),Mob=("Cake Guard"),Aliases={("Cake Guard"),("Cake Guards"),("V87] Binh"),("v87] binh"),("B86so V87] B95qnh"),("b86so v87] b95qnh"),("Ve Binh")},LevelReq=(2225),Giver=("Cake Quest Giver 1"),Fallback=Vector3 .new(-2021.3,37.8,-12028.7),SpawnPos=Vector3 .new(-1585,38,-12345)},
-   {Quest=("CakeQuest1"),Index=(1),Mob=("Cookie Crafter"),Aliases={("Cookie Crafter"),("Cookie Crafters"),("B95qnh Quy"),("b95qnh quy"),("Banh Quy")},LevelReq=(2200),Giver=("Cake Quest Giver 1"),Fallback=Vector3 .new(-2021.3,37.8,-12028.7),SpawnPos=Vector3 .new(-2335,38,-12115)},
-  },
- },
-}
+local rk={bone={Label=("Bone"),Center=rY,AllMobs={("Posessed Mummy"),("Demonic Soul"),("Living Zombie"),("Reborn Skeleton")},QuestSet={HauntedQuest1=true,HauntedQuest2=true},Quests={{Quest=("HauntedQuest2"),Index=(2),Mob=("Posessed Mummy"),LevelReq=(2050),Giver=("Haunted Castle Quest Giver 2"),Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest=("HauntedQuest2"),Index=(1),Mob=("Demonic Soul"),LevelReq=(2025),Giver=("Haunted Castle Quest Giver 2"),Fallback=Vector3 .new(-9516.9,172.1,6078.5)},{Quest=("HauntedQuest1"),Index=(2),Mob=("Living Zombie"),LevelReq=(2000),Giver=("Haunted Castle Quest Giver 1"),Fallback=Vector3 .new(-9479.2,141.2,5566.1)},{Quest=("HauntedQuest1"),Index=(1),Mob=("Reborn Skeleton"),LevelReq=(1975),Giver=("Haunted Castle Quest Giver 1"),Fallback=Vector3 .new(-9479.2,141.2,5566.1)},},},cake={Label=("Cake"),Center=Tr,AllMobs={("Head Baker"),("Baking Staff"),("Cake Guard"),("Cookie Crafter")},QuestSet={CakeQuest1=true,CakeQuest2=true},Quests={{Quest=("CakeQuest2"),Index=(2),Mob=("Head Baker"),LevelReq=(2275),Giver=("Cake Quest Giver 2"),Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest=("CakeQuest2"),Index=(1),Mob=("Baking Staff"),LevelReq=(2250),Giver=("Cake Quest Giver 2"),Fallback=Vector3 .new(-1927.9,37.8,-12842.5)},{Quest=("CakeQuest1"),Index=(2),Mob=("Cake Guard"),LevelReq=(2225),Giver=("Cake Quest Giver 1"),Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},{Quest=("CakeQuest1"),Index=(1),Mob=("Cookie Crafter"),LevelReq=(2200),Giver=("Cake Quest Giver 1"),Fallback=Vector3 .new(-2021.3,37.8,-12028.7)},},},}
 local gQ=(0)
 local zT=(0)
 local pu=(0)
 local R0={}
 local du=(0)
-local patrolIdx=(0)
-local lastAcceptedArea=nil
-local lastAcceptedEntry=nil
-local lastAcceptedAt=(0)
-local function isCakeTrainingArea(val)
- local v=string.lower((tostring(val or ("Bone")):gsub(("^%s+"),("")):gsub(("%s+$"),(""))))
- return v==("cake")or v==("kata")or v==("katakuri")or string.find(v,("kata"),(1),true)~=nil or string.find(v,("cake"),(1),true)~=nil or string.find(v,("dough"),(1),true)~=nil
-end
 local 
 function cO()
 local eD,XJ,bh=xK()if not bh then
@@ -8525,65 +8895,78 @@ end
 end
  return false 
 end
+local mobAliases={
+ [("Posessed Mummy")]={("posessed mummy"),("possessed mummy"),("x\195\161c \198\176\225\187\155p"),("xac uop"),("mummy")},
+ [("Demonic Soul")]={("demonic soul"),("linh h\225\187\147n"),("linh hon")},
+ [("Living Zombie")]={("living zombie"),("x\195\161c s\225\187\145ng"),("xac song"),("zombie")},
+ [("Reborn Skeleton")]={("reborn skeleton"),("b\225\187\153 x\198\176\198\161ng"),("bo xuong"),("skeleton")},
+ [("Head Baker")]={("head baker"),("b\225\186\191p tr\198\176\225\187\159ng"),("bep truong")},
+ [("Baking Staff")]={("baking staff"),("nh\195\162n vi\195\170n n\198\176\225\187\155ng"),("nhan vien nuong"),("n\198\176\225\187\155ng b\195\161nh"),("nuong banh")},
+ [("Cake Guard")]={("cake guard"),("v\225\187\135 binh b\195\161nh"),("ve binh banh"),("b\225\186\163o v\225\187\135 b\195\161nh"),("bao ve banh")},
+ [("Cookie Crafter")]={("cookie crafter"),("th\225\187\163 l\195\160m b\195\161nh"),("tho lam banh"),("b\195\161nh quy"),("banh quy"),("cookie")},
+}
+local lastStartedMob=nil
+local lastStartedQuestName=nil
+local mirrorCooldownUntil=(0)
+local mirrorTouchTries=(0)
 local 
 function j4()
 local e2=Zc(th,("PlayerGui"),("Main"),("Quest"))
-local uiVisible=(e2~=nil and e2 .Visible==true)
-local Du,Gr=pcall(
-function()
- local gm=MT(zs:FindFirstChild(("GuideModule")))or MT(Zc(zs,("GuideModule"),("GuideData")))
- return gm and type(gm.Data)==("table")and gm.Data.QuestData or nil 
-end
-)
-if uiVisible and Du and type(Gr)==("table")and type(Gr.InternalQuestName)==("string")and Gr.InternalQuestName~=("")then
-local LC=("")if type(Gr.Info)==("table")then
- if type(Gr.Info.Task)==("table")then
- for _l in pairs(Gr.Info.Task)do
- if type(_l)==("string")and _l~=("")then
- LC=_l break 
-end
-end
-end
- if LC==("")then
- LC=tostring(Gr.Info.Name or (""))
-end
-end
- return true,Gr.InternalQuestName,LC 
-end
-if uiVisible then
-local Ws=Zc(e2,("Container"),("QuestTitle"),("Title"))or e2:FindFirstChild(("Title"),true)
-local X5=(Ws and Ws:IsA(("TextLabel")))and tostring(Ws.Text or (""))or ("")return true,nil,X5 
-end
+-- In Blox Fruits v30.1.7+, GuideModule.Data.QuestData remains cached after quest completion;
+-- Quest UI visibility is the authoritative active-quest gate!
+if not(e2 and e2 .Visible)then
  return false,nil,("")
 end
-local 
-function po(sz,Fe,aliases)if type(sz)~=("string")or sz==("")then
- return false 
-end
-local Zf=string.lower(sz)
-if type(Fe)==("string")and Fe~=("")then
- if sz==Fe or string.find(sz,Fe,(1),true)then
-  return true 
- end
- local T_=string.lower(Fe)
- if string.find(Zf,T_,(1),true)then
-  return true 
- end
- if string.sub(T_,-(1))==("y")then
-  local OC=string.sub(T_,(1),-(2))..("ies")
-  if string.find(Zf,OC,(1),true)then
-   return true 
+local Ws=Zc(e2,("Container"),("QuestTitle"),("Title"))or e2:FindFirstChild(("Title"),true)
+local uiTitle=(Ws and Ws:IsA(("TextLabel")))and tostring(Ws.Text or (""))or ("")
+local Du,Gr=pcall(function()
+ local X9=MT(zs:FindFirstChild(("GuideModule")))or MT(Zc(zs,("GuideModule"),("GuideData")))
+ return X9 and type(X9 .Data)==("table")and X9 .Data.QuestData or nil 
+end)
+if Du and type(Gr)==("table")then
+ local qInternal=(type(Gr.InternalQuestName)==("string")and Gr.InternalQuestName~=(""))and Gr.InternalQuestName or nil
+ local LC=("")
+ if type(Gr.Task)==("table")then
+  for _l in pairs(Gr.Task)do
+   if type(_l)==("string")and _l~=("")then LC=_l break end
   end
  end
+ if LC==("")and type(Gr.Info)==("table")then
+  if type(Gr.Info.Task)==("table")then
+   for _l in pairs(Gr.Info.Task)do
+    if type(_l)==("string")and _l~=("")then LC=_l break end
+   end
+  end
+  if LC==("")then LC=tostring(Gr.Info.Name or (""))end
+ end
+ local combined=(LC~=("")and uiTitle~=(""))and(LC..(" | ")..uiTitle)or(LC~=("")and LC or uiTitle)
+ return true,qInternal,combined
 end
-if type(aliases)==("table")then
- for _,alStr in ipairs(aliases)do
-  if type(alStr)==("string")and alStr~=("")then
-   if string.find(sz,alStr,(1),true)or string.find(Zf,string.lower(alStr),(1),true)then
+return true,nil,uiTitle
+end
+local 
+function po(sz,Fe)if type(sz)~=("string")or sz==("")or type(Fe)~=("string")or Fe==("")then
+ return false 
+end
+ if sz==Fe or string.find(sz,Fe,(1),true)then
+ return true 
+end
+local Zf=foldVi(sz)
+local T_=foldVi(Fe)if string.find(Zf,T_,(1),true)then
+ return true 
+end
+ local aliases=mobAliases[Fe]
+ if aliases then
+  for _,alStr in ipairs(aliases)do
+   if string.find(Zf,foldVi(alStr),(1),true)then
     return true
    end
   end
  end
+ if string.sub(T_,-(1))==("y")then
+local OC=string.sub(T_,(1),-(2))..("ies")if string.find(Zf,OC,(1),true)then
+ return true 
+end
 end
  return false 
 end
@@ -8622,8 +9005,17 @@ end
   kS.StopOnFullGear()
   return true
  end
- if kS.HasUnspentClockPoint then
-  return true
+ -- If there is still an unspent Gear point, attempt socketing at the real Ancient Clock up to 2 times;
+ -- never stay frozen forever in Temple if SpendPoint cannot clear HadPoint!
+ if kS.HasUnspentClockPoint and(tonumber(kS.ClockSpendFailCount)or (0))<(2)then
+  Mg()
+  if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
+   kS.StopOnFullGear()
+   return true
+  end
+  if kS.HasUnspentClockPoint and(tonumber(kS.ClockSpendFailCount)or (0))<(2)then
+   return true
+  end
  end
  if kS.UpgradeCode==(5)and l3 .UpgradeColorGear==true and not kS.HasColorGear then
   return false
@@ -8633,22 +9025,18 @@ end
  else
   m1()
  end
- Le(VL(("96dang r87oi 96d87
-9n Th87oi Gian v87
-9 96e86so ch95{nh 96e87Y Train V4..."),("Exiting Temple of Time to mainland for V4 Training...")))pcall(th.AddTag,th,("Teleporting"))
- pcall(Te,("RaceV4Progress"),("TeleportBack"))
- task.wait(0.35)
- if Tj()then
-  local MC=Te(("requestEntrance"),X4)
-  local t8,Ov,eL=xK()if typeof(MC)==("Vector3")and eL then
-   eL.CFrame=CFrame.new(MC)
-  end
-  task.wait(0.75)
- end
- pcall(th.RemoveTag,th,("Teleporting"))
+ Le(VL(("\196\144ang r\225\187\157i \196\144\225\187\129n Th\225\187\157i Gian v\225\187\129 \196\145\225\186\163o ch\195\173nh \196\145\225\187\131 Train V4..."),("Exiting Temple of Time to mainland for V4 Training...")))pcall(th.AddTag,th,("Teleporting"))
+local MC=Te(("requestEntrance"),X4)
+local t8,Ov,eL=xK()if typeof(MC)==("Vector3")and eL then
+ eL.CFrame=CFrame.new(MC)
+end
+ task.wait(0.85)pcall(th.RemoveTag,th,("Teleporting"))
  local _,Ov2,eL2=xK()
  if Tj()and Ov2 and Ov2 .Health>(0)then
-  Ov2 .Health=(0)task.wait(4.2)
+  Ov2 .Health=(0)
+  pcall(Ov2.ChangeState,Ov2,Enum.HumanoidStateType.Dead)
+  if th.Character then pcall(th.Character.BreakJoints,th.Character)end
+  task.wait(4.2)
  elseif eL2 and type(kS._HoldHoverAt)==("function")then
   kS._HoldHoverAt(eL2 .Position)
  end
@@ -8686,34 +9074,24 @@ local
 function hW(bb)
 local xy=tonumber(tb(("Level")))or (2600)
 local Je,EN,gx=j4()if Je then
-local matchedEntry=nil
-if not EN or bb.QuestSet[EN]then
- for _,kz in ipairs(bb.Quests)do
-  if po(gx,kz.Mob,kz.Aliases)then
-   matchedEntry=kz break 
-  end
- end
- if not matchedEntry and EN and bb.QuestSet[EN]then
-  for _,kz in ipairs(bb.Quests)do
-   if kz.Quest==EN and xy>=kz.LevelReq then
-    matchedEntry=kz break
-   end
-  end
- end
- if not matchedEntry and not EN and lastAcceptedArea==bb.Label and lastAcceptedEntry and(os.clock()-lastAcceptedAt)<(180)then
-  matchedEntry=lastAcceptedEntry
+local iw=nil if not EN or bb.QuestSet[EN]then
+ for M0,kz in ipairs(bb.Quests)do
+ if po(gx,kz.Mob)then
+ iw=kz.Mob break 
+end
+end
+ if not iw and((EN and bb.QuestSet[EN])or(lastStartedQuestName and bb.QuestSet[lastStartedQuestName]))then
+  iw=lastStartedMob or(bb.Quests[(1)]and bb.Quests[(1)].Mob)
  end
 end
- if matchedEntry then
-  return matchedEntry.Mob,matchedEntry.SpawnPos,false 
- end
- lastAcceptedEntry=nil
+ if iw then
+ return iw,false 
+end
+ lastStartedMob=nil lastStartedQuestName=nil
  Te(("AbandonQuest"))task.wait(0.35)
-else
- lastAcceptedEntry=nil
 end
  if os.clock()<du then
- return nil,nil,false 
+ return nil,false 
 end
 local bU=nil for ac,T3 in ipairs(bb.Quests)do
  if xy>=T3 .LevelReq and Mh({[T3 .Mob]=true})then
@@ -8728,44 +9106,88 @@ end
 end
 end
  if not bU then
- du=os.clock()+(60)return nil,nil,false 
+ du=os.clock()+(60)return nil,false 
 end
 local iO,fz,IE=xK()if IE and(IE.Position-bb.Center).Magnitude>(1400)then
- Qa(bb.Center+Vector3 .new((0),(35),(0)),VL(("96dang t87mi b95si Train V4 (")..bb.Label..(")..."),("Moving to ")..bb.Label..(" area...")),(60),nil,nil,false)
+ Qa(bb.Center+Vector3 .new((0),(35),(0)),VL(("\196\144ang t\225\187\155i b\195\163i Train V4 (")..bb.Label..(")..."),("Moving to ")..bb.Label..(" area...")),(60),nil,nil,false)
 end
-local hk=yj(bU.Giver,bU.Quest,bU.Fallback)if Qa(hk+Vector3 .new((0),4.5,(0)),VL(("96dang nh86{n nhi87]m v87u ")..bU.Mob..(" (")..bb.Label..(")..."),("Taking ")..bU.Mob..(" quest...")),(9),nil,nil,false)then
- task.wait(0.20)Te(("StartQuest"),bU.Quest,bU.Index)task.wait(0.30)
+local hk=yj(bU.Giver,bU.Quest,bU.Fallback)if Qa(hk+Vector3 .new((0),3.5,(0)),VL(("\196\144ang nh\225\186\173n nhi\225\187\135m v\225\187\165 ")..bU.Mob..(" (")..bb.Label..(")..."),("Taking ")..bU.Mob..(" quest...")),(7),nil,nil,false)then
+ task.wait(0.18)Te(("StartQuest"),bU.Quest,bU.Index)task.wait(0.28)
 local RU=j4()
 local D1=bU.Quest..tostring(bU.Index)if RU then
- R0[D1]=(0)
- lastAcceptedArea=bb.Label
- lastAcceptedEntry=bU
- lastAcceptedAt=os.clock()
- if type(kS._EquipMelee)==("function")then kS._EquipMelee()end
- return bU.Mob,bU.SpawnPos,true 
+ R0[D1]=(0)lastStartedMob=bU.Mob lastStartedQuestName=bU.Quest return bU.Mob,true 
 else
  R0[D1]=(R0[D1]or (0))+(1)if R0[D1]>=(3)then
- R0[D1]=(0)du=os.clock()+(45)
+ R0[D1]=(0)du=os.clock()+(35)
 end
 end
 end
- return bU.Mob,bU.SpawnPos,false 
+ return bU.Mob,false 
+end
+local function enterKataMirrorPortal()
+ if os.clock()<mirrorCooldownUntil then return false end
+ local cakeLoaf=Zc(workspace,("Map"),("CakeLoaf"))
+ local bigMirror=cakeLoaf and cakeLoaf:FindFirstChild(("BigMirror"))
+ local mirMain=bigMirror and bigMirror:FindFirstChild(("Main"))
+ local mirOther=bigMirror and bigMirror:FindFirstChild(("Other"))
+ local portalOpen=false
+ if mirOther and mirOther:IsA(("BasePart"))and mirOther.Transparency<(0.95)then
+  portalOpen=true
+ end
+ local bossAny=LT({[("Dough King")]=true,[("Cake Prince")]=true})
+ if not portalOpen and not bossAny then
+  mirrorTouchTries=(0)
+  return false
+ end
+ local liveBoss=Mh({[("Dough King")]=true,[("Cake Prince")]=true})
+ local _,_,myRoot=xK()
+ if not myRoot then return false end
+ if liveBoss then
+  local okB,_,bRoot=rq(liveBoss)
+  if okB and bRoot and(bRoot.Position-myRoot.Position).Magnitude<(1350)then
+   mirrorTouchTries=(0)
+   return false -- Already inside Mirror Dimension with live boss!
+  end
+ end
+ local portalPos=(mirMain and mirMain:IsA(("BasePart"))and mirMain.Position)or Vector3 .new(-2151.8,149.3,-12404.9)
+ local prePos=myRoot.Position
+ if OQ(portalPos,VL(("Train V4 (Katakuri): \196\144ang v\195\160o c\225\187\149ng G\198\176\198\161ng (Mirror Dimension)..."),("Entering Katakuri Mirror Dimension portal...")),(8),YE)then
+  local _,_,rNow=xK()
+  if rNow and mirMain and mirMain:IsA(("BasePart"))and type(firetouchinterest)==("function")then
+   pcall(firetouchinterest,rNow,mirMain,(0))
+   task.wait(0.05)
+   pcall(firetouchinterest,rNow,mirMain,(1))
+  end
+  task.wait(0.65)
+  local _,_,rAfter=xK()
+  if rAfter and(rAfter.Position-prePos).Magnitude>(350)then
+   mirrorTouchTries=(0)
+   return true
+  end
+  mirrorTouchTries=mirrorTouchTries+(1)
+  if mirrorTouchTries>=(3)then
+   mirrorTouchTries=(0)
+   mirrorCooldownUntil=os.clock()+16.0
+  end
+ end
+ return true
 end
  ov=
 function()if _g()~=("Sea3")then
- Le(VL(("96dang qua Sea 3 96e87Y Train T87kc V4..."),("Traveling to Sea 3 for V4 Training...")))nb(("Sea3"))task.wait((10))return 
+ Le(VL(("\196\144ang qua Sea 3 \196\145\225\187\131 Train T\225\187\153c V4..."),("Traveling to Sea 3 for V4 Training...")))nb(("Sea3"))task.wait((10))return 
 end
  if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
   if kS.StopOnFullGear()then
    return
   end
  end
+ -- Always check mD() BEFORE returning on UpgradeCode == 5 so character never gets stranded inside Temple!
+ if mD()then
+  return 
+ end
  if kS.UpgradeCode==(5)then
   return
  end
- if mD()then
- return 
-end
 local _1=xK()
 local yL=_1 and _1:FindFirstChild(("RaceTransformed"))and _1 .RaceTransformed.Value==true 
  if(wasAwakened and not yL)or(os.clock()-lastTrainSyncAt>6.0)then
@@ -8786,13 +9208,13 @@ local yL=_1 and _1:FindFirstChild(("RaceTransformed"))and _1 .RaceTransformed.Va
  V5(("TRAINING"),false)
  if l3 .HopNear and not yL then
 local k7,aQ=cO()if k7 then
- Dy(VL(("C959 ng98~87oi l86q g86wn <500 studs (")..tostring(aQ)..(")"),("Player within 500 studs (")..tostring(aQ)..(")")),(9),false)return 
+ Dy(VL(("C\195\179 ng\198\176\225\187\157i l\225\186\161 g\225\186\167n <500 studs (")..tostring(aQ)..(")"),("Player within 500 studs (")..tostring(aQ)..(")")),(9),false)return 
 end
 end
  if(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))then
 local _S=tonumber(tb(("Fragments")))or (0)if _S>=(kS.UpgradePrice or (0))then
 local h7=kS.UpgradeCode 
-local Iy=kS.UpgradePrice or (0)Le(VL(("96dang mua n95rng c86up V4 (")..tostring(Iy)..(" Fragments)..."),("Buying V4 Upgrade...")))Te(("UpgradeRace"),("Buy"))task.wait((1))Mg()
+local Iy=kS.UpgradePrice or (0)Le(VL(("\196\144ang mua n\195\162ng c\225\186\165p V4 (")..tostring(Iy)..(" Fragments)..."),("Buying V4 Upgrade...")))Te(("UpgradeRace"),("Buy"))task.wait((1))Mg()
  if MB==("MAIN")and type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
   kS.StopOnFullGear()
   return
@@ -8800,64 +9222,50 @@ local Iy=kS.UpgradePrice or (0)Le(VL(("96dang mua n95rng c86up V4 (")..tost
  if kS.UpgradeCode~=h7 then
   local KO=(type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone())
   if not KO then
-   local D5=tostring(tb(("Race"))or (""))Ik((" 98u 96d95s Train Xong & Mua N95rng C86up V4!"),("96d95s ho95pn th95pnh l98~87st luy87]n t87kc v95p mua n95rng c86up (")..tostring(Iy)..(" Frag) cho **")..D5 ..("** 
-88 s8681n s95png b98~87mc ti8691p theo!"),(15105570),("train_buy_")..D5 ..("_")..tostring(h7)..("_")..tostring(kS.UpgradeCount))
+   local D5=tostring(tb(("Race"))or (""))Ik(("\240\159\148\165 \196\144\195\163 Train Xong & Mua N\195\162ng C\225\186\165p V4!"),("\196\144\195\163 ho\195\160n th\195\160nh l\198\176\225\187\163t luy\225\187\135n t\225\187\153c v\195\160 mua n\195\162ng c\225\186\165p (")..tostring(Iy)..(" Frag) cho **")..D5 ..("** \226\128\148 s\225\186\181n s\195\160ng b\198\176\225\187\155c ti\225\186\191p theo!"),(15105570),("train_buy_")..D5 ..("_")..tostring(h7)..("_")..tostring(kS.UpgradeCount))
   end
  end
  return 
 end
 end
- if type(kS._EquipMelee)==("function")then
-  kS._EquipMelee()
- end
 local lG=xK()if lG then
 local Kp=lG:FindFirstChild(("RaceEnergy"))
 local qd=lG:FindFirstChild(("RaceTransformed"))if Kp and Kp.Value>=(1)and(not qd or not qd.Value)and(os.clock()-gQ>0.75)then
- gQ=os.clock()Le(VL(("Thanh n87k 96e86wy! B86{t th879c t87_nh T87kc V4 ngay..."),("Activating Race V4 Awakening immediately!")))L4()task.wait(0.16)
- if type(kS._EquipMelee)==("function")then kS._EquipMelee()end
+ gQ=os.clock()Le(VL(("Thanh n\225\187\153 \196\145\225\186\167y! B\225\186\173t th\225\187\169c t\225\187\137nh T\225\187\153c V4 ngay..."),("Activating Race V4 Awakening immediately!")))L4()task.wait(0.16)
 end
 end
-local s0=isCakeTrainingArea(l3 .trainingAreas)
+local taStr=string.lower(tostring(l3 .trainingAreas or ("Bone")))
+local s0=(string.find(taStr,("cake"),(1),true)~=nil or string.find(taStr,("kata"),(1),true)~=nil or string.find(taStr,("dough"),(1),true)~=nil)
 local MY=s0 and rk.cake or rk.bone if s0 then
-local GO=LT({[("Dough King")]=true,[("Cake Prince")]=true})if GO then
- local _,goHu,goHrp=rq(GO)
+ local liveKata=Mh({[("Dough King")]=true,[("Cake Prince")]=true})
  local _,_,myHrp=xK()
- if goHrp and myHrp and goHrp.Position.Y>(2200)and myHrp.Position.Y<(1800)then
-  local mirrorPart=Zc(workspace,("Map"),("CakeLoaf"),("BigMirror"),("Other"))or Zc(workspace,("Map"),("CakeLoaf"),("BigMirror"),("Main"))
-  local mirrorPos=(mirrorPart and mirrorPart:IsA(("BasePart"))and mirrorPart.Position)or Vector3 .new(-2151.8,149.3,-12404.9)
-  if OQ(mirrorPos,VL(("Train V4 (Kata): 96dang v95po C879ng G98~98qng h86q ")..GO.Name..("..."),("Entering Mirror Portal for ")..GO.Name..("...")),(8),YE)then
-   local _,_,hrpTouch=xK()
-   if hrpTouch and mirrorPart and mirrorPart:IsA(("BasePart"))and type(firetouchinterest)==("function")then
-    pcall(firetouchinterest,hrpTouch,mirrorPart,(0))task.wait()pcall(firetouchinterest,hrpTouch,mirrorPart,(1))
-   end
-   task.wait(0.45)
+ if liveKata and myHrp then
+  local okB,_,bHrp=rq(liveKata)
+  if okB and bHrp and(bHrp.Position-myHrp.Position).Magnitude<(1350)then
+   eM({liveKata.Name},bHrp.Position,VL(("Train V4 (Katakuri): \196\144ang h\225\186\161 ")..liveKata.Name..("..."),("Killing ")..liveKata.Name),YE)
+   return
   end
  end
- if type(kS._EquipMelee)==("function")then kS._EquipMelee()end
- local cleanBossName=(GO.Name:gsub(("%s*%[[^%]]*%]%s*"),("")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))
- eM({GO.Name,cleanBossName},(goHrp and goHrp.Position)or Tr,VL(("Train V4 (Kata): 96dang h86q ")..cleanBossName..(" l86uy 1.000 Frag..."),("Killing ")..cleanBossName),YE)return 
-end
- if os.clock()-pu>(12)then
- pu=os.clock()
-local tN=tostring(Te(("CakePrinceSpawner"),true)or (""))if string.find(tN,("open the portal"),(1),true)or tonumber(string.match(tN,("(%d+)")))==(0)then
- Te(("CakePrinceSpawner"))
-end
-end
+ if enterKataMirrorPortal()then
+  return
+ end
+ if os.clock()-pu>(10)then
+  pu=os.clock()
+  local tN=tostring(Te(("CakePrinceSpawner"),true)or (""))
+  if string.find(string.lower(tN),("open the portal"),(1),true)or tonumber(string.match(tN,("(%d+)")))==(0)then
+   Te(("CakePrinceSpawner"))
+  end
+ end
 else
 local Yu=(kS.UpgradeCode==(2)or kS.UpgradeCode==(4)or kS.UpgradeCode==(7))and((tonumber(tb(("Fragments")))or (0))<(kS.UpgradePrice or (0)))if Yu and os.clock()-zT>(15)and fM(("Bones"))>=(50)then
  zT=os.clock()Te(("Bones"),("Buy"),(1),(1))
 end
 end
-local LH,lhSpawnPos=hW(MY)
-if LH then
- local targetList=(LH==("Posessed Mummy"))and{("Posessed Mummy"),("Possessed Mummy")}or{LH}
- if eM(targetList,lhSpawnPos or MY.Center,VL(("96dang Train V4 (")..MY.Label..("): 96d95qnh ")..LH..("..."),("Training V4 (")..MY.Label..("): ")..LH),YE)then
-  return
- end
+local LH=hW(MY)if LH and Mh({[LH]=true})then
+ eM({LH},MY.Center,VL(("\196\144ang Train V4 (")..MY.Label..("): \196\144\195\161nh ")..LH..("..."),("Training V4 (")..MY.Label..("): ")..LH),YE)
+else
+ eM(MY.AllMobs,MY.Center,VL(("\196\144ang Train V4 & c\195\160y n\225\187\153 khu ")..MY.Label..("..."),("Training V4 at ")..MY.Label..("...")),YE)
 end
-local pList=MY.Patrols or{MY.Center}
-patrolIdx=(patrolIdx%#pList)+(1)
-eM(MY.AllMobs,pList[patrolIdx],VL(("96dang Train V4 & c95py n87k khu ")..MY.Label..("..."),("Training V4 at ")..MY.Label..("...")),YE)
 end
 end
 local Qp=(0)
@@ -8953,10 +9361,16 @@ end
  end
  m1()V5(("WAIT_PVP"),true)Le(VL(("\196\144\195\163 xong \225\186\163i Trial! \196\144ang \196\145\225\187\163i m\225\187\159 v\195\178ng PvP..."),("Trial complete! Waiting for PvP round...")))task.wait(0.4)return 
 end
- -- Post-PvP grace check inside Temple of Time so newly earned Ancient Clock point (including Trial 5 Color-Swap Gear) is always socketed!
- if kS.LastPvpActiveAt and(os.clock()-kS.LastPvpActiveAt<6.5)and Tj()then
-  Le(VL(("\196\144ang ki\225\187\131m tra & g\225\186\175n Gear t\225\186\161i \196\144\225\187\147ng H\225\187\147 C\225\187\149 sau v\195\178ng PvP..."),("Checking & socketing Gear at Ancient Clock after PvP...")))
-  for _=(1),(4)do
+ -- Post-PvP staircase walk directly up to the real Ancient Clock so newly earned Gear (including Trial 5 Color-Swap Gear) is always unlocked & socketed!
+ if kS.LastPvpActiveAt and(os.clock()-kS.LastPvpActiveAt<16.0)and Tj()then
+  Le(VL(("\196\144ang l\195\170n \196\144\225\187\147ng H\225\187\147 C\225\187\149 nh\225\186\173n & g\225\186\175n Gear sau v\195\178ng PvP..."),("Climbing to Ancient Clock to claim & socket Gear after PvP...")))
+  if type(kS._VisitAncientClock)==("function")then
+   kS._VisitAncientClock()
+  end
+  for pass=(1),(7)do
+   if pass==(4)and type(kS._VisitAncientClock)==("function")then
+    kS._VisitAncientClock()
+   end
    Mg()
    if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()then
     kS.LastPvpActiveAt=nil
@@ -8964,10 +9378,12 @@ end
      return
     end
    end
-   if not kS.HasUnspentClockPoint and not(kS.UpgradeCode==(5)and l3 .UpgradeColorGear==true and not kS.HasColorGear)then
+   local waitingTrial5Orb=(kS.UpgradeCode==(5)and l3 .UpgradeColorGear==true and not kS.HasColorGear)
+   local waitingFirstPoint=(kS.UpgradeCode==(0)and not kS.HasUnspentClockPoint and pass<(4))
+   if not kS.HasUnspentClockPoint and not waitingTrial5Orb and not waitingFirstPoint then
     break
    end
-   task.wait(0.8)
+   task.wait(0.95)
   end
   kS.LastPvpActiveAt=nil
  end
@@ -8995,19 +9411,24 @@ end
 local y4=(kS.UpgradeCode==(0))if not y4 and kS.UpgradeCode==nil and kS.GearCount==(0)then
 local Qm=tonumber((Te(("UpgradeRace"),("Check"))))kS.UpgradeCode=Qm y4=(Qm==(0))or(Qm==nil and kS.LeverPulled==true)
 end
- if kS.HasUnspentClockPoint and Tj()then
+ if kS.HasUnspentClockPoint and(tonumber(kS.ClockSpendFailCount)or (0))<(2)then
   Mg()
   if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()and kS.StopOnFullGear()then
    return
   end
  end
  -- When all trainings are completed (UpgradeCode == 5):
- -- If "Up sẵn Gear đổi màu (Trial 5)" is ON and Color-Swap Gear isn't verified yet, check TempleClock once inside Temple of Time first, then run Trial 5 if still missing!
- if kS.UpgradeCode==(5)and not kS.HasUnspentClockPoint then
+ if kS.UpgradeCode==(5)and(not kS.HasUnspentClockPoint or(tonumber(kS.ClockSpendFailCount)or (0))>=(2))then
   if l3 .UpgradeColorGear==true and not kS.HasColorGear then
-   if not kS.ClockCheckedInSession then
-    Le(VL(("\196\144ang v\195\160o \196\144\225\187\129n Th\225\187\157i Gian ki\225\187\131m tra ch\195\173nh x\195\161c Gear \196\145\225\187\149i m\195\160u tr\195\170n \196\144\225\187\147ng H\225\187\147 C\225\187\149..."),("Entering Temple of Time to verify Color-Swap Gear on Ancient Clock...")))
+   -- Only climb to Ancient Clock if TempleClock remote had no valid data AND we are already in Temple or on a Full Moon server;
+   -- NEVER waste time flying to Great Tree on a normal-moon server when TempleClock already confirmed A+B < 4 & HadPoint == false!
+   if(not kS.ClockRemoteValid)and(not kS.ClockVerifiedAtTop)and(Tj()or N2())then
+    Le(VL(("\196\144ang l\195\170n \196\144\225\187\147ng H\225\187\147 C\225\187\149 ki\225\187\131m tra & g\225\186\175n Gear \196\145\225\187\149i m\195\160u..."),("Visiting Ancient Clock to verify & socket Color-Swap Gear...")))
     if yp()then
+     kS.ClockVerifiedAtTop=true
+     if type(kS._VisitAncientClock)==("function")then
+      kS._VisitAncientClock()
+     end
      Mg()
      if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()and kS.StopOnFullGear()then
       return
@@ -9022,6 +9443,9 @@ end
     return
    end
   elseif l3 .AutoStopFullGear==false then
+   if Tj()then
+    mD()
+   end
    m1()Le(VL(("\196\144\195\163 Max Train V4 (b\225\186\173t 'Up s\225\186\181n Gear \196\145\225\187\149i m\195\160u' n\225\186\191u mu\225\187\145n \196\145i th\195\170m Trial 5)..."),("Max V4 trained (enable Color-Swap Gear option for Trial 5)...")))task.wait(2.5)return
   end
  end
@@ -9087,7 +9511,6 @@ local function helperPvpResetStep()
      kS.ResetDone=false
     end
     local enteredAt=PvpPhase.EnteredAt()or os.clock()
-    -- Brief grace if spawn ForceField is still active right on arena teleport so server full-heal completes first
     if charNow:FindFirstChildOfClass(("ForceField"))and(os.clock()-enteredAt)<0.35 then
      Le(VL(("Xong \225\186\163i Trial! Chu\225\186\169n b\225\187\139 Reset nh\195\162n v\225\186\173t nh\198\176\225\187\157ng Main th\225\186\175ng PvP..."),("Trial complete! Preparing to reset for Main...")))
      task.wait(0.12)
@@ -9489,7 +9912,7 @@ local Ey=eS(os.clock()-J4)local swapTag=(kS.HasColorGear and kS.UpgradeCode==(5)
  kS.LastHudMainRace=nI 
 elseif nI~=("")and nI~=("...")and kS.LastHudMainRace~=nI then
  kS.LastHudMainRace=nI 
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.HasColorGear=false kS.HasUnspentClockPoint=false kS.ClockCheckedInSession=false kS.StatusSynced=false
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.HasColorGear=false kS.HasUnspentClockPoint=false kS.ClockCheckedInSession=false kS.ClockRemoteValid=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) kS.StatusSynced=false
  xp=false
  task.spawn(bc,false)
 local FY=o6(sF)or{}FY[al(th.Name)]=nil if al(th.DisplayName)~=("")then
