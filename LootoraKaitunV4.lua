@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1798800115 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri/Ghoul Combat + ColorGear Trial5 FastHop & Flight Fix
+-- Lootora Kaitun V4 | Build: 1798800105 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri Combat + AncientClock ColorGear Fix
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1798800115 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri/Ghoul Combat + ColorGear Trial5 FastHop & Flight Fix
+-- Lootora Kaitun V4 | Build: 1798800105 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri Combat + AncientClock ColorGear Fix
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -959,12 +959,8 @@ F2(wt,("Up s\225\186\181n Gear \196\145\225\187\149i m\195\160u (Trial 5)"),("Al
 function(vColor)
  l3 .UpgradeColorGear=(vColor==true)
  JS(false)
- if vColor then
-  if type(kS._WakeMainFromUi)==("function")then
-   pcall(kS._WakeMainFromUi,true)
-  end
- elseif kS.UpgradeCode==(5)and type(m1)==("function")then
-  pcall(m1)
+ if vColor and type(kS._WakeMainFromUi)==("function")then
+  pcall(kS._WakeMainFromUi,true)
  end
 end
 )
@@ -1514,101 +1510,65 @@ local Sj=dD[LY]if not Sj then
 end
  m1()kU()Te(Sj)return true 
 end
- local lastSteppedMoveAt=(0)
- local function freeCharLocks(ch,hu,hrp)
-  if hrp and hrp.Anchored then
-   pcall(function()hrp.Anchored=false end)
-  end
-  if ch then
-   local st=ch:FindFirstChild(("Stun"))if st and st:IsA(("NumberValue"))and st.Value~=(0)then st.Value=(0)end
-   local bs=ch:FindFirstChild(("Busy"))if bs and bs:IsA(("BoolValue"))and bs.Value then bs.Value=false end
-  end
-  if hu then
-   if hu.Sit then
-    if hu.SeatPart then
-     local sw=hu.SeatPart:FindFirstChild(("SeatWeld"))
-     if sw then pcall(sw.Destroy,sw)end
-    end
-    hu.Sit=false
-   end
-   if hu.PlatformStand then
-    hu.PlatformStand=false
-   end
-  end
- end
- local function advanceMotionFrame(dt)
-  local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
-   return 
-  end
-  local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
-   return 
-  end
-  OP(nK,true)
-  for YG=(1),#gH do
-   local C2=gH[YG]if C2 and C2 .Parent and C2 .CanCollide then
-    C2 .CanCollide=false 
-   end
-  end
-  if JH then
-   freeCharLocks(Xt,A2,nK)
-  else
-   if nK.Anchored then pcall(function()nK.Anchored=false end)end
-   if A2 .Sit then A2 .Sit=false end
-   if A2 .PlatformStand then A2 .PlatformStand=false end
-  end
-  local wk=nK.Position
-  if Y3 and not JH then
-   local dxT,dyT,dzT=wk.X-(28750),wk.Y-(14900),wk.Z
-   if(dxT*dxT+dyT*dyT+dzT*dzT)<(1200*1200)then
-    local uxT,uyT,uzT=Y3 .X-(28750),Y3 .Y-(14900),Y3 .Z
-    if(uxT*uxT+uyT*uyT+uzT*uzT)>(2500*2500)then
-     Y3=nil kj=nil OP(nK,false)return 
-    end
-   end
-  end
-  nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
-  local LL=M6-wk 
-  local Ix=LL.Magnitude 
-  local safeDt=(type(dt)==("number")and dt>(0))and math.clamp(dt,0.005,0.1)or(1/60)
-  local _R=math.clamp(tonumber(jj)or (200),(50),(200))*safeDt
-  local w_ if Ix<=math.max(_R,1.5)then
-   w_=M6 
-  else
-   local cc=Vector3 .new(M6 .X-wk.X,(0),M6 .Z-wk.Z)
-   local EV=cc.Magnitude
-   if EV>(320)and M6 .Y<(3500)and wk.Y<(3500)and math.abs(M6 .Y-wk.Y)<(900)then
-    local cruiseY=math.max(M6 .Y,math.min(math.max(wk.Y,(260)),(420)))
-    local td=Vector3 .new(M6 .X,cruiseY,M6 .Z)
-    local hY=td-wk 
-    local Ak=hY.Magnitude w_=(Ak>0.01)and(wk+(hY/Ak)*_R)or wk 
-   else
-    w_=wk+LL.Unit*_R 
-   end
-  end
-  if kj and(kj-w_).Magnitude>1.5 then
-   nK.CFrame=CFrame.lookAt(w_,kj)
-  else
-   nK.CFrame=CFrame.new(w_)
-  end
- end
  YR(ii.Stepped:Connect(
 function(w1,Mx)
- lastSteppedMoveAt=os.clock()
- advanceMotionFrame(Mx)
+local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
+ return 
+end
+local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
+ return 
+end
+ OP(nK,true)for YG=(1),#gH do
+local C2=gH[YG]if C2 and C2 .Parent and C2 .CanCollide then
+ C2 .CanCollide=false 
+end
+end
+ if A2 .Sit then
+ A2 .Sit=false 
+end
+ if A2 .PlatformStand then
+ A2 .PlatformStand=false 
+end
+local wk=nK.Position
+ if Y3 and not JH then
+  local dxT,dyT,dzT=wk.X-(28750),wk.Y-(14900),wk.Z
+  if(dxT*dxT+dyT*dyT+dzT*dzT)<(1200*1200)then
+   local uxT,uyT,uzT=Y3 .X-(28750),Y3 .Y-(14900),Y3 .Z
+   if(uxT*uxT+uyT*uyT+uzT*uzT)>(2500*2500)then
+    Y3=nil kj=nil OP(nK,false)return 
+   end
+  end
+ end
+ nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
+local LL=M6-wk 
+local Ix=LL.Magnitude 
+local _R=math.clamp(jj,(50),(200))*math.clamp(Mx,0.005,0.1)
+local w_ if Ix<=math.max(_R,1.5)then
+ w_=M6 
+else
+local cc=Vector3 .new(M6 .X-wk.X,(0),M6 .Z-wk.Z)
+local EV=cc.Magnitude if EV>(320)and math.abs(M6 .Y-wk.Y)<(450)and M6 .Y<(230)and wk.Y<(230)then
+local td=Vector3 .new(M6 .X,math.max(M6 .Y,(188)),M6 .Z)
+local hY=td-wk 
+local Ak=hY.Magnitude w_=(Ak>0.01)and(wk+(hY/Ak)*_R)or wk 
+else
+ w_=wk+LL.Unit*_R 
+end
+end
+ if kj and(kj-w_).Magnitude>1.5 then
+ nK.CFrame=CFrame.lookAt(w_,kj)
+else
+ nK.CFrame=CFrame.new(w_)
+end
 end
 ))YR(ii.Heartbeat:Connect(
-function(dtHb)
- if(os.clock()-lastSteppedMoveAt)>0.045 then
-  advanceMotionFrame(dtHb)
-  return
- end
- local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
-  return 
- end
- local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
-  return 
- end
- if nK.Anchored then pcall(function()nK.Anchored=false end)end
+function()
+local M6=JH or Y3 if not fg()or not l3 .Enabled or not M6 or k3()then
+ return 
+end
+local Xt,A2,nK=xK()if not Xt or not A2 or not nK then
+ return 
+end
  nK.AssemblyLinearVelocity=Vector3 .zero nK.AssemblyAngularVelocity=Vector3 .zero 
  if(nK.Position-M6).Magnitude<=2.4 then
   if kj and(kj-M6).Magnitude>1.5 then
@@ -1641,7 +1601,6 @@ end
 local Bo,GZ,yI=xK()if not yI then
  m1()return false 
 end
- freeCharLocks(Bo,GZ,yI)
  if(yI.Position-ko).Magnitude<=lc then
  m1()return true 
 end
@@ -1653,15 +1612,11 @@ end
   Bo,GZ,yI=xK()if not yI then
    m1()return false 
   end
-  freeCharLocks(Bo,GZ,yI)
   if(yI.Position-ko).Magnitude<=lc then
    m1()yI.AssemblyLinearVelocity=Vector3 .zero return true 
   end
  end
- JH=ko Y3=nil OP(yI,true)
-local bestDist=(yI.Position-ko).Magnitude
-local lastProgAt=os.clock()
-local nudgedAt=(0)
+ JH=ko 
 local ti=os.clock()+(140)while fg()and l3 .Enabled and not k3()and os.clock()<ti do
  if f1 and f1()then
  m1()return false 
@@ -1669,29 +1624,9 @@ end
 local ow,F0,h5=xK()if not h5 then
  m1()return false 
 end
- -- Always re-assert JH=ko every tick so background callbacks can NEVER silently clear flight!
- JH=ko Y3=nil OP(h5,true)
- freeCharLocks(ow,F0,h5)
- local curDist=(h5 .Position-ko).Magnitude
- if curDist<=lc then
+ if(h5 .Position-ko).Magnitude<=lc then
  m1()h5 .AssemblyLinearVelocity=Vector3 .zero return true 
 end
- if curDist<(bestDist-3.5)then
-  bestDist=curDist
-  lastProgAt=os.clock()
- else
-  local stalledFor=os.clock()-lastProgAt
-  if stalledFor>=1.6 and(os.clock()-nudgedAt)>=1.2 then
-   nudgedAt=os.clock()
-   CN(ow)
-   OP(h5,false)OP(h5,true)
-   local liftY=(h5 .Position.Y<(3500))and 28.0 or 6.0
-   pcall(function()h5 .CFrame=CFrame.new(h5 .Position+Vector3 .new((0),liftY,(0)))end)
-  end
-  if stalledFor>=6.0 then
-   m1()return false
-  end
- end
  task.wait(0.06)
 end
  m1()return false 
@@ -3337,9 +3272,8 @@ end
     if bag then
      for _,tl in ipairs(bag:GetChildren())do
       if tl:IsA(("Tool"))and tl:FindFirstChild(("EatRemote"),true)==nil then
-       local nm=foldVi(tl.Name)
-       local onm=foldVi(getToolOrigName(tl))
-       if nm==("portal-portal")or nm==("portal")or onm==("portal-portal")or nm==("cong-cong")or string.find(nm,("portal"),(1),true)or string.find(onm,("portal"),(1),true)or(Cm(tl)==("Fruit")and string.find(df,("portal"),(1),true))then
+       local nm=string.lower(tostring(tl.Name or ("")))
+       if nm==("portal-portal")or nm==("portal")or string.find(nm,("portal"),(1),true)or(Cm(tl)==("Fruit")and string.find(df,("portal"),(1),true))then
         local lvObj=tl:FindFirstChild(("Level"))or tl:FindFirstChild(("Mastery"))
         local lv=lvObj and lvObj:IsA(("ValueBase"))and tonumber(lvObj.Value)or nil
         if lv and lv<(200)then
@@ -6008,7 +5942,7 @@ do
      if ent.AltPos then
       d=math.min(d,(targetPos-ent.AltPos).Magnitude)
      end
-     if(d+(850))<curDist and(curPos-ent.Pos).Magnitude>(380)and d<bestDist then
+     if(d+(1350))<curDist and(curPos-ent.Pos).Magnitude>(380)and d<bestDist then
       best,bestDist=ent,d
      end
     end
@@ -6045,30 +5979,26 @@ do
   end
   return best,bestDist,tool
  end
- local cPortalFailStreak=(0)
  local function findWarpUiButton(pg,preVis,zone)
   local bestBtn,bestScore,warpRoot=nil,-(1),nil
   local skillsFolder=Zc(pg,("Main"),("Skills"))
   local topHud=Zc(pg,("Main"),("TopHUDList"))
-  local zoneIdFold=foldVi(zone.Id)
-  local zoneViFold=foldVi(zone.LabelVi)
   for _,root in ipairs(pg:GetChildren())do
    if not ignoredGuiRoots[root.Name]and(not root:IsA(("LayerCollector"))or root.Enabled)then
     for _,obj in ipairs(root:GetDescendants())do
      if obj:IsA(("GuiObject"))and(not skillsFolder or not obj:IsDescendantOf(skillsFolder))and(not topHud or not obj:IsDescendantOf(topHud))and isGuiActuallyVisible(obj)then
-      local nm=foldVi(obj.Name)
-      local blob=nm
+      local blob=""
+      local nm=string.lower(tostring(obj.Name or ("")))
       if obj:IsA(("TextButton"))or obj:IsA(("TextLabel"))then
-       blob=nm..(" | ")..foldVi(obj.Text)
+       blob=nm..(" | ")..string.lower(tostring(obj.Text or ("")))
+      else
+       blob=nm
       end
-      local matchedKey=(zoneIdFold~="" and string.find(blob,zoneIdFold,(1),true)~=nil)or(zoneViFold~="" and string.find(blob,zoneViFold,(1),true)~=nil)
-      if not matchedKey then
-       for _,kw in ipairs(zone.Keys)do
-        local kwFold=foldVi(kw)
-        if kwFold~="" and string.find(blob,kwFold,(1),true)then
-         matchedKey=true
-         break
-        end
+      local matchedKey=false
+      for _,kw in ipairs(zone.Keys)do
+       if string.find(blob,kw,(1),true)then
+        matchedKey=true
+        break
        end
       end
       if matchedKey then
@@ -6079,7 +6009,7 @@ do
         btn=obj:FindFirstChildWhichIsA(("GuiButton"),true)
         if not btn then
          local anc=obj.Parent
-         for _=(1),(4)do
+         for _=(1),(3)do
           if not anc or anc==pg then
            break
           end
@@ -6096,7 +6026,7 @@ do
         local anc=btn.Parent
         local ancRoot=nil
         while anc and anc~=pg do
-         local an=foldVi(anc.Name)
+         local an=string.lower(tostring(anc.Name or ("")))
          if not preVis[anc]then
           score=score+(4)
           ancRoot=ancRoot or anc
@@ -6107,7 +6037,7 @@ do
          end
          anc=anc.Parent
         end
-        if nm==zoneIdFold or nm==zoneViFold then
+        if nm==string.lower(zone.Id)then
          score=score+(5)
         end
         if score>bestScore then
@@ -6123,63 +6053,22 @@ do
   end
   return bestBtn,warpRoot
  end
- local function findConfirmOrCloseButtons(container,excludeBtn)
+ local function findConfirmOrCloseButtons(container)
   if not container or not container.Parent then
    return nil,nil
   end
   local confirmBtn,closeBtn=nil,nil
   for _,obj in ipairs(container:GetDescendants())do
-   if obj~=excludeBtn and obj:IsA(("GuiButton"))and isGuiActuallyVisible(obj)then
-    local nm=foldVi(obj.Name)
-    local tx=obj:IsA(("TextButton"))and foldVi(obj.Text)or ("")
-    local s=nm..(" ")..tx
-    local isPin=(string.find(nm,("pin"),(1),true)~=nil or string.find(nm,("island"),(1),true)~=nil or string.find(nm,("zone"),(1),true)~=nil)
-    if not confirmBtn and not isPin and(string.find(tx,("teleport"),(1),true)or string.find(tx,("warp"),(1),true)or string.find(s,("confirm"),(1),true)or string.find(tx,("travel"),(1),true)or string.find(tx,("dich chuyen"),(1),true)or string.find(s,("xac nhan"),(1),true)or nm==("teleport")or nm==("teleportbutton"))then
+   if obj:IsA(("GuiButton"))and isGuiActuallyVisible(obj)then
+    local s=string.lower(tostring(obj.Name or ("")))..(" ")..(obj:IsA(("TextButton"))and string.lower(tostring(obj.Text or ("")))or (""))
+    if not confirmBtn and(string.find(s,("teleport"),(1),true)or string.find(s,("warp"),(1),true)or string.find(s,("confirm"),(1),true)or string.find(s,("travel"),(1),true)or string.find(s,("d\225\187\139ch chuy\225\187\131n"),(1),true)or string.find(s,("x\195\161c nh\225\186\173n"),(1),true))then
      confirmBtn=obj
-    elseif not closeBtn and(nm==("x")or tx==("x")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("dong"),(1),true)or string.find(s,("huy"),(1),true))then
+    elseif not closeBtn and(s==("x ")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("\196\145\195\179ng"),(1),true)or string.find(s,("hu\225\187\183"),(1),true))then
      closeBtn=obj
     end
    end
   end
   return confirmBtn,closeBtn
- end
- local function cleanupPortalWarpState(ps,pg,preVis,warpContainer,clearHover)
-  if ps and warpContainer then
-   local _,cBtn=findConfirmOrCloseButtons(warpContainer)
-   if cBtn then pcall(ps.ClickButton,cBtn)end
-  end
-  if ps and pg and preVis then
-   for _,root in ipairs(pg:GetChildren())do
-    if not ignoredGuiRoots[root.Name]and(not root:IsA(("LayerCollector"))or root.Enabled)then
-     for _,g in ipairs(root:GetDescendants())do
-      if g:IsA(("GuiButton"))and not preVis[g]and isGuiActuallyVisible(g)then
-       local nm=foldVi(g.Name)
-       local tx=g:IsA(("TextButton"))and foldVi(g.Text)or ("")
-       local s=nm..(" ")..tx
-       if nm==("x")or tx==("x")or string.find(s,("close"),(1),true)or string.find(s,("cancel"),(1),true)or string.find(s,("exit"),(1),true)or string.find(s,("dong"),(1),true)or string.find(s,("huy"),(1),true)then
-        pcall(ps.ClickButton,g)
-        break
-       end
-      end
-     end
-    end
-   end
-  end
-  local chNow,huNow,hrpNow=xK()
-  if huNow then
-   pcall(huNow.UnequipTools,huNow)
-   if huNow.Sit then huNow.Sit=false end
-   if huNow.PlatformStand then huNow.PlatformStand=false end
-  end
-  if chNow then
-   nR(chNow)
-  end
-  if hrpNow and hrpNow.Anchored then
-   pcall(function()hrpNow.Anchored=false end)
-  end
-  if clearHover and type(kS._PauseMotionForTp)==("function")then
-   kS._PauseMotionForTp(false)
-  end
  end
  local function tryCPortalZone(zone,tool,abortFn)
   local ps=kS._PortalSkill
@@ -6200,7 +6089,6 @@ do
    kS._HoldHoverAt(startPos)
   end
   if not GE(tool)then
-   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   end
   local eqDeadline=os.clock()+0.28
@@ -6213,11 +6101,9 @@ do
   local cState,cScale=ps.CheckC(tool)
   if cState==("UNLEARNED_NOW")then
    nextCPortalAt=os.clock()+60.0
-   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   elseif cState==("COOLDOWN")and(tonumber(cScale)or (0))>0.03 then
    nextCPortalAt=os.clock()+math.clamp((tonumber(cScale)or 0.5)*16.0,3.5,18.0)
-   cleanupPortalWarpState(ps,pg,nil,nil,true)
    return false
   end
   local preVis={}
@@ -6241,7 +6127,6 @@ do
   end
   Le(VL(("C Portal (World Warp) -> ")..zone.LabelVi..("..."),("C Portal (World Warp) -> ")..zone.Id..("...")))
   if not ps.CastC(tool)then
-   cleanupPortalWarpState(ps,pg,preVis,nil,true)
    return false
   end
   local targetBtn,warpContainer=nil,nil
@@ -6261,9 +6146,11 @@ do
    task.wait(0.06)
   end
   if not targetBtn then
-   cPortalFailStreak=cPortalFailStreak+(1)
-   nextCPortalAt=os.clock()+((cPortalFailStreak>=(2))and 180.0 or 25.0)
-   cleanupPortalWarpState(ps,pg,preVis,warpContainer,true)
+   nextCPortalAt=os.clock()+6.0
+   local _,hu2=xK()
+   if hu2 then
+    pcall(hu2 .UnequipTools,hu2)
+   end
    return false
   end
   if type(kS._PauseMotionForTp)==("function")then
@@ -6283,22 +6170,25 @@ do
     break
    end
    if(hNow.Position-startPos).Magnitude>(220)or(hNow.Position-zone.Pos).Magnitude<(480)then
-    cleanupPortalWarpState(ps,pg,preVis,warpContainer,false)
+    local _,cBtnDone=findConfirmOrCloseButtons(warpContainer)
+    if cBtnDone then
+     pcall(ps.ClickButton,cBtnDone)
+    end
+    local _,huDone=xK()
+    if huDone then
+     pcall(huDone.UnequipTools,huDone)
+    end
     task.wait(0.12)
     local _,_,hSettled=xK()
-    if hSettled then
-     if hSettled.Anchored then pcall(function()hSettled.Anchored=false end)end
-     if type(kS._HoldHoverAt)==("function")then
-      kS._HoldHoverAt(hSettled.Position)
-     end
+    if hSettled and type(kS._HoldHoverAt)==("function")then
+     kS._HoldHoverAt(hSettled.Position)
     end
-    cPortalFailStreak=(0)
     nextCPortalAt=os.clock()+13.5
     return true
    end
    if(not clickedConfirm)and(os.clock()-castAt)>=0.24 then
     clickedConfirm=true
-    local cfmBtn=findConfirmOrCloseButtons(warpContainer,targetBtn)
+    local cfmBtn=findConfirmOrCloseButtons(warpContainer)
     if cfmBtn and cfmBtn~=targetBtn then
      ps.ClickButton(cfmBtn)
     elseif isGuiActuallyVisible(targetBtn)then
@@ -6331,32 +6221,33 @@ do
      pcall(firetouchinterest,hNow,riftPart,(1))
     end
     pcall(function()
-     if hNow.Anchored then hNow.Anchored=false end
      hNow.CFrame=CFrame.new(riftPart.Position)
     end)
    elseif(os.clock()-castAt)>=0.42 then
     stepIdx=(stepIdx%(4))+(1)
     local fwdDist=stepIdx*3.2
     pcall(function()
-     if hNow.Anchored then hNow.Anchored=false end
      hNow.CFrame=CFrame.new(startPos+startLook*fwdDist,startPos+startLook*(fwdDist+(5)))
     end)
    end
    task.wait(0.06)
   end
-  local _,_,hrpEnd=xK()
+  local _,closeBtn=findConfirmOrCloseButtons(warpContainer)
+  if closeBtn then
+   ps.ClickButton(closeBtn)
+  end
+  local _,huEnd,hrpEnd=xK()
+  if huEnd then
+   pcall(huEnd.UnequipTools,huEnd)
+  end
   if hrpEnd and(hrpEnd.Position-startPos).Magnitude>(220)then
-   cleanupPortalWarpState(ps,pg,preVis,warpContainer,false)
    if type(kS._HoldHoverAt)==("function")then
     kS._HoldHoverAt(hrpEnd.Position)
    end
-   cPortalFailStreak=(0)
    nextCPortalAt=os.clock()+13.5
    return true
   end
-  cPortalFailStreak=cPortalFailStreak+(1)
-  nextCPortalAt=os.clock()+((cPortalFailStreak>=(2))and 180.0 or 25.0)
-  cleanupPortalWarpState(ps,pg,preVis,warpContainer,true)
+  nextCPortalAt=os.clock()+8.0
   return false
  end
  kS._TryTempleEntrance=function()
@@ -6410,15 +6301,6 @@ do
   pcall(function()
    local sea=_g()
    local bestEnt,entDist=pickBestEntrance(sea,curPos,targetPos,targetInTemple)
-   -- Prefer instant server requestEntrance portals first whenever Portal [C] previously failed or entrance is already close!
-   if bestEnt and(cPortalFailStreak>(0)or entDist<=(3800))then
-    if tryEntranceEntry(bestEnt)then
-     didWarp=true
-     local _,_,hNext=xK()
-     if hNext then curPos=hNext.Position end
-     bestEnt=nil
-    end
-   end
    local bestCP,cpDist,portalTool=pickBestCPortal(sea,curPos,targetPos)
    if bestCP and portalTool and((not bestEnt)or(cpDist+(1600)<entDist))then
     if inTempleNow and not targetInTemple then
@@ -6514,38 +6396,24 @@ end
    qy(false)return true 
   end
  end
-if type(th.RequestStreamAroundAsync)==("function")then
- pcall(th.RequestStreamAroundAsync,th,jy,1.5)
-end
-local mv=Zc(workspace,("NPCs"),("Mysterious Force"))or Zc(zs,("NPCs"),("Mysterious Force"))
+local mv=Zc(workspace,("NPCs"),("Mysterious Force"))
 local Za=(mv and mv:GetPivot().Position)or jy 
 local Xo,vV,uK=xK()if not uK then
  return false 
 end
  if uK.Position.Y<=Za.Y-(300)then
-  -- First FastTravel directly toward Za so Hydra / Great Tree C-Portal is picked cleanly!
-  if l3 .FastTP~=false and(uK.Position-Za).Magnitude>(1800)and type(kS._FastTravel)==("function")then
-   pcall(kS._FastTravel,Za,VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),nil)
-   if Tj()then qy(false)return true end
-   Xo,vV,uK=xK()
-   if not uK then return false end
-  end
-  if uK.Position.Y<=Za.Y-(300)then
-   local L0=Vector3 .new(Za.X,(0),Za.Z)
-   local va=Vector3 .new(uK.Position.X,(0),uK.Position.Z)-L0 
-   local hR=(va.Magnitude>(1))and va.Unit or(dK-L0).Unit 
-   local bd=L0+hR*(740)
-   if(Vector3 .new(uK.Position.X,(0),uK.Position.Z)-bd).Magnitude>(85)then
-    local approachY=math.clamp(math.max(uK.Position.Y,(360)),(360),Za.Y+(50))
-    if not OQ(Vector3 .new(bd.X,approachY,bd.Z),VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),(65))then
-     return false 
-    end
-   end
-   if not OQ(Vector3 .new(bd.X,Za.Y+(55),bd.Z),VL(("Bay l\195\170n \196\145\225\187\137nh \196\144\225\186\161i Th\225\187\165..."),("Climbing Great Tree...")),(40))then
-    return false 
-   end
-  end
- end
+local L0=Vector3 .new(Za.X,(0),Za.Z)
+local va=Vector3 .new(uK.Position.X,(0),uK.Position.Z)-L0 
+local hR=(va.Magnitude>(1))and va.Unit or(dK-L0).Unit 
+local bd=L0+hR*(dK-L0).Magnitude if(Vector3 .new(uK.Position.X,(0),uK.Position.Z)-bd).Magnitude>(60)then
+ if not OQ(bd+Vector3 .new((0),(60),(0)),VL(("Bay ra s\198\176\225\187\157n \196\144\225\186\161i Th\225\187\165..."),("Flying to Great Tree side...")),(60))then
+ return false 
+end
+end
+ if not OQ(Vector3 .new(bd.X,Za.Y+(50),bd.Z),VL(("Bay l\195\170n \196\145\225\187\137nh \196\144\225\186\161i Th\225\187\165..."),("Climbing Great Tree...")),(35))then
+ return false 
+end
+end
  if not OQ(Za,VL(("V\195\160o \196\144\225\187\129n Th\225\187\157i Gian (Mysterious Force)..."),("Entering Temple of Time...")),(7))then
  return false 
 end
@@ -7788,7 +7656,7 @@ end
  rM(true)
 end
 local jC=tostring(tb(("Race"))or (""))if jC~=("")and u3~=("")and jC~=u3 then
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false kS.HasColorGear=false kS.ClockCheckedInSession=false kS.ClockRemoteValid=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) 
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.UpgradeCount=(0)kS.UpgradePrice=(0)kS.HasUnspentClockPoint=false kS.HasColorGear=false kS.ClockCheckedInSession=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) 
 end
  if jC~=("")then
  u3=jC 
@@ -7855,11 +7723,7 @@ end
     qi=Te(("TempleClock"),("Check"))or qi
    end
   end
-  local clockValid=Fn(qi)
-  if clockValid then
-   kS.ClockRemoteValid=true
-   kS.ClockCheckedInSession=true
-  elseif Tj()then
+  if Tj()then
    kS.ClockCheckedInSession=true
   end
   kS.HasUnspentClockPoint=(type(qi)==("table")and qi.HadPoint==true)or false
@@ -8796,23 +8660,20 @@ do
     end
     Qy(sF,dm)
    end
-   kS.ClockSpendFailCount=(0)
-   kS.CompletedStopMsg=nil
-   if fromColorToggle then
+   local wasAutoStopped=(kS.AutoStoppedByFullGear==true)or(type(l3 ._AutoStoppedMain)==("table")and l3 ._AutoStoppedMain.Active==true)
+   if fromColorToggle and wasAutoStopped and not l3 .Enabled then
     kS.AutoStoppedByFullGear=false
     kS.AutoStoppedAtRace=nil
     l3 ._AutoStoppedMain=nil
-    if not l3 .Enabled then
-     l3 .Enabled=true
-     if ec and ec.EnableKaitunToggle then
-      ec.EnableKaitunToggle.Set(true,false)
-     end
+    kS.CompletedStopMsg=nil
+    l3 .Enabled=true
+    if ec and ec.EnableKaitunToggle then
+     ec.EnableKaitunToggle.Set(true,false)
     end
     Qy(aE,l3)
     JS(false)
    end
    if l3 .Enabled then
-    Qp=(0)
     V5(("RACE_SWITCHED"),false,{allMainsDone=false,switchedToRace=curRace})
    end
   end
@@ -9411,7 +9272,7 @@ end
 local y4=(kS.UpgradeCode==(0))if not y4 and kS.UpgradeCode==nil and kS.GearCount==(0)then
 local Qm=tonumber((Te(("UpgradeRace"),("Check"))))kS.UpgradeCode=Qm y4=(Qm==(0))or(Qm==nil and kS.LeverPulled==true)
 end
- if kS.HasUnspentClockPoint and(tonumber(kS.ClockSpendFailCount)or (0))<(2)then
+ if kS.HasUnspentClockPoint and Tj()then
   Mg()
   if type(kS.IsFullGearDone)==("function")and kS.IsFullGearDone()and kS.StopOnFullGear()then
    return
@@ -9420,9 +9281,7 @@ end
  -- When all trainings are completed (UpgradeCode == 5):
  if kS.UpgradeCode==(5)and(not kS.HasUnspentClockPoint or(tonumber(kS.ClockSpendFailCount)or (0))>=(2))then
   if l3 .UpgradeColorGear==true and not kS.HasColorGear then
-   -- Only climb to Ancient Clock if TempleClock remote had no valid data AND we are already in Temple or on a Full Moon server;
-   -- NEVER waste time flying to Great Tree on a normal-moon server when TempleClock already confirmed A+B < 4 & HadPoint == false!
-   if(not kS.ClockRemoteValid)and(not kS.ClockVerifiedAtTop)and(Tj()or N2())then
+   if not kS.ClockVerifiedAtTop then
     Le(VL(("\196\144ang l\195\170n \196\144\225\187\147ng H\225\187\147 C\225\187\149 ki\225\187\131m tra & g\225\186\175n Gear \196\145\225\187\149i m\195\160u..."),("Visiting Ancient Clock to verify & socket Color-Swap Gear...")))
     if yp()then
      kS.ClockVerifiedAtTop=true
@@ -9912,7 +9771,7 @@ local Ey=eS(os.clock()-J4)local swapTag=(kS.HasColorGear and kS.UpgradeCode==(5)
  kS.LastHudMainRace=nI 
 elseif nI~=("")and nI~=("...")and kS.LastHudMainRace~=nI then
  kS.LastHudMainRace=nI 
- kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.HasColorGear=false kS.HasUnspentClockPoint=false kS.ClockCheckedInSession=false kS.ClockRemoteValid=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) kS.StatusSynced=false
+ kS.CurrentTier=(0)kS.GearCount=(0)kS.RaceLevel=(0)kS.UpgradeCode=nil kS.HasColorGear=false kS.HasUnspentClockPoint=false kS.ClockCheckedInSession=false kS.ClockVerifiedAtTop=false kS.ClockSpendFailCount=(0) kS.StatusSynced=false
  xp=false
  task.spawn(bc,false)
 local FY=o6(sF)or{}FY[al(th.Name)]=nil if al(th.DisplayName)~=("")then
