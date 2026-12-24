@@ -1,7 +1,5 @@
--- LootoraHub: Awakening map recovery + Sea Event Dragonstorm M1 / skills + Auto Ember pickup + Prehistoric Volcano defense + Sea 2 Cursed Ship portal + Boss Hop + Tyrant anti-ocean-fling.
--- Built from LootoraHub; mob grouping (gom quái) and all existing features are 100% preserved.
--- Run the entire contents of this file to use this fix.
-
+-- LootoraHub | Module compatibility: Blox Fruits v31.0.0 (live 2b344da3)
+-- GuideData / QuestWindow / ItemConfig / FruitInfo / Realm. Original packed core unchanged.
 return(function(...)local _0x13ed9,_0xfc178=type,typeof;if not _0xfc178 or _0xfc178(game)~='Instance'then return end;local _0xdca9a=_0x13ed9(clonefunction)=='function'and clonefunction or function(_f)return _f end;local _0xb28c0=(_0x13ed9(debug)=='table'and _0x13ed9(debug.info)=='function')and _0xdca9a(debug.info)or nil;local _0x6fdfe=_0xdca9a(loadstring or load);local _0x6aa5d,_0xa276d,_0x30aad,_0xdac47,_0x835c8,_0x2f892,_0x615b1=_0xdca9a(string.byte),_0xdca9a(string.char),_0xdca9a(string.sub),_0xdca9a(table.concat),table.unpack or unpack,_0xdca9a(rawset),_0xdca9a(setmetatable);local _0x878cb=bit32;local _0x2cd6e,_0x24277,_0x43d79,_0xe5ba0,_0x9c656,_0x90ad0=_0xdca9a(_0x878cb.bxor),_0xdca9a(_0x878cb.band),_0xdca9a(_0x878cb.bor),_0xdca9a(_0x878cb.lshift),_0xdca9a(_0x878cb.rshift),_0xdca9a(_0x878cb.lrotate);local _0x11a6c={0xDC,0xE0,0xAF,0x83,0x22,0x06,0x7F,0x2A,0x1B,0xF3,0xC4,0xFA,0x97,0xAA,0xDD,0x62,0x67,0x5B,0x7E,0x00,0xB4,0xDD,0x98,0x89,0x8A,0x80,0x52,0x53,0x5C,0x1E,0x59,0x5B,0xA1,0xCD,0xF1,0xF1,0x84,0x5B,0x3B,0x50,0x7B,0x36,0x15,0xF1,0xF3,0x84,0x90,0xA3,0x7D,0x66,0x4D,0x1E,0x50,0x47,0xAE,0x9F,0x86,0x92,0xC2,0x2D,0x5A,0x08,0x61,0x33,0x56,0xD9,0x8B,0xC7,0xB9,0xB0,0xC3,0x26,0x7B,0x15,0x34,0x33,0xFA,0xCB,0xCC,0xF4,0xAE,0x8C,0x71,0x7A,0x08};local _0x49c29={};for _i=1,#_0x11a6c do _0x49c29[_0x2cd6e(_0x11a6c[_i],_0x24277(181+(_i-1)*23,255))]=_i-1 end;_0x11a6c=nil;local _0x4cbeb={
 [=[+CLSHHPnsEE3B#c$FLNRYSW>FTFA3B.S(ltmOPu_MS,9a&GqIOv@>UM1u-KcmIF#KVOghcY:S35JFB+j^{sTw@qIJ8~nDqY$)@hOoSgHY>{G4.2}&ofxiqi:&Vnlwmfc_q7;mpnoj#yZi2R_eVJCI>5{T2p_m$>Qo6pbjykGtE#c.|bxn!&nJcbbaBMT&&U{/#MO)5sk/gw,23>LF7cZENfv~MGk*jMN.tF8h;7wnh_BSFK/?8mj&|EiCRM8V>!9~*z7K2),|77#wAFPofI5E^5N7wneM$5D_u3I_S&9~G*AY88(&#Z~/Z#cq-VW_*b^.J--zE;Yml(8nB++JXla2KZb#AgGu1T(hV/H|!k/(jFzZobe>B+J6?DJe((NE<,}iN?2|Jkj$qb##Zs>EI$)/YbKTAEeVQ}V1E1KpERS&fjjP}7#S,Vqo|HQ{2q@_Y}!s&E}ah.RV-IXe6-54o~kxL360R76bQqQH{G)&6++vX<%^_+VWSz*WsZJ;l/#nu7h?5KD$Y@fO~>OMC#mA&gbeH(TQ4vQ*e2|B5Q(0x4~%>02v6P4+L<cm{Gf8!pEOG&oT7XlpEG*Gfj<Hmf#<T.5RDnRTS+I(H2V9,KZiO0L:J.l+6Qz*e@c_:{Fc((6NvS@V3|M^/spQL&E<w-xgxTv&NL7>)A4*?Q%@j,V#n.4Q~^SNm42/*6/-p{TCn+g>z|k/61Q3i5u_oS^-O*90v8{o#G(eKUR}EQlIV^wM?MJAEHT5^G((@lmIA,ksG{*QYQMJWAcZiX<ol-&FKg@QiGW8!3/|-xBZ{b&#R#+%l%u6HjLZXk%5FE2TJ~>U4CoxUiuT+oUY/FT$.(WO&O}WY01,800VI51DmD}PzT*!DEygFQ31>p%FQTRZ7N1qGxJ*tF{%AqJ+uG|^NIhW#mf^!LZOEGQQEC@?*iW._S3D;PL(c?G?6%|caM<qUG#48>*taKM.Fb7p/nQPcV}lM9OCtT>(}e0~AJ?lN/^E9+&PVQ9#m;}i2*w}a$NV@^}D#pkyJ8SQhSIx&c&2!{x)2b>ciB:/YYOz<,88|BNf@YU!sgsUHU:Oy<,F}wkUqT~9*;h59J1u{|vE_l,wON^D+?wXNm^+P7:ZGn&|Fv*c%Gc>i-F8x,uIiX~)Ii%aY~JAOT(HqWZ00gM_O!#w^.^):VngRy6t%N&Wfviw6TZ:F$.MxLy:P_OM1*Q^&+MY$g1J8hq+$2$%,FhH!458|-|}}&<thn+{i|Fv3P+u@oPs#pN0S@%n_.n-JQK<y7o5^Xy@peo~D?G{gL>?vK7/quIaRJhuyY5uI2~?,3#F@ZA$;8mYnAI0!H#>KJMx<WNLbLycheNe}^-hGDg(HQiYS^3BxGlqjRiB,AEzg)vG!4&<+~4!WnF(M@NKpK)ogcN+mHu}t4.1&yMPcqAKO%_M1;1tY!p2ToBqi},!k&_u:Vc/ZyxAT3uX/oB.Dh0;&$(:_O3V,3lbQpizZ{?aT4WuJ4Oz;m:*?ZD#Y11?G4a;3B#205A%^JITKN>~5jt8CPaE#Mnj;Q.e:!@YHK36K1a<qsUcls&Qx#9t#>(Wx7z?#.@N2$P~+}D-Q}no?NH4,b0oA<}YexO,/2OlqNeVK&6Rgq-qz;0uXW)7fnk?8_9&Xi9}XX_+,zhhUxA4htaE^s8:Mo.!)n!yEAJ-h~{1lOQzH$p_GtEm5n4aOS5$ca}!PRQ.XjfgVDULj6p5~2wwVeamwi>&/.kbX-.N724ELZY7{-g!j+#Ag-z~!2c;x>FN_W.Oiz*g~//IOSlD1hnKZ6UYJ!%X!+;{>@:jl0mI+_g|2k(QBW:{IiJQ~$g$,N2-5O}4vG4J*jS%sT}{Tmy/}Du9!G$hN%i*D9-yRC,yX~.Th|Q:oRo/txZ78qlC(ZpEET+VgxLHsK3Bgzmw%$#w4hce<&:~Hqo_R/j*E7wvi%9Qc-sXzimJA<Kauz;>{EP{CViaiw.K(#Th)>-RY?KTsG2zf}vM7fPzYXA8^qbB?#,U:{_$@yy2{4?9WOmv(/y0K3~Y1ZbK5?+u>2l/MFHO%Slesq;@nKm!_*<h*Se_8L>bo8gz!hDQYuvf>ZfU(>to/l_AETE0/Q%hkjB}AG5XpISJo4z46WZ59RIPg8vTk.P84Bqw$P{w:Z7qK$UUhqKh#N6k&l7Gs#,t~/3i9W;p}(L0#<(0~oS1DC|5K!J/9j,byElSpt<9)c-hkPu<>t3DMy{@2v8cHDNJMSR&yBB<-gpIM,Q3^i(*cXTECP2:7^Lan1%I:;nLF7}S|vNuJ*vg/am>JFKT3aUhQ^$cbi0hc(RDF1w:S8-&Z)z2ZMx7i1JM}$7+)/B2!:bl>6qpim!:%8.-Qpc_Hlizn)2>P5G4y%GtnzKF<KfK_G?T.QH_|nnONv7~~>>H^{+84c*<o(jsb.!C}z(67AgkXkSq?t1xL#e%<zcbMbmZ^:o_Z+a@XX8l:!N2CDtO4$bNW+vGMKo:9/.gug*!hWq06yzS2S-lNQs17EhU6coNc9!y_|e,hv_Ge8tOlpz!RYp@cQzE)Y7Mt#q9BQ+#T.ufjPT>g80>wY39cq<xm):^L|/@m_u.<FW$+MPX^pn1qn/Dy?YVWoqqLn4*imio:$PU;tt1u|PqUARBe/Mb;,})9#k}sb4LKwK0NE5^P_bAW%Y+$f3~%;7VufQpvKGEWNq(92-$5%W@U&asK}a_%J0j6>G,ES!R4s6*^t2^nftI&1iO{_:$C45:l>UJHx#643%2:>w9uQ~zL3m($3PA4*2._8Q$XVF<5MbiAF>^*;|W0z#aJRn(h(0,$CC@{Kg^0BPiN)^z.v2ceIbXN~V1w7F4E+w8cRXq~>P4*6MKRHpve~.Fc,F2/lbQb^41F%A;n/^|l{25;eSPDuo&T7x1qyHHps*yeq;>0q(B9c66W8l>Hz%JVUPT9/Y%^AY,YTNXfwF!RuU2Wj*_o@:n5jVtaPu@|VbPq1.;P*OqQIiG+-iX@U4umMg5SWA9RQQg|la~#J52o&ZFyY*_D*}IEpOMg*#,8H6e6|.YcMOFxApSN|w$B.29-_}5G2lpz#hm(};F?H}4fT~;t-bJ%}w(h-yH{;pA#<loGMlMG,>0z0ELTiF2R+;KIupgqB1W9O!;2g_O)*jA<e&(q-%<H0q;K-HBv^,QXk};Ma?c)3(4@_-8GDlcjsYPlxLf2@uc$nslkQ9yBmnbUx)#-E^u&7)g:JYc0x-}2mtjRbHyhjFUwn~-bQtL8FgYCH0j4<nuA$AjJ{e2S%YU.b|bQPV@4|?vF8lJ1e:/CP>gYIOiG~vH,R3m#pX}X{NSN%<vE$/sM;VHu07qZh<<&xX>ChtP||FE!-b*w6y85t?cl>{!J./M+{E.pN1:R7Skz}txFenhc|*^R&;EQ24MveGSba|@WDMfaLVvVU)8f#Bu9h^mNQC-E!~4<XSIyvFAw?_skC*Tn?WmWbt|.6qM!-N4VDqL%W,EU929&ZTH>6,*WK*}vKPA,N^%H0s3>%#C&%1!$SQfk@XWqe84c%Kwj9721zFF@vTeXGQW*&>%!QxMVv31i$h^*i<9H3t7WTjk3^~,4BIb.H@_AnLNj?+a~>|wLQSet4%u|xzuBbs{#Q*x:$;13zz2^7,)<|LfE}mbXUMWEoHXM$?)a:O$l4,pz|qgD7;~F><!h-FvSUm){Pi)IBzaz!*}4zM53HoXyU;4#+Y%~BpHXkC>JP>DT<?%{Q>uC#Kh1H}vL6cLlR9.P3bYWFg#^WT1/y~#ZIJ*no)vuP1(U2VXVTK_$emLPo7$HaTO<f;TxLSu9ZXBc/mb;@_sEe+g^D(g6,.hfLl<;f^MCc9lL,{*,;YWPC+CI<8^(WtOfe;4v;pk|AJfam$;y~pxgc6<%:NhxFvunz&&P-UB>Vy/^<9g1O;31^R~gF-FlS?967>hgQZs{Rt!)3iC)Rwf6e^5YgU?vp{wO/;|sb~#<:A%QRmX}2C*io,211-S|k$#|?^an:>Q-tWZ~LwpF_N78#zTl8!T8QB*uB3hsWlnV9Au6j-JFkzsY6j8xiaW07iT,sjj-UJeVU@H#vU$Fa9SCYa@g4Ouv(x%:O0/lcA#Cq@?i@uuP0}2$0zW,tfGQ/yM>qw-J:yo;HS7bM,kvcZi55E,~Nw!R~229^9BST8n^>u}Q|F@*6p#(!wI;{~V1g/,8Y2EE#{:>EYLfJ7?Y:Z#Vg0EL;$~fQ0>@sx>1Li#mySv84CAmp!0**yJ#@1e&8ODJP|C&fXM?$~8Sbam/&AW^h7NUW?(LiFF424ci1}(T1u;^3bub<.L1xSh}wAHLm}Yc^?)-p2I%NxvWyG-@,hz>#US03uXS~gKH?J3+UbU2yZJQlO{*X}CP1|ZX$#t@gD<;1Js3vRu}OyC(hzTSRK?*Zcx)})Dcg5%lvBWS:nZs4;HQ5!LPq(;ULMX)4CfF^~T:K0++<)^?&J4BAwIX*mCM#nEDjTQ@4_5)FnQ(?kw6Xw|2KiVg/h0<CK?6RwZ^DjFx6_ZLH5p3_5@Kt-Q!yf7mzVNvwjcqF,Ia?LbqN_O9E?woR/X~UGH:yVyy?).yUWwZ5w@Xp}%:uVL@x1(?KzxS;4F7hOWnZOjEU{B6|&7|5YNEyKyz!wFw#UkxO@2.7X_e!iCt}MT;@BM_/*zWy..^:$h4giqWGfxHMcD+:XpOnIh3|-MC9.yPpkN0mejb1??aJ}~b*LD0Zmaqqse#}m~X%-h02M*3G9*UP$fZZ~m4wEIK$U+>e&<OZaqZpxqFc0p.;l{ZbT$.lHWPnxyG$av)sShBaG^W3N/+_0c*wGUBQAUNFRz}/.IlV}*N>qG{J}n?Pyf,U{KX)(SlT#Byzu!!La$NOjBs8O|<,^HY2-N<<EgUGZnPO;4onGK2A(-L/8mY>A(81{b/*^7,^znMJ%$M|6+)l4PsSQ4~5>?AV+,!D+j6/R;Z<DB!XP4u8m>yBnDMi!UxFtt,zl~>CtBgZ>*0x~jL%/C9SY6(;/-AT>y)GPJf(gP-qP9ZFVT#2Hqn^j6(RjH}ZolQ8QM9J|.:pMQ@LgPjj)z{gmV{NYY:{}J)y%oLKlspAv0NSf2xc((~!TLuVfHyOZRO148lQ5~BL.t82SL2?^|02H@nE-.3SCN%_9y|/gKl>n};E?z_zga^QC>9LuAJSv5-ttuqwg,s,!F_Hti/,,pNZb4F#Yvij68V9_U^@V.|t%^.NH_B*3,nXIxz>EOUHPk8-Z18@fH?M66:v42A%<$yD3,@BB3_t-0KsVsf3Z~VBSE^>5GCVico{c1P$5Pe5k/hXXm.asciDg&:k;@-iZq$aAnPuLp_YA$D;YoA(>2&Hl?V0N/aC/h{Gu@FsO<#nvel?yTx4I7g01Clq{ix;BvU5.HGMn~zaC!IN6mD!Yf(6cY;q$/G:nolak0UpNNLk>n?0yzn;;RJVZ_a#!v)$N2{s4>N)95TY)N2F-|2u/:H~WQV^Lyv<FH/281^hoU5Sk>6#RVqboWy;gqbQHKQE4fJ!|I9UH(U%5(&0M3o^2?4}P%MhYT4n)+%X2(*%-tAXa:4o<R:%qth:om65@f6p8*BY-e;n_}pI$&W-ik%_T>oosHz1<<M!KcL$~*c$8AOO%L;{6_sL4%Woc-/l566qHtG^De,ZlKsM3!O7bPp;zjOpvS4X7M98em~6H5~D7yG|5$?4Y!tYIbBTv4qMOx<|1k,oyqEH18NBYia#!~&OBYb5-tZQhn81/2e;b7V._M^|nkJ4U4s$>A3@Z5Ymx,c~gKn@9KCpc6gI;:FU1,A(::twiSQ|.}VyfTq*n).sh33WOw~fPc6XeI8B&-MU>s<za878>IBoH>eg{|@giDzxI(#.O4Byq^t~^XE;T)i~z;o8k//<Z.|>wMe:Mg8Ch,vca+->Aeoy>^P?Y5o9@uVA?&U2^N>s.jCScOmc:cPyZ0+C555kix|Lk-0fW,iN1ySMguUoEQbWF8c!4nnvo@$XlAnz7:5#0fwVl*QNX^j9i!o0cE<b0>gFq}I(i*Lt3g~JGzyI%klGvJywh0}j@#awE-a7{@%!;3i)f104yf9GLV?~}l{c&c4hz$b.BN~PCcQufO?UosT_#C16#~-c55ZSRkuM?e^01JLE?z_PNj%u%hDV1n~)Aa$CO;>Sk0fi/:OHx;LSkwFpLc2$A)*9${/|zh8:e/8Bh5B~p%AJ+7n:58K&72eVY>h.)KYQ;RvzA-1^1g:YsW~HhV05AGpbzh9yUTq2)pu{c(yIs<@|y<:J?{0L>+1WznQ7&<y&-F|#6.t~T_e.Dmu#tjaJ(K0JJ)-l~l}siz*;p)x5FyS$&COzXHRZy:#I?Pj_-|B!5L57~6&4UoC~,*h$Fp;]=],
 [=[*I$./;p$;K*44P/1k$R7O@7sg1AHqbk.J:nY)8_Q3%tQt|g)9tn-nSaF3P(<tC6^FVYZ/%!$RaC>3f)8@MTq}||,#ooY>}GKJ@FTRF5,/.j~Y,8Q*Q_:J})ft_B+)*/mEfwkR)g1xY;W@}T&gBy*(EkI&R,GE7eiD:/#o0;5S.pwJa}OyTC)KS+WhNm4jxfS9|/aI,Y$7eqtiEcB/!D&_Z%jIm.6Sg^/1vU!{cFC!vUj#nM:4lxo6uJkX@lkK>3>Qf?*h4J2)J-sD5{y8+4f00;_}K:Q8U@+v&<YLw-KW)%GvN_mg}_C&!ti$R0eaU#(W3cTJFx#2-Zyy|>.4?Gl1s-g$CD!oa{y,6O5i2lFXWbQ}HuhWxZ(%_?Z^Taw;!P?SsUzoXHz3}NSb$VSF&wmHJ,PpB_LasYN;px|H-yeU~xB#$gLBKFLtO/oh2U?9ZV<}_0<CUq,SQ*i<O,::?+z4!B#95a2%Sm~7H,s?a}8M.|F^>p(D2okGNcP9vp}ZXS+^UhKV#+x$G.ZWtvcGk7Z4m2)MZ,<,SC%jok+~V>!SfF?gXvP3{@s};/C}M24O14LDu>p6cA6e57bM#p)/g9#GoDUH$f@xM&0ee}K(wvZjI$PB)nHt:}Pg:G3l(_OPj*./5.oq9#X|}~}e(GuRbW1po?shoz<I<SmSF9@ZqYxoaw+IWClGsB6<FDaswK#^g<v^JB1(9skG+oNkPkR7OUAF<,!.@y*{SuOI.ZRQSbx41f<6On;#YquTElOZ0CNmZlXJ!:6mT?@i^E%&-wD)~3R:s_<JS)m)HEeHMl<4$^B9$5|akG+qH&:~fb_1yxe9Kive|8R3IkFgF%HQ|X|LntR0Eo&|_b~6N3K(h6<>6F_iDQ:XCCg1nW*%%5(J^13TV4Y<#>M@x>?;2bixh-tIx6jVw6t1*8#/cN>|)CNbgGh6Z*SAl}wJm>QFaL8ptEz5PnzR5N.MG14b1e}/>1%eNQ!X8S}I94Vh||kfsn#<fKHoowym#@;P%|+4)3Yu6b(JVmtneQL~Ui)XHB*H^W}g6H|#:&f:;Z0b#f@tM^u*!{}LG~Z#s(>k#Yuy+y*)Wkpw&L)^|+Je{jL*hf@Nt|HK6?0)5u7Ut(Rc1K4>PGm}DR3}xH@II&>(MzA@y~#C5L3Mq~HG&/xnS*}^{_D&zqV6<K$%%{p3f.&6L~)75Fjg+F577c^4D;%)YH<vceL%;h*kYse_,)Hzh2>PDKt:|v42oH;qsw7MLh<yf5FN9EO#RNG{7nQ%%*wgL3Nms:z2E+!T&$Qqw:UaR81PkFP1K6SQF&L-4j-m-8e3^tV.C2H;7<6vH?Nnch@&cqN?a^B)XBIv*O)>/bZY,?A#yKf(O6Lo;x|C!8MugTka^j1p9u4H~}!4uz{2}.^_wo7(Hmb$A%2^k)l5-k;#:aW^.afo9}A/k<7CBt>:mtT>A0$|-lp~e78O;mAObxg469C::kok3-Uxx/*iOiTx75}9;EElGNUKX}/81RKs.h3Xf95?/6PeKoe5eN4aoGNx;$#~.bT85wtc{b6o@hyAonHWSmN)bBjEm774.ngG5g,*#!cT({z>M+?6-4!sHEct_pTCbWwE5tUEM{k<@1T6{4z_k.kV#;Yyn%n&-ua8J(H{-N/T^%.)K#IfAE-8.SsmOe^nl/QI^H&%WRcQu9S-&H^KP:Ru&(BT!+@wtlo+BU#pw1QtpYgC9QU@SfK|tq*1M5H>JzY2*E;6-NhQc:X|4+Yi*7/1ueqqTaa+.8oPnTHh.QXcOv;LO?K2vu~W64?40$nRc?<z)_Uxsq0zF{Ri#iP4h-Y.m|s6tA#{N7:k*L?Of3.+^87V;z;>pI{WY/YBsnV/yV}PpmITpa.|>.bQHF!!n&?;I1euwHsAh?.2LZT..FRFg8HUI|m$B8{EqUaJB8Uu?f//8esfFTT8f_-xKJ6OHxLyzv&SY-FVQyZT_60Lb?#X&.TAxMuL+4A/zD|?0tB*8WNxD0w%{cmqww%bYD08Y(&7lXI|7YqiMO2;JWEsHNqA~5Y%;T.<t&B9kco+I*KF?*NDMU|N?NYiN:$B._gAm+nuUiJ4.!(j_L?(+?(8lc:.Ig)E6VYqv!#:qCsgW8Z/+qC$YnJ!?k4zT5gemAkA5Rnk9;,zo#Yt+Bwc2?PaX.amz>eN.MT|m<kv_|#L{{ut|ej(p{}@7>p_^e:253QGFUG%m:RR,aqgf77%F|!48N5}C#jVpthoh.%11j(K)8XM$7YZ!f<E>{u5a$6k^MeE!zyY7J~Y~x$NK?(:o!U8N,GzMIXJs.s#ZjNl/I>nB?(qqVTcaWJ7D9JH73}Thm~Jw.T0J<YD(9;I2P6b%EIjkiy}g6k$N$:QCw0^~@NEZ$>x2zJ:D8vH.hHQ~)x@P-37uJ*GGf$_TOBWH2G#)i:34Ahu+sID+D(%n.ZRFR$!_gXuffXO#0(Cf8gNW.%ZG5O1vG!qN5Ib)/RN.P5@wunR/jn1DSC.|JzxGi.|6@)9QgBt<!B8Ry3P%p{a~^:y5j9iRv6sz8XAcVnck+3+wel):5o^I!TaS!x+$f8F8s8|h{Q}at?)u_wPBgu{~qZW~>L8;vzNG/<Zh{^EpEE1Ae@T{W|!b|9VQ-5xug0hLN9Q#Q0stZR|g;&HL1mj|~,n7Q#&:qs~Wz!02-m0Jbp,na1%.|ApUClpc/bb*YyJz4u$bm)P,<UZw/veFI:cO%7zYZETq$gGS,pfncv+Ox{c>eD)/n:o6gF~~TWj@FU2I.S(ub3yYD?M5a@/*F8hU4n;ep&E17Ti;Ba#6!<jDC^EY^&;gqyL.SCZ*T21|<Bxxs*;&{b,$g)&|:ks(:NIN8yH?(BuQ;Z>J$FI)@OtLfJCy-9,(n8yT/L$8CQIGZiFMsHM;Yet^e{o.>$?an)<<8fH>I<QQm?,XK:^qV;0)U+,(.T41Oz8Nm0G3;*N55fL99%h@h)vb/%0QW,~fW?;vEb9fyDba:$u86jj70gx^0X9h$pkfCDbIH8U9+V+KLEh6ZbJs0BVWkuMkaOm.6&%TgUWZP$f,l%5n&Fw+{%/{|Gbv:DU5C@yM.nQ89*P8ah-9XlNn*+T1>ehwb4l^YmEKVDUmSAEQxG3o.A2,59$5/@haHTW0%OB_0qatfX:Bu4$GPzcsFSwhTKUpaTqCT_eTie}a@22?Q#j7)J5e:vy)%t:!yE:Qfxob>eT0LRz|:I2+!{?~7FAD+fGMHX7y#C6kClo<@*,j^eD:I32f5zT^Nz?t%/m&Ke>*lM8(ENT8m>l&wfsTFk8uIx_8-N6PKT$-?n%bxQPb5xA~LMXm|KJc;o)o-sSJJxQ{#zkgP3,~kVV?oqQeSHo+gPh#HZAaJnce.85$e@CbG_#?HM3Wtp22;+5y&Yj,IBsace:U;z6093ZCnBc-*(//;7G&Fy*/iq+@(+T;E-aIi4b-oVsy{R|Ka.{bYV#2;J6zJe(fQ36|9.t^G5+A(nFw{NbwCb>hgo0Hn!mU.}{3sB.mgYUa@?4j@Uy;F)z;Jm/~-Ix~P7p;)H@UZcD1/|590,SyFw~H(XZBk29u?%zf{9qp9+~B?k/$f?u:xLh^-GG(aHq:0LBofAH{Ll1b$5C,JA2_PJ)glt$jGyu%jjcmnyR8BGh/LlyVA9$QA}:JC;&,##Ks^R:jpD*>FTgh3&WE+$u(eG%60LD?;-<.VBCo$LgW*_JxTcs){O{CXG2Nu%)pqi,<e+:pnH/|Sw+5P8CjAy:vj^zVFEwj5f/1S$HEX(VZ:|##0BHYJ0*:$y>gl9Ub3cjFgt|&9k!1@TFT.p}>eX|8jfCeN331m31Gk<M216XAE4lbE{2i#6/w2%LEsl~aey,pHjs1,HcIZHc-.v:lO+$*tH{Rh&72qbQGOQ~k,m7%8FnA<^LIa&>#K4%k*%R4V0D@oy*(NBb<j#469;vqP1i2I>CBqt/A&@s@Tcq@,_SX?K:Ps&}CPFq&gQ,+u|{F:pF_9;Z,W&W#%7*NTLvIVP)8He,V@C9st%chH5>#QJGt7?!3|Hin^c0uzZp<PNHIz/eAlG3-qlNY@@k$_IAJ<Azlk)XF*aUf^*3%?<(zzG~3{cZ7~7Banei}iv-OYqJ@Z&(0_#pP#OLT(V7RGQ)ON;/QLWiHFh:D}/bvA5+nJA*xRA9AwQ3T^!Q!8b*70@pwi$I<_SgEG3h$4G4nI1cfXoo#.^{$tLoqF16!U.y&;/aBD2f0fKwNCgH|U9;U/ACNSuJ2,_5CFN#7{lxDVvg0h!A}ju?u_XDfCk<4usB1c%K2z|l>E)U^zsD~XHnv!|<9CS|(nf|qQX6&8px5!)yLV#8zRigo_qq0HYC&DF?,UwhFF$i--ktNEGZRf$pEN;}l5.(xaJhV9f+xZu{FEcNf|lOlnnbqcEfNwbl~T7/~53Xq(9%|$/XVg3*1b#/I1O5,ZJl?_3&N6V_(%N-wyo6_+~}QDMVFK4w8&H2lt$S&AMW9nz4i>$.b#*LRQw>ep*%5:_#6p<Do#sab$9lFXsK3FJ2}1!.$)z_lTUB$P%s)6CjvLaI-FGW7>Zjg0H*0kypN%;C8?ijQ_ekT_6tbzvN@Joa>/B8SSQG@a{{>36J.~@&0ULmF(4L@<BNn_NRTm5s%LiK+7nRuJS,:>J+FWDUTO2XHT7jQktf%oOu.Anv9p/|%!kV/_6D_@<zIuZSj{,<*PluAT{F3NG+gVF}7nsj&+fO4CI5{y^B+:,mpqVw2D3>K1chyL2uP61&eqQL-~EzNwXksN%q24c)99lGJKvx0Ov+T{plUf1mjnVOg^;bq(UJJ2{{Lj%S;?$ye+lkGw%TyXQ|R@sB5TMQ0xX^mv2o19Ul%RtLu~WgV1LB(W<X0lHP1}z?J%I<XLnC/(z+ni25?AGOgiq|v6%v}b9:FnyxT5<hbp#U:^>6H8oHH.f?KPH6vwTFxCiX(Y/Y#A$fH<lSQ+?L)O>LQLAe*.j5kvC$OK}g*G7z:wbbKnGvHoD.s(8MEpUBM@b^f|4RnnO3LPylw%{VF}JN%}<$^vCsDs-_f*w_,hVUDLv,aF(:;,0M$:f!t0}vs#!0xm}DRmtGnB+@>JA.IF%np6aOW{j<jSME5uEC:QN#8T!-Op!HZT8n.C*FP(8NC_C@o%}%bG_tQw-PHkJB1eD_)C!iCEP>7knR.CO*_,O|K0V!JuR(|$a;XQUOR2S?7C|y3Pm~kKPzx+1xm6*Sp:O!5e?,ATUI22P-&jc9F?67Em{KVqc<U6Vn-JTfGlY&q:q;AH!;/49@AkcKE(kuyn6WZCK@;$D?eM^DnYT*b#H57Ds:glVLNi2CoK?TboY-!};,Wp%{mxgL:(0x*m>)fDX3f#s}731DQQEQi8t,@a|/62nkY1$>Kn~_5_.ml~|1at:i,0X0h}e%B8YT5*S}+nt~,<+Ds}g>W$JvFF$CY3lu_(D)D8H>jyBSvzS+yEF?qcD~B$B<En1pO|#;a4:)%q8cHc*Jzn~nEz-6oK@Ee>uAA;4i}x7g7kZ<l2BR_WqOuf*}|#aqN9O17v6tJ~04>4}L(Hu2$/Z.*S6LPvRJuBxAJpwIbwJ/iho#jUVu?XF;ztKO<&Oaiv0WW57Ol>eDJg+{D9?Cy2*siMQ^g{$;:4:Gn2bHYqn$*WxkP~aX+Dk|%jJ8L@0xzJ30HK4T)B}$)p;g8OF6q{wJPQv}bwp/|HQPB4}9M@-}o0>6331|WHDB}VO}Q(F?zLt#b)skhBo!u%/s/|*<y50{hK&*q&?FIQxWl;@c1?DZ{4{<5k{_,|tAt8Ym>gs@zmx8&yx|a;72fijfS17ojAk-F{Qvku~p6hWE<8!0*>ET}E5bRC^%1_myS$xl+3#P&B2%?DecHD!qCS%EuT|sMLz:P_I4uk>+I?(p9nq|{}>,O2)3R;1Np#w(8&n7ih97sKA69DV<V^tE,AcVCLvkN+;YsD:/iQy1Azhl!J^_gk/t^wl&ag9?ORJ.jyVFw!sYQ|;7Ya#vTEs<%!iXoxF2Qvm@{tz~tB|!&PN31coalN&&X$|SwFKDq%~Ig@LERf96%*w>eV}it4eYJpS}n.JMZaW~louhJY?-z.Mpu{j4.$u?+IbQp>LP3%P0|ZsJEOes!<YEl|uY&wo;f:@Ac@8ea-j}|>4e)bHRnKS6hYR7J+6/$/MgeKt}s;$?22>@MW!?AK2bTKHKszjHgj^j3nZ>V.Xp3!EwcJ<Oq|maLjiJ#w?FJKiNG/@cjOjHK(>6NFn?!8WCX(B(m4&oPn3:4x--_L./>BNvskWhAtE6p^^t@#Rq_gVhq4.{q_98~A7&#&Tj*n:>,BB|5M%Q,LG7DE1,!_i./.i!X(gp^HZDbgO|0#!^NcG%y<%kKwbC4]=],
@@ -9747,21 +9745,24 @@ c.EnsureQuestKillWatcher=function()
   end);
   if _gv then _gv.__LootoraQuestKillConn=_cn end
 end;
-c._isQuestDataDone=function(_qd)
-  if type(_qd)~="table"then return false end;
-  local _pr=_qd.Progress;
-  local _tk=(type(_qd.Info)=="table"and _qd.Info.Task)or _qd.Task;
-  if type(_pr)~="table"or type(_tk)~="table"or next(_tk)==nil then return false end;
-  local _hasAny=false;
-  for _k,_req in pairs(_tk)do
-    local _rn=tonumber(_req);
-    if _rn and _rn>=1 then
-      _hasAny=true;
-      local _cn=tonumber(_pr[_k])or 0;
-      if _cn<_rn then return false end
+-- v31.0.0: QuestWindow accepts numeric and structured objectives.
+c._questAmount=function(value)
+  if type(value)=="table" then value=value.Amount end
+  local n=tonumber(value)
+  if n and n>0 and n<math.huge then return n end
+end;
+c._isQuestDataDone=function(data)
+  if type(data)~="table" or type(data.Progress)~="table" then return false end
+  local tasks=(type(data.Info)=="table" and data.Info.Task) or data.Task
+  if type(tasks)~="table" or not next(tasks) then return false end
+  for key,spec in pairs(tasks) do
+    local current=data.Progress[key]
+    if current~=true then
+      local needed=c._questAmount(spec)
+      if not needed or type(current)~="number" or not (current>=needed) then return false end
     end
-  end;
-  return _hasAny
+  end
+  return true
 end;
 c.SyncGuideGivers=function(_gd)
   if type(_gd)~="table"or type(_gd.NPCList)~="table"then return end;
@@ -9777,37 +9778,49 @@ c.SyncGuideGivers=function(_gd)
     end
   end
 end;
+-- Keep live references. GuideModule owns NPCs, GuideData owns quest state.
 c.GetGuideData=function()
-  local _rs=game:GetService(_K[317698]);
-  local _gm=_rs and _rs:FindFirstChild("GuideModule");
-  if not _gm then
-    c._fallbackGuideData=c._fallbackGuideData or{};
-    return c._fallbackGuideData
-  end;
-  local _d1,_d2=nil,nil;
-  pcall(function()
-    local _m1=c.Need(_gm)or g(_gm);
-    if type(_m1)=="table"then
-      if type(_m1.Data)=="table"then _d1=_m1.Data end;
-      if type(_m1.GuideData)=="table"and type(_m1.GuideData.Data)=="table"then _d2=_m1.GuideData.Data end
+  local rs=game:GetService("ReplicatedStorage")
+  local guide=rs and rs:FindFirstChild("GuideModule")
+  local child=guide and guide:FindFirstChild("GuideData")
+  local state=c._guideView31
+  if not state or state.guide~=guide or state.child~=child then
+    state={guide=guide,child=child}
+    c._guideView31=state
+    c._guideNpcCache=nil
+    state.view=setmetatable({}, {__index=function(_,key)
+      local root=state.root and state.root.Data
+      local live=state.live and state.live.Data
+      if key=="QuestData" and type(live)=="table" then return live.QuestData end
+      if type(root)=="table" and root[key]~=nil then return root[key] end
+      if type(live)=="table" then return live[key] end
+    end})
+  end
+  if guide and not state.loading and (not state.root or (child and not state.live))
+      and os.clock()>=(state.retry or 0) then
+    state.loading=true
+    local function read(ref)
+      if not ref then return nil end
+      local ok,m=pcall(function() return c.Need(ref) or g(ref) end)
+      if ok and type(m)=="table" and type(m.Data)=="table" then return m end
     end
-  end);
-  if not _d2 then
-    local _sub=_gm:FindFirstChild("GuideData");
-    if _sub then
-      pcall(function()
-        local _m2=c.Need(_sub)or g(_sub);
-        if type(_m2)=="table"and type(_m2.Data)=="table"then _d2=_m2.Data end
-      end)
+    state.root=state.root or read(guide)
+    state.live=state.live or read(child)
+    if not child and state.root and type(state.root.GuideData)=="table" then
+      state.live=state.root.GuideData
     end
-  end;
-  local _best=(_d1 and _d1.QuestData~=nil and _d1)or(_d2 and _d2.QuestData~=nil and _d2)or _d1 or _d2;
-  if _best then
-    c.SyncGuideGivers(_best);
-    return _best
-  end;
-  c._fallbackGuideData=c._fallbackGuideData or{};
-  return c._fallbackGuideData
+    state.retry=os.clock()+1
+    state.loading=false
+  end
+  local list=state.view.NPCList
+  if list~=state.list or state.ready~=state.view.Ready or os.clock()>=(state.syncAt or 0) then
+    state.list,state.ready,state.syncAt=list,state.view.Ready,os.clock()+2
+    if type(list)=="table" then
+      c.SyncGuideGivers(state.view)
+      if c._guideNpcCache and not next(c._guideNpcCache.ByName or {}) then c._guideNpcCache=nil end
+    end
+  end
+  return state.view
 end;
 c.LoadQuestsTable=function(IM)
   if type(c._cachedQuestsTbl)=="table"and next(c._cachedQuestsTbl)~=nil then
@@ -9858,11 +9871,62 @@ c.GetQuestGuiInfo=function()
   local _doneUi=false;
   local _acc=c._acceptedQuest;
   local _expMax=type(_acc)=="table"and tonumber(_acc.OrigNeedKills or _acc.NeedKills)or nil;
+  -- Modern renders Title_1, Legacy renders Header.Title and Progress separately.
+  local function readWindow(frame)
+    local function label(obj)
+      if not obj or not obj:IsA("TextLabel") or not obj.Visible then return "" end
+      return (obj.Text:gsub("<[^>]*>",""):gsub("^%s+",""):gsub("%s+$",""))
+    end
+    local title=label(frame:FindFirstChild("Title_1") or frame:FindFirstChild("Task_1",true))
+    local header=frame:FindFirstChild("Header")
+    if title=="" then title=label(header and header:FindFirstChild("Title")) end
+    if title=="" or title:lower()=="quest" or title:lower()=="mission" then
+      title=label(frame:FindFirstChild("Description"))
+    end
+    if title=="" or not frame:FindFirstChild("Title_1") then
+      local total,goal,allNumeric,seen=0,0,true,false
+      for _,node in ipairs(frame:GetDescendants()) do
+        if node.Name:match("^Objective_") and node:IsA("GuiObject") and node.Visible then
+          seen=true
+          local line=label(node)
+          if title=="" then title=line end
+          local x,y=line:match("%((%d+)%s*/%s*(%d+)%)%s*$")
+          x,y=tonumber(x),tonumber(y)
+          if not y or y<1 or x>y then allNumeric=false
+          else total,goal=total+x,goal+y end
+        end
+      end
+      if seen then
+        if not allNumeric or goal==0 then return true,title,nil,nil end
+        _doneUi=total==goal
+        return not _doneUi,title,total,goal
+      end
+    end
+    local bar=frame:FindFirstChild("Progress",true)
+    local progress=label(bar)
+    if progress=="" and bar then progress=label(bar:FindFirstChild("Value")) end
+    local last=title
+    for i=2,32 do
+      local line=label(frame:FindFirstChild("Title_"..i))
+      if line=="" then break end
+      last=line
+    end
+    local text=(progress~="" and progress or last):gsub("(%d),(%d)","%1%2")
+    local a,b=text:match("(%d+)%s*/%s*(%d+)")
+    a,b=tonumber(a),tonumber(b)
+    if not b or b<1 or a>b then a,b=nil,nil end
+    if (a and a==b) or text:match("%f[%d]100%%%s*%)?%s*$") then
+      _doneUi=true
+      return false,title,a,b
+    end
+    return title~="" or a~=nil,title,a,b
+  end
   local function _checkQuestFrame(_qf)
     if not _qf or not _qf:IsA("GuiObject")then return false,"",nil,nil end;
     _foundGui=true;
     if not _qf.Visible then return false,"",nil,nil end;
     if c._isGuiTrulyVisible and not c._isGuiTrulyVisible(_qf,_pg)then return false,"",nil,nil end;
+    if _qf.Name=="QuestWindow" then return readWindow(_qf) end
     local _px=(_qf.Position and _qf.Position.X and _qf.Position.X.Scale)or 0;
     local _py=(_qf.Position and _qf.Position.Y and _qf.Position.Y.Scale)or 0;
     if _py>0.95 or _py<-0.35 or _px>0.98 or _px<-0.55 then
@@ -9904,6 +9968,24 @@ c.GetQuestGuiInfo=function()
     end;
     return true,_clean,_curP,_maxP
   end;
+  local win=c._questWindow31
+  if not win or not win:IsDescendantOf(_pg) or not win.Visible or (c._isGuiTrulyVisible and not c._isGuiTrulyVisible(win,_pg)) then
+    win=nil
+    if os.clock()>=(c._questLookupAt31 or 0) then
+      c._questLookupAt31=os.clock()+0.25
+      for _,sg in ipairs(_pg:GetChildren()) do
+        if sg:IsA("ScreenGui") and sg.Enabled and not (yj and sg==yj.Gui) then
+          local node=sg:FindFirstChild("QuestWindow",true)
+          if node and node:IsA("GuiObject") and node.Visible and (not c._isGuiTrulyVisible or c._isGuiTrulyVisible(node,_pg)) then win=node break end
+        end
+      end
+    end
+    c._questWindow31=win
+  end
+  if win then
+    local shown,title,cur,max=_checkQuestFrame(win)
+    if shown or _doneUi then return shown,title,true,_doneUi,cur,max end
+  end
   for _,_gn in ipairs({_K[313031],"Main (minimal)"})do
     local _mn=_pg:FindFirstChild(_gn);
     if _mn and(not _mn:IsA("LayerCollector")or _mn.Enabled)then
@@ -9946,7 +10028,7 @@ c._makeAcceptedQuest=function(_qName,_qIdx,_ent,_vis,_overrideNeed)
   local _rew=(type(_ent)=="table"and type(_ent.Reward)=="table"and _ent.Reward)or nil;
   local _rBeli=(_rew and(tonumber(_rew.Beli)or tonumber(_rew.Coins)or tonumber(_rew.Money)))or(type(_ent)=="table"and tonumber(_ent.RewardBeli))or nil;
   local _rExp=(_rew and(tonumber(_rew.Exp)or tonumber(_rew.Experience)))or(type(_ent)=="table"and tonumber(_ent.RewardExp))or nil;
-  local _origNeed=tonumber(_need)or 8;
+  local _origNeed=c._questAmount(_need)or 8;
   local _useNeed=tonumber(_overrideNeed)or _origNeed;
   local _now=os.clock();
   local _qObj={
@@ -10020,22 +10102,37 @@ c.ReadLiveQuestData=function(_questsTbl,_boFallback)
   c.EnsureQuestKillWatcher();
   pcall(c._pollQuestMobDeaths);
   local _gd=c.GetGuideData();
-  local _qd=(_gd and _gd.QuestData)or(type(_boFallback)=="table"and _boFallback.QuestData)or nil;
+  local _qd=_gd and _gd.QuestData
+  local _live=c._guideView31 and c._guideView31.live
+  if not _live and _qd==nil and type(_boFallback)=="table" then _qd=_boFallback.QuestData end
+  if _live and not _qd and c._acceptedQuest and c._acceptedQuest._fromGuide31 then
+    c._acceptedQuest=nil
+    c._lastStartedQuestKey=nil
+    return nil
+  end
   if type(_qd)=="table"then
     if c._isQuestDataDone(_qd)then
       c._markQuestCompleted(c._acceptedQuest,false);
       return nil
     end;
     if type(_qd.InternalQuestName)=="string"and type(_qd.Info)=="table"and type(_qd.Info.Name)=="string"then
-      c._acceptedQuest=_qd;
-      return _qd
+      -- Track local fields separately from the game's shared QuestData table.
+      local prev=c._acceptedQuest
+      local same=prev and prev.InternalQuestName==_qd.InternalQuestName and prev.Info
+        and prev.Info.Name==_qd.Info.Name and (prev.UID==nil or prev.UID==_qd.UID)
+      local own=same and prev or {StartedAt=os.clock()}
+      for k,v in pairs(_qd) do own[k]=v end
+      own._fromGuide31=true
+      own.Progress=_qd.Progress or {}
+      c._acceptedQuest=own
+      return own
     end;
     if type(_qd.InternalQuestName)=="string"and type(_questsTbl)=="table"and type(_questsTbl[_qd.InternalQuestName])=="table"then
       local _qBucket=_questsTbl[_qd.InternalQuestName];
       local _tKey=type(_qd.Task)=="table"and next(_qd.Task)or(type(_qd.Progress)=="table"and next(_qd.Progress))or nil;
       for _idx,_ent in pairs(_qBucket)do
         if type(_ent)=="table"and((_qd.Name and _ent.Name==_qd.Name)or(_tKey and type(_ent.Task)=="table"and _ent.Task[_tKey]~=nil))then
-          local _syn={InternalQuestName=_qd.InternalQuestName,Index=_idx,Info=_ent,Progress=_qd.Progress or{},SawGui=true};
+          local _syn={InternalQuestName=_qd.InternalQuestName,Index=_idx,Info=_ent,Progress=_qd.Progress or{},SawGui=true,_fromGuide31=true,StartedAt=os.clock()};
           if c._isQuestDataDone(_syn)then
             c._markQuestCompleted(_syn,false);
             return nil
@@ -10080,6 +10177,7 @@ c.ReadLiveQuestData=function(_questsTbl,_boFallback)
           for _idx,_ent in pairs(_bucket)do
             if type(_ent)=="table"and type(_ent.Name)=="string"and #_ent.Name>=3 then
               local _mName,_mCnt=next(_ent.Task or{});
+              _mCnt=c._questAmount(_mCnt)
               local _cand=(type(_mName)=="string"and #_mName>#_ent.Name and _mName)or _ent.Name;
               local _cLow=string.lower(_cand);
               local _eLow=string.lower(_ent.Name);
@@ -10635,9 +10733,39 @@ end]===],2),string.sub([===[!  local _meleeFolded = {
     if fv == "melee" or fv:find("can chien", 1, true) or fv:find("vo", 1, true) then return _K[312197] end
     return val
   end
+  -- v31 ItemConfig is keyed by numeric ItemId. Only cache resolved configurations.
+  c._item31 = function(tl)
+    local id=tl:GetAttribute("ItemId")
+    if type(id)~="number" then return nil end
+    local cache=c._itemCache31
+    if not cache then cache={} c._itemCache31=cache end
+    if cache[id] then return cache[id] end
+    local ok,info=pcall(function()
+      local ref=game:GetService("ReplicatedStorage"):FindFirstChild("ItemConfig")
+      local cfg=ref and (c.Need(ref) or g(ref))
+      if cfg and type(cfg.tryGet)=="function" then return cfg.tryGet(id) end
+    end)
+    if ok and type(info)=="table" and type(info.Index)=="table" then
+      cache[id]=info
+      return info
+    end
+  end
+  c._itemKind31 = function(tl)
+    local handle=tl:FindFirstChild("Handle")
+    if handle and handle:FindFirstChild("Eat") then return "PhysicalFruit" end
+    local item=c._item31(tl)
+    if not item then return nil end
+    if item.Index.IdType=="PhysicalMoveset" then return "PhysicalFruit" end
+    local kind=item.Moveset and item.Moveset.Type
+    if kind=="FightingStyle" then return "Melee" end
+    if kind=="Sword" or kind=="Gun" then return kind end
+    if kind=="Fruit" then return "Demon Fruit" end
+  end
   c.ToolKind = function(tl)
     if typeof(tl) ~= "Instance" or not tl:IsA("Tool") then return nil end
     if tl:FindFirstChild("EatRemote", true) then return "PhysicalFruit" end
+    local configured=c._itemKind31(tl)
+    if configured then return configured end
     local rawName = tostring(tl.Name or "")
     local foldName = _foldLower(rawName)
     local orig = tostring(tl:GetAttribute("OriginalName") or tl:GetAttribute("WeaponName") or "")
@@ -10650,6 +10778,8 @@ end]===],2),string.sub([===[!  local _meleeFolded = {
       return nil
     end
     local wt = tl:GetAttribute("WeaponType")
+    if wt=="FightingStyle" then return "Melee" end
+    if wt=="Fruit" then return "Demon Fruit" end
     if type(wt) == "string" and wt ~= "" then
       local norm = _matchTipSub(_foldLower(wt)) or ((wt == "Blox Fruit" or wt == "Blox Fruits") and "Demon Fruit" or wt)
       _kindCache[tl] = norm
@@ -11201,6 +11331,26 @@ end;]===],2),string.sub([===[!c.FastSeaName=function()
   if _pid==2753915549 or _pid==85211729168715 then return"Sea1"
   elseif _pid==4442272183 or _pid==79091703265657 then return"Sea2"
   elseif _pid==7449423635 or _pid==100117331123089 then return"Sea3"end;
+  -- Unknown place (e.g. an event). Realm can yield, so keep FastSeaName nonblocking.
+  if c._realmPlace31~=_pid then
+    c._realmPlace31,c._realmSea31,c._realmRetry31,c._realmPending31=_pid,nil,0,false
+  end
+  if c._realmSea31 then return c._realmSea31 end
+  if not c._realmPending31 and os.clock()>=c._realmRetry31 then
+    c._realmPending31=true
+    task.defer(function()
+      local ok,sea=pcall(function()
+        local util=game:GetService("ReplicatedStorage"):FindFirstChild("Util")
+        local mod=util and util:FindFirstChild("Realm")
+        local realm=mod and (c.Need(mod) or g(mod))
+        if realm and type(realm.getCurrentSeaAsync)=="function" then return realm.getCurrentSeaAsync() end
+      end)
+      if c._realmPlace31~=_pid then return end
+      if ok and (sea=="Sea1" or sea=="Sea2" or sea=="Sea3") then c._realmSea31=sea end
+      c._realmRetry31=os.clock()+30
+      c._realmPending31=false
+    end)
+  end
   local _mp=tostring(workspace:GetAttribute("MAP")or"");
   local _sn=tonumber(string.match(_mp,"%d"));
   if _sn==1 then return"Sea1"elseif _sn==2 then return"Sea2"elseif _sn==3 then return"Sea3"end;
@@ -15988,8 +16138,30 @@ local ps,o1,YD,KY,EE do local function Zw(NP,_obj)
   end;
   if NP=="Fruit"or NP=="Fruit "then return true end;
   return false
-end K=function()local NP=game:GetService(_K[312940]).LocalPlayer local IM=NP.Character local PR={NP:FindFirstChildOfClass(_K[317478]),IM}local P9={}for LG,Bo in PR do local C6,dv,H3,vd,GR if Bo then C6=Bo:GetChildren()else C6={}end for d4,f7 in C6 do if f7:IsA(_K[318550])then if f7:FindFirstChild(_K[317126],true)then table.insert(P9,f7)end end end end return P9 end ]====],2),string.sub([====[!c.FormatFruitLabel=function(_obj)
+end K=function()local NP=game:GetService(_K[312940]).LocalPlayer local IM=NP.Character local PR={NP:FindFirstChildOfClass(_K[317478]),IM}local P9={}for LG,Bo in PR do local C6,dv,H3,vd,GR if Bo then C6=Bo:GetChildren()else C6={}end for d4,f7 in C6 do if f7:IsA(_K[318550])then if f7:FindFirstChild(_K[317126],true)then table.insert(P9,f7)end end end end return P9 end ]====],2),string.sub([====[!-- Read known fruit labels without writing to ItemConfig or FruitInfo.
+c._fruitLabel31=function(obj)
+  local item=c._item31 and c._item31(obj)
+  local physical=item and item.Index.IdType=="PhysicalMoveset"
+  local key=physical and item.Index.StorageKey or obj:GetAttribute("OriginalName")
+  if type(key)~="string" or key=="" then return nil end
+  local name=physical and item.Display and (item.Display.Title or item.Display.Name)
+  if type(name)~="string" or name=="" then
+    local ok,known=pcall(function()
+      local ref=game:GetService("ReplicatedStorage"):FindFirstChild("FruitInfo")
+      local data=ref and (c.Need(ref) or g(ref))
+      return data and type(data.tryGet)=="function" and data.tryGet(key)
+    end)
+    if not ok or not known then return nil end
+    name=key
+  end
+  name=name:match("^(.+)%-%1$") or name
+  if name=="" or name=="Fruit" then return nil end
+  return name:match("Fruit%s*$") and name or (name.._K[317618])
+end;
+c.FormatFruitLabel=function(_obj)
   if typeof(_obj)=="Instance"then
+    local label=c._fruitLabel31(_obj)
+    if label then return label end
     if c.FruitName then
       local _fn=c.FruitName(_obj);
       if type(_fn)=="string"and _fn~=""and _fn~=_K[317641]then
@@ -16049,6 +16221,8 @@ c.IsPhysicalFruitTool=function(_tl)
   if typeof(_tl)~="Instance"or not _tl:IsA(_K[318550])then return false end;
   if c._nonDevilFruits[_tl.Name]then return false end;
   if _tl:FindFirstChild(_K[317126],true)then return true end;
+  local configured=c._itemKind31 and c._itemKind31(_tl)
+  if configured then return configured=="PhysicalFruit" end
   local _wt=_tl:GetAttribute("WeaponType");
   if _wt=="Demon Fruit"or _wt=="Blox Fruit"or _wt=="Blox Fruits"or _tl.ToolTip=="Blox Fruit"then
     return false
