@@ -1,4 +1,4 @@
--- Lootora Kaitun V4 | Build: 1798800105 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri Combat + AncientClock ColorGear Fix
+-- Lootora Kaitun V4 | Build: 1798800106 | Human/Ghoul Melee, Trial retry and local PvP transition
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -6,7 +6,7 @@
 
 -- Preserve this corrected build through the existing Auto Load cache.
 local __lootora_source = [====[
--- Lootora Kaitun V4 | Build: 1798800105 | Direct No-ACK 3-Acc V3 + 2-Helper Reset + Bone/Katakuri Combat + AncientClock ColorGear Fix
+-- Lootora Kaitun V4 | Build: 1798800106 | Human/Ghoul Melee, Trial retry and local PvP transition
 -- Based on the uploaded V4(10), retaining the previous ConsoleFix.
 -- Run this same file on the configured Main and both Help accounts.
 -- One shared server deadline; reject late plans; confirm local PvP arena entry.
@@ -564,7 +564,7 @@ end
 end
  return nil 
 end
-local eX=ND()J4=os.clock()kS={Status=VL(("\196\144ang kh\225\187\159i t\225\186\161o..."),("Initializing...")),Phase=("INIT"),CurrentTier=(0),GearCount=(0),RaceLevel=(0),LeverPulled=(o6(HS)or{}).Done==true,TempleDoorOpen=false,JustCollectedBlueGear=false,LeverVerifiedInTemple=(o6(HS)or{}).Done==true,StatusSynced=false,UpgradeCode=nil,UpgradeCount=(0),UpgradePrice=(0),TrialStarted=false,ResetDone=false,DoneAt=nil,FailAt=nil,CountAt=(0),MoonEndAt=nil,BlackScreen=false,LastWebhookAt=(0),WebhookStatus=(l3 .Webhook and l3 .Webhook.Enabled and l3 .Webhook.Url~=(""))and VL(("\196\144ang b\225\186\173t (ch\225\187\137 b\195\161o khi xong m\225\187\145c)"),("Enabled (reports completed milestones only)"))or VL(("Ch\198\176a g\225\187\173i th\195\180ng b\195\161o"),("No notification sent yet")),RerollTarget=(""),AutoReroll=false,InputJobId=(""),}c2={JoinJobId=
+local eX=ND()J4=os.clock()kS={Status=VL(("\196\144ang kh\225\187\159i t\225\186\161o..."),("Initializing...")),Phase=("INIT"),CurrentTier=(0),GearCount=(0),RaceLevel=(0),LeverPulled=(o6(HS)or{}).Done==true,TempleDoorOpen=false,JustCollectedBlueGear=false,LeverVerifiedInTemple=(o6(HS)or{}).Done==true,StatusSynced=false,UpgradeCode=nil,UpgradeCount=(0),UpgradePrice=(0),TrialStarted=false,ResetDone=false,DoneAt=nil,FailAt=nil,CountAt=nil,MoonEndAt=nil,BlackScreen=false,LastWebhookAt=(0),WebhookStatus=(l3 .Webhook and l3 .Webhook.Enabled and l3 .Webhook.Url~=(""))and VL(("\196\144ang b\225\186\173t (ch\225\187\137 b\195\161o khi xong m\225\187\145c)"),("Enabled (reports completed milestones only)"))or VL(("Ch\198\176a g\225\187\173i th\195\180ng b\195\161o"),("No notification sent yet")),RerollTarget=(""),AutoReroll=false,InputJobId=(""),}c2={JoinJobId=
 function(SR)
 end
 ,Rejoin=
@@ -1947,6 +1947,29 @@ end
  end
  return nil 
 end
+ -- Only the two combat trials request a specific fighting style.
+ function kS.EquipTrialMelee()
+  local character, humanoid = xK()
+  if not character then return nil end
+  local held = character:FindFirstChildOfClass("Tool")
+  if held and Cm(held) == "Melee" then return held end
+  local backpack = th:FindFirstChildOfClass("Backpack")
+  if not backpack then return nil end
+  local melee = Eb("Melee", true)
+  if not melee or Cm(melee) ~= "Melee" then
+   melee = nil
+   for _, tool in ipairs(backpack:GetChildren()) do
+    if tool:IsA("Tool") and Cm(tool) == "Melee" then
+     melee = tool
+     break
+    end
+   end
+  end
+  if not melee or th.Character ~= character or humanoid.Health <= 0 then return nil end
+  if held then pcall(humanoid.UnequipTools, humanoid) end
+  if GE(melee) and th.Character == character and melee.Parent == character then return melee end
+  return nil
+ end
  b2=
 function()
 local Jb=Zc(th,("Data"),("Stats"))
@@ -2097,7 +2120,7 @@ end
  return true 
 end
  O7=
-function(Ja,DE,dk)
+function(Ja,DE,dk,trialMelee)
  if kS._AwakenPauseUntil and os.clock()<kS._AwakenPauseUntil then
   return
  end
@@ -2121,7 +2144,11 @@ pcall(function()
 end)
 local Aa=eF:FindFirstChildOfClass(("Tool"))
 local u1=Aa and Cm(Aa)or nil 
-local jt=nil if dk and Aa and(u1==("Melee")or u1==("Sword"))then
+local jt=nil
+if trialMelee then
+ if trialMelee.Parent ~= eF or Cm(trialMelee) ~= "Melee" then return end
+ jt=trialMelee
+elseif dk and Aa and(u1==("Melee")or u1==("Sword"))then
  jt=Aa 
 else
 if Aa and u1==nil then
@@ -3909,6 +3936,10 @@ function TrialRelay.CopyPlan(plan)
 end
 
 function TrialRelay.AcceptPlan(message)
+    if MB == "HELP" and type(message) == "table" and message.trialRetryAt
+        and type(kS.ReadTrialRetry) == "function" then
+        kS.ReadTrialRetry(message)
+    end
     local plan = type(message) == "table" and message.trialSync or nil
     if not TrialRelay.ValidPlan(plan) or message.mainUserId ~= plan.mainUserId then return end
     local old = kS.TrialSyncInbox
@@ -4188,12 +4219,17 @@ local GG={mainName=th.Name,mainDisplayName=th.DisplayName,mainUserId=th.UserId,m
  GG[GS]=aL 
 end
 end
+ if ht == "TRIAL_WAIT_TEAM" and kS.FailedActivation and kS.FailAt
+    and os.clock()-kS.FailAt < 25 then
+  GG.trialRetryAt = kS.FailedActivation
+ end
  local syncPlan = kS.TrialSyncPlan
  if TrialRelay.ValidPlan(syncPlan) then
   GG.trialSync = TrialRelay.CopyPlan(syncPlan)
  end
  kS.Phase=ht Qy(OG,GG)
 local OZ=table.concat({tostring(GG.jobId),tostring(GG.placeId),tostring(GG.sea),tostring(GG.phase),tostring(GG.allowHelpJoin),tostring(GG.allowGhoulJoin),tostring(GG.isFullMoon),tostring(GG.isVipServer),tostring(GG.nonHelperPlayers),tostring(GG.mainTeam),
+ tostring(GG.trialRetryAt or ""),
  GG.trialSync and GG.trialSync.id or "",
  GG.trialSync and GG.trialSync.stage or "",
  GG.trialSync and tostring(GG.trialSync.fireAt) or "",},("|"))
@@ -5212,6 +5248,14 @@ local Dp=Vector3 .new(-(355),(73),(295))
 local pq={("Last Resort"),("Agility"),("Water Body"),("Heavenly Blood"),("Energy Core"),("Heightened Senses"),}
 -- A local round belongs to one character in one job. Other players' notices
 -- and Main's relay phase do not establish local trial participation.
+local 
+function DJ()
+local Pl=Zc(th,("PlayerGui"),("Main"),("TopHUDList"),("RaidTimer"))return Pl~=nil and Pl.Visible 
+end
+local 
+function Tj()
+local Zg,o_,Es=xK()return Es~=nil and(Es.Position-Pe).Magnitude<(1200)
+end
 local PvpPhase = {}
 do
     local nextArenaStreamAt = 0
@@ -5241,7 +5285,7 @@ do
     local function leftArena(state, alive, inTemple, timer)
         state.Active = false
         if not alive then
-            if state.EnteredAt then closeRound(state) end
+            if state.EnteredAt then kS.LastPvpActiveAt = nil closeRound(state) end
             return
         end
         if not timer then
@@ -5271,8 +5315,9 @@ do
         local state = kS.PvpRound
         if type(state) ~= "table" or state.JobId ~= game.JobId
             or state.Character ~= th.Character then
+            if type(state) == "table" and state.Character ~= th.Character then kS.LastPvpActiveAt = nil end
             state = freshRound(game.JobId, th.Character)
-            kS.CountAt = 0
+            kS.CountAt = nil
             kS.PvpRound = state
         end
         local firedAt = tonumber(kS.TrialSyncFiredAt)
@@ -5287,6 +5332,51 @@ do
         return state
     end
 
+    function PvpPhase.Fail(reason)
+        local state = round()
+        if state.Closed or state.EnteredAt then return false end
+        if not (state.SeenTrial or kS.TrialStarted or recent(kS.CountAt, 18)
+            or recent(kS.TrialSyncFiredAt, 45)) then return false end
+        if MB == "MAIN" then kS.FailedActivation = kS.TrialSyncFiredServerAt end
+        closeRound(state)
+        state.InTrial, state.Failed = false, true
+        clearFlags()
+        kS.CountAt, kS.FailAt, kS.LastPvpActiveAt = nil, os.clock(), nil
+        if type(kS.TrialSyncCancel) == "function" then
+            pcall(kS.TrialSyncCancel, reason)
+        end
+        kS.TrialSyncWaiting, kS.TrialSyncStatus = false, nil
+        kS.TrialSyncInbox, kS.TrialSyncPlan = nil, nil
+        kS.TrialSyncFiredAt, kS.TrialSyncFiredServerAt, kS.TrialSyncFiredRoundId = nil, nil, nil
+        kS.TrialSyncFiredCharacter, kS.TrialSyncFiredJobId = nil, nil
+        m1()
+        Le(VL("Trial thất bại, đang tập hợp lại ở cửa tộc...", "Trial failed, regrouping at race doors..."))
+        return true
+    end
+
+    -- Use the server activation time, since a direct activation may have a different local ID.
+    function kS.ReadTrialRetry(message)
+        if MB ~= "HELP" or message.phase ~= "TRIAL_WAIT_TEAM"
+            or message.jobId ~= game.JobId or message.placeId ~= game.PlaceId
+            or type(message.trialRetryAt) ~= "number"
+            or type(kS.TrialSyncFiredServerAt) ~= "number"
+            or math.abs(message.trialRetryAt-kS.TrialSyncFiredServerAt) > 3
+            or kS.TrialSyncFiredCharacter ~= th.Character then return end
+        local main = aC()
+        local state = kS.PvpRound
+        if main and main.UserId == message.mainUserId and state and state.SeenTrial
+            and not state.EnteredAt and not state.Closed then
+            state.RetryRequested = true
+        end
+    end
+
+    function PvpPhase.FailureText(text)
+        local trial = text:find("trial", 1, true) or text:find("thu thach", 1, true)
+            or text:find("thu luyen", 1, true)
+        return trial and (text:find("fail", 1, true) or text:find("ran out of time", 1, true)
+            or text:find("time is up", 1, true) or text:find("that bai", 1, true)
+            or text:find("het thoi gian", 1, true) or text:find("khong hoan thanh", 1, true))
+    end
     function PvpPhase.Inside(position, border)
         local center = (border and border:IsA("BasePart") and border.Position) or C0
         local dx = position.X - center.X
@@ -5319,14 +5409,32 @@ do
         local state = round()
         local alive = root ~= nil and humanoid ~= nil and humanoid.Health > 0
         if not alive then
+            if state.SeenTrial and not state.EnteredAt and humanoid and humanoid.Health <= 0 then
+                PvpPhase.Fail("trial_death")
+            end
             leftArena(state, false, inTemple, timer)
             return false
         end
-        if not inTrial and timer and not inTemple then
-            local fired = kS.TrialSyncFiredJobId == game.JobId
-                and kS.TrialSyncFiredCharacter == th.Character
-                and recent(kS.TrialSyncFiredAt, 75)
-            inTrial = (state.InTrial and state.SeenTrial) or fired
+        local now = os.clock()
+        if inTemple then inTrial = false end
+        if state.Failed then return false end
+        if state.RetryRequested and not state.EnteredAt and not recent(state.FightAt, 5) then
+            PvpPhase.Fail("trial_failed")
+            return false
+        end
+        if not state.EnteredAt and (state.SeenTrial or inTrial) then
+            state.StartedAt = state.StartedAt or now
+            if timer then
+                state.HadTimer, state.NoTimerAt = true, nil
+            elseif state.HadTimer or inTemple then
+                state.NoTimerAt = state.NoTimerAt or now
+            end
+            -- Allow a short gap between the personal and arena timers.
+            if (state.NoTimerAt and now - state.NoTimerAt >= 6)
+                or now - state.StartedAt >= 210 then
+                PvpPhase.Fail("trial_expired")
+                return false
+            end
         end
         if inTrial then
             if not state.InTrial then
@@ -5344,6 +5452,7 @@ do
         if wasInTrial and inTemple then
             if type(m1) == "function" then m1() end
             state.ReturnedTempleAt = state.ReturnedTempleAt or os.clock()
+            kS.TrialStarted, kS.CountAt = false, nil
         end
         if state.SeenTrial and not state.Closed and not state.EnteredAt and inTemple and timer then
             state.ReturnedTempleAt = state.ReturnedTempleAt or os.clock()
@@ -5356,9 +5465,14 @@ do
             end)
         end
         local inside = inTemple and PvpPhase.Inside(root.Position, border)
+        -- The border can stream in late or have a pivot above the floor.
+        if inTemple and not inside and state.SeenTrial then
+            inside = PvpPhase.Inside(root.Position, nil)
+        end
         state.LastTimer = timer == true
         if inside and timer then state.LastInsideAt = os.clock() end
-        if not inside or not timer then
+        if not inside or not (timer or (state.SeenTrial and recent(state.FightAt, 5))) then
+            state.TogetherAt = nil
             leftArena(state, true, inTemple, timer)
             return false
         end
@@ -5376,19 +5490,39 @@ do
                 state.TrialAt = state.TrialAt or os.clock()
             end
         end
-        if (participated or fight or state.Active) and (closed or fight) then
+        local confirmed = closed or fight or state.Active or recent(state.AllDoneAt, 10)
+        if not confirmed and participated and timer and state.ReturnedTempleAt then
+            -- Require the local player and a teammate at the arena, never just a relay phase.
+            local function inArena(player)
+                local ok, _, hrp = rq(player and player.Character)
+                return ok and (PvpPhase.Inside(hrp.Position, border) or PvpPhase.Inside(hrp.Position, nil))
+            end
+            local together = false
+            if MB == "HELP" then
+                together = inArena(aC())
+            elseif MB == "MAIN" then
+                for _, helper in ipairs(wE()) do
+                    if inArena(helper) then together = true break end
+                end
+            end
+            state.TogetherAt = together and (state.TogetherAt or now) or nil
+            confirmed = state.TogetherAt and now - state.TogetherAt >= 0.5
+        else
+            state.TogetherAt = nil
+        end
+        if (participated or fight or state.Active) and confirmed then
             if not state.Active and type(m1) == "function" then m1() end
             state.Active = true
             state.EnteredAt = state.EnteredAt or os.clock()
             state.CompletedAt = nil
-            kS.DoneAt = nil
+            kS.DoneAt, kS.CountAt, kS.TrialStarted = nil, nil, false
             return true
         end
         state.Active = false
         return false
     end
 
-    function PvpPhase.Record(fight)
+    function PvpPhase.Record(fight, allDone)
         local state = round()
         if state.Closed then return false end
         local participated = state.SeenTrial and recent(state.TrialAt, 210)
@@ -5403,6 +5537,7 @@ do
             kS.PvpFightSignalAt = state.FightAt
             kS.DoneAt = kS.DoneAt or state.FightAt
         else
+            if allDone then state.AllDoneAt = os.clock() end
             state.CompletedAt = os.clock()
             state.ReturnedTempleAt = state.ReturnedTempleAt or state.CompletedAt
             kS.DoneAt = state.CompletedAt
@@ -5415,11 +5550,10 @@ do
         if state.Closed or state.EnteredAt or state.SeenTrial ~= true then
             return false
         end
-        if Tj() and DJ() and recent(state.TrialAt, 195) then
-            return true
-        end
-        return recent(state.CompletedAt or state.ReturnedTempleAt, 145)
-            or recent(state.FightAt, 65)
+        if not Tj() then return recent(state.CompletedAt, 6) end
+        if DJ() and recent(state.TrialAt, 210) then return true end
+        return recent(state.NoTimerAt or state.ReturnedTempleAt or state.CompletedAt, 6)
+            or recent(state.FightAt, 5)
     end
 
     function PvpPhase.Clear()
@@ -5446,27 +5580,34 @@ end
  DW[rS]=true 
 local 
 function D0()if not rS.Visible then
- return 
+ JK[rS]=nil return
 end
-local Kq=(rS.Text:gsub(("<[^>]*>"),("")):gsub(("&lt;"),("<")):gsub(("&gt;"),(">")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))if Kq==("")or JK[rS]==Kq then
+local Kq=(rS.Text:gsub("</?[%a]+[^>]*>",function(tag)
+ local name=tag:match("^</?(%a+)")
+ if name=="font" or name=="b" or name=="i" or name=="u" or name=="s" or name=="stroke" then return "" end
+ return tag
+end):gsub(("&lt;"),("<")):gsub(("&gt;"),(">")):gsub(("^%s+"),("")):gsub(("%s+$"),("")))if Kq==("")or JK[rS]==Kq then
  return 
 end
  JK[rS]=Kq 
 local ly=tonumber(Kq)
 local WW=th.Character 
 local Rt=WW and WW:FindFirstChild(("HumanoidRootPart"))
-local kc=Rt~=nil and(Rt.Position-Pe).Magnitude<(1200)if(ly and ly>=(1)and ly<=(10)and math.floor(ly)==ly and kc)or Kq==("GO!")or string.find(Kq,("^<Trial of"))then
- kS.CountAt=os.clock()return 
-end
+local kc=Rt~=nil and(Rt.Position-Pe).Magnitude<(1200)
 local GK=string.lower(Kq)
-local GF=foldVi(Kq)
- if GF==("fight!")or GF==("<fight!>")or string.find(GF,("chien dau"),(1),true)then
+local GF=foldVi(Kq):gsub("%s+"," ")
+if PvpPhase.FailureText(GF) then
+ PvpPhase.Fail("trial_failed") return
+end
+if kc and ((ly and ly>=1 and ly<=10 and math.floor(ly)==ly) or Kq=="GO!" or string.find(Kq,"^<Trial of"))then
+ if not PvpPhase.Waiting() and not PvpPhase.EnteredAt() then kS.CountAt=os.clock() end
+ return
+end
+ if GF:match("^<?fight!?[>]?%s*$") or GF:match("^<?chien dau!?[>]?%s*$") then
  if PvpPhase.Record(true) then m1() end return 
 end
  if string.find(GF,("completed your trial"),(1),true)or string.find(GF,("all trials have been completed"),(1),true)or string.find(GF,("trial complete"),(1),true)or string.find(GF,("hoan thanh thu thach"),(1),true)or string.find(GF,("hoan thanh tat ca"),(1),true)or string.find(GF,("hoan tat thu thach"),(1),true)or string.find(GF,("vuot qua thu thach"),(1),true)then
- if PvpPhase.Record(false) then m1() end
-elseif string.find(GK,("failed a trial"),(1),true)or string.find(GK,("th\225\186\165t b\225\186\161i th\225\187\173 th\195\161ch"),(1),true)then
- PvpPhase.Clear()kS.CountAt=(0)kS.FailAt=os.clock()m1()
+ if PvpPhase.Record(false, GF:find("all trials",1,true) or GF:find("hoan thanh tat ca",1,true)) then m1() end
 elseif string.find(GK,("full moon ends"),(1),true)or string.find(GK,("tr\196\131ng tr\195\178n k\225\186\191t th\195\186c"),(1),true)then
  kS.MoonEndAt=os.clock()
 elseif string.find(GK,("more training"),(1),true)or string.find(GK,("need to train"),(1),true)or string.find(GK,("training session"),(1),true)or string.find(GK,("luy\225\187\135n t\225\186\173p th\195\170m"),(1),true)then
@@ -5678,19 +5819,18 @@ local iM=_N()and ("Full Moon 5/5")or(__()and ("4/5")or ("Th\198\176\225\187\157n
 end
 end
 local 
-function DJ()
-local Pl=Zc(th,("PlayerGui"),("Main"),("TopHUDList"),("RaidTimer"))return Pl~=nil and Pl.Visible 
-end
-local 
-function Tj()
-local Zg,o_,Es=xK()return Es~=nil and(Es.Position-Pe).Magnitude<(1200)
-end
-local 
 function zQ()
 local sL,qZ,g4=xK()if not g4 then
  return false 
 end
-local pos=g4 .Position
+local pos=g4.Position
+ -- Trial location markers and the raid timer can outlive the teleport back.
+ if (pos-Pe).Magnitude < 1200 then return false end
+ local state = kS.PvpRound
+ if state and state.Character==sL and state.JobId==game.JobId
+    and (state.Failed or state.EnteredAt or state.ReturnedTempleAt or state.CompletedAt) then
+    return false
+ end
  if(pos-lR).Magnitude<(2800)or(pos-Q4.Human).Magnitude<(1500)or(pos-Q4.Ghoul).Magnitude<(1500)then
  return true 
 end
@@ -5712,7 +5852,12 @@ local mp=workspace:FindFirstChild(("Map"))if mp and(pos-Pe).Magnitude>=(1450)the
   end
  end
 end
- return false 
+ -- A timer alone at spawn, after death or after leaving a trial is insufficient.
+ if DJ() and kS.TrialSyncFiredCharacter == sL and kS.TrialSyncFiredJobId == game.JobId
+    and kS.TrialSyncFiredAt and os.clock()-kS.TrialSyncFiredAt < 45 then
+    return true
+ end
+ return false
 end
 local 
 function CG()
@@ -5754,6 +5899,7 @@ end
 local
 function JU()
 local _, humanoid, root = xK()
+if not humanoid and th.Character then humanoid = th.Character:FindFirstChildOfClass("Humanoid") end
 local inTemple, timer = Tj(), DJ()
 local inTrial = zQ()
 local border = inTemple and EW() or nil
@@ -6279,7 +6425,7 @@ do
   if kS.CountAt and(os.clock()-kS.CountAt<(18))then
    return false
   end
-  if JU()or zQ()or(DJ()and not Tj())or PvpPhase.Waiting()then
+  if JU()or zQ()or PvpPhase.Waiting()then
    return false
   end
   local _,_,hrp=xK()
@@ -6619,7 +6765,7 @@ local pd do
                     publish(stopped)
                 end
                 if wasFired then
-                    S.nextPlanAt = math.max(S.nextPlanAt, now + COOLDOWN)
+                    S.nextPlanAt = math.max(S.nextPlanAt, (plan.fireAt or now) + COOLDOWN)
                 else
                     S.nextPlanAt = math.max(S.nextPlanAt, now + 0.30)
                 end
@@ -6638,6 +6784,10 @@ local pd do
 
     kS.TrialSyncCancel = function(reason)
         cancel(reason or "round_changed", nowServer(), true)
+        if reason == "trial_failed" or reason == "trial_expired" or reason == "trial_death" then
+            remember(kS.TrialSyncFiredRoundId)
+            S.failedAttempts, S.rosterAt, S.inboxAt = 0, 0, 0
+        end
     end
 
     local function fullMoonNow()
@@ -7056,6 +7206,7 @@ local pd do
         writeLocalReady(S.intent and S.intent.race or tostring(tb("Race") or ""), now, baseTime + COOLDOWN, true)
         local ok = pcall(rem.FireServer, rem, "ActivateAbility")
         if not ok then cancel("activation_error", now, false); return end
+        kS.FailedActivation = nil
         kS.TrialSyncFiredAt = os.clock()
         kS.TrialSyncFiredServerAt = now
         kS.TrialSyncFiredRoundId = roundId
@@ -7070,7 +7221,7 @@ local pd do
             "Race V3 activated directly; waiting for Trial countdown..."
         )
         task.delay(0.12, function()
-            if not fg() or th.Character ~= character or game.JobId ~= kS.TrialSyncFiredJobId then return end
+            if not fg() or th.Character ~= character or game.JobId ~= kS.TrialSyncFiredJobId or kS.TrialSyncFiredRoundId ~= roundId or not Tj() then return end
             touchDoor(myRace)
             local rec = S.records[th]
             if not (rec and rec.active) and not ((kS.CountAt or 0) > 0 and os.clock() - kS.CountAt < 10) then
@@ -7082,14 +7233,15 @@ local pd do
             end
         end)
         task.delay(0.28, function()
-            if fg() and th.Character == character then touchDoor(myRace) end
+            if fg() and th.Character == character and kS.TrialSyncFiredRoundId == roundId and Tj() then touchDoor(myRace) end
         end)
     end
 
     local function receiveHelperPlan(now)
         local localPlan = o6(doorPlanPath())
         local candidates = {localPlan, kS.TrialSyncInbox}
-        for _, incoming in ipairs(candidates) do
+        for index = 1, 2 do
+            local incoming = candidates[index]
             if type(incoming) == "table" and type(incoming.id) == "string" and not S.rejected[incoming.id] then
                 local team = validPlan(incoming, now)
                 if team then
@@ -7326,7 +7478,7 @@ local pd do
     end)
 
     local function abortDoorMove()
-        return JU() or PvpPhase.Waiting() or zQ() or (DJ() and not Tj())
+        return JU() or PvpPhase.Waiting() or zQ()
     end
 
     pd = function(race, isMain, callback)
@@ -7693,7 +7845,7 @@ local VF=tonumber(qi.RaceLevel)or (0)if Fn(qi)then
 end
   if Ud and qi.HadPoint and type(qi.RaceDetails)==("table")then
    qi,BZ,xX=trySpendClockPoint(qi)
-   if type(qi)==("table")and qi.HadPoint and not kS.TrialSyncWaiting and not(kS.CountAt and(os.clock()-kS.CountAt<(16)))and not JU()and not PvpPhase.Waiting()and not zQ()and not(DJ()and not Tj())then
+   if type(qi)==("table")and qi.HadPoint and not kS.TrialSyncWaiting and not(kS.CountAt and(os.clock()-kS.CountAt<(16)))and not JU()and not PvpPhase.Waiting()and not zQ()then
     if interactAncientClock()then
      qi=Te(("TempleClock"),("Check"))or qi
      qi,BZ,xX=trySpendClockPoint(qi)
@@ -8392,7 +8544,7 @@ end
 end
 end
 local 
-function N8()return zQ()or(DJ()and not Tj())
+function N8()return zQ()
 end
  T1=
 function(I8)
@@ -8402,7 +8554,24 @@ end
  tr(PN)
 local o1=Zc(workspace,("_WorldOrigin"),("Locations"))
 local c9=os.clock()if Q4[I8]then
- L4()
+ if not N8() then m1() return end
+ if kS.LastCombatTrial~=kS.PvpRound then
+  kS.LastCombatTrial=kS.PvpRound
+  FA,Zk,Br,z3=0,nil,0,0
+  hc=setmetatable({},{__mode="k"})
+ end
+ local melee = kS.EquipTrialMelee()
+ if not N8() or th.Character ~= PN then m1() return end
+ if not melee then
+  Le(VL("Trial "..I8.." đang chờ Melee trong túi đồ...", "Trial "..I8.." waiting for Melee..."))
+  task.wait(0.15)
+  return
+ end
+ -- Do not keep pausing M1 when an awakening attempt leaves energy full.
+ if c9 >= (kS.NextTrialAwaken or 0) then
+  kS.NextTrialAwaken = c9 + 2.5
+  L4()
+ end
 local QQ=(I8==("Human"))and ("Trial of Strength")or ("Trial of Carnage")
 local ES=o1 and o1:FindFirstChild(QQ)
 local trialMap=Zc(workspace,("Map"),(I8==("Human"))and ("HumanTrial")or ("GhoulTrial"))
@@ -8412,12 +8581,17 @@ if trialMap then
  if okP and typeof(pv)==("CFrame")then mapPos=pv.Position end
 end
 local g9=(ES and ES:IsA(("BasePart"))and ES.Position)or mapPos or Q4[I8]
+-- Ignore a stale streamed map pivot if the character is already at the trial.
+if (Yq.Position-Q4[I8]).Magnitude<1500 then
+ if mapPos and (mapPos-Q4[I8]).Magnitude>1800 then mapPos=nil end
+ if (g9-Q4[I8]).Magnitude>1800 then g9=mapPos or Q4[I8] end
+end
 local il=II.Health/math.max(II.MaxHealth,(1))if il<0.38 then
  FA=math.max(FA,c9+3.0)
 end
  if c9<FA and il<0.72 then
 local TG=c9*2.4 
-local bY=Vector3 .new(Yq.Position.X+math.cos(TG)*(20),math.max(Yq.Position.Y+(55),g9 .Y+(35)),Yq.Position.Z+math.sin(TG)*(20))
+local bY=Vector3 .new(Yq.Position.X+math.cos(TG)*(20),math.clamp(Yq.Position.Y+55,g9.Y+35,g9.Y+85),Yq.Position.Z+math.sin(TG)*(20))
 Qa(bY,VL(("Trial ")..I8 ..(": \196\144ang l\198\161 l\225\187\173ng h\225\187\147i m\195\161u an to\195\160n (")..math.floor(il*(100))..("% HP)..."),("Trial: Safe air regen...")),(12),nil,
 function()return not N8()
 end
@@ -8464,21 +8638,24 @@ function()return not N8()
 end
 )
 else
- Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang di\225\187\135t qu\195\161i an to\195\160n tr\195\170n kh\195\180ng..."),("Trial: Clearing mobs safely...")),(18),nil,function()return not N8()end)
- if N8()then
+ Qa(oH,VL(("Trial ")..I8 ..(": \196\144ang di\225\187\135t qu\195\161i an to\195\160n tr\195\170n kh\195\180ng..."),("Trial: Clearing mobs safely...")),(10),WK.Position,function()return not N8()end,true)
+ if N8() and melee.Parent==PN and th.Character==PN and rq(Cj)
+    and (BV.Position-WK.Position).Magnitude<=32 then
   local trialBringPos=WK.Position
   local yf=sw(trialBringPos,nil,(340),WK.Position,(900),Cj)
-  O7(Cj,yf)
+  O7(Cj,yf,false,melee)
  end
  if not N8()then m1()end
 end
 end
 else
  local waitOrigin=mapPos or g9
- if type(th.RequestStreamAroundAsync)==("function")then
-  pcall(th.RequestStreamAroundAsync,th,waitOrigin,1.2)
+ if type(th.RequestStreamAroundAsync)=="function" and c9 >= (kS.NextTrialStream or 0) then
+  kS.NextTrialStream=c9+1.3
+  task.spawn(function() pcall(th.RequestStreamAroundAsync,th,waitOrigin,1.2) end)
  end
- local k9=Vector3 .new(waitOrigin.X,math.min(waitOrigin.Y+(18),Yq.Position.Y+(25)),waitOrigin.Z)
+ if not N8() then m1() return end
+ local k9=Vector3.new(waitOrigin.X,math.min(waitOrigin.Y+18,Yq.Position.Y+25),waitOrigin.Z)
  Qa(k9,VL(("Trial ")..I8 ..(": Treo tr\195\170n kh\195\180ng \196\145\225\187\163i \196\145\225\187\163t qu\195\161i ti\225\186\191p theo..."),("Trial: Hovering for next wave...")),(16),nil,
 function()return not N8()
 end
@@ -9190,7 +9367,7 @@ end
  if _g()~=("Sea3")then
  Le(VL(("\196\144\195\163 c\195\179 V3! \196\144ang qua Sea 3..."),("Race V3 ready! Traveling to Sea 3...")))V5(("HOPPING"),false)nb(("Sea3"))task.wait((10))return 
 end
-local TF=JU()or zQ()or(DJ()and not Tj())if(not TF)and(os.clock()-Qp>(4))then
+local TF=JU()or zQ()if(not TF)and(os.clock()-Qp>(4))then
  Qp=os.clock()Mg()
 end
  if not kS.LeverPulled then
@@ -9209,10 +9386,10 @@ end
 local lT=tostring(tb(("Race"))or (""))if JU()then
  kS.TrialStarted=false kS.DoneAt=nil kS.LastPvpActiveAt=os.clock()Rd()Qp=(0)return 
 end
- if zQ()or(DJ()and not Tj())then
+ if zQ()then
  kS.TrialStarted=true V5(("TRIAL_ACTIVE"),true)T1(lT)return 
 end
- if PvpPhase.Waiting() and Tj()then
+ if PvpPhase.Waiting() then
  if os.clock()-Qp>2.2 then
   Qp=os.clock()Mg()
   local doingTrial5=(kS.UpgradeCode==(5)and l3 .UpgradeColorGear==true and not kS.HasColorGear)
@@ -9355,6 +9532,7 @@ local function helperPvpResetStep()
  local EH=tostring(tb(("Race"))or (""))
  if JU()then
   m1()
+  Le(VL("Đã vào sân PvP", "Entered the PvP arena"))
   if kS.TrialSyncWaiting and type(kS.TrialSyncCancel)==("function")then
    pcall(kS.TrialSyncCancel,("pvp_active"))
   end
@@ -9370,13 +9548,14 @@ local function helperPvpResetStep()
      kS.ResetDone=false
     end
     local enteredAt=PvpPhase.EnteredAt()or os.clock()
-    if charNow:FindFirstChildOfClass(("ForceField"))and(os.clock()-enteredAt)<0.35 then
+    if charNow:FindFirstChildOfClass("ForceField")and(os.clock()-enteredAt)<0.35 then
      Le(VL(("Xong \225\186\163i Trial! Chu\225\186\169n b\225\187\139 Reset nh\195\162n v\225\186\173t nh\198\176\225\187\157ng Main th\225\186\175ng PvP..."),("Trial complete! Preparing to reset for Main...")))
      task.wait(0.12)
      return true
     end
     local nowClk=os.clock()
     if(nowClk-(kS.ResetTryAt or (0)))>=0.45 then
+     if th.Character~=charNow or not JU() then return true end
      kS.ResetTryAt=nowClk
      kS.ResetTryCount=(kS.ResetTryCount or (0))+(1)
      kS.ResetDone=true
@@ -9419,18 +9598,22 @@ local function helperPvpResetStep()
   kS.ResetDone=false
   kS.ResetTryCount=(0)
  end
- if zQ()or(DJ()and not Tj())then
+ if zQ()then
   if kS.TrialSyncWaiting and type(kS.TrialSyncCancel)==("function")then
    pcall(kS.TrialSyncCancel,("trial_entered"))
   end
   T1(EH)
   return true
  end
- if PvpPhase.Waiting()and Tj()then
+ if PvpPhase.Waiting()then
   if kS.TrialSyncWaiting and type(kS.TrialSyncCancel)==("function")then
    pcall(kS.TrialSyncCancel,("waiting_pvp"))
   end
   m1()
+  if os.clock() >= (kS.NextRetryRead or 0) then
+   kS.NextRetryRead = os.clock()+1
+   pcall(j3)
+  end
   Le(VL("Đã xong Trial, đang chờ vào sân PvP...", "Trial complete, waiting to enter PvP arena..."))
   task.wait(0.15)
   return true
@@ -9755,7 +9938,7 @@ function()bc(false)while fg()do
  break 
 end
  local busyDoorOrPvp=kS.TrialSyncWaiting==true or(kS.CountAt and(os.clock()-kS.CountAt<(16)))or PvpPhase.Waiting()
- if not(busyDoorOrPvp or JU()or zQ()or(DJ()and not Tj()))then
+ if not(busyDoorOrPvp or JU()or zQ())then
   bc(false)
  end
 end
@@ -9786,7 +9969,7 @@ elseif l3 .Enabled and kS.Phase~=("INIT")and kS.Phase~=("HOPPING")and kS.Phase~=
 local livePhase = kS.Phase
 if livePhase == "PVP_FIGHT" and not JU() then
  if PvpPhase.Waiting() then livePhase = "WAIT_PVP"
- elseif zQ() or (DJ() and not Tj()) then livePhase = "TRIAL_ACTIVE"
+ elseif zQ() then livePhase = "TRIAL_ACTIVE"
  else livePhase = "POST_TRIAL" end
 end
 local sU=(livePhase==("TRIAL_WAIT_TEAM")or livePhase==("TRIAL_ACTIVE")or livePhase==("WAIT_PVP")or livePhase==("PVP_FIGHT")or livePhase==("GHOUL_V3_HELP"))V5(livePhase,sU,livePhase==("GHOUL_V3_HELP")and{ghoulSpot={Dp.X,Dp.Y,Dp.Z},}or nil)
@@ -9876,7 +10059,7 @@ end
  warn(("[Lootora Kaitun V4 Error]"),m6)task.wait((1))
 end
 end
-local Nd=l3 .Enabled and(JU()or zQ()or(DJ()and not Tj())or(Tj()and _N()))task.wait(Nd and 0.05 or 0.15)
+local Nd=l3 .Enabled and(JU()or zQ()or(Tj()and _N()))task.wait(Nd and 0.05 or 0.15)
 end
 end
 )]====]
@@ -9885,7 +10068,7 @@ if type(__lootora_compile) ~= "function" then
     error("[Lootora Kaitun V4] Executor does not provide loadstring/load", 0)
 end
 local __lootora_run, __lootora_error = __lootora_compile(
-    __lootora_source, "@LootoraKaitunV4_FastDoorV3Sync_InstantV4_ColorGear.lua"
+    __lootora_source, "@LootoraKaitunV4_TrialFix.lua"
 )
 if type(__lootora_run) ~= "function" then
     error("[Lootora Kaitun V4] " .. tostring(__lootora_error), 0)
