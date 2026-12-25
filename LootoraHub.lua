@@ -17321,6 +17321,9 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     presentAction="Store Box (Cất Hộp)",
     giftActionCd=setmetatable({},{__mode="k"}),
     claimTries=setmetatable({},{__mode="k"}),
+    boxFailCounts=setmetatable({},{__mode="k"}),
+    presentPosTrack=setmetatable({},{__mode="k"}),
+    targetPresent=nil,
     shopItem="Winter Gacha (Zioles)",
     lastStatus="Auto Christmas",
     tried=setmetatable({},{__mode="k"}),
@@ -17518,7 +17521,7 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     return true
   end;
 
-  -- Authentic Update 31 M1 Hit Dispatcher (uses LootoraHub's token-validated c.SendHits + CombatController:Attack + Tool:Activate!)
+  -- Authentic Update 31 M1 Hit Dispatcher (Mouse.Hit pin + LeftClickRemote + CombatController:Attack + c.SendHits + RegisterHit!)
   _x.SwingHitPart=function(chr,hitPart,extraTargets)
     if not chr or not hitPart or not hitPart.Parent then return false end;
     local tl=chr:FindFirstChildOfClass("Tool");
@@ -17526,6 +17529,32 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       pcall(B,_K[312197]);
       tl=chr:FindFirstChildOfClass("Tool");
       if not tl then pcall(B,M());tl=chr:FindFirstChildOfClass("Tool")end
+    end;
+    local hrp=chr:FindFirstChild(_K[312770]);
+    local aimPos=hitPart.Position;
+    local aDir=hrp and(aimPos-hrp.Position)or Vector3 .new(0,0,-1);
+    local uDir=(aDir.Magnitude>0.15)and aDir.Unit or Vector3 .new(0,0,-1);
+    local aimCf=CFrame.lookAt(aimPos,aimPos+uDir);
+    local ms=_rs:FindFirstChild("Mouse")and g(_rs.Mouse)or nil;
+    local unpin=nil;
+    if ms then
+      if c.PinMouse then unpin=c.PinMouse(ms,aimCf)end;
+      pcall(function()ms.Hit=aimCf end)
+    end;
+    local ct=_rs:FindFirstChild("Controllers");
+    local ccMod=ct and ct:FindFirstChild("CombatController");
+    if ccMod and c.Need then
+      c._combatCtrl=c._combatCtrl or c.Need(ccMod);
+      if type(c._combatCtrl)=="table"and type(c._combatCtrl.Attack)=="function"then
+        pcall(c._combatCtrl.Attack,c._combatCtrl)
+      end
+    end;
+    if tl then
+      local lcr=tl:FindFirstChild("LeftClickRemote");
+      if lcr and lcr:IsA("RemoteEvent")then
+        pcall(lcr.FireServer,lcr,uDir,1)
+      end;
+      pcall(tl.Activate,tl)
     end;
     local extras=extraTargets or{};
     local cb=fZ and fZ.GetCombat and fZ.GetCombat()or nil;
@@ -17538,21 +17567,13 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
         pcall(c.SendHits,cb,hitPart,extras)
       end
     end;
-    local ct=_rs:FindFirstChild("Controllers");
-    local ccMod=ct and ct:FindFirstChild("CombatController");
-    if ccMod and c.Need then
-      c._combatCtrl=c._combatCtrl or c.Need(ccMod);
-      if type(c._combatCtrl)=="table"and type(c._combatCtrl.Attack)=="function"then
-        pcall(c._combatCtrl.Attack,c._combatCtrl)
-      end
-    end;
     if not c.RegisterHit or(typeof(c.RegisterHit)=="Instance"and not c.RegisterHit.Parent)then
       if c.Remote then c.RegisterHit=c.Remote(_K[317148])end
     end;
     if c.RegisterHit then
       pcall(c.RegisterHit.FireServer,c.RegisterHit,hitPart,extras)
     end;
-    if tl then pcall(tl.Activate,tl)end;
+    if unpin then pcall(unpin)end;
     return true
   end;
 
@@ -18659,6 +18680,7 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
   _x.FindCandySpill=function(myPos,maxRange)
     local uid=_pl.LocalPlayer and _pl.LocalPlayer.UserId;
     local srvNow=l:GetServerTimeNow();
+    local now=os.clock();
     local bestPos,bestKey,bestObj,bestAttr,bestD=nil,nil,nil,nil,(maxRange or 1400);
     for _,tg in ipairs({"HolidayRewardSpill","HalloweenCandySpill","ChristmasCandySpill","KrampusRewardSpill"})do
       local ok,ls=pcall(_cs.GetTagged,_cs,tg);
@@ -18667,21 +18689,22 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
           local owner=obj:GetAttribute("SpillOwner");
           local started=obj:GetAttribute("SpillStarted");
           local origin=obj:GetAttribute("SpillOrigin");
+          local hasSprite=(obj:GetAttribute("SpillSprite")~=nil)or(tg=="HolidayRewardSpill");
           if owner==nil or owner==uid then
             for k,v in pairs(obj:GetAttributes())do
               if typeof(v)=="Vector3"then
-                local dist=(v-myPos).Magnitude;
-                if dist<bestD then
-                  local pfx=string.sub(k,1,6);
-                  local kl=string.lower(k);
-                  if pfx=="Candy_"or pfx=="Chest_"or string.find(kl,"stocking",1,true)or string.find(kl,"ornament",1,true)or string.find(kl,"candy",1,true)or string.find(kl,"gift",1,true)then
-                    -- Exact CandySpill.flightTime(origin, rest) = 0.5 + horizDist / 90 (+0.08s settle so CandySpillView sees v9 >= 1!)
+                local pfx=string.sub(k,1,6);
+                -- CandySpillView.luau:318-326: when SpillSprite ~= nil (HolidayRewardSpill Stocking/Ornament visuals), ONLY Chest_* pieces are claimable!
+                local claimable=(pfx=="Chest_")or(not hasSprite and pfx=="Candy_");
+                if claimable then
+                  local dist=(v-myPos).Magnitude;
+                  if dist<bestD then
                     local horiz=(typeof(origin)=="Vector3")and Vector2.new(v.X-origin.X,v.Z-origin.Z).Magnitude or 18;
                     local flightWait=0.58+(horiz/90);
                     if type(started)~="number"or(srvNow-started)>=flightWait then
-                      local id=obj.Name.."/"..k;
-                      local lastT=_x.triedSpills[id];
-                      if(not lastT or(os.clock()-lastT)>4.5)and(_x.spillCounts[id]or 0)<4 then
+                      local id=tostring(obj).."/"..obj.Name.."/"..k;
+                      local blockUntil=_x.triedSpills[id]or 0;
+                      if now>=blockUntil and(_x.spillCounts[id]or 0)<2 then
                         bestD=dist;bestPos=v;bestKey=id;bestObj=obj;bestAttr=k
                       end
                     end
@@ -18699,9 +18722,9 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
   _x.CollectCandySpill=function(hrp,spPos,spKey,spObj,spAttr,isIndoor,roomMdl,logFn)
     if not hrp or not spPos or not spKey then return false end;
     _log(logFn,"[Xmas] Collect Candy / Holiday Drop");
-    local goal=isIndoor and _x.ClampInsideRoom(spPos+Vector3 .new(0,1.8,0),spPos,roomMdl)or(spPos+Vector3 .new(0,1.8,0));
+    local goal=isIndoor and _x.ClampInsideRoom(spPos+Vector3 .new(0,1.6,0),spPos,roomMdl)or(spPos+Vector3 .new(0,1.6,0));
     local horizD=Vector2.new(hrp.Position.X-spPos.X,hrp.Position.Z-spPos.Z).Magnitude;
-    if not isIndoor and(horizD>5.0 or math.abs(hrp.Position.Y-spPos.Y)>10)then
+    if not isIndoor and(horizD>4.8 or math.abs(hrp.Position.Y-spPos.Y)>10)then
       B0(goal,{Height=0,SmoothTime=0});
       task.wait(0.12);
       return true
@@ -18709,19 +18732,20 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     h(nil);
     hrp.AssemblyLinearVelocity=Vector3 .zero;
     hrp.CFrame=CFrame.new(goal)*hrp.CFrame.Rotation;
-    -- Let CandySpillView RenderStepped claim naturally at REACH.Pickup = 7, then send CandySpillClaim backup if attribute still exists!
-    task.wait(0.32);
+    task.wait(0.30);
     if spObj and spObj.Parent and spAttr and spObj:GetAttribute(spAttr)~=nil then
       local pieceId=_parseSpillPiece(spAttr);
       local hEv=_rem("HalloweenEvent")or(_K and _K[311645]and _rem(_K[311645]));
       if pieceId and hEv then
         pcall(hEv.FireServer,hEv,"CandySpillClaim",spObj.Name,pieceId)
       end;
-      task.wait(0.14)
+      task.wait(0.16)
     end;
     _x.lastCandyCheckAt=0;
-    _x.triedSpills[spKey]=os.clock();
-    _x.spillCounts[spKey]=(_x.spillCounts[spKey]or 0)+1;
+    local cnt=(_x.spillCounts[spKey]or 0)+1;
+    _x.spillCounts[spKey]=cnt;
+    local cleared=(not spObj)or(not spObj.Parent)or(spAttr and spObj:GetAttribute(spAttr)==nil);
+    _x.triedSpills[spKey]=(cleared or cnt>=2)and math.huge or(os.clock()+6.0);
     return true
   end;
 
@@ -18763,41 +18787,53 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
   _x.BreakGiftBox=function(farmTok,chr,hrp,box,corePart,logFn)
     local bPos=corePart.Position;
     local dist=(hrp.Position-bPos).Magnitude;
-    if dist>8.5 then
+    if dist>8.0 then
       _log(logFn,"[Xmas] Fly To Gift Box ("..math.floor(dist).."m)");
-      _x.FlyOutdoor(bPos+Vector3 .new(0,3.2,0),hrp,farmTok,logFn,"Gift Box");
+      _x.FlyOutdoor(bPos+Vector3 .new(0,2.6,0),hrp,farmTok,logFn,"Gift Box");
       task.wait(0.1);
       return true
     end;
     h(nil);
     _log(logFn,"[Xmas] Smash ChristmasGiftBox");
-    local extras={};
+    local extras={{box,corePart}};
     for _,d in ipairs(box:GetDescendants())do
-      if d:IsA("BasePart")and d~=corePart and #extras<4 then
+      if d:IsA("BasePart")and d~=corePart and #extras<5 then
         extras[#extras+1]={box,d}
       end
     end;
-    local standPos=bPos+Vector3 .new(0,1.8,2.8);
-    for tickIdx=1,20 do
+    local startHits=tonumber(box:GetAttribute("GiftBoxHits"))or 0;
+    local maxTicks=26;
+    for tickIdx=1,maxTicks do
       if getgenv().__NuBfFarm~=farmTok or not A.isOn or not hrp.Parent then break end;
-      if not box.Parent or(box:GetAttribute("GiftBoxState")~=nil and box:GetAttribute("GiftBoxState")~="Idle")then
+      if not box.Parent or not corePart.Parent then break end;
+      local st=box:GetAttribute("GiftBoxState");
+      if(st~=nil and st~="Idle")or corePart.LocalTransparencyModifier>=0.95 then
         break
       end;
       bPos=corePart.Position;
-      standPos=bPos+Vector3 .new(0,1.8,2.8);
+      local ang=((tickIdx-1)%4)*(math.pi*0.5);
+      local standPos=bPos+Vector3 .new(math.cos(ang)*2.4,1.2,math.sin(ang)*2.4);
       hrp.AssemblyLinearVelocity=Vector3 .zero;
       hrp.CFrame=CFrame.lookAt(standPos,bPos);
       _x.SwingHitPart(chr,corePart,extras);
       task.wait(0.13)
     end;
-    if box.Parent and(box:GetAttribute("GiftBoxState")==nil or box:GetAttribute("GiftBoxState")=="Idle")then
-      _x.tried[box]=os.clock()+10;
-      _x.targetBox=nil
+    local endHits=tonumber(box:GetAttribute("GiftBoxHits"))or 0;
+    local stillIdle=box.Parent and corePart.Parent and corePart.LocalTransparencyModifier<0.95 and(box:GetAttribute("GiftBoxState")==nil or box:GetAttribute("GiftBoxState")=="Idle");
+    if stillIdle then
+      if endHits>startHits then
+        _x.targetBox=box
+      else
+        local fails=(_x.boxFailCounts[box]or 0)+1;
+        _x.boxFailCounts[box]=fails;
+        _x.tried[box]=(fails>=2)and math.huge or(os.clock()+120);
+        _x.targetBox=nil
+      end
     else
+      _x.boxFailCounts[box]=nil;
       _x.targetBox=nil;
-      -- Hold right at broken box for 1.9s..2.3s so Stockings/Ornaments/Candy/ChristmasGiftMob spawn & get picked up!
-      local holdSec=(box:GetAttribute("GiftBoxMob")==true)and 2.3 or 1.85;
-      _x.SetLootHold(bPos+Vector3 .new(0,2.2,0),holdSec,"[Xmas] Wait Gift Box Drops & Thief...")
+      local holdSec=(box:GetAttribute("GiftBoxMob")==true)and 1.65 or 0.95;
+      _x.SetLootHold(bPos+Vector3 .new(0,2.2,0),holdSec,"[Xmas] Wait Gift Box Thief / Bonus...")
     end;
     return true
   end;
@@ -20500,41 +20536,83 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     return n
   end;
 
+  _x.IsPresentOwnedByOther=function(o,lp)
+    if not o or not lp then return false end;
+    local uid=lp.UserId;
+    local uname=lp.Name;
+    for _,ak in ipairs({"Owner","OwnerId","OwnerUserId","UserId","Player","PlayerId","Recipient","RecipientId","TargetUserId","GiftOwner"})do
+      local av=o:GetAttribute(ak);
+      if av~=nil and av~=""then
+        if av~=uid and av~=uname and tostring(av)~=tostring(uid)then
+          return true
+        end
+      end
+    end;
+    local pp=o:FindFirstChildWhichIsA("ProximityPrompt",true);
+    if pp then
+      local pOwner=pp:GetAttribute("PromptOwnerId");
+      if type(pOwner)=="number"and pOwner>0 and pOwner~=uid then
+        return true
+      end
+    end;
+    return false
+  end;
+
   _x.FindPresentDrop=function(myPos)
     local now=os.clock();
-    local best,bestP,bestD=nil,nil,1800;
+    local lp=_pl.LocalPlayer;
     local boxFolder=l:FindFirstChild("ChristmasGiftBoxes");
     local pad=l:FindFirstChild("PresentPad");
     local padPos=(pad and pad:IsA("BasePart")and pad.Position)or nil;
+    local function _validPresent(o)
+      if not o or not o.Parent or not o:IsDescendantOf(l)then return nil end;
+      if(_x.tried[o]or 0)>now then return nil end;
+      if o.Name=="GiantPresent"or o.Name=="PresentPad"or o.Name=="PresentCountdown"then return nil end;
+      if boxFolder and o:IsDescendantOf(boxFolder)then return nil end;
+      if lp and lp.Character and(o==lp.Character or o:IsDescendantOf(lp.Character))then return nil end;
+      if _x.IsPresentOwnedByOther(o,lp)then
+        _x.tried[o]=math.huge;
+        return nil
+      end;
+      local ln=_viLower(o.Name);
+      local namedGift=(ln=="present"or ln=="holiday gift"or ln=="lucky gift"or ln=="gift"or string.find(ln,"holiday gift",1,true)~=nil or string.find(ln,"quà ngày lễ",1,true)~=nil);
+      local rootPart=o:FindFirstChild("Root");
+      local pr=o:FindFirstChildWhichIsA("ProximityPrompt",true);
+      local tt=o:FindFirstChildWhichIsA("TouchTransmitter",true);
+      local cd=o:FindFirstChildWhichIsA("ClickDetector",true);
+      local p=(rootPart and rootPart:IsA("BasePart")and rootPart)or _partOf(o);
+      if not p or not p:IsA("BasePart")or((tonumber(p.Transparency)or 0)>=0.99 and not tt and not pr and not cd)then
+        return nil
+      end;
+      local nearPad=(padPos~=nil)and((p.Position-padPos).Magnitude<420);
+      local valid=false;
+      if namedGift and(o:IsA("Tool")or(pr and pr.Enabled)or tt or cd or nearPad)then
+        valid=true
+      elseif rootPart and((nearPad or padPos==nil)and((pr and pr.Enabled)or tt or cd))then
+        valid=true
+      end;
+      return valid and p or nil
+    end;
+    -- Sticky single-target lock: NEVER bounce between 2 Present boxes!
+    if _x.targetPresent then
+      local tp=_validPresent(_x.targetPresent);
+      if tp then return _x.targetPresent,tp end;
+      _x.targetPresent=nil
+    end;
+    local best,bestP,bestD=nil,nil,1800;
     local function _scan(container)
       if not container then return end;
       for _,o in ipairs(container:GetChildren())do
-        if o and(_x.tried[o]or 0)<=now and o.Name~="GiantPresent"and(not boxFolder or not o:IsDescendantOf(boxFolder))then
-          local ln=_viLower(o.Name);
-          local namedGift=(ln=="present"or ln=="holiday gift"or ln=="lucky gift"or ln=="gift"or string.find(ln,"holiday gift",1,true)~=nil or string.find(ln,"quà ngày lễ",1,true)~=nil);
-          local rootPart=o:FindFirstChild("Root");
-          local pr=o:FindFirstChildWhichIsA("ProximityPrompt",true);
-          local tt=o:FindFirstChildWhichIsA("TouchTransmitter",true);
-          local cd=o:FindFirstChildWhichIsA("ClickDetector",true);
-          local p=(rootPart and rootPart:IsA("BasePart")and rootPart)or _partOf(o);
-          if p and p:IsA("BasePart")then
-            local nearPad=(padPos~=nil)and((p.Position-padPos).Magnitude<420);
-            local valid=false;
-            if namedGift and(o:IsA("Tool")or(pr and pr.Enabled)or tt or cd or nearPad)then
-              valid=true
-            elseif rootPart and((nearPad or padPos==nil)and((pr and pr.Enabled)or tt or cd))then
-              valid=true
-            end;
-            if valid then
-              local dist=(p.Position-myPos).Magnitude;
-              if dist<bestD then best=o;bestP=p;bestD=dist end
-            end
-          end
+        local p=_validPresent(o);
+        if p then
+          local dist=(p.Position-myPos).Magnitude;
+          if dist<bestD then best=o;bestP=p;bestD=dist end
         end
       end
     end;
     _scan(l:FindFirstChild("_WorldOrigin"));
     _scan(l);
+    _x.targetPresent=best;
     return best,bestP
   end;
 
@@ -20962,42 +21040,65 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       _x.HandleHeldHolidayGifts(logFn);
       local pr,prP=_x.FindPresentDrop(myPos);
       if pr and prP then
+        local trk=_x.presentPosTrack[pr];
+        local curPrPos=prP.Position;
+        if not trk then
+          _x.presentPosTrack[pr]={pos=curPrPos,movedAt=now}
+        elseif(curPrPos-trk.pos).Magnitude>0.55 then
+          trk.pos=curPrPos;
+          trk.movedAt=now;
+          _log(logFn,"[Xmas] Wait Hourly Gift Box Landing...");
+          h(nil);
+          task.wait(0.18);
+          return nil,true
+        end;
         _log(logFn,"[Xmas] Claim Dropped Hourly Gift Box");
-        if(prP.Position-myPos).Magnitude>6.5 then
-          B0(prP.Position+Vector3 .new(0,2.0,0),{Height=0,SmoothTime=0});
-          task.wait(0.1);
+        if(curPrPos-myPos).Magnitude>6.2 then
+          B0(curPrPos+Vector3 .new(0,1.4,0),{Height=0,SmoothTime=0});
+          task.wait(0.10);
           return nil,true
         end;
         local beforeGifts=_x.CountHeldHolidayGifts();
         h(nil);
-        pn.AssemblyLinearVelocity=Vector3 .zero;
-        pn.CFrame=CFrame.new(prP.Position+Vector3 .new(0,1.6,0));
-        local pp=pr:FindFirstChildWhichIsA("ProximityPrompt",true);
-        if pp then _x.TriggerPrompt(pp)end;
-        local cd=pr:FindFirstChildWhichIsA("ClickDetector",true);
-        if cd and type(fireclickdetector)=="function"then pcall(fireclickdetector,cd)end;
-        if type(firetouchinterest)=="function"then
-          pcall(firetouchinterest,pn,prP,0);
-          pcall(firetouchinterest,pn,prP,1);
-          for _,dPart in ipairs(pr:GetDescendants())do
-            if dPart:IsA("BasePart")and dPart~=prP and dPart:FindFirstChildWhichIsA("TouchTransmitter")then
-              pcall(firetouchinterest,pn,dPart,0);
-              pcall(firetouchinterest,pn,dPart,1)
+        pn.CanTouch=true;
+        for pass=1,2 do
+          if not pr.Parent or not prP.Parent or _x.CountHeldHolidayGifts()>beforeGifts then break end;
+          curPrPos=prP.Position;
+          pn.AssemblyLinearVelocity=Vector3 .zero;
+          pn.CFrame=CFrame.new(curPrPos+Vector3 .new(0,(pass==1)and 0.45 or 1.15,0));
+          pcall(hm.MoveTo,hm,curPrPos);
+          local pp=pr:FindFirstChildWhichIsA("ProximityPrompt",true);
+          if pp and pp.Enabled then _x.TriggerPrompt(pp)end;
+          local cd=pr:FindFirstChildWhichIsA("ClickDetector",true);
+          if cd and type(fireclickdetector)=="function"then pcall(fireclickdetector,cd)end;
+          if type(firetouchinterest)=="function"then
+            pcall(firetouchinterest,pn,prP,0);
+            pcall(firetouchinterest,pn,prP,1);
+            if pr:IsA("Model")or pr:IsA("Tool")then
+              for _,dPart in ipairs(pr:GetDescendants())do
+                if dPart:IsA("BasePart")and dPart~=prP then
+                  pcall(firetouchinterest,pn,dPart,0);
+                  pcall(firetouchinterest,pn,dPart,1)
+                end
+              end
             end
-          end
+          end;
+          task.wait(0.35)
         end;
-        task.wait(0.60);
         local gotGift=(_x.CountHeldHolidayGifts()>beforeGifts)or(pr.Parent==nil);
         local tries=(_x.claimTries[pr]or 0)+1;
         _x.claimTries[pr]=tries;
-        if gotGift or tries>=4 then
-          _x.tried[pr]=os.clock()+30
-        else
-          _x.tried[pr]=os.clock()+0.35
+        if gotGift then
+          _x.tried[pr]=math.huge;
+          _x.targetPresent=nil;
+          _x.HandleHeldHolidayGifts(logFn);
+          local actMsg=_x.WantOpenPresent()and"[Xmas] Opening Hourly Gift Box..."or"[Xmas] Storing Hourly Gift Box...";
+          _x.SetLootHold(curPrPos+Vector3 .new(0,1.8,0),0.85,actMsg)
+        elseif tries>=2 then
+          -- Belongs to another player or unclaimable: blacklist permanently so we NEVER bounce back and forth between 2 boxes!
+          _x.tried[pr]=math.huge;
+          _x.targetPresent=nil
         end;
-        _x.HandleHeldHolidayGifts(logFn);
-        local actMsg=_x.WantOpenPresent()and"[Xmas] Opening Hourly Gift Box..."or"[Xmas] Storing Hourly Gift Box...";
-        _x.SetLootHold(prP.Position+Vector3 .new(0,2.0,0),1.1,actMsg);
         return nil,true
       end;
       local secs=_x.ReadPresentsCountdown();
@@ -21229,7 +21330,7 @@ _lootoraReplace(204,string.sub([==[!task.spawn(function(Zw)local XR=game:GetServ
   for _,ch in ipairs(XR:GetChildren())do _tryHook(ch)end;
   XR.ChildAdded:Connect(function(ch)if getgenv().__NuBfSt==Zw then _tryHook(ch)end end)
 end,getgenv().__NuBfSt)]==],2))
-_lootoraReplace(205,string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()]==],2),string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end if A and A.isOn and c and c.Xmas and c.Xmas.ShouldPreemptStack and c.Xmas.ShouldPreemptStack()then fZ.Release();Zw.Owed=false;EE();return end;if A and A.isOn and not(Zw.Current and fZ.Locked and fZ.Locked(Zw.Current))then local _lck=nil;for _,_en in ipairs(Zw.Entries)do if fZ.Locked(_en)then _lck=_en;break end end;if not _lck then if Zw.Current then fZ.Release()end;Zw.Owed=false;EE();return end end;local XR=fZ.Pick()]==],2))
+_lootoraReplace(205,string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()]==],2),string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local _raidStackWant=fZ.IsOn and(fZ.IsOn(_K[316893])or fZ.IsOn("FullAwaken")or fZ.IsOn(_K[319221]));if A and A.isOn and not _raidStackWant and c and c.Xmas and c.Xmas.ShouldPreemptStack and c.Xmas.ShouldPreemptStack()then fZ.Release();Zw.Owed=false;EE();return end;if A and A.isOn and not _raidStackWant and not(Zw.Current and fZ.Locked and fZ.Locked(Zw.Current))then local _lck=nil;for _,_en in ipairs(Zw.Entries)do if fZ.Locked(_en)then _lck=_en;break end end;if not _lck then if Zw.Current then fZ.Release()end;Zw.Owed=false;EE();return end end;local XR=fZ.Pick()]==],2))
 _lootoraReplace(206,string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ then if s_.Name then return s_.Name end if m then return _K[312282]end elseif m then return _K[312282]end end ]==],2),string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ and s_.Name then return s_.Name end if q then if getgenv().__NuBfFarm==nil and EE then task.defer(EE)end if type(r)=="table"and(type(r.seaEventKinds)~="table"or #r.seaEventKinds==0)then return"Sea Event: Hãy chọn Sự Kiện Biển!"end return(c and c._seaLastStatus)or _K[317705]end if A and A.isOn then if getgenv().__NuBfFarm==nil and c and c.Xmas and c.Xmas.EnsureFarmLoop then task.defer(c.Xmas.EnsureFarmLoop);return"[Xmas] Starting..."end return(c and c.Xmas and c.Xmas.lastStatus)or"Auto Christmas"end if m then return _K[312282]end end ]==],2))
 _lootoraReplace(207,string.sub([==[!r={circle=true,circleRadius=_K[311715],seaEventBoat=_K[318808],travelBoat=_K[316042],seaEventZone=_K[312012],seaEventKinds={_K[312584],_K[319218],_K[315119],_K[316907],_K[317549]},seaEventWeapons={},}]==],2),string.sub([==[!r={circle=false,avoidHazards=true,circleRadius=_K[311715],seaEventBoat=_K[318808],travelBoat=_K[316042],seaEventZone=_K[312012],seaEventKinds={},seaEventWeapons={},}]==],2))
 _lootoraReplace(208,string.sub([==[!Bg=function(Vv,zY,nv)local WY=1 local qC,bM,gK,uO,v5,ZI,nx,Zd,Tk,kl,er,c2,hO,mf,NP,IM,PR,P9,LG,Bo,C6,dv,H3,vd,GR,d4,f7,qE,AN,W9,Sp,X4,Ws,em,GN,jH,KU,wL,Pw,nc,LX,yR,Gd,o6,k5,jS,qa,SA,yx,vt,ep,Sx,Oc,XL,WA,Wn,rl,CJ,Ey,qz,Te,AL while true do if WY<=18 then if WY==1 then qC=Vv bM=zY local na=nv gK=game:GetService(_K[312940]).LocalPlayer.Character local vy vy,uO,v5=x(gK)if not vy then return end ZI=na or{}if ZI.Smooth then local ML=ZI.Boat if not ML then WY=2 continue end nx=ML WY=3 else if not ZI.IgnoreRough and Hp(qC,v5,uO,_K[317937],_K[312173])then return end local ML=ZI.Boat if not ML then WY=2 continue end nx=ML WY=5 end elseif WY==2 then nx=E()WY=3 elseif WY==3 then if nx then WY=5 continue end Zd=nx if nx then WY=7 continue end local na=Zd~=nil if na then local vy=ZI.ReplaceBoat local ML=not vy if vy then Tk=ML WY=4 else local Zp=nx~=c.BoatBad if Zp then Tk=uO.SeatPart==Zd if Tk then WY=4 continue end Tk=Zd.Position.Y>-_K[313043]WY=4 else Tk=Zp WY=4 end end else Tk=na WY=4 end elseif WY==4 then if Tk then WY=10 continue end kl=math.huge er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end WY=14 elseif WY==5 then Zd=nx:FindFirstChildWhichIsA(_K[318908],true)if nx then WY=7 continue end local na=Zd~=nil if na then local vy=ZI.ReplaceBoat local ML=not vy if vy then Tk=ML WY=6 else local Zp=nx~=c.BoatBad if Zp then Tk=uO.SeatPart==Zd if Tk then WY=6 continue end Tk=Zd.Position.Y>-_K[313043]WY=6 else Tk=Zp WY=6 end end else Tk=na WY=6 end elseif WY==6 then if Tk then WY=10 continue end kl=math.huge WY=11 elseif WY==7 then local na=nx:FindFirstChild(_K[318795])local vy=Zd~=nil if vy then if not na then WY=8 continue end Tk=na.Value>0 if Tk then WY=8 else WY=9 end else Tk=vy WY=9 end elseif WY==8 then local na=ZI.ReplaceBoat local vy=not na if na then Tk=vy WY=9 else local ML=nx~=c.BoatBad if ML then Tk=uO.SeatPart==Zd if Tk then WY=9 continue end Tk=Zd.Position.Y>-_K[313043]WY=9 else Tk=ML WY=9 end end elseif WY==9 then if Tk then WY=10 continue end kl=math.huge er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end WY=14 elseif WY==10 then kl=F(Zd.Position,v5 .Position)WY=11 elseif WY==11 then er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end if not Tk then WY=13 continue end if not(kl>_K[311671])then WY=13 continue end if not(kl<=_K[317923])then WY=13 continue end if Zd.Occupant~=nil then WY=13 continue end if uO.SeatPart==Zd then WY=13 continue end c2=er if not isnetworkowner then WY=12 continue end if not isnetworkowner(Zd)then WY=12 continue end fQ(nx,Zd,v5)WY=12 elseif WY==12 then local na=TF local vy=Zd.Position+Vector3 .new(0,20,0)local ML=(_K[312585]):format(nx.Name)na(vy,v5,c2,ML)return elseif WY==13 then if kl>_K[317923]then WY=14 else WY=15 end elseif WY==14 then local na=MP(v5 .Position)if not na then WY=15 continue end local vy=kl local ML=er local Zp=vy if Tk then hO=ML mf=Zp NP=na if not(mf<math.min((NP-v5 .Position).Magnitude+_K[319403],F(qC,v5 .Position)))then WY=16 continue end local JB=TF local lQ=Zd.Position+Vector3 .new(0,20,0)local Z1=(_K[316799]):format(nx.Name)JB(lQ,v5,hO,Z1)return else hO=ML mf=Zp NP=na WY=16 end elseif WY==15 then hO=er if kl>_K[317923]then TF(qC,v5,hO,_K[318036])return end if uO.SeatPart==Zd then WY=18 continue end IM=(Zd.Position+Vector3 .new(0,3,0)-v5 .Position).Magnitude>12 WY=17 elseif WY==16 then if mf>_K[317923]then local na=NP if(na-v5 .Position).Magnitude>_K[319307]then local ZR=TF local Mg=(_K[315468]):format(e(na))ZR(na+Vector3 .new(0,30,0),v5,hO,Mg)return end local vy=na local ML,Zp=pcall(vK,r.travelBoat)local JB=U0 local lQ=uR local Z1=ZI.BoatKey local om,qi,PJ if Z1 then om=JB qi=lQ PJ=Z1 om(qi(PJ),vy)task.wait(1)return else local ZR=ML local Mg=Zp local o9=JB local Xg=lQ if ZR then if Mg then local O6=Xg PJ=Mg local X2=o9 qi=O6 om=X2 om(qi(PJ),vy)task.wait(1)return else om=o9 qi=Xg end else om=o9 qi=Xg end PJ=_K[316042]om(qi(PJ),vy)task.wait(1)return end else if uO.SeatPart==Zd then WY=18 continue end IM=(Zd.Position+Vector3 .new(0,3,0)-v5 .Position).Magnitude>12 WY=17 end elseif WY==17 then if not IM then WY=18 continue end local na=TF local vy=Zd.Position+Vector3 .new(0,3,0)local ML=(_K[318066]):format(nx.Name)na(vy,v5,hO,ML)return elseif WY==18 then if uO.SeatPart~=Zd then Wq(nx,Zd,uO,v5)return end PR=os.clock()+2 WY=19 end elseif WY==19 then if Zd:FindFirstChild(_K[316547])then WY=20 continue end if uO.SeatPart~=Zd then WY=20 continue end if not(os.clock()<PR)then WY=20 continue end task.wait(0.1)WY=19 else local na if WY==20 then if not Zd:FindFirstChild(_K[316547])then d(_K[316985])uO.Sit=false return end P9=Zd:FindFirstChildOfClass(_K[318655])LG=Zd:FindFirstChildOfClass(_K[316003])Bo=P9 and P9 .MaxForce C6=LG and LG.MaxForce local vy=ZI.Smooth==true local ML=ZI.CruiseHeight local Zp if ML then Zp=ML elseif vy then Zp=25 else Zp=_K[318467]end local JB=0 local lQ=0 local Z1=0 local om=RaycastParams.new()om.FilterType=Enum.RaycastFilterType.Exclude om.IgnoreWater=true om.RespectCanCollide=true local qi=Vector3 .new(qC.X,Zp,qC.Z)local PJ={}local ZR=0 local Mg=game:GetService(_K[315893])local o9=ZI.Speed or(c.BoatBoostOn and c.BoatBoostSpeed)or w.BoatSpeed local Xg=os.clock()local O6=math.min(w.BoatSpeed,_K[311538])local X2=select(2,Zd.CFrame:ToOrientation())dv=Mg.Heartbeat:Connect(function(Ko)c.SailBeat=os.clock();if P9 then P9 .MaxForce=Vector3 .new(1/0,1/0,1/0);end;if LG then LG.MaxForce=Vector3 .new(0.0,0.0,0.0);end;if os.clock()-ZR>2 then ZR=os.clock();PJ={};for _,_bp in ipairs(nx:GetDescendants())do if _bp:IsA(_K[312265])then PJ[#PJ+1]=_bp end end;end;local hE=PJ;for BK,pn in hE,nil,nil do if pn.CanCollide then pn.CanCollide=false;end;end;if os.clock()-Xg>1 then Xg=os.clock();o9=ZI.Speed or(c.BoatBoostOn and c.BoatBoostSpeed)or w.BoatSpeed;end;local Qc,Ph=Zd.Position,ZI.Orbit;if Ph then hE=Vector3 .new(Qc.X-Ph.Center.X,0,Qc.Z-Ph.Center.Z);local BK=if hE.Magnitude>1 then math.atan2(hE.Z,hE.X)else 0;local pn=BK+math.clamp(O6*0.8/Ph.Radius,0.05,0.7);qi=Vector3 .new(Ph.Center.X+math.cos(pn)*Ph.Radius,Zp,Ph.Center.Z+math.sin(pn)*Ph.Radius);end;hE=Vector3 .new(qi.X-Qc.X,0,qi.Z-Qc.Z);local sh=hE.Magnitude>1;local Cu,DJ=vy and sh;if Cu then local BK=ZI.Flat;DJ=if BK then Ph else not BK;else DJ=Cu;end;if DJ then if os.clock()-Z1>0.15 then Z1=os.clock();JB=c.BoatObstacle(nx,Qc,hE.Unit*math.max(_K[316661],o9*1.5),om)or JB;Cu=nil;if JB>0 then local BK=JB;if BK>Qc.Y-30 then Cu=os.clock()+1.5;else local pn=lQ;Cu=pn;end;else local BK=lQ;Cu=BK;end;lQ=Cu;end;end;Cu,DJ=math.max,if vy then if os.clock()<lQ then math.max(Zp,JB)else Zp else Zp;local cc,XJ=Cu(DJ,c.BoatLift or 0),if vy then _K[311538]else _K[314942];Cu,DJ=if Qc.Y>cc then math.max(cc,Qc.Y-XJ*Ko)else math.min(cc,Qc.Y+XJ*Ko);if sh then local BK,pn,aw,Ac=hE.Unit,math.min,hE.Magnitude,if Ph then O6 else o9;DJ=BK*pn(aw,Ac*Ko);else DJ=(Vector3 .new(0.0,0.0,0.0));end;XJ=Vector3 .new(Qc.X,Cu,Qc.Z)+DJ;if Ph then X2+=w.BoatSpeed/Ph.Radius*Ko;Zd.CFrame=CFrame.new(XJ)*CFrame.Angles(0,X2,0);else DJ,cc=CFrame.lookAt,if sh then hE.Unit else Zd.CFrame.LookVector;Zd.CFrame=DJ(XJ,XJ+cc);end;Zd.AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);Zd.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0);end)H3={}vd=Mg.Stepped:Connect(function()if uO.SeatPart~=Zd then return;end;for Ko,hE in gK:GetChildren()do if hE:IsA(_K[312265])then if hE.CanCollide then H3[hE]=true;hE.CanCollide=false;end;end;end;end)GR=os.clock()local J_=GR+_K[311393]local fG=d local LV=math.floor local ih=Zd.Position local x6=(_K[315636]):format(e(Zd.Position),e(qC),LV(F(qC,ih)))fG(x6)local aQ=nil na=false d4=function()if getgenv().__NuBfFarm==bM then if uO.Health<=0 then return _K[315766]end if na then return nil end if uO.SeatPart==Zd then if(Zd.Position-v5 .Position).Magnitude>=30 then local Ko=aQ if Ko then aQ=Ko if os.clock()-aQ>1 then return _K[315966]end else aQ=os.clock()if aQ then if os.clock()-aQ>1 then return _K[315966]end end end else aQ=nil end if os.clock()>=J_ then return _K[312490]end if not ZI.IgnoreRough and c.IsEscapeRoughOn and c.IsEscapeRoughOn()and c.GetActiveRoughEscape and c.GetActiveRoughEscape(Zd.Position)then return _K[314918]end if not ZI.Orbit then if F(qC,Zd.Position)<=_K[314942]then return _K[311488]end end if ZI.ShouldStop then if ZI.ShouldStop()then return _K[317719]end end return nil end return _K[313094]end return _K[312937]end local mY=d4()local Db=os.clock()local jD=F(qC,Zd.Position)local XU=Zd.Position f7={}c.Sailing=f7 c.SailingIgnoreRough=(ZI.IgnoreRough==true)c.BoatLift=0 qE=Db AN=mY W9=nil Sp=0 X4=0 Ws=jD em=XU WY=21 elseif WY==21 then if AN then GN=AN jH=c.Sailing~=f7 if jH then WY=_K[315404]continue end c.Sailing=false c.SailingIgnoreRough=false c.BoatLift=0 WY=_K[315404]else task.wait(0.2)KU=d4()if KU then AN=KU continue end local vy=ZI.Flat local ML=not vy if vy then wL=ZI.Orbit else wL=ML end if not wL then WY=22 continue end wL=os.clock()-qE>3 WY=22 end elseif WY==22 then if wL then Pw=F(qC,Zd.Position)if ZI.Orbit then nc=F LX=Zd.Position yR=em if yR then WY=23 continue end yR=Zd.Position WY=23 else Gd=Ws-Pw WY=24 end else local vy=qE o6=KU k5=Ws jS=Sp qa=W9 SA=vy yx=em vt=X4 WY=_K[318292]end elseif WY==23 then Gd=nc(LX,yR)WY=24 elseif WY==24 then ep=Zd.Position if Gd<_K[311671]then Sx=math.min(X4+1,3)else Sx=math.max(X4-1,0)end c.BoatLift=({0,_K[317220],_K[311715],_K[315123]})[Sx+1]if not(Sx>0)then WY=25 continue end local vy=d local ML=(_K[316446]):format(c.BoatLift)vy(ML)WY=25 elseif WY==25 then Oc=os.clock()if not(Sx>=2)then WY=26 continue end if not(os.clock()-Sp>15)then WY=26 continue end na=true XL=os.clock()d(_K[317852])uO.Sit=false pcall(uO.ChangeState,uO,Enum.HumanoidStateType.Jumping)task.wait(0.6)if not((Zd.Position-v5 .Position).Magnitude<=15)then WY=27 continue end v5 .AssemblyLinearVelocity=Vector3 .zero v5 .CFrame=Zd.CFrame*CFrame.new(0,2.5,0)WY=27 elseif WY==26 then local vy=Oc o6=KU k5=Pw jS=Sp WA=vy WY=31 elseif WY==27 then pcall(Zd.Sit,Zd,uO)Wn=os.clock()+2 WY=28 elseif WY==28 then rl=os.clock()<Wn if not rl then WY=30 continue end CJ=uO.SeatPart==Zd if not CJ then WY=29 continue end CJ=Zd:FindFirstChild(_K[316547])WY=29 elseif WY==29 then rl=not CJ WY=30 elseif WY==30 then if rl then task.wait(0.1)WY=28 else na=false local vy=d local ML=(_K[312987]).format local Zp=_K[312987]local JB if uO.SeatPart==Zd then JB=_K[311745]else JB=_K[319287]end local lQ=ML(Zp,JB)vy(lQ)local Z1=os.clock()local om=F(qC,Zd.Position)local qi=Z1 o6=d4()k5=om jS=XL WA=qi WY=31 end elseif WY==31 then if Sx>=3 then qa=W9 if qa then WY=_K[315813]continue end qa=os.clock()WY=_K[315813]else qa=nil WY=_K[315813]end elseif WY==_K[315813]then if qa then if os.clock()-qa>6 then c.BoatBad=nx o6=_K[316113]SA=WA yx=ep vt=Sx WY=_K[318292]else SA=WA yx=ep vt=Sx WY=_K[318292]end else SA=WA yx=ep vt=Sx WY=_K[318292]end elseif WY==_K[318292]then local vy=o6 local ML=k5 qE=SA AN=vy W9=qa Sp=jS X4=vt Ws=ML em=yx WY=21 elseif WY==_K[315404]then local vy=d local ML=math.floor local Zp=Zd.Position local JB=(_K[312980]):format(GN,math.floor(os.clock()-GR),e(Zd.Position),ML(F(qC,Zp)))vy(JB)dv:Disconnect()vd:Disconnect()Ey=jH qz,Te,AL=H3 if type(qz)~=_K[315647]then WY=_K[311920]continue end qz,Te,AL=pairs(qz)WY=_K[311920]elseif WY==_K[311920]then local vy=qz(Te,AL)AL=vy if vy==nil then if not P9 then WY=_K[318257]continue end if not Bo then WY=_K[318257]continue end P9 .MaxForce=Bo WY=_K[318257]else vy.CanCollide=true WY=_K[311920]end elseif WY==_K[318257]then if not LG then WY=_K[318173]continue end if not C6 then WY=_K[318173]continue end LG.MaxForce=C6 WY=_K[318173]elseif WY==_K[318173]then if GN==_K[314918]then if not q and not Ey and c.RunDirectBoatEscape then c.RunDirectBoatEscape(nx,Zd,uO,v5,bM)end return end if ZI.StaysSeated then return end if Ey then return else h(Vector3 .new(Zd.Position.X,_K[319307],Zd.Position.Z),{Height=0})uO.Sit=false return end end end end end end do
@@ -21467,7 +21568,11 @@ end ]==],2),string.sub([==[!do
     _bc=nil,
     _bInput=nil,
     _bBoats=nil,
+    _bSim=nil,
+    _bConfig=nil,
     _bUtil=nil,
+    _harborSide=nil,
+    _harborSideUntil=0,
     _seaBosses=nil,
     _seaWaves=nil,
     _seaSinks=nil,
@@ -21503,11 +21608,16 @@ end ]==],2),string.sub([==[!do
     local util=_rs:FindFirstChild("Util");
     local mods=_rs:FindFirstChild("Modules");
     local world=mods and mods:FindFirstChild("World");
+    local boatsMod=mods and mods:FindFirstChild("Boats");
     local bcInst=ctrls and ctrls:FindFirstChild("BoatController");
     if bcInst then
       _sv._bc=_sv._bc or _reqSafe(bcInst);
       _sv._bInput=_sv._bInput or _reqSafe(bcInst:FindFirstChild("Input"));
       _sv._bBoats=_sv._bBoats or _reqSafe(bcInst:FindFirstChild("Boats"))
+    end;
+    if boatsMod then
+      _sv._bSim=_sv._bSim or _reqSafe(boatsMod:FindFirstChild("Sim"));
+      _sv._bConfig=_sv._bConfig or _reqSafe(boatsMod:FindFirstChild("Config"))
     end;
     if util then
       _sv._bUtil=_sv._bUtil or _reqSafe(util:FindFirstChild("BoatUtil"));
@@ -21530,6 +21640,23 @@ end ]==],2),string.sub([==[!do
           return _sv._throttle or 0,_sv._steer or 0
         end;
         return origAxes(...)
+      end;
+      if type(_sv._bInput.sample)=="function"then
+        local origSample=_sv._bInput.sample;
+        _sv._bInput.sample=function(...)
+          if _sv._autoOn and os.clock()<(_sv._autoUntil or 0)then
+            local sc=(_sv._bConfig and tonumber(_sv._bConfig.INPUT_SCALE))or 127;
+            local encFn=(_sv._bSim and type(_sv._bSim.encodeAxis)=="function"and _sv._bSim.encodeAxis)
+              or function(v)return math.clamp(math.round((tonumber(v)or 0)*sc),-sc,sc)end;
+            local bst=(_sv._boost==true);
+            if type(_sv._bInput.isBoostHeld)=="function"then
+              local okB,bNow=pcall(_sv._bInput.isBoostHeld);
+              if okB and bNow==true then bst=true end
+            end;
+            return{throttle=encFn(_sv._throttle or 0),steer=encFn(_sv._steer or 0),boost=bst}
+          end;
+          return origSample(...)
+        end
       end;
       _sv._inputHooked=true
     end
@@ -21802,9 +21929,38 @@ end ]==],2),string.sub([==[!do
     return lv
   end;
 
-  -- Live v31 Ocean Hazards (Twisters / WaterTornado, RogueWaves / RogueWall, SeaSinks Whirlpools) + Island Raycast Avoidance
-  _sv.GetBoatPoseCF=function(boat,helm)
+  -- Live v31 Authoritative Sim Pose & Deadzone-Compensated Steering (handles Config.INPUT_THRESHOLD = 0.5 on Beast Hunter / Brigade / Brig!)
+  _sv.GetSimDriveState=function(boat)
     _sv.LoadModules();
+    if not boat or not _sv._bBoats or type(_sv._bBoats.fromModel)~="function"or type(_sv._bBoats.getCurrent)~="function"then
+      return nil,nil,nil
+    end;
+    local ok,bData,st,stats=pcall(function()
+      local bd=_sv._bBoats.fromModel(boat);
+      if not bd then return nil,nil,nil end;
+      local cur,sts=_sv._bBoats.getCurrent(bd);
+      return bd,cur,sts
+    end);
+    if ok and bData and type(st)=="table"then
+      return bData,st,stats
+    end;
+    return nil,nil,nil
+  end;
+
+  _sv.GetBoatPoseCF=function(boat,helm)
+    local _,st=_sv.GetSimDriveState(boat);
+    if st and typeof(st.position)=="Vector3"and type(st.yaw)=="number"then
+      local sim=_sv._bSim;
+      if sim and type(sim.Pose)=="table"and type(sim.Pose.forward)=="function"then
+        local okF,fwd=pcall(sim.Pose.forward,st.yaw);
+        if okF and typeof(fwd)=="Vector3"and fwd.Magnitude>0.01 then
+          local flatF=Vector3 .new(fwd.X,0,fwd.Z);
+          if flatF.Magnitude>0.01 then
+            return CFrame.lookAt(st.position,st.position+flatF.Unit)
+          end
+        end
+      end
+    end;
     if _sv._bc and boat and type(_sv._bc.getDrawnPose)=="function"then
       local okP,cf=pcall(_sv._bc.getDrawnPose,boat);
       if okP and typeof(cf)=="CFrame"then return cf end
@@ -21814,6 +21970,42 @@ end ]==],2),string.sub([==[!do
       if okP and typeof(cf)=="CFrame"then return cf end
     end;
     return(helm and helm.CFrame)or(boat and boat:GetPivot())or CFrame.identity
+  end;
+
+  _sv.ComputeSimSteerCmd=function(errAng,bData,st,stats)
+    local sim=_sv._bSim;
+    local dt=(_sv._bConfig and tonumber(_sv._bConfig.DT))or(1/60);
+    local thresh=(_sv._bConfig and tonumber(_sv._bConfig.INPUT_THRESHOLD))or 0.5;
+    -- 1) Exact Blox Fruits v31 Sim.Steering.inputToward solver when Sim state & params are loaded!
+    if sim and type(sim.Steering)=="table"and bData and bData.params and st and stats
+      and type(sim.getMaxSpeed)=="function"and type(sim.Steering.turnRate)=="function"and type(sim.Steering.inputToward)=="function"then
+      local okS,cmd=pcall(function()
+        local maxSpd=math.max(sim.getMaxSpeed(stats,st.tick or 0),40);
+        local maxRate=math.max(sim.Steering.turnRate(bData.params,stats,maxSpd),0.15);
+        local desiredRate=math.clamp(errAng*2.35,-maxRate,maxRate);
+        if math.abs(errAng)<0.020 and math.abs(st.steer or 0)<0.03 then
+          desiredRate=0
+        end;
+        return sim.Steering.inputToward(st.steer or 0,desiredRate,maxSpd,stats,bData.params,dt)
+      end);
+      if okS and type(cmd)=="number"and cmd==cmd then
+        return math.clamp(cmd,-1,1)
+      end
+    end;
+    -- 2) Deadzone-aware PD fallback (guarantees |steerCmd| >= 0.60 > Config.INPUT_THRESHOLD=0.5 whenever turning is needed!)
+    local curSteer=(st and tonumber(st.steer))or 0;
+    local hasRadius=(bData and bData.params and bData.params.turnRadius~=nil);
+    if hasRadius then
+      return math.clamp(errAng*2.25,-1,1)
+    end;
+    local pd=errAng*2.20-curSteer*0.75;
+    if math.abs(errAng)<0.030 and math.abs(curSteer)<0.05 then
+      return 0
+    elseif math.abs(pd)<0.10 then
+      return 0
+    end;
+    local mag=math.clamp(math.max(math.abs(pd),thresh+0.10),thresh+0.10,1.0);
+    return(pd>=0)and mag or(-mag)
   end;
 
   -- Check whether a spawned sea island should be avoided because its feature is OFF
@@ -21925,34 +22117,43 @@ end ]==],2),string.sub([==[!do
     return filt
   end;
 
-  -- Raycast helper that ignores WaterBase-Plane, invisible non-collidable triggers, and soft volumes
+  -- Raycast helper matching Modules/Boats/World.luau isSolid(p): ignores WaterBase-Plane, non-collidable parts, invisible player barriers (Transparency>=0.98), and flat seabed floors (Normal.Y>0.68)!
   _sv.CastSolidRay=function(orig,vec,rayParams)
     if not rayParams then return nil end;
-    local hit=workspace:Raycast(orig,vec,rayParams);
-    if not hit or not hit.Instance then return nil end;
-    local inst=hit.Instance;
-    if inst.Name=="WaterBase-Plane"or(not inst.CanCollide and inst.Transparency>=0.98)then
-      local cur=rayParams.FilterDescendantsInstances or{};
-      cur[#cur+1]=inst;
-      rayParams.FilterDescendantsInstances=cur;
-      hit=workspace:Raycast(orig,vec,rayParams)
+    for _=1,3 do
+      local hit=workspace:Raycast(orig,vec,rayParams);
+      if not hit or not hit.Instance then return nil end;
+      local inst=hit.Instance;
+      local isBarrier=(inst.Name=="WaterBase-Plane")
+        or(not inst.CanCollide)
+        or(inst.Transparency>=0.98 and inst:GetAttribute("BoatCollide")==nil);
+      if isBarrier then
+        local cur=rayParams.FilterDescendantsInstances or{};
+        cur[#cur+1]=inst;
+        rayParams.FilterDescendantsInstances=cur
+      elseif hit.Normal and hit.Normal.Y>0.68 then
+        return nil
+      else
+        return hit
+      end
     end;
-    return hit
+    return nil
   end;
 
-  -- Wide-hull 3-beam x 3-height clearance probe along direction `dir` (catches low reefs at Y=-2, hull rocks at Y=14, and Mirage/cliffs at Y=46!)
+  -- Above-waterline 3-beam x 3-height hull clearance probe (Y = 4.5, 16, 42 — never hits underwater Y=-2 harbor shelves that boats float cleanly over!)
   _sv.ProbeHullClearance=function(curPos,dir,dist,halfW,rayParams)
-    if not rayParams then return dist,nil,0 end;
+    if not rayParams then return dist,nil,0,dist end;
     local rgtX,rgtZ=-dir.Z,dir.X;
-    local heights={-2.0,14.0,46.0};
+    local heights={4.5,16.0,42.0};
     if curPos.Y>56 then
       heights[#heights+1]=curPos.Y
     end;
     local offsets={0,-halfW,halfW};
     local minClear=dist;
+    local centerClear=dist;
     local hitPos=nil;
     local maxHitY=0;
-    for _,lat in ipairs(offsets)do
+    for idxLat,lat in ipairs(offsets)do
       local bx=curPos.X+rgtX*lat;
       local bz=curPos.Z+rgtZ*lat;
       for _,hy in ipairs(heights)do
@@ -21963,11 +22164,14 @@ end ]==],2),string.sub([==[!do
             minClear=d;
             hitPos=h.Position
           end;
+          if idxLat==1 and d<centerClear then
+            centerClear=d
+          end;
           if h.Position.Y>maxHitY then maxHitY=h.Position.Y end
         end
       end
     end;
-    return minClear,hitPos,maxHitY
+    return minClear,hitPos,maxHitY,centerClear
   end;
 
   -- Gather spawned islands (Mirage / MysticIsland, Prehistoric, Kitsune, LeviathanGate, TreasureIsland, Shipwreck, static islands)
@@ -22112,27 +22316,55 @@ end ]==],2),string.sub([==[!do
   -- and Sanguine cliff sits at (-16520, *, -220..350). Aiming 123 deg straight to Level 6 (-32976, 0, 25964) from the dock drives right into Tiki's northern cliffs!
   -- This picks the clearest open-water departure channel (West -X if unobstructed, South-West below Z=-620 if East-docked, or North-West above Z=1820) until clear past X < -17150!
   _sv.ResolveHarborExitGoal=function(curPos,goalPos,halfW,rayParams)
-    if goalPos.X<-18200 and curPos.X>-17150 and curPos.X<-15550 and curPos.Z>-750 and curPos.Z<1950 then
-      local westDir=Vector3 .new(-1,0,0);
-      local westClear=_sv.ProbeHullClearance(curPos,westDir,460,halfW,rayParams);
-      if curPos.X<=-16520 or westClear>=410 then
-        -- West ocean lane is wide open: sail straight West-Northwest out past X = -17550 before curving North to Zone 1..6!
-        return Vector3 .new(-17650,goalPos.Y,math.clamp(curPos.Z+140,-400,1500))
+    if goalPos.X<-18000 and curPos.X>-17650 and curPos.X<-15400 and curPos.Z>-1150 and curPos.Z<2350 then
+      local probeW=math.min(halfW*0.75,24);
+      -- 1) Probe 5 seaward West-facing lanes: if ANY West/WNW/WSW/NW/SW lane has >= 340 studs of open ocean, sail straight out to X = -18500!
+      local bestSeaDir=nil;
+      local bestSeaClr=0;
+      for _,cand in ipairs({
+        Vector3 .new(-0.94,0,0.34),
+        Vector3 .new(-1.0,0,0.0),
+        Vector3 .new(-0.80,0,0.60),
+        Vector3 .new(-0.94,0,-0.34),
+        Vector3 .new(-0.80,0,-0.60),
+      })do
+        local u=cand.Unit;
+        local clr=_sv.ProbeHullClearance(curPos,u,560,probeW,rayParams);
+        if clr>bestSeaClr then
+          bestSeaClr=clr;
+          bestSeaDir=u
+        end
       end;
-      -- Boat spawned on East/Inner harbor side of Tiki with Tiki landmass directly West (-X):
-      -- Test South-East -> South-West channel (around Z = -680) vs North channel (around Z = 1850)
-      local southWp=(curPos.Z>-520 and curPos.X>-16650)
-        and Vector3 .new(math.max(curPos.X+120,-16020),goalPos.Y,-680)
-        or Vector3 .new(-17450,goalPos.Y,-680);
-      local northWp=(curPos.Z<1720 and curPos.X>-16650)
-        and Vector3 .new(math.max(curPos.X+120,-16020),goalPos.Y,1850)
-        or Vector3 .new(-17450,goalPos.Y,1850);
-      if curPos.Z<=980 then
-        return southWp
+      if bestSeaDir and bestSeaClr>=340 then
+        return Vector3 .new(-18500,goalPos.Y,math.clamp(curPos.Z+bestSeaDir.Z*1100,-1200,2800))
+      end;
+      -- 2) Tiki landmass is directly West (-X) of an East/inner dock: latch the clearer North (Z=2100) or South (Z=-920) channel for 10s so we NEVER flip-flop!
+      local now=os.clock();
+      local side=_sv._harborSide;
+      if not side or now>(_sv._harborSideUntil or 0)then
+        local nClr=_sv.ProbeHullClearance(curPos,Vector3 .new(0.18,0,0.98).Unit,480,probeW,rayParams);
+        local sClr=_sv.ProbeHullClearance(curPos,Vector3 .new(0.18,0,-0.98).Unit,480,probeW,rayParams);
+        if math.abs(nClr-sClr)>45 then
+          side=(nClr>sClr)and"N"or"S"
+        else
+          side=(curPos.Z>=950)and"N"or"S"
+        end;
+        _sv._harborSide=side;
+        _sv._harborSideUntil=now+10.0
+      end;
+      if side=="S"then
+        if curPos.Z>-740 and curPos.X>-16900 then
+          return Vector3 .new(math.max(curPos.X+90,-16020),goalPos.Y,-940)
+        end;
+        return Vector3 .new(-18300,goalPos.Y,-940)
       else
-        return northWp
+        if curPos.Z<1920 and curPos.X>-16900 then
+          return Vector3 .new(math.max(curPos.X+90,-16020),goalPos.Y,2120)
+        end;
+        return Vector3 .new(-18300,goalPos.Y,2120)
       end
     end;
+    _sv._harborSide=nil;
     return goalPos
   end;
 
@@ -22156,9 +22388,10 @@ end ]==],2),string.sub([==[!do
     -- 1) Gather all circular / footprint obstacles: unselected spawned islands + procedural SeaFormations rocks + Twisters + SeaSinks
     local obstacles=_sv.GetIslandObstacles(curPos,goalPos);
 
+    local inTikiHarbor=(curPos.X>-17300 and curPos.X<-15500 and curPos.Z>-1000 and curPos.Z<2200);
     local sf=_sv._seaFormations;
-    if sf and type(sf.footprintsIn)=="function"then
-      local okFp,fps=pcall(sf.footprintsIn,curPos.X-520,curPos.Z-520,curPos.X+520,curPos.Z+520,{});
+    if not inTikiHarbor and sf and type(sf.footprintsIn)=="function"then
+      local okFp,fps=pcall(sf.footprintsIn,curPos.X-440,curPos.Z-440,curPos.X+440,curPos.Z+440,{});
       if okFp and type(fps)=="table"then
         for _,fp in ipairs(fps)do
           if type(fp)=="table"and type(fp.x)=="number"and type(fp.z)=="number"then
@@ -22168,7 +22401,7 @@ end ]==],2),string.sub([==[!do
               if okC and cl==true then cleared=true end
             end;
             if not cleared then
-              local rFp=math.max(tonumber(fp.reach)or 32,math.max(tonumber(fp.halfX)or 24,tonumber(fp.halfZ)or 24))+halfW+36;
+              local rFp=math.max(tonumber(fp.reach)or 30,math.max(tonumber(fp.halfX)or 22,tonumber(fp.halfZ)or 22))+halfW+16;
               local k="sf:"..math.floor(fp.x)..":"..math.floor(fp.z);
               obstacles[#obstacles+1]={key=k,name="Sea Rock",x=fp.x,z=fp.z,rad=rFp,topY=210}
             end
@@ -22335,34 +22568,34 @@ end ]==],2),string.sub([==[!do
       end
     end;
 
-    -- 4) Wide-Hull 3-Beam x 3-Height 3D Raycast Fan (catches any physical rock, reef, wreck, or Mirage overhang!)
+    -- 4) Above-Waterline Hull 3D Raycast Fan (capped at <=112 deg deflection so parallel cliffs NEVER trigger 162 deg U-turns!)
     local steerVec=Vector3 .new(gx-curPos.X,0,gz-curPos.Z);
     if rayParams and steerVec.Magnitude>12 then
       local dir=steerVec.Unit;
-      local lookDist=math.clamp(math.max((tonumber(sailSpd)or 180)*1.9,320),320,520);
-      local probeDist=math.min(lookDist,steerVec.Magnitude+60);
-      local fwdClear,_,maxHitY=_sv.ProbeHullClearance(curPos,dir,probeDist,halfW,rayParams);
+      local rayW=math.min(halfW*0.85,28);
+      local lookDist=inTikiHarbor and 245 or math.clamp(math.max((tonumber(sailSpd)or 180)*1.6,270),270,420);
+      local probeDist=math.min(lookDist,steerVec.Magnitude+40);
+      local fwdClear,_,maxHitY,centerClear=_sv.ProbeHullClearance(curPos,dir,probeDist,rayW,rayParams);
       if fwdClear<probeDist then
         avoidingNow=true;
         liftExtra=math.max(liftExtra,math.max(maxHitY-curPos.Y+55,90));
-        if fwdClear<58 then
+        if(centerClear or fwdClear)<24 then
           emergencyClose=true
         end;
         local preferSign=(now<(_sv._rayAvoidUntil or 0))and(_sv._rayAvoidSign or 1)or 0;
         local bestDir=nil;
         local bestScore=-1e9;
         local bestSign=1;
-        for _,deg in ipairs({28,-28,52,-52,78,-78,105,-105,135,-135,162,-162})do
+        for _,deg in ipairs({22,-22,42,-42,65,-65,88,-88,112,-112})do
           local sgn=(deg>=0)and 1 or -1;
           local rad=math.rad(deg);
           local ca,sa=math.cos(rad),math.sin(rad);
           local cDir=Vector3 .new(dir.X*ca-dir.Z*sa,0,dir.X*sa+dir.Z*ca);
-          local clr,_,hY=_sv.ProbeHullClearance(curPos,cDir,lookDist,halfW,rayParams);
+          local clr,_,hY=_sv.ProbeHullClearance(curPos,cDir,lookDist,rayW*0.85,rayParams);
           if hY>maxHitY then maxHitY=hY end;
-          -- Score rewards open water clearance, small turn angle, and consistent turn side (zero zig-zag!)
-          local openBonus=(clr>=lookDist*0.85)and 160 or 0;
-          local score=clr+openBonus-math.abs(deg)*1.20+((sgn==preferSign)and 65 or 0);
-          if clr>math.max(fwdClear+18,60)and score>bestScore then
+          local openBonus=(clr>=lookDist*0.85)and 170 or 0;
+          local score=clr+openBonus-math.abs(deg)*1.35+((sgn==preferSign)and 85 or 0);
+          if clr>math.max(fwdClear+16,48)and score>bestScore then
             bestScore=score;
             bestDir=cDir;
             bestSign=sgn
@@ -22370,9 +22603,9 @@ end ]==],2),string.sub([==[!do
         end;
         if bestDir then
           _sv._rayAvoidSign=bestSign;
-          _sv._rayAvoidUntil=now+3.2;
-          gx=curPos.X+bestDir.X*math.max(lookDist*0.85,260);
-          gz=curPos.Z+bestDir.Z*math.max(lookDist*0.85,260)
+          _sv._rayAvoidUntil=now+3.5;
+          gx=curPos.X+bestDir.X*math.max(lookDist*0.90,250);
+          gz=curPos.Z+bestDir.Z*math.max(lookDist*0.90,250)
         end
       end
     end;
@@ -22947,42 +23180,39 @@ Bg=function(Vv,zY,nv)
     end;
     local safePt,hazLift,avoidingNow,emergencyClose=cachedSafePt,cachedHazLift,cachedAvoiding,cachedEmergency;
 
-    -- MODE A: v31 ServerSim Boat -> Steer authoritatively through BoatController.Input + tight-turn speed control!
+    -- MODE A: v31 ServerSim Boat -> Authoritative Sim.Pose.forward + Sim.Steering.inputToward + >=0.75 throttle (respecting Config.INPUT_THRESHOLD=0.5!)
     if isSrv then
       local toG=Vector3 .new(safePt.X-curPos.X,0,safePt.Z-curPos.Z);
-      if toG.Magnitude<=6 and not orb then
+      if toG.Magnitude<=10 and not orb then
         sv.SetAutopilot(true,0,0,false);
         return
       end;
+      local bData,st,stats=sv.GetSimDriveState(boat);
       local uGoal=(toG.Magnitude>0.01)and toG.Unit or Vector3 .new(0,0,-1);
       local fwd=Vector3 .new(poseCF.LookVector.X,0,poseCF.LookVector.Z);
-      local rgt=Vector3 .new(poseCF.RightVector.X,0,poseCF.RightVector.Z);
       fwd=(fwd.Magnitude>0.01)and fwd.Unit or Vector3 .new(0,0,-1);
-      rgt=(rgt.Magnitude>0.01)and rgt.Unit or Vector3 .new(1,0,0);
+      local rgt=Vector3 .new(-fwd.Z,0,fwd.X);
       local errAng=math.atan2(uGoal:Dot(rgt),uGoal:Dot(fwd));
       local absErr=math.abs(errAng);
-      local steerCmd=math.clamp(errAng*2.25,-1,1);
+      local steerCmd=sv.ComputeSimSteerCmd(errAng,bData,st,stats);
+      -- CRITICAL: In Modules/Boats/Config.luau, INPUT_THRESHOLD = 0.5 and yaw rate scales with |speed|/maxSpeed!
+      -- Forward throttle MUST stay >= 0.80 (>= 0.5) so Beast Hunter / Brigade / Brig always maintain forward speed & turn authority!
       local thrCmd=1.0;
+      local curSpd=(st and tonumber(st.speed))or 25;
       if now<unstuckUntil then
-        -- Blox Fruits v31 Sim/init.luau uses yaw - steer*(math.abs(speed)/v11)*dt & PIVOT: positive steer ALWAYS turns bow right even in reverse!
         thrCmd=-0.95;
         steerCmd=unstuckSteer
-      elseif emergencyClose and absErr>0.50 then
+      elseif emergencyClose and absErr>0.65 and curSpd<12 then
         thrCmd=-0.85;
         steerCmd=(errAng>=0)and 1 or -1
-      elseif avoidingNow then
-        if absErr>1.45 then
-          thrCmd=0.22
-        elseif absErr>0.75 then
-          thrCmd=0.55
-        else
-          thrCmd=0.88
-        end
-      elseif absErr>2.35 and toG.Magnitude>60 then
-        thrCmd=0.35
+      elseif avoidingNow or absErr>1.35 then
+        thrCmd=0.82
       end;
-      local wantBoost=(not avoidingNow)and(not emergencyClose)and(absErr<0.40)and(orb~=nil or toG.Magnitude>160);
+      local wantBoost=(not avoidingNow)and(not emergencyClose)and(absErr<0.35)and(orb~=nil or toG.Magnitude>160);
       sv.SetAutopilot(true,thrCmd,steerCmd,wantBoost);
+      if seat and seat:IsA("VehicleSeat")then
+        pcall(function()seat.ThrottleFloat=thrCmd;seat.SteerFloat=steerCmd end)
+      end;
       return
     end;
 
@@ -23104,39 +23334,41 @@ Bg=function(Vv,zY,nv)
     if doStuckCheck and(os.clock()-lastCheckAt)>3.0 then
       local curP=sv.GetBoatPoseCF(boat,seat).Position;
       local curDist=F(goal,curP);
-      local progressed=opts.Orbit and F(curP,lastPos)or(lastDist-curDist);
+      local movedPhys=F(curP,lastPos);
+      -- On ServerSim boats, measure actual physical movement F(curP, lastPos) so sideways harbor/island detours NEVER trigger false reverse/unseat!
+      local progressed=(isSrv or opts.Orbit)and movedPhys or(lastDist-curDist);
       lastCheckAt=os.clock();
       lastDist=curDist;
       lastPos=curP;
-      local minProg=isSrv and 18 or _K[311671];
+      local minProg=isSrv and 12 or _K[311671];
       if progressed<minProg then
         stuckStage=math.min(stuckStage+1,3)
       else
-        stuckStage=math.max(stuckStage-1,0)
+        stuckStage=0
       end;
       if not isSrv then
         c.BoatLift=({0,_K[317220],_K[311715],_K[315123]})[stuckStage+1];
         if stuckStage>0 then
           logBoat((_K[316446]):format(c.BoatLift))
+        end;
+        if stuckStage>=2 and(os.clock()-lastReseatAt)>15 then
+          reSeating=true;
+          lastReseatAt=os.clock();
+          d(_K[317852]);
+          sv.LeaveHelm(hum);
+          task.wait(0.55);
+          Wq(boat,seat,hum,hrp);
+          reSeating=false;
+          stopReason=checkStopReason()
         end
       elseif stuckStage>=1 then
-        -- Trigger 0.90s Heartbeat-driven reverse+pivot away from shoreline/pier
+        -- Only pulse reverse+pivot when boat physically stalled against a pier/wall (<12 studs in 3s), and NEVER jump out of a valid ServerSim helm!
         unstuckSteer=((sv._steer or 0)>=0)and 1 or -1;
-        unstuckUntil=os.clock()+0.90
-      end;
-      if stuckStage>=2 and(os.clock()-lastReseatAt)>15 then
-        reSeating=true;
-        lastReseatAt=os.clock();
-        d(_K[317852]);
-        sv.LeaveHelm(hum);
-        task.wait(0.55);
-        Wq(boat,seat,hum,hrp);
-        reSeating=false;
-        stopReason=checkStopReason()
+        unstuckUntil=os.clock()+0.80
       end;
       if stuckStage>=3 then
         stuckMaxSince=stuckMaxSince or os.clock();
-        if(os.clock()-stuckMaxSince)>6.0 then
+        if(os.clock()-stuckMaxSince)>(isSrv and 15.0 or 6.0)then
           c.BoatBad=boat;
           stopReason=_K[316113]
         end
@@ -23217,7 +23449,6 @@ c.ComputeRoughEscapeGoal=function(_curPos,_rsPos)
   return Vector3 .new(_rsPos.X,0,_rsPos.Z)+_dir*3850
 end;
 c.IsInTikiTyrantZone=function(_p)
-  if q then return false end;
   local _lpT=game:GetService(_K[312940]).LocalPlayer;
   local _clT=string.lower(tostring((_lpT and _lpT:GetAttribute(_K[316594]))or""));
   if string.find(_clT,"tiki",1,true)~=nil then return true end;
@@ -24490,6 +24721,569 @@ Repair=function(eZ)
     return fZ.Wait(eZ,0.5)
   end
 end]==],2))
+_lootoraReplace(214,string.sub([==[!jm.InRaid=function()
+  if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then return false end;
+  if c.IsInRaid and c.IsInRaid()then return true end;
+  if hY.Timer()and not(c.IsNearSeaEventTimerIsland and c.IsNearSeaEventTimerIsland())and not(Ar and Ar.InTemple and Ar.InTemple())and not(Ar and Ar.NearTrial and Ar.NearTrial())then
+    return true
+  end;
+  local _,_,KJ=fZ.GetBody();
+  if KJ then
+    if Um.LocalPlayer:GetAttribute(_K[312669])==true or jm.Level()~=nil then
+      return jm.TopIsland(KJ.Position)~=nil or hY.NearestEnemy(KJ.Position,_K[312347])~=nil
+    end;
+    local _sp=U9 .RaidSpots[fZ.GetSea()];
+    if(not _sp or(KJ.Position-_sp.Position).Magnitude>260)and KJ.Position.Y>650 then
+      return jm.TopIsland(KJ.Position)~=nil
+    end
+  end;
+  return false
+end;jm.Lock=function()if os.clock()<(c.RaidUntil or 0)then return true end return(c.IsInRaid and c.IsInRaid())or Um.LocalPlayer:GetAttribute(_K[312669])==true or jm.Level()~=nil end jm.Level=function()local _s=tostring(Um.LocalPlayer:GetAttribute(_K[316594])or"")return tonumber(string.match(_s,_K[317051])or string.match(_s,"^Đảo (%d)$"))end jm.TopIsland=function(pV)local bJ=hY.Path(l,_K[319036],_K[312007])local KJ=jm.Level()if bJ then local cp,QG,PA=bJ:GetChildren()local An=nil local Iu=math.huge local FP=0 for B8,l6 in cp,QG,PA do local Hw=tonumber(string.match(l6 .Name,_K[317051])or string.match(l6 .Name,"^Đảo (%d)$"))local Zh if l6:IsA(_K[312265])then Zh=(l6 .Position-pV).Magnitude else Zh=math.huge end local rw,wd,QV,zt,sW if Hw then local NB=not KJ if KJ then rw=Hw==KJ else rw=NB end rw=rw or Hw==KJ+1 else rw=Hw end rw=rw and Zh<_K[316365]if rw then local NB=Hw>FP if NB then rw=NB else local Bd=Hw==FP if Bd then rw=Zh<Iu else rw=Bd end end end if rw then An=l6 Iu=Zh FP=Hw else end end local ES if An then ES=FP else ES=nil end return An,ES end end jm.KillAura=function(pV)if isnetworkowner then iN.Radius(math.huge);local bJ=false local KJ,cp,QG=l.Enemies:GetChildren()for PA,An in KJ,cp,QG do local Iu=An:FindFirstChildOfClass(_K[318795])local FP=An:FindFirstChild(_K[312770])if Iu then local ES=bJ local B8=Iu local l6=ES local Hw=FP if Hw then if B8 .Health>0 then if(Hw.Position-pV).Magnitude<_K[313201]then if isnetworkowner(Hw)then B8 .Health=0 pcall(B8 .ChangeState,B8,Enum.HumanoidStateType.Dead)bJ=true else bJ=l6 end else bJ=l6 end else bJ=l6 end else bJ=l6 end end end return bJ end return false end jm.Clear=function(pV)if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end return end;c.ForceNoHold=false;if not v.isOn then pcall(B,M())end;local bJ,KJ,cp=fZ.GetBody()if cp then local QG=cp local PA,An=jm.TopIsland(QG.Position)An=jm.Level()or An local Iu=s_.RaidKillAura and An and An>=4 local FP=hY.NearestEnemy(QG.Position,_K[312347])local ES=FP and FP:FindFirstChild(_K[312770])c.RaidUntil=os.clock()+30 if FP then if ES then pV.Log(_K[318732]..FP.Name)local _rCF=CFrame.new(ES.Position)local _rHb=game:GetService(_K[315893]).Heartbeat:Connect(function()pcall(iN.Step,_rCF,FP.Name,true)end)fZ.Attack(pV,FP,function()local QV,zt,sW=fZ.GetBody()if Iu then local NB=sW if NB then jm.KillAura(NB.Position)end end iN.Step(_rCF,FP.Name,true)return iN.Mobs end)_rHb:Disconnect()iN.Release()return end end local B8,l6 if PA then B8=PA l6=B8 .Position+Vector3 .new(0,_K[319307],0)else local QV=QG.Position.Z local zt=Vector3 .new(QG.Position.X,math.max(QG.Position.Y,_K[312702]),QV)B8=PA l6=zt end local Hw=pV.Log local Zh,rw,wd if B8 then local QV=B8 .Name Zh=l6 rw=Hw wd=QV else Zh=l6 rw=Hw wd=_K[318578]end rw(_K[318095]..wd)B0(Zh,{Height=0})fZ.Wait(pV,0.1)return end end jm.Start=function(pV)if jm.InRaid()then return end local bJ=U9 .RaidSpots[fZ.GetSea()]if fZ.MoveTo(pV,bJ.Position,_K[315591],15)then if jm.InRaid()then return end hY.Unequip()if hY.Click(hY.Path(l,_K[312224],bJ.Map,_K[316648],_K[318663],_K[313031]))then pV.Log(_K[315485]..s_.Chip)pV.StartedAt=os.clock()c.RaidUntil=os.clock()+_K[311538]local KJ=os.clock()+30 while fZ.IsActive(pV)do if os.clock()<KJ then if not jm.InRaid()then task.wait(0.5)continue end end break end return end pV.Log(_K[317781])return fZ.Wait(pV,2)end end ]==],2),string.sub([==[!jm._curIsland=1;
+jm._islandClearSince=nil;
+jm._islandHoverSince=nil;
+jm.ParseIslandNum=function(_nm)
+  local _s=tostring(_nm or"");
+  return tonumber(string.match(_s,_K[317051])or string.match(_s,"^Đảo (%d)$")or string.match(_s,"^Island%s*(%d)$"))
+end;
+jm.GetLaneIslands=function(_origin)
+  local _locs=hY.Path(l,_K[319036],_K[312007]);
+  local _byNum={};
+  local _bestDist={};
+  if not _locs or typeof(_origin)~="Vector3"then return _byNum end;
+  for _,_pt in ipairs(_locs:GetChildren())do
+    if _pt:IsA(_K[312265])and _pt.Position.Y>350 then
+      local _n=jm.ParseIslandNum(_pt.Name);
+      if _n and _n>=1 and _n<=5 then
+        local _d=(_pt.Position-_origin).Magnitude;
+        if _d<4800 and(not _bestDist[_n]or _d<_bestDist[_n])then
+          _byNum[_n]=_pt;
+          _bestDist[_n]=_d
+        end
+      end
+    end
+  end;
+  return _byNum
+end;
+jm.ResetRaidState=function()
+  jm._curIsland=1;
+  jm._islandClearSince=nil;
+  jm._islandHoverSince=nil;
+  jm._lastIslandAdvanceAt=0
+end;
+jm.InRaid=function()
+  if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then return false end;
+  if c.IsInRaid and c.IsInRaid()then return true end;
+  if hY.Timer()and not(c.IsNearSeaEventTimerIsland and c.IsNearSeaEventTimerIsland())and not(Ar and Ar.InTemple and Ar.InTemple())and not(Ar and Ar.NearTrial and Ar.NearTrial())then
+    return true
+  end;
+  local _,_,KJ=fZ.GetBody();
+  if KJ then
+    local _byNum=jm.GetLaneIslands(KJ.Position);
+    local _hasLane=(next(_byNum)~=nil);
+    if Um.LocalPlayer:GetAttribute(_K[312669])==true or jm.Level()~=nil then
+      return _hasLane or hY.NearestEnemy(KJ.Position,2200)~=nil
+    end;
+    local _sp=U9 .RaidSpots[fZ.GetSea()];
+    if(not _sp or(KJ.Position-_sp.Position).Magnitude>260)and KJ.Position.Y>520 then
+      return _hasLane
+    end
+  end;
+  return false
+end;
+jm.Lock=function()
+  if os.clock()<(c.RaidUntil or 0)then return true end;
+  return(c.IsInRaid and c.IsInRaid())or Um.LocalPlayer:GetAttribute(_K[312669])==true or jm.Level()~=nil
+end;
+jm.Level=function()
+  return jm.ParseIslandNum(Um.LocalPlayer:GetAttribute(_K[316594]))
+end;
+jm.TopIsland=function(pV)
+  local _byNum=jm.GetLaneIslands(pV);
+  local _locLv=jm.Level();
+  if _locLv and _locLv>(jm._curIsland or 1)and _byNum[_locLv]then
+    jm._curIsland=_locLv;
+    jm._islandClearSince=nil
+  end;
+  local _cur=math.clamp(tonumber(jm._curIsland)or 1,1,5);
+  if _byNum[_cur]then return _byNum[_cur],_cur end;
+  for _i=_cur,5 do
+    if _byNum[_i]then return _byNum[_i],_i end
+  end;
+  for _i=_cur-1,1,-1 do
+    if _byNum[_i]then return _byNum[_i],_i end
+  end;
+  return nil,nil
+end;
+jm.FindRaidEnemy=function(_myPos,_byNum,_curIdx)
+  local _bestMob,_bestHrp,_bestScore,_bestIsl=nil,nil,1e12,nil;
+  local _lp=Um.LocalPlayer;
+  local _myChr=_lp and _lp.Character;
+  local function _whichIsland(_pos)
+    local _bI,_bD=nil,780;
+    for _i=1,5 do
+      local _pt=_byNum and _byNum[_i];
+      if _pt then
+        local _hd=Vector2.new(_pos.X-_pt.Position.X,_pos.Z-_pt.Position.Z).Magnitude;
+        local _vd=math.abs(_pos.Y-_pt.Position.Y);
+        if _hd<_bD and _vd<340 then _bI=_i;_bD=_hd end
+      end
+    end;
+    return _bI
+  end;
+  local function _scanFolder(_fld,_isStash)
+    if not _fld then return end;
+    for _,_m in ipairs(_fld:GetChildren())do
+      if _m:IsA(_K[317797])and _m~=_myChr and not Um:GetPlayerFromCharacter(_m)then
+        local _hm=_m:FindFirstChildOfClass(_K[318795]);
+        local _hrp=_m:FindFirstChild(_K[312770]);
+        if _hm and _hm.Health>0 and _hrp and _hrp.Position.Y>320 then
+          local _ghostUntil=(iN and iN.Ghosts and iN.Ghosts[_m])or 0;
+          if _ghostUntil<os.clock()then
+            local _d=(_hrp.Position-_myPos).Magnitude;
+            local _isl=_whichIsland(_hrp.Position);
+            if _isl or(not _isStash and _d<2200)then
+              local _islRank=_isl or(_curIdx or 1);
+              local _score=_islRank*100000+(_isStash and 25000 or 0)+_d;
+              if _score<_bestScore then
+                _bestScore=_score;
+                _bestMob=_m;
+                _bestHrp=_hrp;
+                _bestIsl=_isl
+              end
+            end
+          end
+        end
+      end
+    end
+  end;
+  _scanFolder(l:FindFirstChild("Enemies"),false);
+  _scanFolder(pE,true);
+  return _bestMob,_bestHrp,_bestIsl
+end;
+jm.KillAura=function(pV)
+  if not isnetworkowner then return false end;
+  iN.Radius(math.huge);
+  local bJ=false;
+  local _en=l:FindFirstChild("Enemies");
+  if not _en then return false end;
+  for _,An in ipairs(_en:GetChildren())do
+    if not Um:GetPlayerFromCharacter(An)then
+      local B8=An:FindFirstChildOfClass(_K[318795]);
+      local Hw=An:FindFirstChild(_K[312770]);
+      if B8 and Hw and B8.Health>0 and(Hw.Position-pV).Magnitude<850 then
+        if pcall(function()
+          if isnetworkowner(Hw)then
+            B8.Health=0;
+            pcall(B8.ChangeState,B8,Enum.HumanoidStateType.Dead);
+            bJ=true
+          end
+        end)then end
+      end
+    end
+  end;
+  return bJ
+end;
+jm.Clear=function(pV)
+  if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    return
+  end;
+  c.ForceNoHold=false;
+  if not v.isOn then pcall(B,M())end;
+  local _,_,QG=fZ.GetBody();
+  if not QG then return end;
+  c.RaidUntil=os.clock()+30;
+  local _now=os.clock();
+  local _byNum=jm.GetLaneIslands(QG.Position);
+  local _locLv=jm.Level();
+  if _locLv and _byNum[_locLv]and _locLv>(jm._curIsland or 1)then
+    jm._curIsland=_locLv;
+    jm._islandClearSince=nil;
+    jm._islandHoverSince=_now
+  end;
+  local _curIdx=math.clamp(tonumber(jm._curIsland)or 1,1,5);
+  local FP,ES,_mobIsl=jm.FindRaidEnemy(QG.Position,_byNum,_curIdx);
+  if FP and ES then
+    jm._islandClearSince=nil;
+    jm._islandHoverSince=_now;
+    if _mobIsl and _mobIsl~=_curIdx then
+      jm._curIsland=_mobIsl;
+      _curIdx=_mobIsl
+    end;
+    if not FP:IsDescendantOf(l)then
+      pV.Log("Raid [Island "..tostring(_curIdx).."]: Stream -> "..tostring(FP.Name));
+      if c.StreamAround then pcall(c.StreamAround,ES.Position)end;
+      B0(ES.Position+Vector3 .new(0,28,0),{Height=0,SmoothTime=0});
+      fZ.Wait(pV,0.12);
+      return
+    end;
+    local Iu=(s_.RaidKillAura==true);
+    pV.Log(_K[318732]..FP.Name.." [Island "..tostring(_curIdx).."]");
+    local _rCF=CFrame.new(ES.Position);
+    local _rHb=game:GetService(_K[315893]).Heartbeat:Connect(function()
+      if ES and ES.Parent then _rCF=CFrame.new(ES.Position)end;
+      pcall(iN.Step,_rCF,nil,true)
+    end);
+    fZ.Attack(pV,FP,function()
+      local _,_,sW=fZ.GetBody();
+      if ES and ES.Parent then _rCF=CFrame.new(ES.Position)end;
+      if Iu and sW then jm.KillAura(sW.Position)end;
+      pcall(iN.Step,_rCF,nil,true);
+      return iN.Mobs
+    end,function()
+      return not jm.InRaid()
+    end);
+    _rHb:Disconnect();
+    iN.Release();
+    return
+  end;
+  local PA=_byNum[_curIdx];
+  if not PA then
+    PA,_curIdx=jm.TopIsland(QG.Position);
+    if _curIdx then jm._curIsland=_curIdx end
+  end;
+  if PA then
+    local _hoverGoal=PA.Position+Vector3 .new(0,38,0);
+    if c.StreamAround then pcall(c.StreamAround,PA.Position)end;
+    local _hDist=Vector2.new(QG.Position.X-PA.Position.X,QG.Position.Z-PA.Position.Z).Magnitude;
+    if _hDist>75 or math.abs(QG.Position.Y-_hoverGoal.Y)>85 then
+      jm._islandClearSince=nil;
+      jm._islandHoverSince=_now;
+      pV.Log("Raid: Go To "..tostring(PA.Name));
+      B0(_hoverGoal,{Height=0,SmoothTime=0});
+      fZ.Wait(pV,0.10);
+      return
+    end;
+    jm._islandClearSince=jm._islandClearSince or _now;
+    jm._islandHoverSince=jm._islandHoverSince or _now;
+    if _curIdx<5 and(_now-jm._islandClearSince)>=1.65 and _byNum[_curIdx+1]then
+      jm._curIsland=_curIdx+1;
+      jm._islandClearSince=nil;
+      jm._islandHoverSince=_now;
+      jm._lastIslandAdvanceAt=_now;
+      local _nxt=_byNum[jm._curIsland];
+      pV.Log("Raid: Next -> "..tostring(_nxt.Name));
+      if c.StreamAround then pcall(c.StreamAround,_nxt.Position)end;
+      B0(_nxt.Position+Vector3 .new(0,38,0),{Height=0,SmoothTime=0});
+      fZ.Wait(pV,0.12);
+      return
+    elseif _curIdx==5 and(_now-jm._islandHoverSince)>=7.5 then
+      for _chk=1,4 do
+        if _byNum[_chk]then
+          jm._curIsland=_chk;
+          jm._islandClearSince=nil;
+          jm._islandHoverSince=_now;
+          break
+        end
+      end
+    end;
+    pV.Log(_K[318095]..tostring(PA.Name));
+    B0(_hoverGoal,{Height=0});
+    fZ.Wait(pV,0.12);
+    return
+  end;
+  local _sky=Vector3 .new(QG.Position.X,math.max(QG.Position.Y,_K[312702]),QG.Position.Z);
+  pV.Log(_K[318095].._K[318578]);
+  B0(_sky,{Height=0});
+  fZ.Wait(pV,0.15)
+end;
+jm.FindRaidSummonButton=function(_mapName,_spotPos)
+  if c.ResumeIslandLOD then pcall(c.ResumeIslandLOD,_spotPos)end;
+  if c.StreamAround and _spotPos then pcall(c.StreamAround,_spotPos)end;
+  local _mp=l:FindFirstChild(_K[312224]);
+  local _isl=_mp and _mp:FindFirstChild(_mapName);
+  if not _isl then
+    local _st=pE:FindFirstChild("MapStash");
+    local _stIsl=(_st and _st:FindFirstChild(_mapName))or pE:FindFirstChild(_mapName);
+    if _stIsl and _mp then
+      pcall(function()_stIsl.Parent=_mp end);
+      _isl=_mp:FindFirstChild(_mapName)or _stIsl
+    end
+  end;
+  local _rs2=_isl and(_isl:FindFirstChild(_K[316648])or _isl:FindFirstChild("RaidSummon2",true));
+  if _rs2 then
+    local _btn=hY.Path(_rs2,_K[318663],_K[313031]);
+    if _btn and _btn:FindFirstChildOfClass(_K[316362])then return _btn end;
+    for _,_d in ipairs(_rs2:GetDescendants())do
+      if _d:IsA(_K[316362])and _d.Parent and _d.Parent:IsA(_K[312265])then
+        return _d.Parent
+      end
+    end
+  end;
+  return nil
+end;
+jm.Start=function(pV)
+  if jm.InRaid()then return end;
+  local bJ=U9 .RaidSpots[fZ.GetSea()];
+  if not bJ then return end;
+  if c.ResumeIslandLOD then pcall(c.ResumeIslandLOD,bJ.Position)end;
+  if c.StreamAround then pcall(c.StreamAround,bJ.Position)end;
+  local _btn=jm.FindRaidSummonButton(bJ.Map,bJ.Position);
+  local _goalPos=(_btn and _btn.Position)or bJ.Position;
+  if not fZ.MoveTo(pV,_goalPos,_K[315591],10)then return end;
+  if jm.InRaid()then return end;
+  _btn=jm.FindRaidSummonButton(bJ.Map,bJ.Position);
+  if not _btn then
+    pV.Log(_K[317781]);
+    return fZ.Wait(pV,1.2)
+  end;
+  if fZ.GetBody()then
+    local _,_,_hrp=fZ.GetBody();
+    if _hrp and(_hrp.Position-_btn.Position).Magnitude>9 then
+      fZ.MoveTo(pV,_btn.Position,_K[315591],7)
+    end
+  end;
+  for _=1,6 do
+    hY.Unequip();
+    local _chr=fZ.GetBody();
+    if not(_chr and _chr:FindFirstChildOfClass(_K[318550]))then break end;
+    task.wait(0.06)
+  end;
+  task.wait(0.18);
+  local _cd=_btn:FindFirstChildOfClass(_K[316362]);
+  local _clicked=false;
+  if _cd and type(fireclickdetector)=="function"then
+    if not pcall(fireclickdetector,_cd,0)then pcall(fireclickdetector,_cd)end;
+    _clicked=true
+  elseif hY.Click(_btn)then
+    _clicked=true
+  end;
+  if not _clicked then
+    pV.Log(_K[317781]);
+    return fZ.Wait(pV,1.5)
+  end;
+  jm.ResetRaidState();
+  pV.Log(_K[315485]..tostring(s_.Chip));
+  local _clickAt=os.clock();
+  c.RaidUntil=_clickAt+35;
+  local _verifyEnd=_clickAt+6.5;
+  local _chipConsumed=false;
+  while fZ.IsActive(pV)and os.clock()<_verifyEnd do
+    if jm.InRaid()then
+      pV.StartedAt=_clickAt;
+      c.RaidUntil=os.clock()+_K[311538];
+      return
+    end;
+    if not fZ.FindTool(_K[319079])then
+      _chipConsumed=true;
+      break
+    end;
+    task.wait(0.30)
+  end;
+  if _chipConsumed then
+    pV.StartedAt=_clickAt;
+    c.RaidUntil=os.clock()+_K[311538];
+    local _tpEnd=os.clock()+24;
+    while fZ.IsActive(pV)and os.clock()<_tpEnd do
+      if jm.InRaid()then break end;
+      task.wait(0.40)
+    end;
+    return
+  end;
+  pV.StartedAt=nil;
+  c.RaidUntil=os.clock()+5;
+  fZ.Wait(pV,0.8)
+end;
+]==],2))
+_lootoraReplace(215,string.sub([==[!jm.AcquireChipForRaid=function(pV,_chip)
+  _chip=_chip or s_.Chip or "Flame";
+  if fZ.FindTool(_K[319079])then pV.Fails=0;return true,nil end;
+  if os.clock()>=jm._beliCooldownUntil then
+    pV.Log(_K[317487].._chip);
+    fZ.Invoke(_K[311380],_K[317979],_chip);
+    fZ.Wait(pV,1.2);
+    if fZ.FindTool(_K[319079])then pV.Fails=0;return true,nil end;
+    jm._beliCooldownUntil=os.clock()+90
+  end;
+  if s_.AutoUnstoreLowFruitChip then
+    local _st=jm.TryBuyChipLowFruit(_chip,pV.Log);
+    if _st=="bought_chip"or _st=="have_chip"or fZ.FindTool(_K[319079])then
+      pV.Fails=0;
+      return true,nil
+    elseif _st=="out_of_low_fruits"then
+      s_.AutoUnstoreLowFruitChip=false;
+      if jm.LowFruitChipRow then fZ.Defer(function()pcall(jm.LowFruitChipRow.Set,jm.LowFruitChipRow,false)end)end;
+      fZ.Notify("Raid Chip","Đã hết toàn bộ trái ác quỷ dưới 1M Beli trong kho!");
+      return false,"Đã hết trái ác quỷ dưới 1M Beli và đang hồi cooldown mua chip bằng Beli!"
+    elseif _st=="blocked_high_fruit"then
+      fZ.Wait(pV,3);
+      return false,nil
+    end
+  end;
+  pV.Fails=(pV.Fails or 0)+1;
+  if pV.Fails>=3 then
+    return false,_K[317420].._chip.._K[311859]
+  end;
+  fZ.Wait(pV,1.5);
+  return false,nil
+end;
+jm.Run=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  if jm.InRaid()then
+    pV.OutSince=nil;pV.Was=true;pV.AwakenTries=0;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.2);
+    return
+  end;
+  local _inRoom=(c.IsInAwakeningRoom and c.IsInAwakeningRoom())==true;
+  if pV.Was or _inRoom then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    if s_.AwakenAfterRaid and(pV.AwakenTries or 0)<2 then
+      if(pV.AwakenTries or 0)==0 or(os.clock()-pV.OutSince)>=2.2 then
+        pV.AwakenTries=(pV.AwakenTries or 0)+1;
+        local _msg,_,_awkRes=jm.Awaken(pV,true);
+        pV.Log(_msg);
+        if _awkRes~=nil and _awkRes~=false and _awkRes~=0 then
+          pV.AwakenTries=2;
+          hY.Done(pV,_msg)
+        end
+      end
+    end;
+    if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log("Đang mở bảng Thức Tỉnh...");
+      fZ.Wait(pV,0.4);
+      return
+    end;
+    local _holdSec=_inRoom and 3.0 or 5.0;
+    if pV.Was and(os.clock()-pV.OutSince)<_holdSec then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log(_K[311934]);
+      fZ.Wait(pV,0.6);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil;pV.AwakenTries=0;
+    if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+      jm.LeaveAwakeningRoom(pV);
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+        fZ.Wait(pV,0.5);
+        return
+      end
+    end
+  end;
+  if os.clock()-(pV.StartedAt or-math.huge)<35 then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,1);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,s_.Chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.2)
+end;
+]==],2),string.sub([==[!jm.AcquireChipForRaid=function(pV,_chip)
+  _chip=_chip or s_.Chip or "Flame";
+  if fZ.FindTool(_K[319079])then pV.Fails=0;return true,nil end;
+  if os.clock()>=(jm._beliCooldownUntil or 0)then
+    pV.Log(_K[317487].._chip);
+    fZ.Invoke(_K[311380],_K[317979],_chip);
+    fZ.Wait(pV,1.0);
+    if fZ.FindTool(_K[319079])then pV.Fails=0;return true,nil end;
+    jm._beliCooldownUntil=os.clock()+25
+  end;
+  if s_.AutoUnstoreLowFruitChip then
+    local _st=jm.TryBuyChipLowFruit(_chip,pV.Log);
+    if _st=="bought_chip"or _st=="have_chip"or fZ.FindTool(_K[319079])then
+      pV.Fails=0;
+      return true,nil
+    elseif _st=="out_of_low_fruits"then
+      s_.AutoUnstoreLowFruitChip=false;
+      if jm.LowFruitChipRow then fZ.Defer(function()pcall(jm.LowFruitChipRow.Set,jm.LowFruitChipRow,false)end)end;
+      fZ.Notify("Raid Chip","Đã hết toàn bộ trái ác quỷ dưới 1M Beli trong kho!")
+    elseif _st=="blocked_high_fruit"then
+      fZ.Wait(pV,3);
+      return false,nil
+    end
+  else
+    local _heldLow=jm.FindHeldLowFruit();
+    if _heldLow then
+      pV.Log("Đổi trái "..tostring(_heldLow.Name).." lấy Chip "..tostring(_chip));
+      fZ.Invoke(_K[311380],_K[317979],_chip);
+      fZ.Wait(pV,1.0);
+      if fZ.FindTool(_K[319079])then pV.Fails=0;return true,nil end
+    end
+  end;
+  pV.Fails=(pV.Fails or 0)+1;
+  pV.Log("Chờ hồi mua Chip "..tostring(_chip).." bằng Beli (hoặc bật Tự Bỏ Trái <1M Mua Chip)...");
+  if pV.Fails==2 and(os.clock()-(jm._chipWarnAt or 0))>45 then
+    jm._chipWarnAt=os.clock();
+    fZ.Notify("Auto Raid","Đang hồi cooldown mua Chip Beli — hãy bật 'Tự Bỏ Trái <1M Mua Chip' hoặc cầm 1 trái <1M!")
+  end;
+  fZ.Wait(pV,3.0);
+  return false,nil
+end;
+jm.Run=function(pV)
+  if not U9 .RaidSpots[fZ.GetSea()]then return _K[315230]end;
+  if jm.InRaid()then
+    if not pV.Was then jm.ResetRaidState()end;
+    pV.OutSince=nil;pV.Was=true;pV.AwakenTries=0;pV.StartedAt=nil;
+    jm.Clear(pV);
+    fZ.Wait(pV,0.15);
+    return
+  end;
+  local _inRoom=(c.IsInAwakeningRoom and c.IsInAwakeningRoom())==true;
+  if pV.Was or _inRoom then
+    jm.ResetRaidState();
+    pV.StartedAt=nil;
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    if not pV.OutSince then pV.OutSince=os.clock()end;
+    if s_.AwakenAfterRaid and(pV.AwakenTries or 0)<2 then
+      if(pV.AwakenTries or 0)==0 or(os.clock()-pV.OutSince)>=2.2 then
+        pV.AwakenTries=(pV.AwakenTries or 0)+1;
+        local _msg,_,_awkRes=jm.Awaken(pV,true);
+        pV.Log(_msg);
+        if _awkRes~=nil and _awkRes~=false and _awkRes~=0 then
+          pV.AwakenTries=2;
+          fZ.Notify("Auto Raid",tostring(_msg))
+        end
+      end
+    end;
+    if c.IsAwakeningUiOpen and c.IsAwakeningUiOpen()then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log("Đang mở bảng Thức Tỉnh...");
+      fZ.Wait(pV,0.4);
+      return
+    end;
+    local _holdSec=_inRoom and 3.0 or 4.0;
+    if pV.Was and(os.clock()-pV.OutSince)<_holdSec then
+      if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+      pV.Log(_K[311934]);
+      fZ.Wait(pV,0.5);
+      return
+    end;
+    pV.Was=false;pV.OutSince=nil;pV.AwakenTries=0;
+    if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+      jm.LeaveAwakeningRoom(pV);
+      if c.IsInAwakeningRoom and c.IsInAwakeningRoom()then
+        fZ.Wait(pV,0.5);
+        return
+      end
+    end
+  end;
+  if not fZ.FindTool(_K[319079])and os.clock()-(pV.StartedAt or-math.huge)<22 then
+    if c.UnfreezeBody then pcall(c.UnfreezeBody,true)end;
+    pV.Log(_K[316348]);
+    fZ.Wait(pV,0.8);
+    return
+  end;
+  if fZ.FindTool(_K[319079])then
+    pV.Fails=0;
+    jm.LastRaidStartAt=os.clock();
+    jm.Start(pV);
+    return
+  end;
+  local _,_err=jm.AcquireChipForRaid(pV,s_.Chip);
+  if _err then return _err end;
+  fZ.Wait(pV,0.2)
+end;
+]==],2))
 local _fn, _lootoraCompileError = _0x6fdfe(_lootoraSource)
 _lootoraSource = nil
 if not _fn then
