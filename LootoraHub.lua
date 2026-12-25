@@ -17348,8 +17348,12 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
     ringApproachAt=0,
     postDialoguePauseUntil=0,
     indoorAnchoredSince=nil,
-    fxBanditsTugging=false,
+    fxBanditsTugUntil=0,
     fxBanditActors=setmetatable({},{__mode="k"}),
+    dlgSelectedForId=nil,
+    fxPerfectRigs=nil,
+    fxZeroBigHeadAt=0,
+    fxZeroHeadHits=0,
     dlgLastStepAt=0,
     snowShotHooked=false,
     activeRings={},
@@ -17448,6 +17452,12 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       if string.find(s,k,1,true)then return true end
     end;
     return false
+  end;
+
+  local _VI_MAP={["Đ"]="đ",["Ă"]="ă",["Â"]="â",["Ê"]="ê",["Ô"]="ô",["Ơ"]="ơ",["Ư"]="ư",["À"]="à",["Á"]="á",["Ả"]="ả",["Ã"]="ã",["Ạ"]="ạ",["Ắ"]="ắ",["Ằ"]="ằ",["Ẳ"]="ẳ",["Ẵ"]="ẵ",["Ặ"]="ặ",["Ấ"]="ấ",["Ầ"]="ầ",["Ẩ"]="ẩ",["Ẫ"]="ẫ",["Ậ"]="ậ",["È"]="è",["É"]="é",["Ẻ"]="ẻ",["Ẽ"]="ẽ",["Ẹ"]="ẹ",["Ế"]="ế",["Ề"]="ề",["Ể"]="ể",["Ễ"]="ễ",["Ệ"]="ệ",["Ì"]="ì",["Í"]="í",["Ỉ"]="ỉ",["Ĩ"]="ĩ",["Ị"]="ị",["Ò"]="ò",["Ó"]="ó",["Ỏ"]="ỏ",["Õ"]="õ",["Ọ"]="ọ",["Ố"]="ố",["Ồ"]="ồ",["Ổ"]="ổ",["Ỗ"]="ỗ",["Ộ"]="ộ",["Ớ"]="ớ",["Ờ"]="ờ",["Ở"]="ở",["Ỡ"]="ỡ",["Ợ"]="ợ",["Ù"]="ù",["Ú"]="ú",["Ủ"]="ủ",["Ũ"]="ũ",["Ụ"]="ụ",["Ứ"]="ứ",["Ừ"]="ừ",["Ử"]="ử",["Ữ"]="ữ",["Ự"]="ự",["Ỳ"]="ỳ",["Ý"]="ý",["Ỷ"]="ỷ",["Ỹ"]="ỹ",["Ỵ"]="ỵ"};
+  local function _viLower(s)
+    local low=string.lower(tostring(s or""));
+    return(low:gsub("["..string.char(194).."-"..string.char(244).."]["..string.char(128).."-"..string.char(191).."]+",_VI_MAP))
   end;
 
   local function _stripRich(s)
@@ -17576,8 +17586,12 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
     _x.ringApproachAt=0;
     _x.postDialoguePauseUntil=0;
     _x.indoorAnchoredSince=nil;
-    _x.fxBanditsTugging=false;
+    _x.fxBanditsTugUntil=0;
     table.clear(_x.fxBanditActors);
+    _x.dlgSelectedForId=nil;
+    _x.fxPerfectRigs=nil;
+    _x.fxZeroBigHeadAt=0;
+    _x.fxZeroHeadHits=0;
     table.clear(_x.activeRings);
     _x.fxMod=nil;_x.fxCue=nil;
     _x.fxRichOrigin=nil;_x.fxRichMing=nil;_x.fxRichErrand=false;_x.fxRichErrandAt=0;_x.fxRichErrandCb=nil;_x.fxRichReleased=false;
@@ -17684,24 +17698,28 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         if(a2=="Say"or a2=="Reply")and type(a3)=="number"then
           _x.pendingRoomReply={Cmd="RoomHouse",Id=a3,Kind=a2,A4=a4,A5=a5,At=now}
         elseif a1=="Bandits"then
-          -- Protect 2-bandit Tug-of-War cutscene (Offer -> Spot -> Creep -> Grab -> Tug -> Rise) so Tug.play returns "Win" & grants Candy!
+          -- Time-bounded Tug-of-War protection: NEVER lock on underground Spare BanditsTugSack, and IMMEDIATELY release both bandits on Rise/Stop so they get fought!
           if(a2=="Chatter"or a2=="Spot")and type(a4)=="table"then
             for _,bm in ipairs(a4)do
               if typeof(bm)=="Instance"then _x.fxBanditActors[bm]=true end
             end
           end;
-          if a2=="Offer"or a2=="Spot"or a2=="Creep"or a2=="Grab"then
-            _x.fxBanditsTugging=true;
-            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+3.30)
+          if a2=="Spot"or a2=="Creep"then
+            _x.fxBanditsTugUntil=math.max(_x.fxBanditsTugUntil or 0,now+2.80);
+            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+2.50)
+          elseif a2=="Grab"then
+            _x.fxBanditsTugUntil=math.max(_x.fxBanditsTugUntil or 0,now+2.80);
+            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+2.60)
           elseif a2=="Tug"then
-            _x.fxBanditsTugging=true;
-            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+5.40)
-          elseif a2=="Rise"then
-            _x.fxBanditsTugging=false;
-            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+1.60)
-          elseif a2=="Stop"then
-            _x.fxBanditsTugging=false;
-            table.clear(_x.fxBanditActors)
+            _x.fxBanditsTugUntil=math.max(_x.fxBanditsTugUntil or 0,now+6.20);
+            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+5.20)
+          elseif a2=="Rise"or a2=="Stop"then
+            _x.fxBanditsTugUntil=0;
+            table.clear(_x.fxBanditActors);
+            if a2=="Rise"then
+              _x.lastIndoorMobAt=now;
+              _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+0.75)
+            end
           end
         elseif a1=="RichMan"then
           if a2=="Open"then
@@ -17787,6 +17805,19 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
           elseif a2=="Escape"or a2=="Rest"then
             _x.fxSnowGlobeCannon=false
           end
+        elseif a1=="PerfectSanta"then
+          if a2=="Follow"and type(a4)=="table"then
+            _x.fxPerfectRigs=a4
+          elseif a2=="Stop"then
+            _x.fxPerfectRigs=nil;
+            _x.fxZeroBigHeadAt=0;
+            _x.fxZeroHeadHits=0
+          end
+        elseif a1=="DapperJack"then
+          if a2=="Summon"then
+            _x.lastIndoorMobAt=now;
+            _x.roomSceneBusyUntil=math.max(_x.roomSceneBusyUntil or 0,now+1.10)
+          end
         else
           -- Any other HouseFx animation cue (FruitDealer Wrap/Shut, CrackerTruce Tussle/Blast, Yeti Pull/Unbox, etc.): pause 1.2s so animations & rewards complete!
           local interactiveCues={Open=true,Hunt=true,Switches=true};
@@ -17807,12 +17838,17 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       elseif cmd=="Arrived"or cmd=="Refused"then
         _x.krampusGoingUntil=0
       end
+    elseif remName=="HalloweenEvent"or(_K and remName==_K[311645])then
+      if cmd=="DapperJackCard"then
+        local hEv=_rem("HalloweenEvent")or(_K and _K[311645]and _rem(_K[311645]));
+        if hEv then pcall(hEv.FireServer,hEv,"DapperJackCardClaim",1)end
+      end
     end
   end;
 
   _x.OnGameText=function(rawTxt)
     if type(rawTxt)~="string"or rawTxt==""then return end;
-    local low=string.lower(_stripRich(rawTxt));
+    local low=_viLower(_stripRich(rawTxt));
     if string.find(low,"nobody's home",1,true)or string.find(low,"try another chimney",1,true)or string.find(low,"không có ai ở nhà",1,true)then
       if _x.lastActiveChimney then _x.tried[_x.lastActiveChimney]=os.clock()+120 end
     elseif string.find(low,"chimneys have gone cold",1,true)or string.find(low,"chimneys are sealed",1,true)or string.find(low,"niêm kín",1,true)then
@@ -17822,6 +17858,10 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       _x.visitedSantaAt=0;
       _x.chimneysSealedUntil=0;
       table.clear(_x.tried)
+    elseif string.find(low,"head: enormous",1,true)or string.find(low,"đầu: khổng lồ",1,true)or string.find(low,"suspicious growth",1,true)or string.find(low,"tăng trưởng đáng ngờ",1,true)then
+      if(_x.fxZeroBigHeadAt or 0)==0 then _x.fxZeroBigHeadAt=os.clock()end
+    elseif string.find(low,"christmas gets my lanterns",1,true)or string.find(low,"nhận đèn lồng của ta",1,true)or string.find(low,"knock off the pumpkins",1,true)or string.find(low,"đánh văng những quả bí ngô",1,true)then
+      _x.lastIndoorMobAt=os.clock()
     end
   end;
 
@@ -18036,20 +18076,44 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
     _x.postDialoguePauseUntil=os.clock()+0.75
   end;
 
+  local function _isAvoidOption(lbl,avoidKws,isOutdoor,numOpts)
+    -- Indoors, a single-option prompt is ALWAYS the house quest progression button (e.g. "Give Gift", "Leave it to me!", "Here. For science.")!
+    if not isOutdoor and(tonumber(numOpts)or 0)<=1 then return false end;
+    local clean=tostring(lbl or""):gsub("^%s+",""):gsub("[%.!%?%s]+$","");
+    if avoidKws then
+      for _,k in ipairs(avoidKws)do
+        if #k<=3 then
+          if clean==k or string.find(" "..clean.." ","%s"..k.."%s")then return true end
+        elseif string.find(lbl,k,1,true)then
+          return true
+        end
+      end;
+      return false
+    end;
+    if clean=="no"or clean=="không"or clean=="leave"or clean=="rời"or clean=="rời đi"or clean=="cancel"or clean=="hủy"or clean=="return"or clean=="quay lại"or clean=="chưa"or clean=="chưa đâu"or clean=="not yet"or clean=="nevermind"or clean=="never mind"then
+      return true
+    end;
+    if _hasAny(lbl,{"not yet","nevermind","never mind","chưa đâu","quay lại","hủy bỏ","last year","năm ngoái","[ignore","ignore "})then
+      return true
+    end;
+    if isOutdoor and _hasAny(lbl,{"trade stockings","đổi tất"})then
+      return true
+    end;
+    return false
+  end;
+
   _x.StepDialogue=function(prefKws,avoidKws,isOutdoor)
     local progressed=false;
     local now=os.clock();
     local pref=prefKws or{
-      "yes, here you go","special delivery","a gift for","maybe this will help","i've got something",
-      "give gift","summon krampus","quest","festive gacha","deal","i'll find them","let me check",
-      "this year","yeah","let's see","buy","confirm","hand over","deliver","present","gift","yes","sure",
-      "của bạn đây","giao hàng","món quà","tặng quà","để tôi xem","có lẽ nó giúp","triệu hồi","nhiệm vụ","năm nay","chốt","mua","tôi sẽ đi tìm","vâng","ừ","đồng ý"
+      "yes, here you go","special delivery","a gift for","maybe this will help","maybe it helps","this might help",
+      "i've got something","for science","give gift","here, try this","i brought you","i'll help","leave it to me",
+      "in here somewhere","it is. probably","here you go","i do","let's see","let me check","this year",
+      "summon krampus","quest","festive gacha","deal","i'll find them","yeah","buy","confirm","hand over","deliver","present","gift","yes","sure",
+      "của bạn đây","của ông đây","giao hàng","hàng đặc biệt","món quà","tặng quà","vì khoa học","để tôi giúp","cứ để cháu lo",
+      "thử cái này","mang quà cho","có thể giúp","giải quyết được","ở đâu đó trong này","yên lắm","có chứ","để xem nào","để tôi xem",
+      "có lẽ thứ này","có lẽ nó giúp","triệu hồi","nhiệm vụ","năm nay","chốt","mua","tôi sẽ đi tìm","vâng","ừ","đồng ý"
     };
-    local avoid=avoidKws or{"not yet","cancel","nevermind","return","leave","no","chưa","hủy","quay lại","rời","không"};
-    if isOutdoor and not prefKws then
-      -- Outdoors, never click "Trade stockings" unless wantRestock explicitly asked for it!
-      avoid={"trade stockings","đổi tất","not yet","cancel","nevermind","return","leave","no","chưa","hủy","quay lại","rời","không"}
-    end;
     pcall(function()
       local dcMod=_rs:FindFirstChild("DialogueController");
       if not dcMod then return end;
@@ -18064,7 +18128,6 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         _x.dlgSameCount=0;
         _x.dlgLineAt=0;
         if dc.Active==true and not dc.Terminating then
-          -- DialogueController.Active is true without a current page object: tap surface or close after 1.5s!
           if(_x.legacyDlgAt or 0)==0 then _x.legacyDlgAt=now end;
           if(now-(_x.dlgLastStepAt or 0))>=0.42 then
             _x.dlgLastStepAt=now;
@@ -18104,8 +18167,8 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       for yNum in string.gmatch(curRaw,"<AnimateYield=([%d%.]+)>")do
         extraYield=extraYield+(tonumber(yNum)or 0)
       end;
-      local stepGap=isOutdoor and 0.42 or 0.72;
-      local pickWait=isOutdoor and 0.48 or 0.85;
+      local stepGap=isOutdoor and 0.42 or 0.68;
+      local pickWait=isOutdoor and 0.48 or 0.78;
       local sayHold=isOutdoor and 1.45 or 2.10;
       local lineAge=now-(_x.dlgLineAt or now);
       if isOutdoor and(_x.dlgSameCount or 0)>=7 then
@@ -18125,7 +18188,7 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         if type(dlg.advance)=="function"then pcall(dlg.advance,dlg)end;
         if type(page.advance)=="function"then pcall(page.advance,page)end;
         if _x.dlgSameCount>=2 then _x.FireDialogueSurface()end;
-        if _x.dlgSameCount>=8 and lineAge>(4.5+extraYield)then
+        if isOutdoor and _x.dlgSameCount>=8 and lineAge>(4.5+extraYield)then
           _x.CloseDialogue()
         end;
         progressed=true;
@@ -18141,11 +18204,12 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         _x.dlgSameCount=(_x.dlgSameCount or 0)+1;
         local valid={};
         local chosen=nil;
+        local numOpts=#opts;
         for idxOp,op in ipairs(opts)do
           local raw=(A and A.readOptionLabel and A.readOptionLabel(op))or op._text;
           if type(raw)=="table"then raw=raw[1]end;
-          local lbl=string.lower(_stripRich(tostring(raw or"")));
-          if not _hasAny(lbl,avoid)then
+          local lbl=_viLower(_stripRich(tostring(raw or"")));
+          if not _isAvoidOption(lbl,avoidKws,isOutdoor,numOpts)then
             valid[#valid+1]={Op=op,Lbl=lbl,Idx=idxOp}
           end
         end;
@@ -18162,7 +18226,7 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end;
         if chosen and type(dc.select)=="function"then
           _x.lastChosenIdx=chosenIdx;
-          -- First attempt calls dc.select(chosen) directly; if still on same sig on retry (typewriter mid-line), finish typing via dc.advance() first!
+          if _x.pendingRoomReply then _x.dlgSelectedForId=_x.pendingRoomReply.Id end;
           if _x.dlgTrySig==sig then
             if type(dc.advance)=="function"then pcall(dc.advance)end;
             _x.FireDialogueSurface()
@@ -18173,7 +18237,7 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
           pcall(dc.select,chosen);
           progressed=true
         else
-          -- Every available option is in `avoid` (e.g. Santa's "Trade stockings" when we still have gifts): cancel/close!
+          -- Every available option is explicitly avoided (e.g. outdoor Santa's "Trade stockings"): cancel/close!
           local cancelOp=(type(page.getCancelOption)=="function"and page:getCancelOption())or nil;
           if cancelOp and type(dc.select)=="function"then
             if _x.dlgTrySig==sig and type(dc.advance)=="function"then pcall(dc.advance)end;
@@ -18187,10 +18251,10 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end;
         return
       end;
-      -- 3) Final line WITH ZERO OPTIONS ("Say" box, e.g. Inspector "TRUY NÃ?!" & FruitDealer "thùng đó toàn là cam nhé!"):
-      --    Attempt 1 (~0.45s): finish typewriter via dc.advance + FireDialogueSurface
-      --    Attempt 2 (~0.90s): advance to onPageAdvance next page if chained
-      --    Attempt 3+ (>= 1.45s + extraYield on same final sig): close page/DialogueController & acknowledge RoomHouse "Say" callback!
+      -- 3) Final line WITH ZERO OPTIONS:
+      --    CRITICAL: NEVER call dc.select(cancelOp) here! In Blox Fruits DialogueController, multi-page "Reply" dialogues
+      --    (RichMan 5-page, Zer0's Lab 5-page, DapperJack, Portrait, etc.) have #_options == 0 AND getCancelOption() ~= nil
+      --    on pages 1..N-1; selecting cancelOp ABORTS the quest with fn(nil) ("brought me NOTHING" -> 0 Candy)!
       _x.dlgSameCount=(_x.dlgSameCount or 0)+1;
       _x.dlgLastStepAt=now;
       if type(dc.advance)=="function"then pcall(dc.advance)end;
@@ -18198,22 +18262,24 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       if type(page.advance)=="function"then pcall(page.advance,page)end;
       _x.FireDialogueSurface();
       local cancelOp=(type(page.getCancelOption)=="function"and page:getCancelOption())or nil;
-      if cancelOp and _x.dlgSameCount>=2 and type(dc.select)=="function"then
-        pcall(dc.select,cancelOp)
-      end;
       local pend=_x.pendingRoomReply;
-      local waitReplyOpts=(pend and pend.Kind=="Reply"and lineAge<4.5);
-      if not waitReplyOpts and _x.dlgSameCount>=3 and lineAge>=(sayHold+extraYield)then
+      local isReplyLeadIn=(not isOutdoor)and((pend~=nil and pend.Kind=="Reply")or(cancelOp~=nil and(pend==nil or pend.Kind~="Say")));
+      if not isReplyLeadIn and _x.dlgSameCount>=3 and lineAge>=(sayHold+extraYield)then
         if type(page.close)=="function"then pcall(page.close,page)end;
         if type(dlg.close)=="function"then pcall(dlg.close,dlg)end;
         _x.CloseDialogue();
-        if pend and pend.Kind=="Say"and(now-pend.At)>=1.80 then
+        if pend and pend.Kind=="Say"and(now-pend.At)>=1.50 then
           local ev=_rem("ChristmasEvent");
           if ev then
             pcall(ev.FireServer,ev,pend.Cmd or"RoomHouse",pend.Id)
           end;
           _x.pendingRoomReply=nil
         end
+      elseif isReplyLeadIn and _x.dlgSameCount>=16 and lineAge>=(12.5+extraYield)then
+        -- Safety valve only if a Reply lead-in page stays completely frozen > 12.5s after 16 advance attempts
+        if type(page.close)=="function"then pcall(page.close,page)end;
+        if type(dlg.close)=="function"then pcall(dlg.close,dlg)end;
+        _x.CloseDialogue()
       end;
       progressed=true
     end);
@@ -18226,14 +18292,20 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         local dl=mn and mn:FindFirstChild("Dialogue");
         if not dl or not dl.Visible then return end;
         local allOptBtns=0;
-        local btns={};
+        local rawBtns={};
         for idxNm,nm in ipairs({"Option1","Option2","Option3"})do
           local b=dl:FindFirstChild(nm,true);
           if b and b:IsA("GuiButton")and b.Visible then
             allOptBtns=allOptBtns+1;
             local tObj=b:FindFirstChild("TextLabel",true);
-            local lbl=string.lower(_stripRich(tostring((tObj and tObj.Text)or(b:IsA("TextButton")and b.Text)or b.Name)));
-            if not _hasAny(lbl,avoid)then btns[#btns+1]={Btn=b,Lbl=lbl,Idx=idxNm}end
+            local lbl=_viLower(_stripRich(tostring((tObj and tObj.Text)or(b:IsA("TextButton")and b.Text)or b.Name)));
+            rawBtns[#rawBtns+1]={Btn=b,Lbl=lbl,Idx=idxNm}
+          end
+        end;
+        local btns={};
+        for _,ent in ipairs(rawBtns)do
+          if not _isAvoidOption(ent.Lbl,avoidKws,isOutdoor,allOptBtns)then
+            btns[#btns+1]=ent
           end
         end;
         if allOptBtns>0 then
@@ -18247,6 +18319,7 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
           if not pick and btns[1]then pick=btns[1].Btn;pickIdx=btns[1].Idx end;
           if pick then
             _x.lastChosenIdx=pickIdx;
+            if _x.pendingRoomReply then _x.dlgSelectedForId=_x.pendingRoomReply.Id end;
             _x.FireGuiBtn(pick);
             progressed=true
           else
@@ -18260,7 +18333,6 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
             end
           end
         else
-          -- Zero visible Option1..3 buttons on Main.Dialogue -> pure "Say" box!
           local tf=dl:FindFirstChild("TextFrame",true)or dl:FindFirstChildWhichIsA("TextLabel",true);
           local rawTxt=tostring((tf and tf:IsA("TextLabel")and tf.Text)or(tf and tf:FindFirstChildWhichIsA("TextLabel",true)and tf:FindFirstChildWhichIsA("TextLabel",true).Text)or"");
           _x.OnGameText(rawTxt);
@@ -18271,9 +18343,9 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
           if(now-(_x.dlgLastStepAt or 0))>=0.40 then
             _x.dlgLastStepAt=now;
             _x.FireDialogueSurface();
-            if(now-(_x.legacyDlgAt or now))>=1.45 then
+            local pend=_x.pendingRoomReply;
+            if(not pend or pend.Kind~="Reply")and(now-(_x.legacyDlgAt or now))>=1.65 then
               _x.CloseDialogue();
-              local pend=_x.pendingRoomReply;
               if pend and pend.Kind=="Say"then
                 local ev=_rem("ChristmasEvent");
                 if ev then pcall(ev.FireServer,ev,pend.Cmd or"RoomHouse",pend.Id)end;
@@ -18285,7 +18357,7 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end
       end)
     end;
-    -- Post-dialogue RoomHouse / RoomScene Say & Reply acknowledgement safety
+    -- Post-dialogue RoomHouse / RoomScene Say & Reply acknowledgement safety (never double-fires an already selected Reply!)
     local pend=_x.pendingRoomReply;
     if pend and not _x.IsDialogueOpen()then
       local age=now-pend.At;
@@ -18296,15 +18368,15 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end;
         _x.pendingRoomReply=nil;
         progressed=true
-      elseif pend.Kind=="Reply"and age>3.5 then
+      elseif pend.Kind=="Reply"and _x.dlgSelectedForId==pend.Id and age>0.60 then
+        _x.pendingRoomReply=nil
+      elseif pend.Kind=="Reply"and age>8.0 then
         local ev=_rem("ChristmasEvent");
         if ev then
           pcall(ev.FireServer,ev,pend.Cmd or"RoomHouse",pend.Id,_x.lastChosenIdx or 1)
         end;
         _x.pendingRoomReply=nil;
         progressed=true
-      elseif _x.dlgLastStepAt and _x.dlgLastStepAt>=pend.At and age>0.85 and pend.Kind=="Reply"then
-        _x.pendingRoomReply=nil
       end
     end;
     return progressed
@@ -18735,62 +18807,131 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
     return out
   end;
 
-  -- Scan ALL alive indoor enemies belonging to this room (respects Witch LocalEnemy & room bounds!)
+  -- Scan ALL alive indoor enemies & breakable trick targets (Enemies, ChristmasGiftMob, PumpkinHunt Gourdon/Squashley/Seedric, Witch LocalEnemy, Zer0 giant head!)
   _x.FindIndoorEnemies=function(myPos,roomMdl)
-    local lpName=_pl.LocalPlayer and _pl.LocalPlayer.Name or"";
+    local now=os.clock();
+    local lp=_pl.LocalPlayer;
+    local lpName=lp and lp.Name or"";
+    local chr=lp and lp.Character;
     local boxCF,boxHalf=nil,nil;
     if roomMdl and roomMdl.Parent then
       local okB,cf,sz=pcall(roomMdl.GetBoundingBox,roomMdl);
       if okB and cf and sz then
         boxCF=cf;
-        boxHalf=Vector3 .new(sz.X*0.5+38,sz.Y*0.5+35,sz.Z*0.5+38)
+        boxHalf=Vector3 .new(sz.X*0.5+42,sz.Y*0.5+38,sz.Z*0.5+42)
       end
     end;
-    local seen={};
-    local list={};
-    local tugActive=(_x.fxBanditsTugging==true)or(l:FindFirstChild("BanditsTugSack",true)~=nil);
-    local function _checkMob(m)
-      if not m or seen[m]or not m:IsA("Model")then return end;
-      seen[m]=true;
-      if tugActive and _x.fxBanditActors[m]then return end;
-      if m.Name=="Krampus"or string.find(string.lower(m.Name),"krampus",1,true)then return end;
-      local locOwner=m:GetAttribute("LocalEnemy");
-      if type(locOwner)=="string"and locOwner~=""and locOwner~=lpName then return end;
-      local mHum=m:FindFirstChildOfClass(_K[318795]);
-      local mHrp=m:FindFirstChild(_K[312770]);
-      if not mHum or mHum.Health<=0 or not mHrp then return end;
-      local mp=mHrp.Position;
-      local inside=false;
+    local function _inRoomBounds(mp)
       if boxCF and boxHalf then
         local rel=boxCF:PointToObjectSpace(mp);
         if math.abs(rel.X)<=boxHalf.X and math.abs(rel.Y)<=boxHalf.Y and math.abs(rel.Z)<=boxHalf.Z then
-          inside=true
+          return true
         end
       end;
-      if not inside then
-        local dv=mp-myPos;
-        if math.abs(dv.Y)<72 and Vector2.new(dv.X,dv.Z).Magnitude<220 then
-          inside=true
-        end
+      local dv=mp-myPos;
+      return(math.abs(dv.Y)<75 and Vector2.new(dv.X,dv.Z).Magnitude<225)
+    end;
+    local seen={};
+    local list={};
+    local hasFinish=(l:FindFirstChild("ChimneyPointer")~=nil)or(_x.houseFinishCF~=nil);
+    local tugActive=(not hasFinish)and(now<(_x.fxBanditsTugUntil or 0));
+    local lanternNames={["gourdon"]=true,["squashley"]=true,["seedric"]=true,["jack o' lantern"]=true,["pumpkin snowman"]=true};
+    local function _rootOf(m)
+      if m:IsA("BasePart")then return m end;
+      return m:FindFirstChild(_K[312770])or m:FindFirstChild("RootPart")or m:FindFirstChild("Core")or m:FindFirstChild("Pumpkin")or m:FindFirstChild("Head")or m.PrimaryPart or _partOf(m)
+    end;
+    local function _checkTarget(m,allowBreakable)
+      if not m or seen[m]then return end;
+      if not m:IsA("Model")and not(allowBreakable and m:IsA("BasePart"))then return end;
+      seen[m]=true;
+      if chr and(m==chr or(m.IsDescendantOf and m:IsDescendantOf(chr)))then return end;
+      if tugActive and _x.fxBanditActors[m]then return end;
+      local nl=string.lower(m.Name);
+      if nl=="krampus"or string.find(nl,"krampus",1,true)or nl=="banditstugsack"or nl=="ming"then return end;
+      local locOwner=m:GetAttribute("LocalEnemy");
+      if type(locOwner)=="string"and locOwner~=""and locOwner~=lpName then return end;
+      local pState=m:GetAttribute("PumpkinState");
+      local mHum=m:IsA("Model")and m:FindFirstChildOfClass(_K[318795])or nil;
+      local mHrp=_rootOf(m);
+      if not mHrp or not mHrp:IsA("BasePart")then return end;
+      local isBrk=false;
+      if pState~=nil then
+        if pState~="Idle"and pState~="Shaking"then return end;
+        isBrk=true
+      elseif mHum then
+        if mHum.Health<=0 then return end
+      elseif allowBreakable then
+        if(_x.tried[m]or 0)>now or m:GetAttribute("Broken")==true then return end;
+        local hpAttr=m:GetAttribute("Health");
+        if type(hpAttr)=="number"and hpAttr<=0 then return end;
+        if(tonumber(mHrp.Transparency)or 0)>=0.95 or(tonumber(mHrp.LocalTransparencyModifier)or 0)>=0.95 then return end;
+        isBrk=true
+      else
+        return
       end;
-      if inside then
-        list[#list+1]={Mob=m,Hum=mHum,Hrp=mHrp,Dist=(mp-myPos).Magnitude}
+      local mp=mHrp.Position;
+      if _inRoomBounds(mp)then
+        list[#list+1]={Mob=m,Hum=mHum,Hrp=mHrp,IsBreakable=isBrk,Dist=(mp-myPos).Magnitude}
       end
     end;
     local en=l:FindFirstChild("Enemies");
     if en then
-      for _,m in ipairs(en:GetChildren())do _checkMob(m)end
+      for _,m in ipairs(en:GetChildren())do _checkTarget(m,true)end
     end;
     local okT,tagged=pcall(_cs.GetTagged,_cs,"ChristmasGiftMob");
     if okT and type(tagged)=="table"then
       for _,m in ipairs(tagged)do
-        if m:IsDescendantOf(l)then _checkMob(m)end
+        if m:IsDescendantOf(l)then _checkTarget(m,true)end
+      end
+    end;
+    local ph=l:FindFirstChild("PumpkinHunt");
+    if ph then
+      for _,m in ipairs(ph:GetChildren())do _checkTarget(m,true)end
+    end;
+    local rfx=l:FindFirstChild("ChristmasRoomFx");
+    if rfx then
+      for _,ch in ipairs(rfx:GetChildren())do
+        if ch:IsA("Model")and(ch:GetAttribute("PumpkinState")~=nil or lanternNames[string.lower(ch.Name)]or ch:GetAttribute("LocalEnemy")~=nil)then
+          _checkTarget(ch,true)
+        end
       end
     end;
     if roomMdl and roomMdl.Parent then
-      for _,ch in ipairs(roomMdl:GetChildren())do
-        if ch:IsA("Model")and ch:FindFirstChildOfClass(_K[318795])and ch:GetAttribute("LocalEnemy")~=nil then
-          _checkMob(ch)
+      for _,ch in ipairs(roomMdl:GetDescendants())do
+        if ch:IsA("Model")then
+          local pst=ch:GetAttribute("PumpkinState");
+          local cnl=string.lower(ch.Name);
+          if pst~=nil or lanternNames[cnl]then
+            _checkTarget(ch,true)
+          elseif ch:GetAttribute("LocalEnemy")~=nil or string.find(ch.Name,"%[Lv%.")then
+            _checkTarget(ch,false)
+          end
+        end
+      end
+    end;
+    -- Zer0's Lab ("uống thuốc màu xanh lá" -> Suspicious Growth Potion -> "Head: enormous"): pop enlarged/highlighted giant Head if still waiting for Finish!
+    if #list==0 and not hasFinish and(_x.fxZeroBigHeadAt or 0)>0 and(now-_x.fxZeroBigHeadAt)>=0.75 and(_x.fxZeroHeadHits or 0)<12 and not _x.IsDialogueOpen()then
+      local rigs={};
+      if type(_x.fxPerfectRigs)=="table"then
+        for _,r in ipairs(_x.fxPerfectRigs)do if typeof(r)=="Instance"and r:IsA("Model")then rigs[#rigs+1]=r end end
+      end;
+      if roomMdl and roomMdl.Parent then
+        for _,d in ipairs(roomMdl:GetDescendants())do
+          if d:IsA("Model")and(string.find(string.lower(d.Name),"zer0",1,true)or string.lower(d.Name)=="zero")then
+            rigs[#rigs+1]=d
+          end
+        end
+      end;
+      for _,rg in ipairs(rigs)do
+        if rg and rg.Parent and not seen[rg]then
+          local hd=rg:FindFirstChild("Head");
+          local hl=rg:FindFirstChildOfClass("Highlight")or(hd and hd:FindFirstChildOfClass("Highlight"));
+          local headBig=(hd and hd:IsA("BasePart")and hd.Size and hd.Size.Y>=2.9);
+          if hd and hd:IsA("BasePart")and(headBig or hl~=nil)and _inRoomBounds(hd.Position)then
+            seen[rg]=true;
+            list[#list+1]={Mob=rg,Hum=nil,Hrp=hd,IsBreakable=true,IsBigHead=true,Dist=(hd.Position-myPos).Magnitude};
+            break
+          end
         end
       end
     end;
@@ -18798,18 +18939,33 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
     return list
   end;
 
-  -- Dedicated in-room melee combat: clears ALL indoor mobs at floor level (ZERO outside teleport!)
+  -- Dedicated in-room melee & breakable combat: clears ALL indoor mobs, DapperJack lanterns & trick breakables at floor level!
   _x.FightIndoorEnemy=function(farmTok,chr,hm,hrp,mobEntry,allEntries,roomMdl,logFn)
     local mob=mobEntry and mobEntry.Mob;
     local mHum=mobEntry and mobEntry.Hum;
     local mHrp=mobEntry and mobEntry.Hrp;
-    if not mob or not mHum or mHum.Health<=0 or not mHrp then return nil,true end;
+    local isBrk=mobEntry and mobEntry.IsBreakable;
+    if not mob or not mHrp or(not isBrk and(not mHum or mHum.Health<=0))then return nil,true end;
     _log(logFn,string.format("[Xmas] Room Fight %s (%d left)",tostring(mob.Name),#(allEntries or{mobEntry})));
     h(nil);
     if hm.Sit then hm.Sit=false end;
-    local tEnd=os.clock()+1.8;
+    local swings=0;
+    local tEnd=os.clock()+1.85;
     while os.clock()<tEnd and getgenv().__NuBfFarm==farmTok and A.isOn do
-      if not hrp.Parent or not mob.Parent or mHum.Health<=0 or not mHrp.Parent then break end;
+      if not hrp.Parent or not mob.Parent or not mHrp.Parent then break end;
+      if isBrk then
+        local pst=mob:GetAttribute("PumpkinState");
+        if pst~=nil and pst~="Idle"and pst~="Shaking"then break end;
+        if mHum and mHum.Health<=0 then break end;
+        if(tonumber(mHrp.Transparency)or 0)>=0.95 or(tonumber(mHrp.LocalTransparencyModifier)or 0)>=0.95 then break end;
+        if mobEntry.IsBigHead then
+          if l:FindFirstChild("ChimneyPointer")or _x.houseFinishCF or _x.IsDialogueOpen()then break end;
+          if mHrp.Size and mHrp.Size.Y<2.6 then break end;
+          if(_x.fxZeroHeadHits or 0)>=12 then break end
+        end
+      elseif not mHum or mHum.Health<=0 then
+        break
+      end;
       local stillIn=select(1,_x.GetActiveIndoorRoom(hrp.Position));
       if not stillIn then break end;
       _x.lastIndoorMobAt=os.clock();
@@ -18822,15 +18978,28 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       hrp.AssemblyAngularVelocity=Vector3 .zero;
       hrp.CFrame=CFrame.lookAt(fightPos,mPos);
       local extras={{mob,mHrp}};
+      if mob:IsA("Model")and isBrk then
+        for _,bp in ipairs(mob:GetDescendants())do
+          if bp:IsA("BasePart")and bp~=mHrp and #extras<5 then
+            extras[#extras+1]={mob,bp}
+          end
+        end
+      end;
       if type(allEntries)=="table"then
         for _,ent in ipairs(allEntries)do
-          if ent.Mob~=mob and ent.Mob.Parent and ent.Hum.Health>0 and ent.Hrp.Parent and #extras<7 then
+          local entAlive=ent.Mob and ent.Mob.Parent and ent.Hrp and ent.Hrp.Parent and(ent.IsBreakable or(ent.Hum and ent.Hum.Health>0));
+          if ent.Mob~=mob and entAlive and #extras<8 then
             extras[#extras+1]={ent.Mob,ent.Hrp}
           end
         end
       end;
       _x.SwingHitPart(chr,mHrp,extras);
+      swings=swings+1;
+      if mobEntry.IsBigHead then _x.fxZeroHeadHits=(_x.fxZeroHeadHits or 0)+1 end;
       task.wait(0.11)
+    end;
+    if isBrk and not mobEntry.IsBigHead and swings>=15 and mob.Parent and mob:GetAttribute("PumpkinState")==nil and not mHum then
+      _x.tried[mob]=os.clock()+10
     end;
     _x.lastIndoorMobAt=os.clock();
     return nil,true
@@ -19095,12 +19264,12 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
       _x.StepDialogue(nil,nil,false)
     end;
 
-    -- 1.5) Post-dialogue & active Bandits Tug-of-War / GiftHandoff / SceneMoves.hold() settle (TOUCH_GUI_LOCK is integer >= 1!)
+    -- 1.5) Post-dialogue & time-bounded Bandits Tug-of-War settle (NEVER checks persistent Spare BanditsTugSack, and clears immediately on Rise / Finish!)
     local ptr=l:FindFirstChild("ChimneyPointer");
-    local tugSack=(l:FindFirstChild("BanditsTugSack",true)~=nil)or(_x.fxBanditsTugging==true);
+    local tugActive=(not ptr)and(not _x.houseFinishCF)and(now<(_x.fxBanditsTugUntil or 0));
     local guiLocked=_isAttrLocked(lp,"TOUCH_GUI_LOCK")or _isAttrLocked(chr,"DisableMovement");
-    if now<(_x.postDialoguePauseUntil or 0)or tugSack then
-      _log(logFn,tugSack and"[Xmas] Tugging Gift Bag With Bandits..."or"[Xmas] Waiting NPC Scene...");
+    if now<(_x.postDialoguePauseUntil or 0)or tugActive then
+      _log(logFn,tugActive and"[Xmas] Tugging Gift Bag With Bandits..."or"[Xmas] Waiting NPC Scene...");
       h(nil);
       task.wait(0.25);
       return nil,true
@@ -19256,26 +19425,36 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end
       else
         local rg,rgPos=_x.FindActiveRoomRing(myPos,chr);
-        local goalFloor=rgPos or(_x.fxRichOrigin and(_x.fxRichOrigin*CFrame.new(0,0,34.9)).Position);
-        if goalFloor then
+        local rawThrone=rgPos or(_x.fxRichOrigin and(_x.fxRichOrigin*CFrame.new(0,2.5,34.8)).Position);
+        if rawThrone then
           _log(logFn,"[Xmas] Bypass Butler -> Throne Ring");
           h(nil);
           hrp.AssemblyLinearVelocity=Vector3 .zero;
-          local standThrone=Vector3 .new(goalFloor.X,goalFloor.Y+sh,goalFloor.Z);
-          if Vector2.new(myPos.X-standThrone.X,myPos.Z-standThrone.Z).Magnitude>1.5 then
+          local fyT=rgPos and rgPos.Y or _rayFloorY(rawThrone,chr);
+          local standThrone=Vector3 .new(rawThrone.X,fyT+sh,rawThrone.Z);
+          if Vector2.new(myPos.X-standThrone.X,myPos.Z-standThrone.Z).Magnitude>1.6 or math.abs(myPos.Y-standThrone.Y)>3.2 then
             hrp.CFrame=CFrame.new(standThrone)*hrp.CFrame.Rotation;
-            pcall(hm.MoveTo,hm,standThrone)
+            pcall(hm.MoveTo,hm,standThrone);
+            _x.ringStandSince=now;
+            task.wait(0.24);
+            return nil,true
           end;
-          if _x.fxRichErrandCb and ev and(now-(_x.fxRichErrandAt or 0))>0.65 then
+          -- RichMan.Errand PreRender automatically sends "Passed" once player is on Throne platform; only use backup callback after 2.6s if needed!
+          if _x.fxRichErrandCb and ev and(now-(_x.fxRichErrandAt or 0))>2.60 then
             pcall(ev.FireServer,ev,"RoomHouse",_x.fxRichErrandCb,"Passed");
             _x.fxRichErrandCb=nil
           end;
-          if(now-(_x.lastRingFireAt or 0))>0.38 then
-            _x.lastRingFireAt=now;
-            if rg and ev then pcall(ev.FireServer,ev,"RoomRing",rg.Id)end;
-            _pressKey(Enum.KeyCode.ButtonX)
+          if rg then
+            if(_x.ringStandSince or 0)==0 then _x.ringStandSince=now end;
+            if(now-_x.ringStandSince)>=0.65 and(now-(_x.lastRingFireAt or 0))>0.95 then
+              _x.lastRingFireAt=now;
+              if ev then pcall(ev.FireServer,ev,"RoomRing",rg.Id)end;
+              _pressKey(Enum.KeyCode.ButtonX);
+              task.wait(0.55);
+              return nil,true
+            end
           end;
-          task.wait(0.16);
+          task.wait(0.20);
           return nil,true
         end
       end
@@ -19314,11 +19493,33 @@ _lootoraReplace(202,[[Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[317513],Icon=_
         end
       end
     end;
+    local pg=lp and lp:FindFirstChildOfClass("PlayerGui");
+    local pGuide=pg and pg:FindFirstChild("PortraitGuide");
+    if pGuide then
+      for _,bg in ipairs(pGuide:GetChildren())do
+        if bg:IsA("BillboardGui")and bg.Enabled~=false and bg.Adornee then
+          local adP=_partOf(bg.Adornee);
+          if adP and not adP:IsDescendantOf(chr)and(adP.Position-myPos).Magnitude<170 then
+            _log(logFn,"[Xmas] Lead Portrait Member To Color Spot");
+            h(nil);
+            local fyG=_rayFloorY(adP.Position,chr);
+            local gSpot=Vector3 .new(adP.Position.X,fyG+sh,adP.Position.Z);
+            if Vector2.new(myPos.X-gSpot.X,myPos.Z-gSpot.Z).Magnitude>2.2 then
+              hrp.CFrame=CFrame.new(gSpot)*hrp.CFrame.Rotation;
+              pcall(hm.MoveTo,hm,gSpot)
+            end;
+            task.wait(0.20);
+            return nil,true
+          end
+        end
+      end
+    end;
     if roomFx then
       for _,fxCh in ipairs(roomFx:GetChildren())do
-        if fxCh:IsA("BasePart")and fxCh.Name~="TurtleCatch"and(fxCh.Position-myPos).Magnitude<160 then
-          if fxCh:FindFirstChildWhichIsA("SurfaceGui",true)or fxCh:FindFirstChildWhichIsA("ViewportFrame",true)then
-            _log(logFn,"[Xmas] Step On Hiding Shadow");
+        if fxCh:IsA("BasePart")and fxCh.Name~="TurtleCatch"and fxCh.Name~="BanditsTugSack"and(fxCh.Position-myPos).Magnitude<160 then
+          local hasSpotUi=fxCh:FindFirstChildWhichIsA("SurfaceGui",true)or fxCh:FindFirstChildWhichIsA("ViewportFrame",true)or(fxCh.Size and fxCh.Size.Y<3.5 and fxCh:FindFirstChildWhichIsA("Decal",true));
+          if hasSpotUi then
+            _log(logFn,"[Xmas] Step On Room Ring / Hiding Shadow");
             h(nil);
             hrp.CFrame=CFrame.new(fxCh.Position+Vector3 .new(0,2.2,0));
             task.wait(0.15);
