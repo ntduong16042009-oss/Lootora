@@ -17433,6 +17433,8 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     sawKrampusAliveAt=0,
     krampusPostKillHoldUntil=0,
     krampusIntroClearedAt=0,
+    justSummonedUntil=0,
+    krampusBusoAt=0,
     lastSleighTryAt=0,
     sleighUntil=0,
     lastSecretSantaAt=0,
@@ -17858,15 +17860,26 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       end
     elseif remName=="ChristmasKrampusExpress"then
       if cmd=="Begin"then
-        _x.krampusExpressUntil=now+19.5;
+        local waitDur=21.0;
+        if type(a2)=="number"then
+          local remS=a2-l:GetServerTimeNow();
+          if remS>1 and remS<32 then waitDur=remS+2.5 end
+        end;
+        _x.krampusExpressUntil=now+waitDur;
         local tokNow=getgenv().__NuBfSt;
-        task.delay(18.3,function()
+        task.delay(math.max(waitDur-1.0,17.5),function()
           if getgenv().__NuBfSt==tokNow and(_x.krampusExpressUntil or 0)>os.clock()then
             local exRem=_rem("ChristmasKrampusExpress");
             if exRem then pcall(exRem.FireServer,exRem,"Arrive")end
           end
         end)
-      elseif cmd=="Arrived"or cmd=="Cancel"then
+      elseif cmd=="Arrived"then
+        _x.krampusExpressUntil=0;
+        _x.krampusGoingUntil=0;
+        _x.justSummonedUntil=0;
+        _x.krampusArenaEnteredAt=now;
+        _x.treeCheckedAt=0
+      elseif cmd=="Cancel"then
         _x.krampusExpressUntil=0;
         _x.treeCheckedAt=0
       end
@@ -20050,9 +20063,67 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     return false
   end;
 
+  -- Whitelist Krampus & KrampusArena in c.IsValidMobWorldPos so zt("Krampus", ...) never rejects instanced arena coordinates!
+  if c.IsValidMobWorldPos and not c._krampusPosPatched then
+    local _origValidPos=c.IsValidMobWorldPos;
+    c._krampusPosPatched=true;
+    c.IsValidMobWorldPos=function(_pos,_mobName,_giverName,_questName,_isAuthSpawn)
+      if typeof(_pos)=="Vector3"and _pos.X==_pos.X and _pos.Y==_pos.Y and _pos.Z==_pos.Z then
+        local mn=string.lower(tostring(_mobName or""));
+        if mn=="krampus"or string.find(mn,"krampus",1,true)then return true end;
+        if _x.InKrampusArena and select(1,_x.InKrampusArena(_pos))then return true end
+      end;
+      return _origValidPos(_pos,_mobName,_giverName,_questName,_isAuthSpawn)
+    end
+  end;
+
+  -- Dedicated Krampus Boss resolver across workspace.Enemies, workspace, and ReplicatedStorage (handles custom Bone mesh rig!)
+  _x.ResolveKrampusRoot=function(m)
+    if not m then return nil,nil end;
+    local rp=m:FindFirstChild(_K[312770])or m:FindFirstChild("RootPart")or(m:IsA("Model")and m.PrimaryPart)or m:FindFirstChild("krampus")or _partOf(m);
+    if rp and rp:IsA("BasePart")then
+      return rp,rp.Position
+    end;
+    if m:IsA("Model")then
+      local okP,pv=pcall(m.GetPivot,m);
+      if okP and typeof(pv)=="CFrame"then return nil,pv.Position end
+    end;
+    return nil,nil
+  end;
+
+  _x.FindKrampusBoss=function(myPos,arenaCenter)
+    local ref=arenaCenter or myPos;
+    local function _scanContainer(cont,isUnstreamed)
+      if not cont then return nil,nil,nil,false end;
+      for _,m in ipairs(cont:GetChildren())do
+        if m:IsA("Model")and m.Name~="KrampusIntroScene"and m.Name~="KrampusDizzy"then
+          local ln=string.lower(m.Name or"");
+          if m.Name=="Krampus"or string.find(ln,"krampus",1,true)~=nil then
+            local hm=m:FindFirstChildOfClass(_K[318795]);
+            if hm and hm.Health>0 then
+              local rp,bPos=_x.ResolveKrampusRoot(m);
+              if bPos and(not ref or(bPos-ref).Magnitude<1600)then
+                return m,rp,bPos,isUnstreamed
+              end
+            end
+          end
+        end
+      end;
+      return nil,nil,nil,false
+    end;
+    local m,rp,bPos,unstr=_scanContainer(l:FindFirstChild("Enemies"),false);
+    if m then return m,rp,bPos,unstr end;
+    m,rp,bPos,unstr=_scanContainer(l,false);
+    if m then return m,rp,bPos,unstr end;
+    m,rp,bPos,unstr=_scanContainer(_rs,true);
+    if m then return m,rp,bPos,unstr end;
+    return nil,nil,nil,false
+  end;
+
+  -- Tight strike hover (~21-24 studs from Krampus so ALL Melee/Sword/Fruit M1s + skills connect reliably, stepping out to ~34 studs ONLY if an active AoE telegraph is right under us!)
   _x.PickSafeKrampusHover=function(myPos,bossPos,center,isDizzy)
     if isDizzy then
-      return _x.ClampArenaPoint(bossPos+Vector3 .new(10,16,0),center,6,145),false
+      return _x.ClampArenaPoint(bossPos+Vector3 .new(6,14,0),center,4,145),false
     end;
     local hazards={};
     local wo=l:FindFirstChild("_WorldOrigin");
@@ -20060,39 +20131,42 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       for _,ch in ipairs(wo:GetChildren())do
         local nl=string.lower(ch.Name or"");
         if string.find(nl,"skybeam",1,true)or string.find(nl,"floorfire",1,true)or string.find(nl,"vortex",1,true)
-          or string.find(nl,"explosionage",1,true)or string.find(nl,"iceage",1,true)or string.find(nl,"bomb",1,true)
-          or string.find(nl,"worldofdarkness",1,true)or string.find(nl,"telegraph",1,true)or string.find(nl,"thunder",1,true)then
+          or string.find(nl,"explosionage",1,true)or string.find(nl,"iceage",1,true)or string.find(nl,"worldofdarkness",1,true)then
           local hp=_partOf(ch);
-          if hp and(hp.Position-bossPos).Magnitude<360 then
+          if hp and(hp.Position-bossPos).Magnitude<140 then
             hazards[#hazards+1]=hp.Position
           end
         end
       end
     end;
+    local closeHaz=false;
+    for _,hz in ipairs(hazards)do
+      if(hz-bossPos).Magnitude<34 then closeHaz=true;break end
+    end;
+    local rad=closeHaz and 24 or 10;
+    local hgt=closeHaz and 24 or 20;
     local bestPt=nil;
     local bestScore=-1e9;
-    local rad=(#hazards>0)and 52 or 34;
-    local hgt=(#hazards>0)and 48 or 32;
     for idx=0,7 do
       local ang=idx*(math.pi/4);
-      local cand=_x.ClampArenaPoint(Vector3 .new(bossPos.X+math.cos(ang)*rad,bossPos.Y+hgt,bossPos.Z+math.sin(ang)*rad),center,10,155);
+      local cand=_x.ClampArenaPoint(Vector3 .new(bossPos.X+math.cos(ang)*rad,bossPos.Y+hgt,bossPos.Z+math.sin(ang)*rad),center,6,145);
       local minHaz=999;
       for _,hz in ipairs(hazards)do
         local hd=(cand-hz).Magnitude;
         if hd<minHaz then minHaz=hd end
       end;
-      local travelPenalty=(cand-myPos).Magnitude*0.12;
+      local travelPenalty=(cand-myPos).Magnitude*0.10;
       local score=minHaz-travelPenalty;
       if score>bestScore then
         bestScore=score;
         bestPt=cand
       end
     end;
-    return bestPt or _x.ClampArenaPoint(bossPos+Vector3 .new(0,36,0),center,10,155),(#hazards>0 and bestScore<42)
+    return bestPt or _x.ClampArenaPoint(bossPos+Vector3 .new(0,20,0),center,6,145),(closeHaz and bestScore<26)
   end;
 
-  _x.ReleaseKrampusIntroLock=function(pn,hm,now)
-    if(now-(_x.krampusIntroClearedAt or 0))<2.5 then return end;
+  _x.ReleaseKrampusIntroLock=function(lp,chr,pn,hm,now)
+    if(now-(_x.krampusIntroClearedAt or 0))<1.2 then return end;
     _x.krampusIntroClearedAt=now;
     pcall(function()
       local cc=g(_rs.Controllers.CharacterController);
@@ -20100,18 +20174,33 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
         cc.RemoveLock("DisableMovement","KrampusIntro")
       end
     end);
+    pcall(function()
+      if chr and chr:GetAttribute("DisableMovement")~=nil then
+        chr:SetAttribute("DisableMovement",nil)
+      end;
+      if chr and chr:GetAttribute("CastLock")~=nil then
+        chr:SetAttribute("CastLock",nil)
+      end;
+      if lp and lp:GetAttribute("ChristmasTreeFilm")~=nil then
+        lp:SetAttribute("ChristmasTreeFilm",nil)
+      end
+    end);
     if pn and pn.Anchored then pn.Anchored=false end;
-    if hm and hm.PlatformStand then hm.PlatformStand=false end
+    if hm then
+      if hm.PlatformStand then hm.PlatformStand=false end;
+      if hm.Sit or hm.SeatPart then hm.Sit=false end
+    end
   end;
 
   _x.RangedAttackFromCover=function(kBoss,hm,pn,logFn)
-    local bHrp=kBoss and(kBoss:FindFirstChild(_K[312770])or _partOf(kBoss));
-    if not bHrp then return end;
-    local dist=(bHrp.Position-pn.Position).Magnitude;
+    local bHrp,bPos=_x.ResolveKrampusRoot(kBoss);
+    if not bPos then return end;
+    local dist=(bPos-pn.Position).Magnitude;
     if dist>380 then return end;
     pcall(function()
-      pn.CFrame=CFrame.lookAt(pn.Position,Vector3 .new(bHrp.Position.X,pn.Position.Y,bHrp.Position.Z))
+      pn.CFrame=CFrame.lookAt(pn.Position,Vector3 .new(bPos.X,pn.Position.Y,bPos.Z))
     end);
+    if bHrp and type(ku)=="function"then pcall(ku,bHrp)end;
     if type(P)=="function"and type(Q)=="function"then
       local tl,sk,wk=P({"Gun","Blox Fruit","Sword"});
       if tl and sk then
@@ -20121,13 +20210,13 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
         end;
         local hold=(O and O.skillHoldSeconds and O.skillHoldSeconds[tostring(wk).." "..tostring(sk)])or 0.1;
         _log(logFn,"[Xmas] Cover Skill "..tl.Name.." "..sk.." -> Krampus");
-        Q(tl,sk,hold,bHrp.Position,pn,true);
+        Q(tl,sk,hold,bPos,pn,true);
         return
       end
     end;
     if type(Cw)=="function"then
       local gun=Cw("Gun");
-      if gun and type(R)=="function"then
+      if gun and type(R)=="function"and bHrp then
         pcall(R,gun,bHrp);
         return
       end;
@@ -20135,21 +20224,75 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       local fc=fr and c.FruitClick and c.FruitClick(fr);
       if fr and fc then
         if fr.Parent~=pn.Parent then c.Equip(hm,fr);return end;
-        c.ClickToward(fc,pn.Position,bHrp.Position)
+        c.ClickToward(fc,pn.Position,bPos)
       end
     end
+  end;
+
+  -- Direct self-contained Boss Krampus attacker: Auto-Buso + Equip Selected Weapon + FastAttack M1 (N) + Weapon Skills (P/Q)!
+  _x.AttackKrampusDirect=function(kBoss,bHrp,bPos,chr,hm,pn,safePt,dizzy,logFn,fightFn)
+    local now=os.clock();
+    if not chr:FindFirstChild(_K[312122]or"HasBuso")and not chr:FindFirstChild("HasBuso")and(now-(_x.krampusBusoAt or 0))>3.0 then
+      _x.krampusBusoAt=now;
+      if c.Invoke then task.spawn(pcall,c.Invoke,"Buso")end
+    end;
+    B0(safePt,{Height=0,SmoothTime=0});
+    local distToHover=(safePt-pn.Position).Magnitude;
+    local distToBoss=(bPos-pn.Position).Magnitude;
+    if distToHover<=18 then
+      pcall(function()
+        pn.AssemblyLinearVelocity=Vector3 .zero;
+        pn.CFrame=CFrame.lookAt(safePt,bPos)
+      end)
+    end;
+    local wKind=(type(M)=="function"and M())or"Melee";
+    if type(B)=="function"then pcall(B,wKind)end;
+    local wTool=(type(Cw)=="function"and Cw(wKind))or chr:FindFirstChildOfClass("Tool");
+    if typeof(wTool)~="Instance"then wTool=chr:FindFirstChildOfClass("Tool")end;
+    if bHrp and type(ku)=="function"then pcall(ku,bHrp)end;
+    -- 1) Cast off-cooldown weapon skills when within 150 studs
+    if not(w and w.OnlyM1Farm)and type(P)=="function"and type(Q)=="function"and distToBoss<=150 then
+      local sOrder=dizzy and{wKind,"Melee","Sword","Blox Fruit","Gun"}or{wKind,"Blox Fruit","Sword","Melee","Gun"};
+      local tl,sk,wk=P(sOrder);
+      if tl and sk then
+        if tl.Parent~=chr then
+          if c.Equip then pcall(c.Equip,hm,tl)else pcall(hm.EquipTool,hm,tl)end
+        end;
+        if tl.Parent==chr then
+          local hold=(O and O.skillHoldSeconds and O.skillHoldSeconds[tostring(wk).." "..tostring(sk)])or 0.1;
+          pcall(Q,tl,sk,hold,bPos,pn,true);
+          if typeof(wTool)=="Instance"and wTool.Parent~=chr then
+            if c.Equip then pcall(c.Equip,hm,wTool)else pcall(hm.EquipTool,hm,wTool)end
+          elseif type(B)=="function"then pcall(B,wKind)end
+        end
+      end
+    end;
+    -- 2) Execute direct M1 / FastAttack / FruitM1 / GunAttack whenever within 62 studs!
+    if distToBoss<=62 then
+      if typeof(wTool)=="Instance"and wTool.Parent~=chr then
+        if c.Equip then pcall(c.Equip,hm,wTool)else pcall(hm.EquipTool,hm,wTool)end
+      elseif type(B)=="function"then pcall(B,wKind)end;
+      if type(N)=="function"and fZ and type(fZ.GetCombat)=="function"then
+        local okN,waitDt=pcall(N,fZ.GetCombat(),kBoss,{kBoss});
+        task.wait((okN and type(waitDt)=="number"and math.clamp(waitDt,0.04,0.25))or 0.08);
+        return nil,true
+      elseif type(fightFn)=="function"then
+        return fightFn(kBoss.Name,pn)
+      end
+    end;
+    task.wait(0.08);
+    return nil,true
   end;
 
   _x.HandleKrampusArena=function(lp,chr,hm,pn,arenaMdl,arenaCenter,farmTok,logFn,fightFn)
     local now=os.clock();
     local myPos=pn.Position;
-    local kBoss=_x.FindFestiveEnemy(myPos,true,1200,false);
-    if kBoss then
+    local kBoss,bHrp,bPos,isUnstreamed=_x.FindKrampusBoss(myPos,arenaCenter);
+    if kBoss and not isUnstreamed then
       _x.sawKrampusAliveAt=now;
       _x.krampusPostKillHoldUntil=now+3.2;
-      if(_x.krampusArenaEnteredAt or 0)>0 and(now-_x.krampusArenaEnteredAt)>4.5 then
-        _x.ReleaseKrampusIntroLock(pn,hm,now)
-      end
+      -- Immediately clear any lingering KrampusIntro / DisableMovement / Anchored lock once real Krampus boss is live!
+      _x.ReleaseKrampusIntroLock(lp,chr,pn,hm,now)
     end;
     -- 1) Blizzard Crystal Shelter priority (stay inside exact KrampusArena.sheltered cone & fire ranged DPS safely!)
     local shelterPos,isSheltered=_x.GetBlizzardShelterPos(arenaMdl,myPos,arenaCenter);
@@ -20165,40 +20308,35 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       if(shelterPos-myPos).Magnitude>3.5 then
         pn.CFrame=CFrame.new(shelterPos)
       end;
-      if kBoss then
+      if kBoss and not isUnstreamed then
         _x.RangedAttackFromCover(kBoss,hm,pn,logFn)
       end;
       task.wait(0.12);
       return nil,true
     end;
-    -- 2) Active Krampus Boss Fight (KrampusDizzy stun burst + AoE telegraph dodging + full skills & M1)
-    if kBoss then
-      local bHrp=kBoss:FindFirstChild(_K[312770])or _partOf(kBoss);
-      if bHrp then
-        local dizzy=_x.IsKrampusDizzy(bHrp.Position);
-        local safePt,evading=_x.PickSafeKrampusHover(myPos,bHrp.Position,arenaCenter,dizzy);
-        if evading and not dizzy and(safePt-myPos).Magnitude>14 then
-          _log(logFn,"[Xmas] Dodge Krampus AoE Telegraph");
-          B0(safePt,{Height=0,SmoothTime=0});
-          task.wait(0.10);
-          return nil,true
-        end;
-        if dizzy then
-          _log(logFn,"[Xmas] Krampus Stunned (Weary) - Full Burst!")
-        else
-          _log(logFn,"[Xmas] Fight Boss Krampus")
-        end;
-        if not dizzy and type(P)=="function"and type(Q)=="function"and(bHrp.Position-myPos).Magnitude<=220 then
-          local tl,sk,wk=P();
-          if tl and sk and tl.Parent==chr then
-            local hold=(O and O.skillHoldSeconds and O.skillHoldSeconds[tostring(wk).." "..tostring(sk)])or 0.1;
-            B0(safePt,{Height=0,SmoothTime=0});
-            Q(tl,sk,hold,bHrp.Position,pn,true);
-            return nil,true
-          end
-        end
+    -- 2) Active Krampus Boss Fight (streams toward boss if in ReplicatedStorage, dodges active AoE, & attacks directly!)
+    if kBoss and bPos then
+      if isUnstreamed then
+        _log(logFn,"[Xmas] Stream To Boss Krampus");
+        if c.StreamAround then pcall(c.StreamAround,bPos)end;
+        B0(_x.ClampArenaPoint(bPos+Vector3 .new(0,22,0),arenaCenter,8,140),{Height=0,SmoothTime=0});
+        task.wait(0.12);
+        return nil,true
       end;
-      return fightFn(kBoss.Name,pn)
+      local dizzy=_x.IsKrampusDizzy(bPos);
+      local safePt,evading=_x.PickSafeKrampusHover(myPos,bPos,arenaCenter,dizzy);
+      if evading and not dizzy and(safePt-myPos).Magnitude>14 then
+        _log(logFn,"[Xmas] Dodge Krampus AoE Telegraph");
+        B0(safePt,{Height=0,SmoothTime=0});
+        task.wait(0.10);
+        return nil,true
+      end;
+      if dizzy then
+        _log(logFn,"[Xmas] Krampus Stunned (Weary) - Full Burst!")
+      else
+        _log(logFn,"[Xmas] Fight Boss Krampus")
+      end;
+      return _x.AttackKrampusDirect(kBoss,bHrp,bPos,chr,hm,pn,safePt,dizzy,logFn,fightFn)
     end;
     -- 3) Collect ALL HolidayRewardSpill Chests & Candy/Stocking/Ornament Spills inside Arena
     local spPos,spKey,spObj,spAttr=_x.FindCandySpill(myPos,1200);
@@ -20247,7 +20385,25 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
         return nil,true
       end
     end;
-    task.wait(0.25);
+    -- 6) Waiting for Krampus Intro / Boss Spawn inside Arena: move near arenaCenter so Krampus streams in immediately!
+    local introScene=l:FindFirstChild("KrampusIntroScene");
+    if introScene then
+      _log(logFn,"[Xmas] Waiting Krampus Intro...");
+      task.wait(0.25);
+      return nil,true
+    end;
+    if arenaCenter then
+      _x.ReleaseKrampusIntroLock(lp,chr,pn,hm,now);
+      if c.StreamAround then pcall(c.StreamAround,arenaCenter)end;
+      local waitCenter=arenaCenter+Vector3 .new(0,22,0);
+      _log(logFn,"[Xmas] Waiting Boss Krampus Spawn...");
+      if(waitCenter-myPos).Magnitude>24 then
+        B0(waitCenter,{Height=0,SmoothTime=0})
+      else
+        h(nil)
+      end
+    end;
+    task.wait(0.20);
     return nil,true
   end;
 
@@ -20652,14 +20808,26 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
     local hm=chr and chr:FindFirstChildOfClass(_K[318795]);
     if not chr or not hm or hm.Health<=0 then return nil,false end;
 
-    if _x.IsRidingSleigh(lp,chr)or now<(_x.krampusGoingUntil or 0)or now<(_x.krampusExpressUntil or 0)then
+    local doPresents,doBoxesRaw,doDeliveries,doKrampus,doShop=_x.ActiveModes();
+    local inArenaEarly,arenaMdlEarly,arenaCenterEarly=_x.InKrampusArena(myPos);
+    if inArenaEarly then
+      _x.krampusGoingUntil=0;
+      _x.krampusExpressUntil=0;
+      _x.justSummonedUntil=0;
+      if(_x.krampusArenaEnteredAt or 0)==0 then _x.krampusArenaEnteredAt=now end;
+      return _x.HandleKrampusArena(lp,chr,hm,pn,arenaMdlEarly,arenaCenterEarly,farmTok,logFn,fightFn)
+    end;
+
+    local filmingExpress=(lp:GetAttribute("ChristmasTreeFilm")==true);
+    if _x.IsRidingSleigh(lp,chr)or now<(_x.krampusGoingUntil or 0)or(now<(_x.krampusExpressUntil or 0)and(filmingExpress or l:GetAttribute("ChristmasKrampusFight")~="Open"))then
       h(nil);
       task.wait(0.25);
       return nil,true
     end;
 
-    local doPresents,doBoxesRaw,doDeliveries,doKrampus,doShop=_x.ActiveModes();
-    local doBoxes=doBoxesRaw or(doKrampus and _x.ShouldFarmBoxesForKrampus(now));
+    local fightPhaseTop=l:GetAttribute("ChristmasKrampusFight");
+    local portalActive=doKrampus and(fightPhaseTop=="Open"or fightPhaseTop=="Summoning")and now>=(_x.krampusGateBlockedUntil or 0);
+    local doBoxes=(not portalActive)and(doBoxesRaw or(doKrampus and _x.ShouldFarmBoxesForKrampus(now)));
 
     -- 0) Indoor Chimney House RoomScene (detected LIVE via workspace.Map.ChristmasChimneyRooms + packets!)
     local isIndoors,roomMdl=_x.GetActiveIndoorRoom(myPos);
@@ -20716,9 +20884,55 @@ _lootoraReplace(202,string.sub([==[!Sh.Event=yj:AddTab({Name=_K[317719],Desc=_K[
       return nil,true
     end;
 
-    -- 2) Active Outdoor Gift-Box Thief Mobs ("ChristmasGiftMob") & Krampus (checked BEFORE loot-hold so thieves get fought immediately!)
+    -- 1.8) TOP OUTDOOR PRIORITY: Enter Open/Summoning Krampus Portal immediately (never preempted by outdoor thieves or Krampus inside sealed arena!)
+    if portalActive then
+      local npP,npL=_x.NorthPolePos();
+      local isNearNP=npL and(myPos-npP).Magnitude<1600;
+      if not isNearNP then
+        _x.TravelToNorthPole(pn,farmTok,logFn);
+        return nil,true
+      end;
+      if hm.SeatPart or hm.Sit then
+        if c.LeaveSeat then pcall(c.LeaveSeat,hm)else hm.Sit=false end
+      end;
+      local gateCF=_x.CandyWorldCF(_KRAMPUS_GATE_REF);
+      if fightPhaseTop=="Summoning"then
+        _log(logFn,"[Xmas] Waiting Krampus Portal Opening...");
+        local waitSpot=(gateCF*CFrame.new(0,-4.5,-12)).Position;
+        if(waitSpot-myPos).Magnitude>9 then
+          B0(waitSpot,{Height=0,SmoothTime=0})
+        else
+          h(nil)
+        end;
+        task.wait(0.22);
+        return nil,true
+      end;
+      _log(logFn,"[Xmas] Enter Krampus Portal");
+      local entryFront=(gateCF*CFrame.new(0,-5.0,-2.2)).Position;
+      if(gateCF.Position-myPos).Magnitude>16 then
+        B0(entryFront,{Height=0,SmoothTime=0});
+        task.wait(0.10);
+        return nil,true
+      end;
+      h(nil);
+      pn.AssemblyLinearVelocity=Vector3 .zero;
+      _x.gateWalkStep=((_x.gateWalkStep or 0)%3)+1;
+      local zOff=({-2.2,0.0,2.0})[_x.gateWalkStep];
+      local stepCF=gateCF*CFrame.new(0,-5.0,zOff);
+      pn.CFrame=stepCF;
+      pcall(hm.MoveTo,hm,(gateCF*CFrame.new(0,-5.0,2.4)).Position);
+      local gateRem=_rem("ChristmasKrampusGate");
+      if gateRem and(now-(_x.lastGateEnterAt or 0))>0.9 then
+        _x.lastGateEnterAt=now;
+        pcall(gateRem.FireServer,gateRem,"Enter")
+      end;
+      task.wait(0.25);
+      return nil,true
+    end;
+
+    -- 2) Active Outdoor Gift-Box Thief Mobs ("ChristmasGiftMob") — pass allowKrampus=false outdoors so sealed-arena Krampus never hijacks North Pole!
     if doBoxes or doKrampus or doDeliveries then
-      local mob=_x.FindFestiveEnemy(myPos,doKrampus,2500,false);
+      local mob=_x.FindFestiveEnemy(myPos,false,2500,false);
       if mob then
         local mHrp=mob:FindFirstChild(_K[312770]);
         if mHrp then _x.SetLootHold(mHrp.Position+Vector3 .new(0,2,0),1.5,"[Xmas] Wait Mob Drop...")end;
@@ -21016,7 +21230,7 @@ _lootoraReplace(204,string.sub([==[!task.spawn(function(Zw)local XR=game:GetServ
   XR.ChildAdded:Connect(function(ch)if getgenv().__NuBfSt==Zw then _tryHook(ch)end end)
 end,getgenv().__NuBfSt)]==],2))
 _lootoraReplace(205,string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end local XR=fZ.Pick()]==],2),string.sub([==[!fZ.Tick=function()local Zw=fZ.Stack if Zw.Current then local fQ=Zw.Current.Job.Token if getgenv().__NuBfFarm~=fQ then Zw.Current=nil Zw.Owed=true end end if next(fZ.Jobs)then return end if A and A.isOn and c and c.Xmas and c.Xmas.ShouldPreemptStack and c.Xmas.ShouldPreemptStack()then fZ.Release();Zw.Owed=false;EE();return end;if A and A.isOn and not(Zw.Current and fZ.Locked and fZ.Locked(Zw.Current))then local _lck=nil;for _,_en in ipairs(Zw.Entries)do if fZ.Locked(_en)then _lck=_en;break end end;if not _lck then if Zw.Current then fZ.Release()end;Zw.Owed=false;EE();return end end;local XR=fZ.Pick()]==],2))
-_lootoraReplace(206,string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ then if s_.Name then return s_.Name end if m then return _K[312282]end elseif m then return _K[312282]end end ]==],2),string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ and s_.Name then return s_.Name end if A and A.isOn then if getgenv().__NuBfFarm==nil and c and c.Xmas and c.Xmas.EnsureFarmLoop then task.defer(c.Xmas.EnsureFarmLoop);return"[Xmas] Starting..."end return(c and c.Xmas and c.Xmas.lastStatus)or"Auto Christmas"end if m then return _K[312282]end end ]==],2))
+_lootoraReplace(206,string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ then if s_.Name then return s_.Name end if m then return _K[312282]end elseif m then return _K[312282]end end ]==],2),string.sub([==[!mo.StatusText=function()local s_=fZ.Stack and fZ.Stack.Current if s_ and s_.Name then return s_.Name end if q then if getgenv().__NuBfFarm==nil and EE then task.defer(EE)end if type(r)=="table"and(type(r.seaEventKinds)~="table"or #r.seaEventKinds==0)then return"Sea Event: Hãy chọn Sự Kiện Biển!"end return(c and c._seaLastStatus)or _K[317705]end if A and A.isOn then if getgenv().__NuBfFarm==nil and c and c.Xmas and c.Xmas.EnsureFarmLoop then task.defer(c.Xmas.EnsureFarmLoop);return"[Xmas] Starting..."end return(c and c.Xmas and c.Xmas.lastStatus)or"Auto Christmas"end if m then return _K[312282]end end ]==],2))
 _lootoraReplace(207,string.sub([==[!r={circle=true,circleRadius=_K[311715],seaEventBoat=_K[318808],travelBoat=_K[316042],seaEventZone=_K[312012],seaEventKinds={_K[312584],_K[319218],_K[315119],_K[316907],_K[317549]},seaEventWeapons={},}]==],2),string.sub([==[!r={circle=false,avoidHazards=true,circleRadius=_K[311715],seaEventBoat=_K[318808],travelBoat=_K[316042],seaEventZone=_K[312012],seaEventKinds={},seaEventWeapons={},}]==],2))
 _lootoraReplace(208,string.sub([==[!Bg=function(Vv,zY,nv)local WY=1 local qC,bM,gK,uO,v5,ZI,nx,Zd,Tk,kl,er,c2,hO,mf,NP,IM,PR,P9,LG,Bo,C6,dv,H3,vd,GR,d4,f7,qE,AN,W9,Sp,X4,Ws,em,GN,jH,KU,wL,Pw,nc,LX,yR,Gd,o6,k5,jS,qa,SA,yx,vt,ep,Sx,Oc,XL,WA,Wn,rl,CJ,Ey,qz,Te,AL while true do if WY<=18 then if WY==1 then qC=Vv bM=zY local na=nv gK=game:GetService(_K[312940]).LocalPlayer.Character local vy vy,uO,v5=x(gK)if not vy then return end ZI=na or{}if ZI.Smooth then local ML=ZI.Boat if not ML then WY=2 continue end nx=ML WY=3 else if not ZI.IgnoreRough and Hp(qC,v5,uO,_K[317937],_K[312173])then return end local ML=ZI.Boat if not ML then WY=2 continue end nx=ML WY=5 end elseif WY==2 then nx=E()WY=3 elseif WY==3 then if nx then WY=5 continue end Zd=nx if nx then WY=7 continue end local na=Zd~=nil if na then local vy=ZI.ReplaceBoat local ML=not vy if vy then Tk=ML WY=4 else local Zp=nx~=c.BoatBad if Zp then Tk=uO.SeatPart==Zd if Tk then WY=4 continue end Tk=Zd.Position.Y>-_K[313043]WY=4 else Tk=Zp WY=4 end end else Tk=na WY=4 end elseif WY==4 then if Tk then WY=10 continue end kl=math.huge er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end WY=14 elseif WY==5 then Zd=nx:FindFirstChildWhichIsA(_K[318908],true)if nx then WY=7 continue end local na=Zd~=nil if na then local vy=ZI.ReplaceBoat local ML=not vy if vy then Tk=ML WY=6 else local Zp=nx~=c.BoatBad if Zp then Tk=uO.SeatPart==Zd if Tk then WY=6 continue end Tk=Zd.Position.Y>-_K[313043]WY=6 else Tk=Zp WY=6 end end else Tk=na WY=6 end elseif WY==6 then if Tk then WY=10 continue end kl=math.huge WY=11 elseif WY==7 then local na=nx:FindFirstChild(_K[318795])local vy=Zd~=nil if vy then if not na then WY=8 continue end Tk=na.Value>0 if Tk then WY=8 else WY=9 end else Tk=vy WY=9 end elseif WY==8 then local na=ZI.ReplaceBoat local vy=not na if na then Tk=vy WY=9 else local ML=nx~=c.BoatBad if ML then Tk=uO.SeatPart==Zd if Tk then WY=9 continue end Tk=Zd.Position.Y>-_K[313043]WY=9 else Tk=ML WY=9 end end elseif WY==9 then if Tk then WY=10 continue end kl=math.huge er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end WY=14 elseif WY==10 then kl=F(Zd.Position,v5 .Position)WY=11 elseif WY==11 then er=function(na)local vy=d local ML=(_K[318162]):format(na)vy(ML)end if not Tk then WY=13 continue end if not(kl>_K[311671])then WY=13 continue end if not(kl<=_K[317923])then WY=13 continue end if Zd.Occupant~=nil then WY=13 continue end if uO.SeatPart==Zd then WY=13 continue end c2=er if not isnetworkowner then WY=12 continue end if not isnetworkowner(Zd)then WY=12 continue end fQ(nx,Zd,v5)WY=12 elseif WY==12 then local na=TF local vy=Zd.Position+Vector3 .new(0,20,0)local ML=(_K[312585]):format(nx.Name)na(vy,v5,c2,ML)return elseif WY==13 then if kl>_K[317923]then WY=14 else WY=15 end elseif WY==14 then local na=MP(v5 .Position)if not na then WY=15 continue end local vy=kl local ML=er local Zp=vy if Tk then hO=ML mf=Zp NP=na if not(mf<math.min((NP-v5 .Position).Magnitude+_K[319403],F(qC,v5 .Position)))then WY=16 continue end local JB=TF local lQ=Zd.Position+Vector3 .new(0,20,0)local Z1=(_K[316799]):format(nx.Name)JB(lQ,v5,hO,Z1)return else hO=ML mf=Zp NP=na WY=16 end elseif WY==15 then hO=er if kl>_K[317923]then TF(qC,v5,hO,_K[318036])return end if uO.SeatPart==Zd then WY=18 continue end IM=(Zd.Position+Vector3 .new(0,3,0)-v5 .Position).Magnitude>12 WY=17 elseif WY==16 then if mf>_K[317923]then local na=NP if(na-v5 .Position).Magnitude>_K[319307]then local ZR=TF local Mg=(_K[315468]):format(e(na))ZR(na+Vector3 .new(0,30,0),v5,hO,Mg)return end local vy=na local ML,Zp=pcall(vK,r.travelBoat)local JB=U0 local lQ=uR local Z1=ZI.BoatKey local om,qi,PJ if Z1 then om=JB qi=lQ PJ=Z1 om(qi(PJ),vy)task.wait(1)return else local ZR=ML local Mg=Zp local o9=JB local Xg=lQ if ZR then if Mg then local O6=Xg PJ=Mg local X2=o9 qi=O6 om=X2 om(qi(PJ),vy)task.wait(1)return else om=o9 qi=Xg end else om=o9 qi=Xg end PJ=_K[316042]om(qi(PJ),vy)task.wait(1)return end else if uO.SeatPart==Zd then WY=18 continue end IM=(Zd.Position+Vector3 .new(0,3,0)-v5 .Position).Magnitude>12 WY=17 end elseif WY==17 then if not IM then WY=18 continue end local na=TF local vy=Zd.Position+Vector3 .new(0,3,0)local ML=(_K[318066]):format(nx.Name)na(vy,v5,hO,ML)return elseif WY==18 then if uO.SeatPart~=Zd then Wq(nx,Zd,uO,v5)return end PR=os.clock()+2 WY=19 end elseif WY==19 then if Zd:FindFirstChild(_K[316547])then WY=20 continue end if uO.SeatPart~=Zd then WY=20 continue end if not(os.clock()<PR)then WY=20 continue end task.wait(0.1)WY=19 else local na if WY==20 then if not Zd:FindFirstChild(_K[316547])then d(_K[316985])uO.Sit=false return end P9=Zd:FindFirstChildOfClass(_K[318655])LG=Zd:FindFirstChildOfClass(_K[316003])Bo=P9 and P9 .MaxForce C6=LG and LG.MaxForce local vy=ZI.Smooth==true local ML=ZI.CruiseHeight local Zp if ML then Zp=ML elseif vy then Zp=25 else Zp=_K[318467]end local JB=0 local lQ=0 local Z1=0 local om=RaycastParams.new()om.FilterType=Enum.RaycastFilterType.Exclude om.IgnoreWater=true om.RespectCanCollide=true local qi=Vector3 .new(qC.X,Zp,qC.Z)local PJ={}local ZR=0 local Mg=game:GetService(_K[315893])local o9=ZI.Speed or(c.BoatBoostOn and c.BoatBoostSpeed)or w.BoatSpeed local Xg=os.clock()local O6=math.min(w.BoatSpeed,_K[311538])local X2=select(2,Zd.CFrame:ToOrientation())dv=Mg.Heartbeat:Connect(function(Ko)c.SailBeat=os.clock();if P9 then P9 .MaxForce=Vector3 .new(1/0,1/0,1/0);end;if LG then LG.MaxForce=Vector3 .new(0.0,0.0,0.0);end;if os.clock()-ZR>2 then ZR=os.clock();PJ={};for _,_bp in ipairs(nx:GetDescendants())do if _bp:IsA(_K[312265])then PJ[#PJ+1]=_bp end end;end;local hE=PJ;for BK,pn in hE,nil,nil do if pn.CanCollide then pn.CanCollide=false;end;end;if os.clock()-Xg>1 then Xg=os.clock();o9=ZI.Speed or(c.BoatBoostOn and c.BoatBoostSpeed)or w.BoatSpeed;end;local Qc,Ph=Zd.Position,ZI.Orbit;if Ph then hE=Vector3 .new(Qc.X-Ph.Center.X,0,Qc.Z-Ph.Center.Z);local BK=if hE.Magnitude>1 then math.atan2(hE.Z,hE.X)else 0;local pn=BK+math.clamp(O6*0.8/Ph.Radius,0.05,0.7);qi=Vector3 .new(Ph.Center.X+math.cos(pn)*Ph.Radius,Zp,Ph.Center.Z+math.sin(pn)*Ph.Radius);end;hE=Vector3 .new(qi.X-Qc.X,0,qi.Z-Qc.Z);local sh=hE.Magnitude>1;local Cu,DJ=vy and sh;if Cu then local BK=ZI.Flat;DJ=if BK then Ph else not BK;else DJ=Cu;end;if DJ then if os.clock()-Z1>0.15 then Z1=os.clock();JB=c.BoatObstacle(nx,Qc,hE.Unit*math.max(_K[316661],o9*1.5),om)or JB;Cu=nil;if JB>0 then local BK=JB;if BK>Qc.Y-30 then Cu=os.clock()+1.5;else local pn=lQ;Cu=pn;end;else local BK=lQ;Cu=BK;end;lQ=Cu;end;end;Cu,DJ=math.max,if vy then if os.clock()<lQ then math.max(Zp,JB)else Zp else Zp;local cc,XJ=Cu(DJ,c.BoatLift or 0),if vy then _K[311538]else _K[314942];Cu,DJ=if Qc.Y>cc then math.max(cc,Qc.Y-XJ*Ko)else math.min(cc,Qc.Y+XJ*Ko);if sh then local BK,pn,aw,Ac=hE.Unit,math.min,hE.Magnitude,if Ph then O6 else o9;DJ=BK*pn(aw,Ac*Ko);else DJ=(Vector3 .new(0.0,0.0,0.0));end;XJ=Vector3 .new(Qc.X,Cu,Qc.Z)+DJ;if Ph then X2+=w.BoatSpeed/Ph.Radius*Ko;Zd.CFrame=CFrame.new(XJ)*CFrame.Angles(0,X2,0);else DJ,cc=CFrame.lookAt,if sh then hE.Unit else Zd.CFrame.LookVector;Zd.CFrame=DJ(XJ,XJ+cc);end;Zd.AssemblyLinearVelocity=Vector3 .new(0.0,0.0,0.0);Zd.AssemblyAngularVelocity=Vector3 .new(0.0,0.0,0.0);end)H3={}vd=Mg.Stepped:Connect(function()if uO.SeatPart~=Zd then return;end;for Ko,hE in gK:GetChildren()do if hE:IsA(_K[312265])then if hE.CanCollide then H3[hE]=true;hE.CanCollide=false;end;end;end;end)GR=os.clock()local J_=GR+_K[311393]local fG=d local LV=math.floor local ih=Zd.Position local x6=(_K[315636]):format(e(Zd.Position),e(qC),LV(F(qC,ih)))fG(x6)local aQ=nil na=false d4=function()if getgenv().__NuBfFarm==bM then if uO.Health<=0 then return _K[315766]end if na then return nil end if uO.SeatPart==Zd then if(Zd.Position-v5 .Position).Magnitude>=30 then local Ko=aQ if Ko then aQ=Ko if os.clock()-aQ>1 then return _K[315966]end else aQ=os.clock()if aQ then if os.clock()-aQ>1 then return _K[315966]end end end else aQ=nil end if os.clock()>=J_ then return _K[312490]end if not ZI.IgnoreRough and c.IsEscapeRoughOn and c.IsEscapeRoughOn()and c.GetActiveRoughEscape and c.GetActiveRoughEscape(Zd.Position)then return _K[314918]end if not ZI.Orbit then if F(qC,Zd.Position)<=_K[314942]then return _K[311488]end end if ZI.ShouldStop then if ZI.ShouldStop()then return _K[317719]end end return nil end return _K[313094]end return _K[312937]end local mY=d4()local Db=os.clock()local jD=F(qC,Zd.Position)local XU=Zd.Position f7={}c.Sailing=f7 c.SailingIgnoreRough=(ZI.IgnoreRough==true)c.BoatLift=0 qE=Db AN=mY W9=nil Sp=0 X4=0 Ws=jD em=XU WY=21 elseif WY==21 then if AN then GN=AN jH=c.Sailing~=f7 if jH then WY=_K[315404]continue end c.Sailing=false c.SailingIgnoreRough=false c.BoatLift=0 WY=_K[315404]else task.wait(0.2)KU=d4()if KU then AN=KU continue end local vy=ZI.Flat local ML=not vy if vy then wL=ZI.Orbit else wL=ML end if not wL then WY=22 continue end wL=os.clock()-qE>3 WY=22 end elseif WY==22 then if wL then Pw=F(qC,Zd.Position)if ZI.Orbit then nc=F LX=Zd.Position yR=em if yR then WY=23 continue end yR=Zd.Position WY=23 else Gd=Ws-Pw WY=24 end else local vy=qE o6=KU k5=Ws jS=Sp qa=W9 SA=vy yx=em vt=X4 WY=_K[318292]end elseif WY==23 then Gd=nc(LX,yR)WY=24 elseif WY==24 then ep=Zd.Position if Gd<_K[311671]then Sx=math.min(X4+1,3)else Sx=math.max(X4-1,0)end c.BoatLift=({0,_K[317220],_K[311715],_K[315123]})[Sx+1]if not(Sx>0)then WY=25 continue end local vy=d local ML=(_K[316446]):format(c.BoatLift)vy(ML)WY=25 elseif WY==25 then Oc=os.clock()if not(Sx>=2)then WY=26 continue end if not(os.clock()-Sp>15)then WY=26 continue end na=true XL=os.clock()d(_K[317852])uO.Sit=false pcall(uO.ChangeState,uO,Enum.HumanoidStateType.Jumping)task.wait(0.6)if not((Zd.Position-v5 .Position).Magnitude<=15)then WY=27 continue end v5 .AssemblyLinearVelocity=Vector3 .zero v5 .CFrame=Zd.CFrame*CFrame.new(0,2.5,0)WY=27 elseif WY==26 then local vy=Oc o6=KU k5=Pw jS=Sp WA=vy WY=31 elseif WY==27 then pcall(Zd.Sit,Zd,uO)Wn=os.clock()+2 WY=28 elseif WY==28 then rl=os.clock()<Wn if not rl then WY=30 continue end CJ=uO.SeatPart==Zd if not CJ then WY=29 continue end CJ=Zd:FindFirstChild(_K[316547])WY=29 elseif WY==29 then rl=not CJ WY=30 elseif WY==30 then if rl then task.wait(0.1)WY=28 else na=false local vy=d local ML=(_K[312987]).format local Zp=_K[312987]local JB if uO.SeatPart==Zd then JB=_K[311745]else JB=_K[319287]end local lQ=ML(Zp,JB)vy(lQ)local Z1=os.clock()local om=F(qC,Zd.Position)local qi=Z1 o6=d4()k5=om jS=XL WA=qi WY=31 end elseif WY==31 then if Sx>=3 then qa=W9 if qa then WY=_K[315813]continue end qa=os.clock()WY=_K[315813]else qa=nil WY=_K[315813]end elseif WY==_K[315813]then if qa then if os.clock()-qa>6 then c.BoatBad=nx o6=_K[316113]SA=WA yx=ep vt=Sx WY=_K[318292]else SA=WA yx=ep vt=Sx WY=_K[318292]end else SA=WA yx=ep vt=Sx WY=_K[318292]end elseif WY==_K[318292]then local vy=o6 local ML=k5 qE=SA AN=vy W9=qa Sp=jS X4=vt Ws=ML em=yx WY=21 elseif WY==_K[315404]then local vy=d local ML=math.floor local Zp=Zd.Position local JB=(_K[312980]):format(GN,math.floor(os.clock()-GR),e(Zd.Position),ML(F(qC,Zp)))vy(JB)dv:Disconnect()vd:Disconnect()Ey=jH qz,Te,AL=H3 if type(qz)~=_K[315647]then WY=_K[311920]continue end qz,Te,AL=pairs(qz)WY=_K[311920]elseif WY==_K[311920]then local vy=qz(Te,AL)AL=vy if vy==nil then if not P9 then WY=_K[318257]continue end if not Bo then WY=_K[318257]continue end P9 .MaxForce=Bo WY=_K[318257]else vy.CanCollide=true WY=_K[311920]end elseif WY==_K[318257]then if not LG then WY=_K[318173]continue end if not C6 then WY=_K[318173]continue end LG.MaxForce=C6 WY=_K[318173]elseif WY==_K[318173]then if GN==_K[314918]then if not q and not Ey and c.RunDirectBoatEscape then c.RunDirectBoatEscape(nx,Zd,uO,v5,bM)end return end if ZI.StaysSeated then return end if Ey then return else h(Vector3 .new(Zd.Position.X,_K[319307],Zd.Position.Z),{Height=0})uO.Sit=false return end end end end end end do
 c.IsEscapeRoughOn=function()
@@ -21658,10 +21872,18 @@ end ]==],2),string.sub([==[!do
       if q and r and type(r.seaEventKinds)=="table"and table.find(r.seaEventKinds,"Sea Treasure")~=nil then
         return false,0
       end;
-      return true,260
+      return true,240
     end;
-    -- Any other physical island / rock formation in Map or Locations: avoid unless it is our explicit destination
-    return true,190
+    -- Sea 3 Lair / DungeonRift / SeaIslandMasses spawned islands: avoid unless Auto Lair is ON!
+    if string.find(nl,"lair",1,true)or string.find(nl,"dungeonrift",1,true)or string.find(nl,"seaisland",1,true)then
+      if _sv.IsFeatureOn("Auto Lair")or _sv.IsFeatureOn("Auto Find Lair Island")or(c.LairV31 and(c.LairV31.autoLair or c.LairV31.autoFind))then
+        return false,0
+      end;
+      return true,320
+    end;
+    -- Static mainland / starter islands (like Tiki Outpost where the Boat Dealer dock sits INSIDE the island bounding box!):
+    -- NEVER wrap them in a 1,000-stud bounding circle (which causes the boat to orbit Tiki forever); real cliffs/piers are handled by 3D hull raycasts!
+    return false,0
   end;
 
   _sv.GetBoatHalfWidth=function(boat)
@@ -21766,7 +21988,7 @@ end ]==],2),string.sub([==[!do
                 local okB,bbCF,bbSz=pcall(ch.GetBoundingBox,ch);
                 if okB and bbCF and bbSz and bbSz.Magnitude>8 and bbCF.Position.Y>-500 then
                   cx,cz=bbCF.Position.X,bbCF.Position.Z;
-                  rad=math.clamp(math.max(bbSz.X,bbSz.Z)*0.54,minR,1450);
+                  rad=math.clamp(math.max(bbSz.X,bbSz.Z)*0.52,minR,580);
                   topY=math.max(bbCF.Position.Y+bbSz.Y*0.5,80)
                 end
               elseif ch:IsA("BasePart")and ch.CanCollide and ch.Size.Magnitude>20 then
@@ -21846,7 +22068,7 @@ end ]==],2),string.sub([==[!do
     local out={};
     for _,it in ipairs(_sv._islandCache)do
       local dCur=math.sqrt((curPos.X-it.x)^2+(curPos.Z-it.z)^2);
-      local safeR=it.baseRad+140;
+      local safeR=it.baseRad+95;
       if dCur<(safeR+950)then
         local dGoal=goalPos and math.sqrt((goalPos.X-it.x)^2+(goalPos.Z-it.z)^2)or 1e9;
         -- Skip obstacle ONLY if our explicit destination is intentionally inside that island!
@@ -21885,7 +22107,36 @@ end ]==],2),string.sub([==[!do
     return Vector3 .new(cx,center.Y,cz)
   end;
 
-  -- Unified v31 Boat Obstacle Avoidance: Spawned Islands (Mirage/Prehistoric/Kitsune/Treasure/Shipwreck) + SeaFormations Rocks + Wide-Hull 3D Raycast + Twisters + RogueWaves!
+  -- Smart Tiki Outpost Open-Sea Departure Channel:
+  -- Tiki Boat Dealer is at (-16204, 9, 479), while Tiki's Tyrant fortress/cliffs sit directly North at (-16268..16450, *, 700..1550)
+  -- and Sanguine cliff sits at (-16520, *, -220..350). Aiming 123 deg straight to Level 6 (-32976, 0, 25964) from the dock drives right into Tiki's northern cliffs!
+  -- This picks the clearest open-water departure channel (West -X if unobstructed, South-West below Z=-620 if East-docked, or North-West above Z=1820) until clear past X < -17150!
+  _sv.ResolveHarborExitGoal=function(curPos,goalPos,halfW,rayParams)
+    if goalPos.X<-18200 and curPos.X>-17150 and curPos.X<-15550 and curPos.Z>-750 and curPos.Z<1950 then
+      local westDir=Vector3 .new(-1,0,0);
+      local westClear=_sv.ProbeHullClearance(curPos,westDir,460,halfW,rayParams);
+      if curPos.X<=-16520 or westClear>=410 then
+        -- West ocean lane is wide open: sail straight West-Northwest out past X = -17550 before curving North to Zone 1..6!
+        return Vector3 .new(-17650,goalPos.Y,math.clamp(curPos.Z+140,-400,1500))
+      end;
+      -- Boat spawned on East/Inner harbor side of Tiki with Tiki landmass directly West (-X):
+      -- Test South-East -> South-West channel (around Z = -680) vs North channel (around Z = 1850)
+      local southWp=(curPos.Z>-520 and curPos.X>-16650)
+        and Vector3 .new(math.max(curPos.X+120,-16020),goalPos.Y,-680)
+        or Vector3 .new(-17450,goalPos.Y,-680);
+      local northWp=(curPos.Z<1720 and curPos.X>-16650)
+        and Vector3 .new(math.max(curPos.X+120,-16020),goalPos.Y,1850)
+        or Vector3 .new(-17450,goalPos.Y,1850);
+      if curPos.Z<=980 then
+        return southWp
+      else
+        return northWp
+      end
+    end;
+    return goalPos
+  end;
+
+  -- Unified v31 Boat Obstacle Avoidance: Tiki Harbor Exit + Spawned Islands (Mirage/Prehistoric/Kitsune/Treasure/Lair) + SeaFormations Rocks + Wide-Hull 3D Raycast + Twisters + RogueWaves!
   _sv.ComputeSafeSteerPoint=function(curPos,goalPos,boat,rayParams,poseCF,sailSpd)
     _sv.LoadModules();
     if not rayParams then
@@ -21894,7 +22145,9 @@ end ]==],2),string.sub([==[!do
       rayParams.FilterDescendantsInstances=_sv.BuildBoatRayFilter(boat,_pl.LocalPlayer and _pl.LocalPlayer.Character)
     end;
     local now=os.clock();
-    local gx,gz=goalPos.X,goalPos.Z;
+    local halfWPre=_sv.GetBoatHalfWidth(boat);
+    local effGoal=_sv.ResolveHarborExitGoal(curPos,goalPos,halfWPre,rayParams);
+    local gx,gz=effGoal.X,effGoal.Z;
     local liftExtra=0;
     local avoidingNow=false;
     local emergencyClose=false;
@@ -22002,8 +22255,9 @@ end ]==],2),string.sub([==[!do
         local cDist=math.sqrt(rx*rx+rz*rz);
         local proj=rx*ux+rz*uz;
         local perp=math.abs(rx*(-uz)+rz*ux);
-        local inside=(cDist<ob.rad);
-        local blocksSeg=(proj>-15 and proj<(lookSeg+ob.rad*0.45)and perp<ob.rad);
+        -- Only bypass when the obstacle center is AHEAD of us toward goal (proj > -10)! If proj <= -10, we are already on the far side heading into open ocean!
+        local inside=(cDist<ob.rad)and(proj>-10);
+        local blocksSeg=(proj>0 and proj<(lookSeg+ob.rad*0.35)and perp<ob.rad);
         if inside or blocksSeg then
           local surfD=math.max(0,cDist-ob.rad);
           if surfD<urgentDist then
@@ -22065,12 +22319,12 @@ end ]==],2),string.sub([==[!do
         end;
         _sv._sideLatch[urgentObs.key]={sign=chosenSign,untilAt=now+8.0};
 
-        -- Step 0.65 rad (~37 deg) along the safe perimeter circle of radius (urgentObs.rad + 42)
-        local stepAng=chosenSign*0.65;
+        -- Step 0.70 rad (~40 deg) along the safe perimeter circle (ringR = urgentObs.rad + 48); once past center (proj <= -10), inside/blocksSeg releases immediately so we never orbit!
+        local stepAng=chosenSign*0.70;
         local ca,sa=math.cos(stepAng),math.sin(stepAng);
         local arcRx=rx*ca-rz*sa;
         local arcRz=rx*sa+rz*ca;
-        local ringR=urgentObs.rad+42;
+        local ringR=urgentObs.rad+48;
         gx=urgentObs.x+arcRx*ringR;
         gz=urgentObs.z+arcRz*ringR;
 
@@ -22654,6 +22908,8 @@ Bg=function(Vv,zY,nv)
   local curWaypoint=Vector3 .new(goal.X,cruiseY,goal.Z);
   local runSvc=game:GetService(_K[315893]);
   local reSeating=false;
+  local unstuckUntil=0;
+  local unstuckSteer=1;
 
   local hbConn=runSvc.Heartbeat:Connect(function(dt)
     c.SailBeat=os.clock();
@@ -22705,12 +22961,15 @@ Bg=function(Vv,zY,nv)
       rgt=(rgt.Magnitude>0.01)and rgt.Unit or Vector3 .new(1,0,0);
       local errAng=math.atan2(uGoal:Dot(rgt),uGoal:Dot(fwd));
       local absErr=math.abs(errAng);
-      local steerCmd=math.clamp(errAng*2.15,-1,1);
+      local steerCmd=math.clamp(errAng*2.25,-1,1);
       local thrCmd=1.0;
-      if emergencyClose and absErr>0.55 then
-        -- Obstacle right off the bow: reverse-pivot away cleanly before accelerating forward!
+      if now<unstuckUntil then
+        -- Blox Fruits v31 Sim/init.luau uses yaw - steer*(math.abs(speed)/v11)*dt & PIVOT: positive steer ALWAYS turns bow right even in reverse!
+        thrCmd=-0.95;
+        steerCmd=unstuckSteer
+      elseif emergencyClose and absErr>0.50 then
         thrCmd=-0.85;
-        steerCmd=(errAng>=0)and -1 or 1
+        steerCmd=(errAng>=0)and 1 or -1
       elseif avoidingNow then
         if absErr>1.45 then
           thrCmd=0.22
@@ -22861,9 +23120,9 @@ Bg=function(Vv,zY,nv)
           logBoat((_K[316446]):format(c.BoatLift))
         end
       elseif stuckStage>=1 then
-        -- Reverse-pulse ServerSim helm briefly to unstick bow from shoreline/reef
-        sv.SetAutopilot(true,-1.0,-(sv._steer or 1),false);
-        task.wait(0.55)
+        -- Trigger 0.90s Heartbeat-driven reverse+pivot away from shoreline/pier
+        unstuckSteer=((sv._steer or 0)>=0)and 1 or -1;
+        unstuckUntil=os.clock()+0.90
       end;
       if stuckStage>=2 and(os.clock()-lastReseatAt)>15 then
         reSeating=true;
@@ -23616,7 +23875,10 @@ T=function(NP,IM,PR,P9,LG)
   local hrp=IM;
   local combat=PR;
   local seaName=P9;
-  local logFn=LG;
+  local logFn=function(msg)
+    c._seaLastStatus=tostring(msg or _K[317705]);
+    if LG then LG(msg)end
+  end;
   local chr=hrp.Parent;
   local hum=chr and chr:FindFirstChildOfClass(_K[318795]);
   if not hum then return end;
@@ -23630,7 +23892,11 @@ T=function(NP,IM,PR,P9,LG)
   end;
   if type(r.seaEventKinds)~="table"or #r.seaEventKinds==0 then
     if sv and sv.SetAutopilot then sv.SetAutopilot(false)end;
-    logFn("Pick events in Select Sea Events first");
+    logFn("Hãy chọn mục trong Chọn Sự Kiện Biển!");
+    if(os.clock()-(c._emptySeaWarnAt or 0))>12 then
+      c._emptySeaWarnAt=os.clock();
+      pcall(c.Toast,"Hãy chọn sự kiện trong mục Chọn Sự Kiện Biển trước!",_K[317705])
+    end;
     task.wait(0.5);
     return
   end;
@@ -23740,7 +24006,7 @@ T=function(NP,IM,PR,P9,LG)
   end;
   if c.BoatBad==ownBoat then
     c.BoatBad=nil;
-    r.stuckUntil=os.clock()+30
+    r.stuckUntil=os.clock()+8
   end;
 
   local farEv=c.FarSeaEvent(boatPos);
@@ -23791,7 +24057,7 @@ T=function(NP,IM,PR,P9,LG)
     return
   end;
 
-  if F(sailGoal,boatPos)>_K[314942]and os.clock()>(r.stuckUntil or 0)then
+  if F(sailGoal,boatPos)>_K[314942]then
     local label;
     if farEv then
       label=(_K[318937]):format(tostring(farEv.Name or"Sea Event"))
